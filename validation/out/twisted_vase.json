@@ -1,0 +1,10 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "twisted_vase",
+ "error": "ZeroDivisionError: float division by zero",
+ "n_parts": 0,
+ "n_unique": 0,
+ "parts": [],
+ "calls": 2,
+ "seconds": 0.15
+}

@@ -1,0 +1,533 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "gasket_plate",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "gasket",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "geometry": "5ac14a51e2",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "gasket",
+    "n_tris": 644,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     120.0,
+     80.0,
+     3.0
+    ],
+    "area": 16016.144205150733,
+    "volume": 20951.052913519034,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 3.0,
+    "t_med": 3.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.3433333333333333,
+    "turn_LD": 0.02155774756758647,
+    "turn_D": 139.16110626096685,
+    "prism": true,
+    "prism_t": 3.0,
+    "sheet_ratio": 0.8720805975586081,
+    "freeform": 0.0,
+    "removal": 0.2725328849472558,
+    "verb_share": {
+     "extrude": 0.945,
+     "hole": 0.019,
+     "pocket": 0.036
+    }
+   },
+   "ranking": [
+    {
+     "process": "laser_cutting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.9
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 34% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 3.300046525299474,
+       "limit": 4.0,
+       "message": "5% of the surface sits on sections thicker than 4.0 mm (up to 3.3 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 3,
+         "share": 0.576,
+         "verb": "pocket",
+         "line": 56,
+         "func": "gasket_plate",
+         "code": "s3d.pocket(p, s3d.rect(w / 2, d / 2, r=4))",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.364,
+         "verb": "hole",
+         "line": 55,
+         "func": "gasket_plate",
+         "code": "s3d.hole(p, hole_d, on=s3d.grid(2, 2, w - 20, d - 20))",
+         "params": {
+          "w": 120,
+          "t": 3,
+          "d": 80,
+          "hole_d": 8
+         },
+         "literals": [
+          2,
+          2,
+          20,
+          20,
+          2,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.061,
+         "verb": "extrude",
+         "line": 54,
+         "func": "gasket_plate",
+         "code": "p = s3d.extrude(\"gasket\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          6,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1279194024413919,
+       "limit": 0.05,
+       "message": "13% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.611,
+         "verb": "hole",
+         "line": 55,
+         "func": "gasket_plate",
+         "code": "s3d.hole(p, hole_d, on=s3d.grid(2, 2, w - 20, d - 20))",
+         "params": {
+          "w": 120,
+          "t": 3,
+          "d": 80,
+          "hole_d": 8
+         },
+         "literals": [
+          2,
+          2,
+          20,
+          20,
+          2,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.204,
+         "verb": "extrude",
+         "line": 54,
+         "func": "gasket_plate",
+         "code": "p = s3d.extrude(\"gasket\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          6,
+          6
+         ]
+        },
+        {
+         "call": 3,
+         "share": 0.185,
+         "verb": "pocket",
+         "line": 56,
+         "func": "gasket_plate",
+         "code": "s3d.pocket(p, s3d.rect(w / 2, d / 2, r=4))",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 3.300046525299474,
+       "limit": 6.0,
+       "message": "5% of the surface sits on sections thicker than 6.0 mm (up to 3.3 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 3,
+         "share": 0.576,
+         "verb": "pocket",
+         "line": 56,
+         "func": "gasket_plate",
+         "code": "s3d.pocket(p, s3d.rect(w / 2, d / 2, r=4))",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.364,
+         "verb": "hole",
+         "line": 55,
+         "func": "gasket_plate",
+         "code": "s3d.hole(p, hole_d, on=s3d.grid(2, 2, w - 20, d - 20))",
+         "params": {
+          "w": 120,
+          "t": 3,
+          "d": 80,
+          "hole_d": 8
+         },
+         "literals": [
+          2,
+          2,
+          20,
+          20,
+          2,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.061,
+         "verb": "extrude",
+         "line": 54,
+         "func": "gasket_plate",
+         "code": "p = s3d.extrude(\"gasket\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          6,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1279194024413919,
+       "limit": 0.05,
+       "message": "13% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.611,
+         "verb": "hole",
+         "line": 55,
+         "func": "gasket_plate",
+         "code": "s3d.hole(p, hole_d, on=s3d.grid(2, 2, w - 20, d - 20))",
+         "params": {
+          "w": 120,
+          "t": 3,
+          "d": 80,
+          "hole_d": 8
+         },
+         "literals": [
+          2,
+          2,
+          20,
+          20,
+          2,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.204,
+         "verb": "extrude",
+         "line": 54,
+         "func": "gasket_plate",
+         "code": "p = s3d.extrude(\"gasket\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          6,
+          6
+         ]
+        },
+        {
+         "call": 3,
+         "share": 0.185,
+         "verb": "pocket",
+         "line": 56,
+         "func": "gasket_plate",
+         "code": "s3d.pocket(p, s3d.rect(w / 2, d / 2, r=4))",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1279194024413919,
+       "limit": 0.1,
+       "message": "13% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.611,
+         "verb": "hole",
+         "line": 55,
+         "func": "gasket_plate",
+         "code": "s3d.hole(p, hole_d, on=s3d.grid(2, 2, w - 20, d - 20))",
+         "params": {
+          "w": 120,
+          "t": 3,
+          "d": 80,
+          "hole_d": 8
+         },
+         "literals": [
+          2,
+          2,
+          20,
+          20,
+          2,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.204,
+         "verb": "extrude",
+         "line": 54,
+         "func": "gasket_plate",
+         "code": "p = s3d.extrude(\"gasket\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          6,
+          6
+         ]
+        },
+        {
+         "call": 3,
+         "share": 0.185,
+         "verb": "pocket",
+         "line": 56,
+         "func": "gasket_plate",
+         "code": "s3d.pocket(p, s3d.rect(w / 2, d / 2, r=4))",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "t": 3
+         },
+         "literals": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.9,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.46
+  }
+ ],
+ "calls": 5,
+ "seconds": 0.76
+}

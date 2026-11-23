@@ -1,0 +1,295 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "molded_lid_boss_defect",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "lid",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "geometry": "31cf77708a",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "lid",
+    "n_tris": 362,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     60.0,
+     60.0,
+     12.0
+    ],
+    "area": 12331.815476522836,
+    "volume": 11804.268126019912,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.7999989258565496,
+    "t_med": 1.8000001907348633,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "-Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "-Z",
+    "axisym": 0.5066666666666667,
+    "turn_LD": 0.1504611376154252,
+    "turn_D": 79.75481370260334,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 1.0635783602600577,
+    "freeform": 0.0,
+    "removal": 0.726753052638428,
+    "verb_share": {
+     "extrude": 0.537,
+     "cone": 0.046,
+     "shell": 0.418
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.619
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 1.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.619,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 51% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 12.0,
+       "limit": 4.0,
+       "message": "6% of the surface sits on sections thicker than 4.0 mm (up to 12.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.95,
+         "verb": "cone",
+         "line": 269,
+         "func": "molded_lid_boss_defect",
+         "code": "boss = s3d.at(s3d.cone(\"boss\", boss_d - 1, h - wall, d2=boss_d), z=0)  # DEFECT: max_wall",
+         "params": {
+          "h": 12,
+          "wall": 1.8,
+          "boss_d": 14
+         },
+         "literals": [
+          1,
+          0,
+          1
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.05,
+         "verb": "extrude",
+         "line": 267,
+         "func": "molded_lid_boss_defect",
+         "code": "lid = s3d.extrude(\"lid\", s3d.rect(w, d, r=6), h, taper=draft)",
+         "params": {
+          "w": 60,
+          "h": 12,
+          "draft": 2.0,
+          "d": 60
+         },
+         "literals": [
+          6,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 12.0,
+       "limit": 6.0,
+       "message": "6% of the surface sits on sections thicker than 6.0 mm (up to 12.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.95,
+         "verb": "cone",
+         "line": 269,
+         "func": "molded_lid_boss_defect",
+         "code": "boss = s3d.at(s3d.cone(\"boss\", boss_d - 1, h - wall, d2=boss_d), z=0)  # DEFECT: max_wall",
+         "params": {
+          "h": 12,
+          "wall": 1.8,
+          "boss_d": 14
+         },
+         "literals": [
+          1,
+          0,
+          1
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.05,
+         "verb": "extrude",
+         "line": 267,
+         "func": "molded_lid_boss_defect",
+         "code": "lid = s3d.extrude(\"lid\", s3d.rect(w, d, r=6), h, taper=draft)",
+         "params": {
+          "w": 60,
+          "h": 12,
+          "draft": 2.0,
+          "d": 60
+         },
+         "literals": [
+          6,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.7999989258565496,
+       "limit": 3.0,
+       "message": "wall 1.80 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 268,
+         "func": "molded_lid_boss_defect",
+         "code": "s3d.shell(lid, wall, open=\"bottom\")",
+         "params": {
+          "wall": 1.8,
+          "draft": 2.0,
+          "w": 60,
+          "h": 12,
+          "d": 60
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.21
+  }
+ ],
+ "calls": 6,
+ "seconds": 0.35
+}

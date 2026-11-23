@@ -1,0 +1,153 @@
+"""ProcessScout: triage a Sand3D program to manufacturing processes, traced to its code.
+
+    python -m proscout.scout program.py entry [--json out.json]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import time
+from collections import Counter
+
+import numpy as np
+
+from . import rules
+from .measure import measure
+from .runner import build, call_parameters, source_line
+from .trace import Tracer
+
+
+def geometry_key(m):
+    v = [round(m["volume"], 0), round(m["area"], 0)] + [round(x, 1) for x in m["bbox"]]
+    return hashlib.md5(json.dumps(v).encode()).hexdigest()[:10]
+
+
+def trace_violation(v, part, tracer, b, top=3):
+    if v.faces is None or len(v.faces) == 0:
+        return []
+    faces = np.asarray(v.faces)
+    tf = lambda f: tracer.face(part.face_tags[f], int(part.face_call[f]))
+    if faces.ndim == 2:
+        # a wall's thickness is set by the later of the two operations that made its sides
+        cids = [max(tf(a), tf(c)) if c >= 0 else tf(a) for a, c in faces]
+    else:
+        cids = [tf(f) for f in faces]
+    cnt = Counter(cids)
+    out = []
+    for cid, n in cnt.most_common(top):
+        if cid < 0:
+            out.append(dict(call=-1, share=n / len(cids)))
+            continue
+        c = b.calls[cid]
+        params, literals = call_parameters(b.source, c.line, c.func)
+        out.append(dict(call=cid, share=round(n / len(cids), 3), verb=c.verb, line=c.line, func=c.func,
+                        code=source_line(b.source, c.line), params=params, literals=literals[:6]))
+    return out
+
+
+FREEFORM = {"sweep", "wire", "loft", "body", "knurl", "thread", "dent"}
+
+
+def program_features(part, tracer, b, m):
+    """What the program says about the part: the share of its surface made by free-form
+    verbs (sweep, loft, wire...), and how much of its bounding stock it leaves (removal)."""
+    area = m["_mesh"].area_faces
+    cids = np.array([tracer.face(part.face_tags[i], int(part.face_call[i])) for i in range(len(area))])
+    verbs = np.array([b.calls[c].verb if c >= 0 else "" for c in cids])
+    tw = {c.id for c in b.calls.values() if c.verb == "extrude"}
+    free = np.isin(verbs, list(FREEFORM))
+    share = float(area[free].sum() / max(area.sum(), 1e-9))
+    bb = np.prod(m["bbox"]) if all(m["bbox"]) else 0
+    removal = float(1 - m["volume"] / bb) if bb else 0.0
+    return dict(freeform=share if USE_PROGRAM_FEATURES else 0.0, removal=removal,
+                verb_share={v: round(float(area[verbs == v].sum() / max(area.sum(), 1e-9)), 3)
+                            for v in set(verbs) if v})
+
+
+USE_PROGRAM_FEATURES = True
+
+
+def scout_build(b, thresholds=None, material_override=None):
+    th = thresholds or rules.THRESHOLDS
+    tracer = Tracer(b.calls)
+    parts = []
+    for part in b.parts:
+        t0 = time.time()
+        m = measure(part)
+        m.update(program_features(part, tracer, b, m))
+        mat = material_override or part.material
+        fam = rules.family_of(mat)
+        assess = [rules.assess(m, p, fam, th[p]) for p in rules.PROCESSES]
+        for a in assess:
+            for v in a.violations:
+                v.trace = trace_violation(v, part, tracer, b)
+        ranked = rules.rank(assess)
+        parts.append(dict(
+            name=part.name, material=mat, family=fam, inferred_material=mat is None,
+            geometry=geometry_key(m), route=rules.route(assess, fam),
+            measures={k: v for k, v in m.items() if not k.startswith("_")},
+            ranking=[dict(process=a.process, feasible=a.feasible, after_edits=a.feasible_after_edits,
+                          fit=round(a.fit, 3)) for a in ranked],
+            assessments={a.process: dict(applicable=a.applicable, reason=a.reason, fit=round(a.fit, 3),
+                                         feasible=a.feasible, after_edits=a.feasible_after_edits,
+                                         violations=[dict(rule=v.rule, severity=v.severity, fixable=v.fixable,
+                                                          value=v.value, limit=v.limit, message=v.message,
+                                                          trace=v.trace) for v in a.violations])
+                         for a in assess},
+            seconds=round(time.time() - t0, 2)))
+    return parts
+
+
+def scout(program, entry, kwargs=None, thresholds=None, material_override=None):
+    t0 = time.time()
+    b = build(program, entry, kwargs)
+    parts = scout_build(b, thresholds, material_override) if b.error is None else []
+    return dict(program=program, entry=entry, error=b.error, n_parts=len(parts),
+                n_unique=len({p["geometry"] for p in parts}), parts=parts,
+                calls=len(b.calls), seconds=round(time.time() - t0, 2))
+
+
+def _default(o):
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.floating,)):
+        return float(o)
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if isinstance(o, (np.bool_,)):
+        return bool(o)
+    return str(o)
+
+
+def dump(report, path):
+    with open(path, "w") as f:
+        json.dump(report, f, indent=1, default=_default)
+
+
+def summary(report):
+    lines = [f"{report['program']}::{report['entry']}  parts={report['n_parts']} unique={report['n_unique']}"
+             f"  {report['seconds']}s" + (f"  ERROR {report['error']}" if report["error"] else "")]
+    for p in report["parts"]:
+        top = ", ".join(f"{rules.LABEL[r['process']]}{'' if r['feasible'] else '*' if r['after_edits'] else '!'}"
+                        for r in p["ranking"][:3])
+        lines.append(f"  {p['name']:<24} {p['material'] or '-':<14} {p['route']:<20} {top}")
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("program")
+    ap.add_argument("entry")
+    ap.add_argument("--json")
+    ap.add_argument("--material")
+    a = ap.parse_args(argv)
+    r = scout(a.program, a.entry, material_override=a.material)
+    print(summary(r))
+    if a.json:
+        dump(r, a.json)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

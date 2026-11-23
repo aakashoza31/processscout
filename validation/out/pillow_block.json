@@ -1,0 +1,582 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "pillow_block",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "base",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "geometry": "f3c6a218dd",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "base",
+    "n_tris": 646,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     120.0,
+     79.98776245117188,
+     40.0
+    ],
+    "area": 28409.7890402057,
+    "volume": 180527.6954009904,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 15.0,
+    "t_med": 17.92411087568685,
+    "t_cv": 0.8489872812438664,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.03638771738021999,
+    "undercut_area": 1033.7673744266763,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Y",
+     "+Z"
+    ],
+    "support_frac": 0.00909693057383428,
+    "build_dir": "+Y",
+    "axisym": 0.14666666666666667,
+    "turn_LD": 0.2775850009018409,
+    "turn_D": 144.10000493558636,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.7090358642983933,
+    "freeform": 0.0,
+    "removal": 0.5298038676249783,
+    "verb_share": {
+     "hole": 0.147,
+     "cylinder": 0.272,
+     "box": 0.581
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.776
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.373
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.776,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 15% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 71.25424550008388,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 71.3 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 7,
+         "share": 0.443,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.284,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.153,
+         "verb": "box",
+         "line": 122,
+         "func": "pillow_block",
+         "code": "web = s3d.box(\"web\", 50, base_d, h)",
+         "params": {
+          "h": 50,
+          "base_d": 40
+         },
+         "literals": [
+          50
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "wall_uniformity",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.8489872812438664,
+       "limit": 0.5,
+       "message": "wall varies (CV 0.85)",
+       "trace": []
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.640930839663407,
+       "limit": 0.05,
+       "message": "64% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.442,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.283,
+         "verb": "cylinder",
+         "line": 121,
+         "func": "pillow_block",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
+         "params": {
+          "base_d": 40,
+          "h": 50
+         },
+         "literals": [
+          60,
+          90,
+          2,
+          60
+         ]
+        },
+        {
+         "call": 7,
+         "share": 0.261,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.03638771738021999,
+       "limit": 0.01,
+       "message": "1034 mm\u00b2 (3.6%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 7,
+         "share": 1.0,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 71.25424550008388,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 71.3 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 7,
+         "share": 0.443,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.284,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.153,
+         "verb": "box",
+         "line": 122,
+         "func": "pillow_block",
+         "code": "web = s3d.box(\"web\", 50, base_d, h)",
+         "params": {
+          "h": 50,
+          "base_d": 40
+         },
+         "literals": [
+          50
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.640930839663407,
+       "limit": 0.05,
+       "message": "64% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.442,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.283,
+         "verb": "cylinder",
+         "line": 121,
+         "func": "pillow_block",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
+         "params": {
+          "base_d": 40,
+          "h": 50
+         },
+         "literals": [
+          60,
+          90,
+          2,
+          60
+         ]
+        },
+        {
+         "call": 7,
+         "share": 0.261,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.03638771738021999,
+       "limit": 0.01,
+       "message": "1034 mm\u00b2 (3.6%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 7,
+         "share": 1.0,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.640930839663407,
+       "limit": 0.1,
+       "message": "64% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.442,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.283,
+         "verb": "cylinder",
+         "line": 121,
+         "func": "pillow_block",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
+         "params": {
+          "base_d": 40,
+          "h": 50
+         },
+         "literals": [
+          60,
+          90,
+          2,
+          60
+         ]
+        },
+        {
+         "call": 7,
+         "share": 0.261,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.03638771738021999,
+       "limit": 0.05,
+       "message": "1034 mm\u00b2 (3.6%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 7,
+         "share": 1.0,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_t": 15,
+          "base_d": 40
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.373,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.373,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.373,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.3
+  }
+ ],
+ "calls": 9,
+ "seconds": 0.71
+}

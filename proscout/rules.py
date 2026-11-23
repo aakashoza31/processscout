@@ -1,0 +1,283 @@
+"""Process rule packs, applicability and fit, and the route a part gets.
+
+Thresholds are design-guide rules of thumb (see THRESHOLDS); every one can be
+overridden per run. A violation is `hard` (the process cannot make the part as it is)
+or `soft` (it can, at extra cost or risk), and `fixable` when an edit to the program
+can remove it without changing what the part is for.
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+
+import numpy as np
+
+MATERIAL_FAMILY = {
+    "steel": "ferrous", "brushed_steel": "ferrous", "chrome": "ferrous", "painted_metal": "ferrous",
+    "aluminium": "nonferrous", "brass": "nonferrous", "copper": "nonferrous",
+    "plastic": "polymer", "glossy_plastic": "polymer", "rubber": "elastomer",
+    "oak": "wood", "walnut": "wood", "pine": "wood", "birch": "wood",
+    "glass": "glass", "ceramic": "ceramic", "marble": "stone", "concrete": "stone",
+    "fabric": "soft", "velvet": "soft", "leather": "soft", "light": "none",
+}
+OUT_OF_SCOPE = {"glass", "ceramic", "stone", "soft", "none", "elastomer"}
+
+PROCESSES = ["cnc_milling", "turning", "injection_molding", "die_casting", "sand_casting",
+             "sheet_metal", "laser_cutting", "fdm", "sla", "lpbf"]
+CONVENTIONAL = set(PROCESSES[:7])
+AM = {"fdm", "sla", "lpbf"}
+LABEL = {"cnc_milling": "CNC milling", "turning": "Turning", "injection_molding": "Injection molding",
+         "die_casting": "Die casting", "sand_casting": "Sand casting", "sheet_metal": "Sheet metal",
+         "laser_cutting": "Laser cutting", "fdm": "FDM", "sla": "SLA", "lpbf": "LPBF"}
+
+FAMILIES = {
+    "cnc_milling": {"ferrous", "nonferrous", "polymer", "wood"},
+    "turning": {"ferrous", "nonferrous", "polymer", "wood"},
+    "injection_molding": {"polymer"},
+    "die_casting": {"nonferrous"},
+    "sand_casting": {"ferrous", "nonferrous"},
+    "sheet_metal": {"ferrous", "nonferrous"},
+    "laser_cutting": {"ferrous", "nonferrous", "wood", "polymer"},
+    "fdm": {"polymer"},
+    "sla": {"polymer"},
+    "lpbf": {"ferrous", "nonferrous"},
+}
+
+THRESHOLDS = {
+    "fdm": dict(min_wall=0.8, envelope=300, support_frac=0.25),
+    "sla": dict(min_wall=0.6, envelope=200, support_frac=0.25),
+    "lpbf": dict(min_wall=0.4, envelope=300, support_frac=0.15),
+    "cnc_milling": dict(min_wall={"ferrous": 0.8, "nonferrous": 0.8, "polymer": 1.5, "wood": 3.0},
+                        envelope=1000, inaccessible=0.02, max_setups=3),
+    "turning": dict(axisym=0.9, max_D=400, max_L=1500, slender_LD=8,
+                    min_wall={"ferrous": 0.8, "nonferrous": 0.8, "polymer": 1.5, "wood": 3.0}),
+    "injection_molding": dict(min_wall=0.8, max_wall=4.0, wall_cv=0.5, draft=0.5, draft_frac=0.05,
+                              undercut=0.01, envelope=600),
+    "die_casting": dict(min_wall=1.0, max_wall=6.0, draft=0.5, draft_frac=0.05, undercut=0.01, envelope=600),
+    "sand_casting": dict(min_wall=3.0, draft=1.0, draft_frac=0.10, undercut=0.05, envelope=3000),
+    "sheet_metal": dict(min_t=0.5, max_t=6.0, t_cv=0.2, sheet_ratio=(0.6, 1.5), envelope=3000),
+    "laser_cutting": dict(max_t={"ferrous": 20, "nonferrous": 12, "wood": 25, "polymer": 20}, envelope=3000),
+}
+
+
+@dataclass
+class Violation:
+    process: str
+    rule: str
+    severity: str          # hard | soft
+    fixable: bool
+    value: float | None
+    limit: float | None
+    message: str
+    faces: np.ndarray | None = None
+    trace: list = field(default_factory=list)
+
+
+@dataclass
+class Assessment:
+    process: str
+    applicable: bool
+    fit: float
+    violations: list
+    reason: str = ""
+
+    @property
+    def hard(self):
+        return [v for v in self.violations if v.severity == "hard"]
+
+    @property
+    def feasible(self):
+        return self.applicable and not self.hard
+
+    @property
+    def feasible_after_edits(self):
+        return self.applicable and all(v.fixable for v in self.hard)
+
+
+def family_of(material):
+    if material is None:
+        return None
+    base = material.split(".")[0]
+    for k, f in MATERIAL_FAMILY.items():
+        if base == k or base.startswith(k):
+            return f
+    return None
+
+
+def _val(x, fam):
+    return x.get(fam, min(x.values())) if isinstance(x, dict) else x
+
+
+def _thin_faces(m, limit):
+    th = m["_thick"]
+    if not len(th["t"]):
+        return None
+    sel = th["t"] < limit
+    return np.stack([th["faces"][sel], th["hit"][sel]], axis=1)       # (face, opposite face) pairs
+
+
+def _thick_faces(m, limit):
+    th = m["_thick"]
+    if not len(th["t"]):
+        return None
+    sel = th["t"] > limit
+    return np.stack([th["faces"][sel], th["hit"][sel]], axis=1)
+
+
+def _zero_draft_faces(m, limit):
+    p = m["_pull"]
+    return np.unique(p["faces"][p["draft"] < limit])
+
+
+def _zero_draft_frac(m, limit):
+    return m["_pull"]["zero_draft"](limit)
+
+
+def _locks(frac, area, th):
+    """An undercut or an unreachable region matters by its size, not only its share."""
+    return frac > th or area > 25.0
+
+
+def assess(m, process, family, th=None):
+    th = th or THRESHOLDS[process]
+    V = []
+    fam_ok = family is None or family in FAMILIES[process]
+    fam = family if family is not None else next(iter(FAMILIES[process]))
+    size = m["bbox"][0]
+    t_min, t_med, t_cv = m["t_min"], m["t_med"], m["t_cv"]
+    applicable, reason, fit = True, "", 0.0
+
+    def add(rule, sev, fix, val, lim, msg, faces=None):
+        V.append(Violation(process, rule, sev, fix, val, lim, msg, faces))
+
+    if not m["watertight"]:
+        add("watertight", "hard", True, None, None, "surface is not closed: no solid to make", None)
+    if t_med is None:
+        add("thickness", "hard", True, None, None, "no wall could be measured", None)
+
+    if process in AM:
+        if size > th["envelope"]:
+            add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds the build volume")
+        if t_min is not None and t_min < th["min_wall"]:
+            add("min_wall", "hard", True, t_min, th["min_wall"], f"wall {t_min:.2f} mm below {th['min_wall']} mm",
+                _thin_faces(m, th["min_wall"]))
+        if m["support_frac"] > th["support_frac"]:
+            add("supports", "soft", True, m["support_frac"], th["support_frac"],
+                f"{100 * m['support_frac']:.0f}% of the surface needs support", m["_overhang"]["overhang_faces"])
+        if process in ("sla", "lpbf") and m["voids"] > 0:
+            add("trapped_volume", "soft", True, m["voids"], 0, "enclosed void traps resin/powder: add drain holes")
+        fit = 0.3 + 0.4 * min(1.0, 5 * max(m["inaccessible"], m["undercut"])) + 0.4 * m.get("freeform", 0.0)
+    elif process == "cnc_milling":
+        wl = _val(th["min_wall"], fam)
+        if size > th["envelope"]:
+            add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a typical mill")
+        if t_min is not None and t_min < wl:
+            add("min_wall", "hard", True, t_min, wl, f"wall {t_min:.2f} mm below {wl} mm", _thin_faces(m, wl))
+        if _locks(m["inaccessible"], m["inaccessible_area"], th["inaccessible"]):
+            add("tool_access", "hard", True, m["inaccessible"], th["inaccessible"],
+                f"{m['inaccessible_area']:.0f} mm² ({100 * m['inaccessible']:.1f}%) unreachable along any axis",
+                m["_cnc"]["inaccessible_faces"])
+        if t_med is not None and t_med > 50 and m["volume"] > 5e6:
+            add("solid_bulk", "soft", True, t_med, 50, f"solid {m['volume'] / 1e6:.0f} L block, walls {t_med:.0f} mm: "
+                "most of the stock is machined to keep, not to remove; likely should be a shell")
+        if m["voids"] > 0:
+            add("enclosed_void", "hard", True, m["voids"], 0, "an enclosed void no tool can reach")
+        if len(m["setups"]) > th["max_setups"]:
+            add("setups", "soft", True, len(m["setups"]), th["max_setups"], f"{len(m['setups'])} setups")
+        fit = (0.6 + (0.2 if len(m["setups"]) <= 2 else 0) - 0.3 * max(0.0, m["axisym"] - 0.8) / 0.2
+               - 0.4 * max(0.0, m["removal"] - 0.5) / 0.5 - 0.4 * m.get("freeform", 0.0))
+    elif process == "turning":
+        if m["axisym"] < th["axisym"]:
+            applicable, reason = False, f"not turned: {100 * m['axisym']:.0f}% axisymmetric"
+        wl = _val(th["min_wall"], fam)
+        if m["turn_D"] > th["max_D"] or m["bbox"][0] > th["max_L"]:
+            add("envelope", "hard", False, m["turn_D"], th["max_D"], f"Ø{m['turn_D']:.0f} mm too large for a lathe")
+        if t_min is not None and t_min < wl:
+            add("min_wall", "hard", True, t_min, wl, f"wall {t_min:.2f} mm below {wl} mm", _thin_faces(m, wl))
+        if m["turn_LD"] and m["turn_LD"] > th["slender_LD"]:
+            add("slender", "soft", True, m["turn_LD"], th["slender_LD"], f"L/D {m['turn_LD']:.1f}: needs a steady rest")
+        fit = float(np.clip((m["axisym"] - 0.6) / 0.35, 0, 1))
+        if t_med is not None and m["turn_D"] and t_med < 0.05 * m["turn_D"]:
+            fit *= 0.5          # a thin-walled shell of revolution: spun, molded or drawn rather than turned
+    elif process in ("injection_molding", "die_casting", "sand_casting"):
+        if size > th["envelope"]:
+            add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a typical tool")
+        if t_min is not None and t_min < th["min_wall"]:
+            add("min_wall", "hard", True, t_min, th["min_wall"], f"wall {t_min:.2f} mm below {th['min_wall']} mm",
+                _thin_faces(m, th["min_wall"]))
+        if "max_wall" in th and len(m["_thick"]["t"]):
+            tt = m["_thick"]["t"]
+            thick = float(np.mean(tt > th["max_wall"]))
+            if thick > 0.02:
+                add("max_wall", "hard", True, float(np.percentile(tt, 95)), th["max_wall"],
+                    f"{100 * thick:.0f}% of the surface sits on sections thicker than {th['max_wall']} mm "
+                    f"(up to {np.percentile(tt, 95):.1f} mm): sinks and long cycles; core it out",
+                    _thick_faces(m, th["max_wall"]))
+        if "wall_cv" in th and t_cv is not None and t_cv > th["wall_cv"]:
+            add("wall_uniformity", "soft", True, t_cv, th["wall_cv"], f"wall varies (CV {t_cv:.2f})")
+        zd = _zero_draft_frac(m, th["draft"])
+        if zd > th["draft_frac"]:
+            add("draft", "hard", True, zd, th["draft_frac"],
+                f"{100 * zd:.0f}% of the surface has < {th['draft']}° draft", _zero_draft_faces(m, th["draft"]))
+        if _locks(m["undercut"], m["undercut_area"], th["undercut"]):
+            sev = "soft" if process == "sand_casting" else "hard"
+            add("undercut", sev, True, m["undercut"], th["undercut"],
+                f"{m['undercut_area']:.0f} mm² ({100 * m['undercut']:.1f}%) of the surface locks the tool (undercut)" +
+                (": needs cores" if sev == "soft" else ": side action or redesign"),
+                m["_pull"]["undercut_faces"])
+        thin_ok = t_med is not None and t_med <= th.get("max_wall", 1e9)
+        fit = {"injection_molding": 0.85, "die_casting": 0.7, "sand_casting": 0.45}[process] * (1.0 if thin_ok else 0.6)
+        if zd < 0.05:
+            fit += 0.15         # drafted walls: the geometry was drawn for a tool that opens
+    elif process == "sheet_metal":
+        sheetlike = (t_med is not None and th["min_t"] <= t_med <= th["max_t"] and t_cv is not None
+                     and t_cv <= th["t_cv"] and m["sheet_ratio"] is not None
+                     and th["sheet_ratio"][0] <= m["sheet_ratio"] <= th["sheet_ratio"][1]
+                     and m["bbox"][1] > 5 * t_med)
+        if not sheetlike:
+            applicable, reason = False, "not a constant-thickness sheet"
+        if size > th["envelope"]:
+            add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a typical brake")
+        fit = 0.85 if not m["prism"] else 0.6
+    elif process == "laser_cutting":
+        tl = _val(th["max_t"], fam)
+        if not m["prism"]:
+            applicable, reason = False, "not a through-profile plate"
+        elif m["prism_t"] > tl:
+            add("thickness", "hard", False, m["prism_t"], tl, f"{m['prism_t']:.1f} mm plate is too thick to cut")
+        if size > th["envelope"]:
+            add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a cutting bed")
+        fit = 0.9 if m["prism"] and (m["prism_t"] or 99) <= tl else 0.0
+    if not fam_ok:
+        applicable, reason = False, f"material family {family} not processed by {LABEL[process]}"
+    return Assessment(process, applicable, float(fit), V, reason)
+
+
+def route(assessments, family):
+    """The part's manufacturing route class."""
+    if family in OUT_OF_SCOPE:
+        return "out_of_scope"
+    conv = [a for a in assessments if a.process in CONVENTIONAL]
+    if any(a.feasible for a in conv):
+        return "conventional_as_is"
+    if any(a.feasible_after_edits for a in conv):
+        return "after_edits"
+    if any(a.feasible for a in assessments if a.process in AM):
+        return "am_only"
+    if any(a.feasible_after_edits for a in assessments):
+        return "after_edits"
+    return "no_route"
+
+
+def rank(assessments):
+    def key(a):
+        return (0 if a.feasible else 1 if a.feasible_after_edits else 2, -a.fit,
+                sum(v.severity == "soft" for v in a.violations))
+    return sorted([a for a in assessments if a.applicable], key=key)
+
+
+def thresholds(overrides=None):
+    t = copy.deepcopy(THRESHOLDS)
+    for p, d in (overrides or {}).items():
+        t[p].update(d)
+    return t

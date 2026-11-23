@@ -1,0 +1,487 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "stepped_cover",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "cover",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "geometry": "55f6cdf756",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "cover",
+    "n_tris": 926,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     90.0,
+     70.0,
+     18.0
+    ],
+    "area": 16537.211872016487,
+    "volume": 51809.258083770364,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 4.368759308439444,
+    "t_med": 8.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "-Y",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.61,
+    "turn_LD": 0.16738472868049498,
+    "turn_D": 107.53669191864282,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.7832223848362193,
+    "freeform": 0.0,
+    "removal": 0.543128235592854,
+    "verb_share": {
+     "extrude": 0.86,
+     "cylinder": 0.061,
+     "hole": 0.079
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.765
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.42
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.765,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 61% axisymmetric",
+     "fit": 0.029,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 70.0,
+       "limit": 4.0,
+       "message": "98% of the surface sits on sections thicker than 4.0 mm (up to 70.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.823,
+         "verb": "extrude",
+         "line": 143,
+         "func": "stepped_cover",
+         "code": "p = s3d.extrude(\"cover\", s3d.rect(w, d, r=8), t)",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          8,
+          8
+         ]
+        },
+        {
+         "call": 6,
+         "share": 0.154,
+         "verb": "hole",
+         "line": 147,
+         "func": "stepped_cover",
+         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          5.5,
+          2,
+          2,
+          14,
+          14,
+          2
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.023,
+         "verb": "cylinder",
+         "line": 144,
+         "func": "stepped_cover",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
+         "params": {
+          "boss_h": 10,
+          "t": 8,
+          "boss_d": 24
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.2656689094770683,
+       "limit": 0.05,
+       "message": "27% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 0.688,
+         "verb": "hole",
+         "line": 147,
+         "func": "stepped_cover",
+         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          5.5,
+          2,
+          2,
+          14,
+          14,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.158,
+         "verb": "extrude",
+         "line": 143,
+         "func": "stepped_cover",
+         "code": "p = s3d.extrude(\"cover\", s3d.rect(w, d, r=8), t)",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          8,
+          8
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.154,
+         "verb": "cylinder",
+         "line": 144,
+         "func": "stepped_cover",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
+         "params": {
+          "boss_h": 10,
+          "t": 8,
+          "boss_d": 24
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 70.0,
+       "limit": 6.0,
+       "message": "94% of the surface sits on sections thicker than 6.0 mm (up to 70.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.859,
+         "verb": "extrude",
+         "line": 143,
+         "func": "stepped_cover",
+         "code": "p = s3d.extrude(\"cover\", s3d.rect(w, d, r=8), t)",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          8,
+          8
+         ]
+        },
+        {
+         "call": 6,
+         "share": 0.116,
+         "verb": "hole",
+         "line": 147,
+         "func": "stepped_cover",
+         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          5.5,
+          2,
+          2,
+          14,
+          14,
+          2
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.025,
+         "verb": "cylinder",
+         "line": 144,
+         "func": "stepped_cover",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
+         "params": {
+          "boss_h": 10,
+          "t": 8,
+          "boss_d": 24
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.2656689094770683,
+       "limit": 0.05,
+       "message": "27% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 0.688,
+         "verb": "hole",
+         "line": 147,
+         "func": "stepped_cover",
+         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          5.5,
+          2,
+          2,
+          14,
+          14,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.158,
+         "verb": "extrude",
+         "line": 143,
+         "func": "stepped_cover",
+         "code": "p = s3d.extrude(\"cover\", s3d.rect(w, d, r=8), t)",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          8,
+          8
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.154,
+         "verb": "cylinder",
+         "line": 144,
+         "func": "stepped_cover",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
+         "params": {
+          "boss_h": 10,
+          "t": 8,
+          "boss_d": 24
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.2656689094770683,
+       "limit": 0.1,
+       "message": "27% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 0.688,
+         "verb": "hole",
+         "line": 147,
+         "func": "stepped_cover",
+         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          5.5,
+          2,
+          2,
+          14,
+          14,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.158,
+         "verb": "extrude",
+         "line": 143,
+         "func": "stepped_cover",
+         "code": "p = s3d.extrude(\"cover\", s3d.rect(w, d, r=8), t)",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          8,
+          8
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.154,
+         "verb": "cylinder",
+         "line": 144,
+         "func": "stepped_cover",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
+         "params": {
+          "boss_h": 10,
+          "t": 8,
+          "boss_d": 24
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.39
+  }
+ ],
+ "calls": 8,
+ "seconds": 0.91
+}

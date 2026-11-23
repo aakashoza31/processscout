@@ -1,0 +1,428 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "alu_mount_plate",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "mount",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "geometry": "6415bf25cb",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "mount",
+    "n_tris": 1640,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     100.0,
+     100.0,
+     5.0
+    ],
+    "area": 22274.87623237381,
+    "volume": 48102.13974720847,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 5.0,
+    "t_med": 5.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.7733333333333333,
+    "turn_LD": 0.03831188553905658,
+    "turn_D": 130.5078027262013,
+    "prism": true,
+    "prism_t": 5.0,
+    "sheet_ratio": 0.863791820801193,
+    "freeform": 0.0,
+    "removal": 0.037957205055830556,
+    "verb_share": {
+     "extrude": 0.949,
+     "hole": 0.051
+    }
+   },
+   "ranking": [
+    {
+     "process": "laser_cutting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.9
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 77% axisymmetric",
+     "fit": 0.248,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 62.63106995855492,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 62.6 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.953,
+         "verb": "extrude",
+         "line": 73,
+         "func": "alu_mount_plate",
+         "code": "p = s3d.extrude(\"mount\", s3d.rect(w, d, chamfer=8), t)",
+         "params": {
+          "w": 100,
+          "d": 100,
+          "t": 5
+         },
+         "literals": [
+          8,
+          8
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.047,
+         "verb": "hole",
+         "line": 74,
+         "func": "alu_mount_plate",
+         "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
+         "params": {
+          "w": 100,
+          "t": 5,
+          "d": 100
+         },
+         "literals": [
+          4.5,
+          4,
+          4,
+          20,
+          20,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.136208179200175,
+       "limit": 0.05,
+       "message": "14% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.98,
+         "verb": "hole",
+         "line": 74,
+         "func": "alu_mount_plate",
+         "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
+         "params": {
+          "w": 100,
+          "t": 5,
+          "d": 100
+         },
+         "literals": [
+          4.5,
+          4,
+          4,
+          20,
+          20,
+          4
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.02,
+         "verb": "extrude",
+         "line": 73,
+         "func": "alu_mount_plate",
+         "code": "p = s3d.extrude(\"mount\", s3d.rect(w, d, chamfer=8), t)",
+         "params": {
+          "w": 100,
+          "d": 100,
+          "t": 5
+         },
+         "literals": [
+          8,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 62.63106995855492,
+       "limit": 6.0,
+       "message": "9% of the surface sits on sections thicker than 6.0 mm (up to 62.6 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.532,
+         "verb": "hole",
+         "line": 74,
+         "func": "alu_mount_plate",
+         "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
+         "params": {
+          "w": 100,
+          "t": 5,
+          "d": 100
+         },
+         "literals": [
+          4.5,
+          4,
+          4,
+          20,
+          20,
+          4
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.468,
+         "verb": "extrude",
+         "line": 73,
+         "func": "alu_mount_plate",
+         "code": "p = s3d.extrude(\"mount\", s3d.rect(w, d, chamfer=8), t)",
+         "params": {
+          "w": 100,
+          "d": 100,
+          "t": 5
+         },
+         "literals": [
+          8,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.136208179200175,
+       "limit": 0.05,
+       "message": "14% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.98,
+         "verb": "hole",
+         "line": 74,
+         "func": "alu_mount_plate",
+         "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
+         "params": {
+          "w": 100,
+          "t": 5,
+          "d": 100
+         },
+         "literals": [
+          4.5,
+          4,
+          4,
+          20,
+          20,
+          4
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.02,
+         "verb": "extrude",
+         "line": 73,
+         "func": "alu_mount_plate",
+         "code": "p = s3d.extrude(\"mount\", s3d.rect(w, d, chamfer=8), t)",
+         "params": {
+          "w": 100,
+          "d": 100,
+          "t": 5
+         },
+         "literals": [
+          8,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.136208179200175,
+       "limit": 0.1,
+       "message": "14% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.98,
+         "verb": "hole",
+         "line": 74,
+         "func": "alu_mount_plate",
+         "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
+         "params": {
+          "w": 100,
+          "t": 5,
+          "d": 100
+         },
+         "literals": [
+          4.5,
+          4,
+          4,
+          20,
+          20,
+          4
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.02,
+         "verb": "extrude",
+         "line": 73,
+         "func": "alu_mount_plate",
+         "code": "p = s3d.extrude(\"mount\", s3d.rect(w, d, chamfer=8), t)",
+         "params": {
+          "w": 100,
+          "d": 100,
+          "t": 5
+         },
+         "literals": [
+          8,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.9,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.66
+  }
+ ],
+ "calls": 4,
+ "seconds": 1.46
+}

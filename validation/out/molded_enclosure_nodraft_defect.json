@@ -1,0 +1,381 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "molded_enclosure_nodraft_defect",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "enclosure",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "geometry": "ae53b27200",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "enclosure",
+    "n_tris": 220,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     80.0,
+     50.0,
+     30.0
+    ],
+    "area": 22295.297605373173,
+    "volume": 21789.175270484335,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.999999999999994,
+    "t_med": 2.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.23,
+    "turn_LD": 0.3284384576704499,
+    "turn_D": 91.34131311169881,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9772991442479394,
+    "freeform": 0.0,
+    "removal": 0.8184235394126306,
+    "verb_share": {
+     "extrude": 0.541,
+     "shell": 0.459
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.545
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.545,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 23% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 2.002705604468956,
+       "limit": 4.0,
+       "message": "4% of the surface sits on sections thicker than 4.0 mm (up to 2.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 242,
+         "func": "molded_enclosure_nodraft_defect",
+         "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "h": 30
+         },
+         "literals": [
+          4,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6424633284567273,
+       "limit": 0.05,
+       "message": "64% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.5,
+         "verb": "extrude",
+         "line": 242,
+         "func": "molded_enclosure_nodraft_defect",
+         "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "h": 30
+         },
+         "literals": [
+          4,
+          4
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.5,
+         "verb": "shell",
+         "line": 243,
+         "func": "molded_enclosure_nodraft_defect",
+         "code": "s3d.shell(e, wall, open=\"top\")",
+         "params": {
+          "w": 80,
+          "h": 30,
+          "d": 50,
+          "wall": 2.0
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 2.002705604468956,
+       "limit": 6.0,
+       "message": "4% of the surface sits on sections thicker than 6.0 mm (up to 2.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 242,
+         "func": "molded_enclosure_nodraft_defect",
+         "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "h": 30
+         },
+         "literals": [
+          4,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6424633284567273,
+       "limit": 0.05,
+       "message": "64% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.5,
+         "verb": "extrude",
+         "line": 242,
+         "func": "molded_enclosure_nodraft_defect",
+         "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "h": 30
+         },
+         "literals": [
+          4,
+          4
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.5,
+         "verb": "shell",
+         "line": 243,
+         "func": "molded_enclosure_nodraft_defect",
+         "code": "s3d.shell(e, wall, open=\"top\")",
+         "params": {
+          "w": 80,
+          "h": 30,
+          "d": 50,
+          "wall": 2.0
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.999999999999994,
+       "limit": 3.0,
+       "message": "wall 2.00 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 243,
+         "func": "molded_enclosure_nodraft_defect",
+         "code": "s3d.shell(e, wall, open=\"top\")",
+         "params": {
+          "w": 80,
+          "h": 30,
+          "d": 50,
+          "wall": 2.0
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6424633284567273,
+       "limit": 0.1,
+       "message": "64% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.5,
+         "verb": "extrude",
+         "line": 242,
+         "func": "molded_enclosure_nodraft_defect",
+         "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "h": 30
+         },
+         "literals": [
+          4,
+          4
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.5,
+         "verb": "shell",
+         "line": 243,
+         "func": "molded_enclosure_nodraft_defect",
+         "code": "s3d.shell(e, wall, open=\"top\")",
+         "params": {
+          "w": 80,
+          "h": 30,
+          "d": 50,
+          "wall": 2.0
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.18
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.29
+}

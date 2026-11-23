@@ -1,0 +1,254 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "wood_handle",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "handle",
+   "material": "birch",
+   "family": "wood",
+   "inferred_material": false,
+   "geometry": "3a552b4714",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "handle",
+    "n_tris": 410,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     120.0,
+     33.97505187988281,
+     33.95011901855469
+    ],
+    "area": 11759.862212476119,
+    "volume": 77837.42190766556,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 26.33445255608196,
+    "t_med": 30.556127189764396,
+    "t_cv": 0.09131641491122276,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "-X",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 1.0,
+    "turn_LD": 3.527370063253928,
+    "turn_D": 33.90104070596179,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.4332293751528064,
+    "freeform": 0.0,
+    "removal": 0.4376512070723718,
+    "verb_share": {
+     "revolve": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "turning",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family wood not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 55.04594668880617,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 55.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 45,
+         "func": "wood_handle",
+         "code": "h = s3d.revolve(\"handle\", prof)",
+         "params": {
+          "l": 120,
+          "d": 32
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.05215578273499849,
+       "limit": 0.05,
+       "message": "5% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 45,
+         "func": "wood_handle",
+         "code": "h = s3d.revolve(\"handle\", prof)",
+         "params": {
+          "l": 120,
+          "d": 32
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family wood not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 55.04594668880617,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 55.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 45,
+         "func": "wood_handle",
+         "code": "h = s3d.revolve(\"handle\", prof)",
+         "params": {
+          "l": 120,
+          "d": 32
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.05215578273499849,
+       "limit": 0.05,
+       "message": "5% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 45,
+         "func": "wood_handle",
+         "code": "h = s3d.revolve(\"handle\", prof)",
+         "params": {
+          "l": 120,
+          "d": 32
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family wood not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family wood not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family wood not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family wood not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family wood not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.24
+  }
+ ],
+ "calls": 2,
+ "seconds": 0.29
+}

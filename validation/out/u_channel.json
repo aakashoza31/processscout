@@ -1,0 +1,300 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "u_channel",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "channel",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "geometry": "69899ad413",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "channel",
+    "n_tris": 124,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     200.0,
+     61.5,
+     30.750000059604645
+    ],
+    "area": 48086.12326012042,
+    "volume": 35349.47236539784,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.4999999999999993,
+    "t_med": 1.5000000095697392,
+    "t_cv": 9.458733699447814e-09,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.13666666666666666,
+    "turn_LD": 0.14749086517557827,
+    "turn_D": 208.48748851647184,
+    "prism": true,
+    "prism_t": 200.0,
+    "sheet_ratio": 0.9801711247311403,
+    "freeform": 0.0,
+    "removal": 0.9065385093611534,
+    "verb_share": {
+     "extrude": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.475
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.475,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 14% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.46486373215685184,
+       "limit": 0.05,
+       "message": "46% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 93,
+         "func": "u_channel",
+         "code": "ch = s3d.extrude(\"channel\", s3d.stroke(path, t), l)",
+         "params": {
+          "w": 60,
+          "h": 30,
+          "r": 2.5,
+          "t": 1.5,
+          "l": 200
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.46486373215685184,
+       "limit": 0.05,
+       "message": "46% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 93,
+         "func": "u_channel",
+         "code": "ch = s3d.extrude(\"channel\", s3d.stroke(path, t), l)",
+         "params": {
+          "w": 60,
+          "h": 30,
+          "r": 2.5,
+          "t": 1.5,
+          "l": 200
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.4999999999999993,
+       "limit": 3.0,
+       "message": "wall 1.50 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 93,
+         "func": "u_channel",
+         "code": "ch = s3d.extrude(\"channel\", s3d.stroke(path, t), l)",
+         "params": {
+          "w": 60,
+          "h": 30,
+          "r": 2.5,
+          "t": 1.5,
+          "l": 200
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.46486373215685184,
+       "limit": 0.1,
+       "message": "46% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 93,
+         "func": "u_channel",
+         "code": "ch = s3d.extrude(\"channel\", s3d.stroke(path, t), l)",
+         "params": {
+          "w": 60,
+          "h": 30,
+          "r": 2.5,
+          "t": 1.5,
+          "l": 200
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 200.0,
+       "limit": 12,
+       "message": "200.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.2
+  }
+ ],
+ "calls": 2,
+ "seconds": 0.25
+}

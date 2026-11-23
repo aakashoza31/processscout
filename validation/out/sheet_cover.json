@@ -1,0 +1,318 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "sheet_cover",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "cover",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "geometry": "463504008a",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "cover",
+    "n_tris": 28,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     200.0,
+     150.0,
+     60.0
+    ],
+    "area": 142595.52090881346,
+    "volume": 85053.21036401298,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.1999969482421875,
+    "t_med": 1.1999969482421875,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "-Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "-Z",
+    "axisym": 0.2866666666666667,
+    "turn_LD": 0.2434093996041614,
+    "turn_D": 246.4982868269407,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9941105457355389,
+    "freeform": 0.0,
+    "removal": 0.9527482164644372,
+    "verb_share": {
+     "box": 0.511,
+     "shell": 0.489
+    }
+   },
+   "ranking": [
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.438
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.438,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 29% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5792294202679156,
+       "limit": 0.05,
+       "message": "58% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.5,
+         "verb": "box",
+         "line": 100,
+         "func": "sheet_cover",
+         "code": "c = s3d.box(\"cover\", w, d, h)",
+         "params": {
+          "w": 200,
+          "h": 60,
+          "d": 150
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.5,
+         "verb": "shell",
+         "line": 101,
+         "func": "sheet_cover",
+         "code": "s3d.shell(c, t, open=\"bottom\")",
+         "params": {
+          "t": 1.2,
+          "w": 200,
+          "h": 60,
+          "d": 150
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5792294202679156,
+       "limit": 0.05,
+       "message": "58% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.5,
+         "verb": "box",
+         "line": 100,
+         "func": "sheet_cover",
+         "code": "c = s3d.box(\"cover\", w, d, h)",
+         "params": {
+          "w": 200,
+          "h": 60,
+          "d": 150
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.5,
+         "verb": "shell",
+         "line": 101,
+         "func": "sheet_cover",
+         "code": "s3d.shell(c, t, open=\"bottom\")",
+         "params": {
+          "t": 1.2,
+          "w": 200,
+          "h": 60,
+          "d": 150
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.1999969482421875,
+       "limit": 3.0,
+       "message": "wall 1.20 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 101,
+         "func": "sheet_cover",
+         "code": "s3d.shell(c, t, open=\"bottom\")",
+         "params": {
+          "t": 1.2,
+          "w": 200,
+          "h": 60,
+          "d": 150
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5792294202679156,
+       "limit": 0.1,
+       "message": "58% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.5,
+         "verb": "box",
+         "line": 100,
+         "func": "sheet_cover",
+         "code": "c = s3d.box(\"cover\", w, d, h)",
+         "params": {
+          "w": 200,
+          "h": 60,
+          "d": 150
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.5,
+         "verb": "shell",
+         "line": 101,
+         "func": "sheet_cover",
+         "code": "s3d.shell(c, t, open=\"bottom\")",
+         "params": {
+          "t": 1.2,
+          "w": 200,
+          "h": 60,
+          "d": 150
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.1
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.16
+}

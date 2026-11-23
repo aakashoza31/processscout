@@ -1,0 +1,779 @@
+{
+ "program": "/home/claude/processscout/validation/suite.py",
+ "entry": "printed_bracket_thin_defect",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "chbracket",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "geometry": "ebb73496e6",
+   "route": "after_edits",
+   "measures": {
+    "name": "chbracket",
+    "n_tris": 2384,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     60.0,
+     55.0,
+     40.0
+    ],
+    "area": 15157.13632727354,
+    "volume": 94061.14810214481,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 0.40000152587890625,
+    "t_med": 40.0,
+    "t_cv": 0.3600460899520636,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.07121877808255024,
+    "undercut_area": 1079.472728459055,
+    "inaccessible": 0.07121877808255006,
+    "inaccessible_area": 1079.472728459055,
+    "setups": [
+     "-X",
+     "+X"
+    ],
+    "support_frac": 0.014251036561488458,
+    "build_dir": "+Z",
+    "axisym": 0.22666666666666666,
+    "turn_LD": 0.7633886508806881,
+    "turn_D": 72.04718060263133,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.31028667312601954,
+    "freeform": 0.0,
+    "removal": 0.28741554468072117,
+    "verb_share": {
+     "cut": 0.095,
+     "box": 0.905
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.51
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.442
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.442
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.40000152587890625,
+       "limit": 1.5,
+       "message": "wall 0.40 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 3,
+         "share": 1.0,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.07121877808255006,
+       "limit": 0.02,
+       "message": "1079 mm\u00b2 (7.1%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 305,
+         "func": "printed_bracket_thin_defect",
+         "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
+         "params": {
+          "w": 60,
+          "ch": 6,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 23% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.40000152587890625,
+       "limit": 1.5,
+       "message": "wall 0.40 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 3,
+         "share": 1.0,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.40000152587890625,
+       "limit": 0.8,
+       "message": "wall 0.40 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 3,
+         "share": 1.0,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 4.0,
+       "message": "92% of the surface sits on sections thicker than 4.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.752,
+         "verb": "box",
+         "line": 303,
+         "func": "printed_bracket_thin_defect",
+         "code": "b = s3d.box(\"chbracket\", w, d, h)",
+         "params": {
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.245,
+         "verb": "cut",
+         "line": 305,
+         "func": "printed_bracket_thin_defect",
+         "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
+         "params": {
+          "w": 60,
+          "ch": 6,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.003,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6341567323954637,
+       "limit": 0.05,
+       "message": "63% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.7,
+         "verb": "box",
+         "line": 303,
+         "func": "printed_bracket_thin_defect",
+         "code": "b = s3d.box(\"chbracket\", w, d, h)",
+         "params": {
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.3,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.07121877808255024,
+       "limit": 0.01,
+       "message": "1079 mm\u00b2 (7.1%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 305,
+         "func": "printed_bracket_thin_defect",
+         "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
+         "params": {
+          "w": 60,
+          "ch": 6,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.40000152587890625,
+       "limit": 1.0,
+       "message": "wall 0.40 mm below 1.0 mm",
+       "trace": [
+        {
+         "call": 3,
+         "share": 1.0,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 6.0,
+       "message": "92% of the surface sits on sections thicker than 6.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.752,
+         "verb": "box",
+         "line": 303,
+         "func": "printed_bracket_thin_defect",
+         "code": "b = s3d.box(\"chbracket\", w, d, h)",
+         "params": {
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.245,
+         "verb": "cut",
+         "line": 305,
+         "func": "printed_bracket_thin_defect",
+         "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
+         "params": {
+          "w": 60,
+          "ch": 6,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.003,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6341567323954637,
+       "limit": 0.05,
+       "message": "63% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.7,
+         "verb": "box",
+         "line": 303,
+         "func": "printed_bracket_thin_defect",
+         "code": "b = s3d.box(\"chbracket\", w, d, h)",
+         "params": {
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.3,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.07121877808255024,
+       "limit": 0.01,
+       "message": "1079 mm\u00b2 (7.1%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 305,
+         "func": "printed_bracket_thin_defect",
+         "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
+         "params": {
+          "w": 60,
+          "ch": 6,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.40000152587890625,
+       "limit": 3.0,
+       "message": "wall 0.40 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 3,
+         "share": 1.0,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6388134630282811,
+       "limit": 0.1,
+       "message": "64% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.828,
+         "verb": "cut",
+         "line": 305,
+         "func": "printed_bracket_thin_defect",
+         "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
+         "params": {
+          "w": 60,
+          "ch": 6,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 0,
+         "share": 0.121,
+         "verb": "box",
+         "line": 303,
+         "func": "printed_bracket_thin_defect",
+         "code": "b = s3d.box(\"chbracket\", w, d, h)",
+         "params": {
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.052,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.07121877808255024,
+       "limit": 0.05,
+       "message": "1079 mm\u00b2 (7.1%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 305,
+         "func": "printed_bracket_thin_defect",
+         "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
+         "params": {
+          "w": 60,
+          "ch": 6,
+          "h": 40,
+          "d": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.442,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.40000152587890625,
+       "limit": 0.8,
+       "message": "wall 0.40 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 3,
+         "share": 1.0,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.442,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.40000152587890625,
+       "limit": 0.6,
+       "message": "wall 0.40 mm below 0.6 mm",
+       "trace": [
+        {
+         "call": 3,
+         "share": 1.0,
+         "verb": "box",
+         "line": 306,
+         "func": "printed_bracket_thin_defect",
+         "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
+         "params": {
+          "rib": 0.4,
+          "w": 60,
+          "h": 40,
+          "d": 40
+         },
+         "literals": [
+          15,
+          0.8,
+          10,
+          2,
+          0.8,
+          15
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.442,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.62
+  }
+ ],
+ "calls": 7,
+ "seconds": 0.8
+}
