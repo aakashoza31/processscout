@@ -1,0 +1,257 @@
+{
+ "program": "/home/claude/processscout/validation/heldout.py",
+ "entry": "bottle_cap",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "cap",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "geometry": "c0c0afac7b",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "cap",
+    "n_tris": 316,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     32.0,
+     32.0,
+     16.0
+    ],
+    "area": 4432.470768403553,
+    "volume": 3004.388382446852,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.399999500059004,
+    "t_med": 1.3999997006427947,
+    "t_cv": 1.1074248670147125e-07,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "-Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "-Z",
+    "axisym": 1.0,
+    "turn_LD": 0.5004138383183292,
+    "turn_D": 31.973536251053655,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9683051610471556,
+    "freeform": 0.0,
+    "removal": 0.8166266856416716,
+    "verb_share": {
+     "shell": 0.44,
+     "extrude": 0.56
+    }
+   },
+   "ranking": [
+    {
+     "process": "injection_molding",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "turning",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.247
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.247,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.399999500059004,
+       "limit": 1.5,
+       "message": "wall 1.40 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 82,
+         "func": "bottle_cap",
+         "code": "s3d.shell(c, wall, open=\"bottom\")",
+         "params": {
+          "draft": 1.5,
+          "h": 16,
+          "d": 32,
+          "wall": 1.4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.399999500059004,
+       "limit": 1.5,
+       "message": "wall 1.40 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 82,
+         "func": "bottle_cap",
+         "code": "s3d.shell(c, wall, open=\"bottom\")",
+         "params": {
+          "draft": 1.5,
+          "h": 16,
+          "d": 32,
+          "wall": 1.4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.399999500059004,
+       "limit": 3.0,
+       "message": "wall 1.40 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 82,
+         "func": "bottle_cap",
+         "code": "s3d.shell(c, wall, open=\"bottom\")",
+         "params": {
+          "draft": 1.5,
+          "h": 16,
+          "d": 32,
+          "wall": 1.4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.22
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.39
+}

@@ -1,0 +1,582 @@
+{
+ "program": "/home/claude/dl/s3drepo/programs/cutlery.py",
+ "entry": "spoon",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "bowl",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "bde7e49c29",
+   "route": "after_edits",
+   "measures": {
+    "name": "bowl",
+    "n_tris": 15134,
+    "watertight": false,
+    "winding": true,
+    "bbox": [
+     193.9550018310547,
+     42.0,
+     29.710779190063477
+    ],
+    "area": 10024.904451587005,
+    "volume": 9206.836454754346,
+    "voids": 0,
+    "bodies": 6,
+    "t_min": 1.3973247142737382,
+    "t_med": 1.407256840968522,
+    "t_cv": 0.014044634790728103,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.008391772235853745,
+    "undercut_area": 84.12671484391444,
+    "inaccessible": 0.008059336675075746,
+    "inaccessible_area": 80.79408011080457,
+    "setups": [
+     "-Z",
+     "+Z"
+    ],
+    "support_frac": 0.012992014773478689,
+    "build_dir": "+X",
+    "axisym": 0.03333333333333333,
+    "turn_LD": 0.08035580157104667,
+    "turn_D": 195.5149365188481,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 1.3052292983015992,
+    "freeform": 0.454400743035846,
+    "removal": 0.9619595091089035,
+    "verb_share": {
+     "loft": 0.454,
+     "fillet": 0.005,
+     "shell": 0.259,
+     "sphere": 0.281
+    }
+   },
+   "ranking": [
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "sheet_metal",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.499
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.499
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.499
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.249
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.249,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.3973247142737382,
+       "limit": 1.5,
+       "message": "wall 1.40 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 40,
+         "func": "spoon",
+         "code": "s3d.shell(cup, wall, open=\"cut\")",
+         "params": {
+          "wall": 1.4,
+          "depth": 13
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.008059336675075746,
+       "limit": 0.02,
+       "message": "81 mm\u00b2 (0.8%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.908,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 4,
+         "share": 0.082,
+         "verb": "shell",
+         "line": 40,
+         "func": "spoon",
+         "code": "s3d.shell(cup, wall, open=\"cut\")",
+         "params": {
+          "wall": 1.4,
+          "depth": 13
+         },
+         "literals": []
+        },
+        {
+         "call": 5,
+         "share": 0.008,
+         "verb": "fillet",
+         "line": 41,
+         "func": "spoon",
+         "code": "s3d.fillet(cup, rim_r, edges=\"shell\")",
+         "params": {
+          "rim_r": 0.5,
+          "depth": 13
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 3% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.3973247142737382,
+       "limit": 1.5,
+       "message": "wall 1.40 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 40,
+         "func": "spoon",
+         "code": "s3d.shell(cup, wall, open=\"cut\")",
+         "params": {
+          "wall": 1.4,
+          "depth": 13
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 3.1818047695593212,
+       "limit": 4.0,
+       "message": "3% of the surface sits on sections thicker than 4.0 mm (up to 3.2 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 19,
+         "share": 1.0,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.008391772235853745,
+       "limit": 0.01,
+       "message": "84 mm\u00b2 (0.8%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.918,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 4,
+         "share": 0.073,
+         "verb": "shell",
+         "line": 40,
+         "func": "spoon",
+         "code": "s3d.shell(cup, wall, open=\"cut\")",
+         "params": {
+          "wall": 1.4,
+          "depth": 13
+         },
+         "literals": []
+        },
+        {
+         "call": 5,
+         "share": 0.007,
+         "verb": "fillet",
+         "line": 41,
+         "func": "spoon",
+         "code": "s3d.fillet(cup, rim_r, edges=\"shell\")",
+         "params": {
+          "rim_r": 0.5,
+          "depth": 13
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.008391772235853745,
+       "limit": 0.01,
+       "message": "84 mm\u00b2 (0.8%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.918,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 4,
+         "share": 0.073,
+         "verb": "shell",
+         "line": 40,
+         "func": "spoon",
+         "code": "s3d.shell(cup, wall, open=\"cut\")",
+         "params": {
+          "wall": 1.4,
+          "depth": 13
+         },
+         "literals": []
+        },
+        {
+         "call": 5,
+         "share": 0.007,
+         "verb": "fillet",
+         "line": 41,
+         "func": "spoon",
+         "code": "s3d.fillet(cup, rim_r, edges=\"shell\")",
+         "params": {
+          "rim_r": 0.5,
+          "depth": 13
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.3973247142737382,
+       "limit": 3.0,
+       "message": "wall 1.40 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 0.621,
+         "verb": "shell",
+         "line": 40,
+         "func": "spoon",
+         "code": "s3d.shell(cup, wall, open=\"cut\")",
+         "params": {
+          "wall": 1.4,
+          "depth": 13
+         },
+         "literals": []
+        },
+        {
+         "call": 19,
+         "share": 0.379,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.008391772235853745,
+       "limit": 0.05,
+       "message": "84 mm\u00b2 (0.8%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.918,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 4,
+         "share": 0.073,
+         "verb": "shell",
+         "line": 40,
+         "func": "spoon",
+         "code": "s3d.shell(cup, wall, open=\"cut\")",
+         "params": {
+          "wall": 1.4,
+          "depth": 13
+         },
+         "literals": []
+        },
+        {
+         "call": 5,
+         "share": 0.007,
+         "verb": "fillet",
+         "line": 41,
+         "func": "spoon",
+         "code": "s3d.fillet(cup, rim_r, edges=\"shell\")",
+         "params": {
+          "rim_r": 0.5,
+          "depth": 13
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.499,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.499,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.499,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 2.32
+  }
+ ],
+ "calls": 22,
+ "seconds": 3.07
+}

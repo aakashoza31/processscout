@@ -1,0 +1,264 @@
+{
+ "program": "/home/claude/processscout/validation/heldout.py",
+ "entry": "threaded_stud",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "stud",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "geometry": "db30ba4cf8",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "stud",
+    "n_tris": 17660,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     60.0,
+     11.997211933135986,
+     11.994423389434814
+    ],
+    "area": 3245.9488778934083,
+    "volume": 5606.628492751079,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 59.99999999999999,
+    "t_med": 60.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "-Y",
+     "+Y"
+    ],
+    "support_frac": 0.020883728359378295,
+    "build_dir": "+Y",
+    "axisym": 0.03333333333333333,
+    "turn_LD": 5.034277223583279,
+    "turn_D": 11.920049831352708,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.057575649973367525,
+    "freeform": 1.0,
+    "removal": 0.3506320892121597,
+    "verb_share": {
+     "thread": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "sand_casting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.4
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.4,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 3% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "thread",
+         "line": 12,
+         "func": "threaded_stud",
+         "code": "s = s3d.thread(\"stud\", d, length, pitch)",
+         "params": {
+          "pitch": 1.75,
+          "d": 12,
+          "length": 60
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.057586390687301744,
+       "limit": 0.05,
+       "message": "6% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "thread",
+         "line": 12,
+         "func": "threaded_stud",
+         "code": "s = s3d.thread(\"stud\", d, length, pitch)",
+         "params": {
+          "pitch": 1.75,
+          "d": 12,
+          "length": 60
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "thread",
+         "line": 12,
+         "func": "threaded_stud",
+         "code": "s = s3d.thread(\"stud\", d, length, pitch)",
+         "params": {
+          "pitch": 1.75,
+          "d": 12,
+          "length": 60
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.057586390687301744,
+       "limit": 0.05,
+       "message": "6% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "thread",
+         "line": 12,
+         "func": "threaded_stud",
+         "code": "s = s3d.thread(\"stud\", d, length, pitch)",
+         "params": {
+          "pitch": 1.75,
+          "d": 12,
+          "length": 60
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 1.11
+  }
+ ],
+ "calls": 2,
+ "seconds": 1.43
+}

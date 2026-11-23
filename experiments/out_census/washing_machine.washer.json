@@ -1,0 +1,2967 @@
+{
+ "program": "/home/claude/dl/s3drepo/programs/washing_machine.py",
+ "entry": "washer",
+ "error": null,
+ "n_parts": 7,
+ "n_unique": 7,
+ "parts": [
+  {
+   "name": "cabinet",
+   "material": "plastic #f2f2f0",
+   "family": "polymer",
+   "inferred_material": false,
+   "geometry": "6a94a9e283",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "cabinet",
+    "n_tris": 722,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     850.0,
+     600.0,
+     600.0
+    ],
+    "area": 3572912.142699699,
+    "volume": 225360293.5127267,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 80.64085484852983,
+    "t_med": 244.851387852238,
+    "t_cv": 0.9678904969577906,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Z"
+    ],
+    "support_frac": 0.0029857587662605366,
+    "build_dir": "+X",
+    "axisym": 0.21,
+    "turn_LD": 0.5790570450231824,
+    "turn_D": 1036.1673433676626,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.5152078696971549,
+    "freeform": 0.0,
+    "removal": 0.26352845257278856,
+    "verb_share": {
+     "box": 0.701,
+     "fillet": 0.018,
+     "pocket": 0.236,
+     "seat": 0.046
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.51
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "solid_bulk",
+       "severity": "soft",
+       "fixable": true,
+       "value": 244.851387852238,
+       "limit": 50,
+       "message": "solid 225 L block, walls 245 mm: most of the stock is machined to keep, not to remove; likely should be a shell",
+       "trace": []
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 21% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1036.1673433676626,
+       "limit": 400,
+       "message": "\u00d81036 mm too large for a lathe",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 850.0,
+       "limit": 600,
+       "message": "850 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 850.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 850.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.513,
+         "verb": "pocket",
+         "line": 16,
+         "func": "washer",
+         "code": "s3d.pocket(cab, s3d.circle(porthole), d - 100, on=front.move(0, 400))",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600,
+          "porthole": 440
+         },
+         "literals": [
+          100,
+          0,
+          400,
+          0,
+          400
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.396,
+         "verb": "box",
+         "line": 13,
+         "func": "washer",
+         "code": "cab = s3d.box(\"cabinet\", w, d, h)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        },
+        {
+         "call": 29,
+         "share": 0.079,
+         "verb": "seat",
+         "line": 37,
+         "func": "washer",
+         "code": "s3d.seat(cab, drawer)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "wall_uniformity",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.9678904969577906,
+       "limit": 0.5,
+       "message": "wall varies (CV 0.97)",
+       "trace": []
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.7080232827272662,
+       "limit": 0.05,
+       "message": "71% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.387,
+         "verb": "pocket",
+         "line": 16,
+         "func": "washer",
+         "code": "s3d.pocket(cab, s3d.circle(porthole), d - 100, on=front.move(0, 400))",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600,
+          "porthole": 440
+         },
+         "literals": [
+          100,
+          0,
+          400,
+          0,
+          400
+         ]
+        },
+        {
+         "call": 32,
+         "share": 0.33,
+         "verb": "seat",
+         "line": 39,
+         "func": "washer",
+         "code": "s3d.seat(cab, dial)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        },
+        {
+         "call": 0,
+         "share": 0.24,
+         "verb": "box",
+         "line": 13,
+         "func": "washer",
+         "code": "cab = s3d.box(\"cabinet\", w, d, h)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 850.0,
+       "limit": 600,
+       "message": "850 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 850.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 850.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.513,
+         "verb": "pocket",
+         "line": 16,
+         "func": "washer",
+         "code": "s3d.pocket(cab, s3d.circle(porthole), d - 100, on=front.move(0, 400))",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600,
+          "porthole": 440
+         },
+         "literals": [
+          100,
+          0,
+          400,
+          0,
+          400
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.396,
+         "verb": "box",
+         "line": 13,
+         "func": "washer",
+         "code": "cab = s3d.box(\"cabinet\", w, d, h)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        },
+        {
+         "call": 29,
+         "share": 0.079,
+         "verb": "seat",
+         "line": 37,
+         "func": "washer",
+         "code": "s3d.seat(cab, drawer)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.7080232827272662,
+       "limit": 0.05,
+       "message": "71% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.387,
+         "verb": "pocket",
+         "line": 16,
+         "func": "washer",
+         "code": "s3d.pocket(cab, s3d.circle(porthole), d - 100, on=front.move(0, 400))",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600,
+          "porthole": 440
+         },
+         "literals": [
+          100,
+          0,
+          400,
+          0,
+          400
+         ]
+        },
+        {
+         "call": 32,
+         "share": 0.33,
+         "verb": "seat",
+         "line": 39,
+         "func": "washer",
+         "code": "s3d.seat(cab, dial)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        },
+        {
+         "call": 0,
+         "share": 0.24,
+         "verb": "box",
+         "line": 13,
+         "func": "washer",
+         "code": "cab = s3d.box(\"cabinet\", w, d, h)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.7080232827272662,
+       "limit": 0.1,
+       "message": "71% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.387,
+         "verb": "pocket",
+         "line": 16,
+         "func": "washer",
+         "code": "s3d.pocket(cab, s3d.circle(porthole), d - 100, on=front.move(0, 400))",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600,
+          "porthole": 440
+         },
+         "literals": [
+          100,
+          0,
+          400,
+          0,
+          400
+         ]
+        },
+        {
+         "call": 32,
+         "share": 0.33,
+         "verb": "seat",
+         "line": 39,
+         "func": "washer",
+         "code": "s3d.seat(cab, dial)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        },
+        {
+         "call": 0,
+         "share": 0.24,
+         "verb": "box",
+         "line": 13,
+         "func": "washer",
+         "code": "cab = s3d.box(\"cabinet\", w, d, h)",
+         "params": {
+          "w": 600,
+          "h": 850,
+          "d": 600
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 850.0,
+       "limit": 300,
+       "message": "850 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 850.0,
+       "limit": 200,
+       "message": "850 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 850.0,
+       "limit": 300,
+       "message": "850 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.29
+  },
+  {
+   "name": "dial",
+   "material": "plastic #e6e6e3",
+   "family": "polymer",
+   "inferred_material": false,
+   "geometry": "47d9067ba3",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "dial",
+    "n_tris": 216,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     59.97553479667533,
+     59.951074957808146,
+     30.000006402943995
+    ],
+    "area": 11294.367187063968,
+    "volume": 84638.62306374295,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 30.000000000000135,
+    "t_med": 59.854919122755476,
+    "t_cv": 0.002273541261616259,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Y",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+X",
+    "axisym": 1.0,
+    "turn_LD": 0.499660724646344,
+    "turn_D": 60.04074068706814,
+    "prism": true,
+    "prism_t": 30.00000000000375,
+    "sheet_ratio": 0.2504014468767234,
+    "freeform": 0.0,
+    "removal": 0.2153497125707835,
+    "verb_share": {
+     "cylinder": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "turning",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.51
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 59.94005949750556,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 59.9 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 30,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 38,
+         "func": "washer",
+         "code": "dial = s3d.at(s3d.cylinder(\"dial\", 60, 30), on=top_band.move(-150).offset(-10))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          60,
+          30,
+          10,
+          150,
+          60,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49959194503423743,
+       "limit": 0.05,
+       "message": "50% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 30,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 38,
+         "func": "washer",
+         "code": "dial = s3d.at(s3d.cylinder(\"dial\", 60, 30), on=top_band.move(-150).offset(-10))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          60,
+          30,
+          10,
+          150,
+          60,
+          30
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 59.94005949750556,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 59.9 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 30,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 38,
+         "func": "washer",
+         "code": "dial = s3d.at(s3d.cylinder(\"dial\", 60, 30), on=top_band.move(-150).offset(-10))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          60,
+          30,
+          10,
+          150,
+          60,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49959194503423743,
+       "limit": 0.05,
+       "message": "50% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 30,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 38,
+         "func": "washer",
+         "code": "dial = s3d.at(s3d.cylinder(\"dial\", 60, 30), on=top_band.move(-150).offset(-10))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          60,
+          30,
+          10,
+          150,
+          60,
+          30
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49959194503423743,
+       "limit": 0.1,
+       "message": "50% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 30,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 38,
+         "func": "washer",
+         "code": "dial = s3d.at(s3d.cylinder(\"dial\", 60, 30), on=top_band.move(-150).offset(-10))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          60,
+          30,
+          10,
+          150,
+          60,
+          30
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 30.00000000000375,
+       "limit": 20,
+       "message": "30.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "name": "drawer",
+   "material": "plastic #e6e6e3",
+   "family": "polymer",
+   "inferred_material": false,
+   "geometry": "f7a9e1300d",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "drawer",
+    "n_tris": 28,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     245.0000241593284,
+     220.00000113246918,
+     120.00000113246858
+    ],
+    "area": 201000.00000000154,
+    "volume": 4996000.000000058,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 53.25000000000035,
+    "t_med": 100.0000000000004,
+    "t_cv": 1.2602099999999996,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Y",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "-X",
+    "axisym": 0.36333333333333334,
+    "turn_LD": 0.3673013437127828,
+    "turn_D": 326.7072175629665,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.4971144278606965,
+    "freeform": 0.0,
+    "removal": 0.22758202930098226,
+    "verb_share": {
+     "box": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.51
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 36% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 245.00000000000142,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 245.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 24,
+         "share": 0.682,
+         "verb": "box",
+         "line": 35,
+         "func": "washer",
+         "code": "drawer = s3d.at(s3d.box(\"drawer\", 200, 100, 231), on=top_band.move(150).offset(-230))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          200,
+          100,
+          231,
+          230,
+          150,
+          200
+         ]
+        },
+        {
+         "call": 26,
+         "share": 0.318,
+         "verb": "box",
+         "line": 36,
+         "func": "washer",
+         "code": "s3d.join(drawer, s3d.at(s3d.box(\"drawer_front\", 220, 120, 15), on=top_band.move(150)))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          220,
+          120,
+          15,
+          150,
+          220,
+          120
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "wall_uniformity",
+       "severity": "soft",
+       "fixable": true,
+       "value": 1.2602099999999996,
+       "limit": 0.5,
+       "message": "wall varies (CV 1.26)",
+       "trace": []
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5094527363184077,
+       "limit": 0.05,
+       "message": "51% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 26,
+         "share": 0.7,
+         "verb": "box",
+         "line": 36,
+         "func": "washer",
+         "code": "s3d.join(drawer, s3d.at(s3d.box(\"drawer_front\", 220, 120, 15), on=top_band.move(150)))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          220,
+          120,
+          15,
+          150,
+          220,
+          120
+         ]
+        },
+        {
+         "call": 24,
+         "share": 0.3,
+         "verb": "box",
+         "line": 35,
+         "func": "washer",
+         "code": "drawer = s3d.at(s3d.box(\"drawer\", 200, 100, 231), on=top_band.move(150).offset(-230))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          200,
+          100,
+          231,
+          230,
+          150,
+          200
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 245.00000000000142,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 245.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 24,
+         "share": 0.682,
+         "verb": "box",
+         "line": 35,
+         "func": "washer",
+         "code": "drawer = s3d.at(s3d.box(\"drawer\", 200, 100, 231), on=top_band.move(150).offset(-230))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          200,
+          100,
+          231,
+          230,
+          150,
+          200
+         ]
+        },
+        {
+         "call": 26,
+         "share": 0.318,
+         "verb": "box",
+         "line": 36,
+         "func": "washer",
+         "code": "s3d.join(drawer, s3d.at(s3d.box(\"drawer_front\", 220, 120, 15), on=top_band.move(150)))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          220,
+          120,
+          15,
+          150,
+          220,
+          120
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5094527363184077,
+       "limit": 0.05,
+       "message": "51% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 26,
+         "share": 0.7,
+         "verb": "box",
+         "line": 36,
+         "func": "washer",
+         "code": "s3d.join(drawer, s3d.at(s3d.box(\"drawer_front\", 220, 120, 15), on=top_band.move(150)))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          220,
+          120,
+          15,
+          150,
+          220,
+          120
+         ]
+        },
+        {
+         "call": 24,
+         "share": 0.3,
+         "verb": "box",
+         "line": 35,
+         "func": "washer",
+         "code": "drawer = s3d.at(s3d.box(\"drawer\", 200, 100, 231), on=top_band.move(150).offset(-230))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          200,
+          100,
+          231,
+          230,
+          150,
+          200
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5094527363184077,
+       "limit": 0.1,
+       "message": "51% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 26,
+         "share": 0.7,
+         "verb": "box",
+         "line": 36,
+         "func": "washer",
+         "code": "s3d.join(drawer, s3d.at(s3d.box(\"drawer_front\", 220, 120, 15), on=top_band.move(150)))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          220,
+          120,
+          15,
+          150,
+          220,
+          120
+         ]
+        },
+        {
+         "call": 24,
+         "share": 0.3,
+         "verb": "box",
+         "line": 35,
+         "func": "washer",
+         "code": "drawer = s3d.at(s3d.box(\"drawer\", 200, 100, 231), on=top_band.move(150).offset(-230))",
+         "params": {
+          "h": 850
+         },
+         "literals": [
+          200,
+          100,
+          231,
+          230,
+          150,
+          200
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 245.0000241593284,
+       "limit": 200,
+       "message": "245 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.08
+  },
+  {
+   "name": "drum",
+   "material": "brushed_steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "geometry": "9ef26dcceb",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "drum",
+    "n_tris": 688,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     440.0000245568118,
+     420.0000286892025,
+     420.0000286892025
+    ],
+    "area": 1250143.1399338308,
+    "volume": 6216515.361641289,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 9.987944761034464,
+    "t_med": 9.98795885820644,
+    "t_cv": 1.06723206613644e-06,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "-X"
+    ],
+    "support_frac": 0.10035805959242183,
+    "build_dir": "-X",
+    "axisym": 1.0,
+    "turn_LD": 0.9194856543969864,
+    "turn_D": 419.99910709239373,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9957275421115943,
+    "freeform": 0.0,
+    "removal": 0.9199067954362361,
+    "verb_share": {
+     "cylinder": 0.528,
+     "cut": 0.472
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.164
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "turning",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.5
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.164,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 419.99910709239373,
+       "limit": 400,
+       "message": "\u00d8420 mm too large for a lathe",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 10.000000000000071,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 10.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 8,
+         "share": 0.971,
+         "verb": "cut",
+         "line": 21,
+         "func": "washer",
+         "code": "s3d.cut(drum, s3d.at(s3d.cylinder(\"bore\", drum_d - 20, d - 229), on=back.offset(10)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          20,
+          229,
+          10,
+          20,
+          229,
+          10
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.021,
+         "verb": "cylinder",
+         "line": 20,
+         "func": "washer",
+         "code": "drum = s3d.at(s3d.cylinder(\"drum\", drum_d, d - 220), on=back)",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          220,
+          220
+         ]
+        },
+        {
+         "call": 9,
+         "share": 0.008,
+         "verb": "cylinder",
+         "line": 22,
+         "func": "washer",
+         "code": "s3d.join(drum, s3d.at(s3d.cylinder(\"axle\", 40, 60), on=back.offset(-60)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          40,
+          60,
+          60,
+          40,
+          60,
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.7787104788597909,
+       "limit": 0.05,
+       "message": "78% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 4,
+         "share": 0.37,
+         "verb": "cylinder",
+         "line": 20,
+         "func": "washer",
+         "code": "drum = s3d.at(s3d.cylinder(\"drum\", drum_d, d - 220), on=back)",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          220,
+          220
+         ]
+        },
+        {
+         "call": 8,
+         "share": 0.37,
+         "verb": "cut",
+         "line": 21,
+         "func": "washer",
+         "code": "s3d.cut(drum, s3d.at(s3d.cylinder(\"bore\", drum_d - 20, d - 229), on=back.offset(10)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          20,
+          229,
+          10,
+          20,
+          229,
+          10
+         ]
+        },
+        {
+         "call": 9,
+         "share": 0.26,
+         "verb": "cylinder",
+         "line": 22,
+         "func": "washer",
+         "code": "s3d.join(drum, s3d.at(s3d.cylinder(\"axle\", 40, 60), on=back.offset(-60)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          40,
+          60,
+          60,
+          40,
+          60,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 10.000000000000071,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 10.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 8,
+         "share": 0.971,
+         "verb": "cut",
+         "line": 21,
+         "func": "washer",
+         "code": "s3d.cut(drum, s3d.at(s3d.cylinder(\"bore\", drum_d - 20, d - 229), on=back.offset(10)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          20,
+          229,
+          10,
+          20,
+          229,
+          10
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.021,
+         "verb": "cylinder",
+         "line": 20,
+         "func": "washer",
+         "code": "drum = s3d.at(s3d.cylinder(\"drum\", drum_d, d - 220), on=back)",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          220,
+          220
+         ]
+        },
+        {
+         "call": 9,
+         "share": 0.008,
+         "verb": "cylinder",
+         "line": 22,
+         "func": "washer",
+         "code": "s3d.join(drum, s3d.at(s3d.cylinder(\"axle\", 40, 60), on=back.offset(-60)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          40,
+          60,
+          60,
+          40,
+          60,
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.7787104788597909,
+       "limit": 0.05,
+       "message": "78% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 4,
+         "share": 0.37,
+         "verb": "cylinder",
+         "line": 20,
+         "func": "washer",
+         "code": "drum = s3d.at(s3d.cylinder(\"drum\", drum_d, d - 220), on=back)",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          220,
+          220
+         ]
+        },
+        {
+         "call": 8,
+         "share": 0.37,
+         "verb": "cut",
+         "line": 21,
+         "func": "washer",
+         "code": "s3d.cut(drum, s3d.at(s3d.cylinder(\"bore\", drum_d - 20, d - 229), on=back.offset(10)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          20,
+          229,
+          10,
+          20,
+          229,
+          10
+         ]
+        },
+        {
+         "call": 9,
+         "share": 0.26,
+         "verb": "cylinder",
+         "line": 22,
+         "func": "washer",
+         "code": "s3d.join(drum, s3d.at(s3d.cylinder(\"axle\", 40, 60), on=back.offset(-60)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          40,
+          60,
+          60,
+          40,
+          60,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.7787104788597909,
+       "limit": 0.1,
+       "message": "78% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 4,
+         "share": 0.37,
+         "verb": "cylinder",
+         "line": 20,
+         "func": "washer",
+         "code": "drum = s3d.at(s3d.cylinder(\"drum\", drum_d, d - 220), on=back)",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          220,
+          220
+         ]
+        },
+        {
+         "call": 8,
+         "share": 0.37,
+         "verb": "cut",
+         "line": 21,
+         "func": "washer",
+         "code": "s3d.cut(drum, s3d.at(s3d.cylinder(\"bore\", drum_d - 20, d - 229), on=back.offset(10)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          20,
+          229,
+          10,
+          20,
+          229,
+          10
+         ]
+        },
+        {
+         "call": 9,
+         "share": 0.26,
+         "verb": "cylinder",
+         "line": 22,
+         "func": "washer",
+         "code": "s3d.join(drum, s3d.at(s3d.cylinder(\"axle\", 40, 60), on=back.offset(-60)))",
+         "params": {
+          "d": 600,
+          "drum_d": 420
+         },
+         "literals": [
+          40,
+          60,
+          60,
+          40,
+          60,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 440.0000245568118,
+       "limit": 300,
+       "message": "440 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 440.0000245568118,
+       "limit": 200,
+       "message": "440 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 440.0000245568118,
+       "limit": 300,
+       "message": "440 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.31
+  },
+  {
+   "name": "glass",
+   "material": "glass #cfe3e6 opacity=0.4",
+   "family": "glass",
+   "inferred_material": false,
+   "geometry": "05731230b7",
+   "route": "out_of_scope",
+   "measures": {
+    "name": "glass",
+    "n_tris": 252,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     320.0000012079664,
+     320.0000012079664,
+     16.000034166449836
+    ],
+    "area": 176669.7788262905,
+    "volume": 1284730.266197684,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 16.000000000000032,
+    "t_med": 16.000000000000092,
+    "t_cv": 0.0,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Y",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+X",
+    "axisym": 1.0,
+    "turn_LD": 0.050003056518760684,
+    "turn_D": 319.9804394756795,
+    "prism": true,
+    "prism_t": 16.000000000000227,
+    "sheet_ratio": 0.9089912510311681,
+    "freeform": 0.0,
+    "removal": 0.2158645550005449,
+    "verb_share": {
+     "cylinder": 1.0
+    }
+   },
+   "ranking": [],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": false,
+     "reason": "material family glass not processed by CNC milling",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "material family glass not processed by Turning",
+     "fit": 1.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family glass not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 319.6145495788863,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 319.6 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 15,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 26,
+         "func": "washer",
+         "code": "glass = s3d.at(s3d.cylinder(\"glass\", 320, 16), on=front.move(0, 400).offset(14))",
+         "params": {},
+         "literals": [
+          320,
+          16,
+          14,
+          0,
+          400,
+          320
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.0910087489688294,
+       "limit": 0.05,
+       "message": "9% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 15,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 26,
+         "func": "washer",
+         "code": "glass = s3d.at(s3d.cylinder(\"glass\", 320, 16), on=front.move(0, 400).offset(14))",
+         "params": {},
+         "literals": [
+          320,
+          16,
+          14,
+          0,
+          400,
+          320
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family glass not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 319.6145495788863,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 319.6 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 15,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 26,
+         "func": "washer",
+         "code": "glass = s3d.at(s3d.cylinder(\"glass\", 320, 16), on=front.move(0, 400).offset(14))",
+         "params": {},
+         "literals": [
+          320,
+          16,
+          14,
+          0,
+          400,
+          320
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.0910087489688294,
+       "limit": 0.05,
+       "message": "9% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 15,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 26,
+         "func": "washer",
+         "code": "glass = s3d.at(s3d.cylinder(\"glass\", 320, 16), on=front.move(0, 400).offset(14))",
+         "params": {},
+         "literals": [
+          320,
+          16,
+          14,
+          0,
+          400,
+          320
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family glass not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family glass not processed by Sheet metal",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "material family glass not processed by Laser cutting",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 16.000000000000227,
+       "limit": 12,
+       "message": "16.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family glass not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 320.0000012079664,
+       "limit": 300,
+       "message": "320 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family glass not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 320.0000012079664,
+       "limit": 200,
+       "message": "320 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family glass not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 320.0000012079664,
+       "limit": 300,
+       "message": "320 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "name": "handle",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "d2dd47f9f4",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "handle",
+    "n_tris": 12,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     110.00000226493705,
+     30.000010116718727,
+     24.00000226493765
+    ],
+    "area": 13320.000000000098,
+    "volume": 79200.00000000093,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 24.00000000000004,
+    "t_med": 24.000000000000096,
+    "t_cv": 3.5115022001264007e-15,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+X",
+    "axisym": 0.13666666666666666,
+    "turn_LD": 0.21073417101538514,
+    "turn_D": 113.88755741112327,
+    "prism": true,
+    "prism_t": 24.000000000000085,
+    "sheet_ratio": 0.4954954954954957,
+    "freeform": 0.0,
+    "removal": 4.5218652089396016e-07,
+    "verb_share": {
+     "box": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.51
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.42
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 14% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 110.00000000000031,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 110.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 20,
+         "share": 1.0,
+         "verb": "box",
+         "line": 31,
+         "func": "washer",
+         "code": "handle = s3d.at(s3d.box(\"handle\", 24, 110, 30), on=s3d.bbox(ring, \"+X\").move(x=door_d / 2 - 40))",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          24,
+          110,
+          30,
+          40,
+          2,
+          24
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5045045045045039,
+       "limit": 0.05,
+       "message": "50% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 20,
+         "share": 1.0,
+         "verb": "box",
+         "line": 31,
+         "func": "washer",
+         "code": "handle = s3d.at(s3d.box(\"handle\", 24, 110, 30), on=s3d.bbox(ring, \"+X\").move(x=door_d / 2 - 40))",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          24,
+          110,
+          30,
+          40,
+          2,
+          24
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 110.00000000000031,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 110.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 20,
+         "share": 1.0,
+         "verb": "box",
+         "line": 31,
+         "func": "washer",
+         "code": "handle = s3d.at(s3d.box(\"handle\", 24, 110, 30), on=s3d.bbox(ring, \"+X\").move(x=door_d / 2 - 40))",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          24,
+          110,
+          30,
+          40,
+          2,
+          24
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5045045045045039,
+       "limit": 0.05,
+       "message": "50% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 20,
+         "share": 1.0,
+         "verb": "box",
+         "line": 31,
+         "func": "washer",
+         "code": "handle = s3d.at(s3d.box(\"handle\", 24, 110, 30), on=s3d.bbox(ring, \"+X\").move(x=door_d / 2 - 40))",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          24,
+          110,
+          30,
+          40,
+          2,
+          24
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5045045045045039,
+       "limit": 0.1,
+       "message": "50% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 20,
+         "share": 1.0,
+         "verb": "box",
+         "line": 31,
+         "func": "washer",
+         "code": "handle = s3d.at(s3d.box(\"handle\", 24, 110, 30), on=s3d.bbox(ring, \"+X\").move(x=door_d / 2 - 40))",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          24,
+          110,
+          30,
+          40,
+          2,
+          24
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 24.000000000000085,
+       "limit": 20,
+       "message": "24.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.07
+  },
+  {
+   "name": "ring",
+   "material": "painted_metal #3a3d42",
+   "family": "ferrous",
+   "inferred_material": false,
+   "geometry": "cee0feaff3",
+   "route": "after_edits",
+   "measures": {
+    "name": "ring",
+    "n_tris": 1024,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     480.0000033974055,
+     480.0000033974055,
+     45.00005124967481
+    ],
+    "area": 350862.8365846133,
+    "volume": 4798605.562787645,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 14.000000000000108,
+    "t_med": 45.000000000000256,
+    "t_cv": 1.872801173400744e-15,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.10125066897766662,
+    "undercut_area": 35525.09692359382,
+    "inaccessible": 0.10125066897766666,
+    "inaccessible_area": 35525.09692359382,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.02771254083406412,
+    "build_dir": "+X",
+    "axisym": 1.0,
+    "turn_LD": 0.0937545194416788,
+    "turn_D": 479.97686157405286,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.6078482418433172,
+    "freeform": 0.0,
+    "removal": 0.5371720650249137,
+    "verb_share": {
+     "tube": 0.899,
+     "seat": 0.101
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.47
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "turning",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 1.0
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.503
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.47,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.10125066897766666,
+       "limit": 0.02,
+       "message": "35525 mm\u00b2 (10.1%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 17,
+         "share": 1.0,
+         "verb": "seat",
+         "line": 28,
+         "func": "washer",
+         "code": "s3d.seat(ring, glass)",
+         "params": {
+          "door_d": 480
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 479.97686157405286,
+       "limit": 400,
+       "message": "\u00d8480 mm too large for a lathe",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 89.89159748811011,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 89.9 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 13,
+         "share": 0.787,
+         "verb": "tube",
+         "line": 25,
+         "func": "washer",
+         "code": "ring = s3d.at(s3d.tube(\"ring\", door_d, 300, 45), on=front.move(0, 400))  # centred on the porthole",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          300,
+          45,
+          0,
+          400,
+          300,
+          45
+         ]
+        },
+        {
+         "call": 17,
+         "share": 0.213,
+         "verb": "seat",
+         "line": 28,
+         "func": "washer",
+         "code": "s3d.seat(ring, glass)",
+         "params": {
+          "door_d": 480
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.3170199807843316,
+       "limit": 0.05,
+       "message": "32% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 13,
+         "share": 0.75,
+         "verb": "tube",
+         "line": 25,
+         "func": "washer",
+         "code": "ring = s3d.at(s3d.tube(\"ring\", door_d, 300, 45), on=front.move(0, 400))  # centred on the porthole",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          300,
+          45,
+          0,
+          400,
+          300,
+          45
+         ]
+        },
+        {
+         "call": 17,
+         "share": 0.25,
+         "verb": "seat",
+         "line": 28,
+         "func": "washer",
+         "code": "s3d.seat(ring, glass)",
+         "params": {
+          "door_d": 480
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.10125066897766662,
+       "limit": 0.01,
+       "message": "35525 mm\u00b2 (10.1%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 17,
+         "share": 1.0,
+         "verb": "seat",
+         "line": 28,
+         "func": "washer",
+         "code": "s3d.seat(ring, glass)",
+         "params": {
+          "door_d": 480
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 89.89159748811011,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 89.9 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 13,
+         "share": 0.787,
+         "verb": "tube",
+         "line": 25,
+         "func": "washer",
+         "code": "ring = s3d.at(s3d.tube(\"ring\", door_d, 300, 45), on=front.move(0, 400))  # centred on the porthole",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          300,
+          45,
+          0,
+          400,
+          300,
+          45
+         ]
+        },
+        {
+         "call": 17,
+         "share": 0.213,
+         "verb": "seat",
+         "line": 28,
+         "func": "washer",
+         "code": "s3d.seat(ring, glass)",
+         "params": {
+          "door_d": 480
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.3170199807843316,
+       "limit": 0.05,
+       "message": "32% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 13,
+         "share": 0.75,
+         "verb": "tube",
+         "line": 25,
+         "func": "washer",
+         "code": "ring = s3d.at(s3d.tube(\"ring\", door_d, 300, 45), on=front.move(0, 400))  # centred on the porthole",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          300,
+          45,
+          0,
+          400,
+          300,
+          45
+         ]
+        },
+        {
+         "call": 17,
+         "share": 0.25,
+         "verb": "seat",
+         "line": 28,
+         "func": "washer",
+         "code": "s3d.seat(ring, glass)",
+         "params": {
+          "door_d": 480
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.10125066897766662,
+       "limit": 0.01,
+       "message": "35525 mm\u00b2 (10.1%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 17,
+         "share": 1.0,
+         "verb": "seat",
+         "line": 28,
+         "func": "washer",
+         "code": "s3d.seat(ring, glass)",
+         "params": {
+          "door_d": 480
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.3170199807843316,
+       "limit": 0.1,
+       "message": "32% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 13,
+         "share": 0.75,
+         "verb": "tube",
+         "line": 25,
+         "func": "washer",
+         "code": "ring = s3d.at(s3d.tube(\"ring\", door_d, 300, 45), on=front.move(0, 400))  # centred on the porthole",
+         "params": {
+          "door_d": 480
+         },
+         "literals": [
+          300,
+          45,
+          0,
+          400,
+          300,
+          45
+         ]
+        },
+        {
+         "call": 17,
+         "share": 0.25,
+         "verb": "seat",
+         "line": 28,
+         "func": "washer",
+         "code": "s3d.seat(ring, glass)",
+         "params": {
+          "door_d": 480
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.10125066897766662,
+       "limit": 0.05,
+       "message": "35525 mm\u00b2 (10.1%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 17,
+         "share": 1.0,
+         "verb": "seat",
+         "line": 28,
+         "func": "washer",
+         "code": "s3d.seat(ring, glass)",
+         "params": {
+          "door_d": 480
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.503,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 480.0000033974055,
+       "limit": 300,
+       "message": "480 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.503,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 480.0000033974055,
+       "limit": 200,
+       "message": "480 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.503,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 480.0000033974055,
+       "limit": 300,
+       "message": "480 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.29
+  }
+ ],
+ "calls": 39,
+ "seconds": 1.83
+}

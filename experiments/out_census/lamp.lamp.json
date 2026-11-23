@@ -1,0 +1,803 @@
+{
+ "program": "/home/claude/dl/s3drepo/docs/examples/lamp.py",
+ "entry": "lamp",
+ "error": null,
+ "n_parts": 3,
+ "n_unique": 3,
+ "parts": [
+  {
+   "name": "base",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "ee0b560edd",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "base",
+    "n_tris": 256,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     140.0,
+     140.0,
+     20.0
+    ],
+    "area": 35787.05686384392,
+    "volume": 265561.1098499485,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 6.934947173869465,
+    "t_med": 20.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 1.0,
+    "turn_LD": 0.14301886268914013,
+    "turn_D": 139.84169377343724,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.7420590937676351,
+    "freeform": 0.0,
+    "removal": 0.32254818915829464,
+    "verb_share": {
+     "revolve": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "turning",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "sand_casting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.66
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.57
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.66,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 34.75783281301594,
+       "limit": 4.0,
+       "message": "98% of the surface sits on sections thicker than 4.0 mm (up to 34.8 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 5,
+         "func": "lamp",
+         "code": "base = s3d.revolve(\"base\", [(0, 0), (70, 0), (60, 20), (0, 20)])",
+         "params": {},
+         "literals": [
+          0,
+          0,
+          70,
+          0,
+          60,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.57,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 34.75783281301594,
+       "limit": 6.0,
+       "message": "96% of the surface sits on sections thicker than 6.0 mm (up to 34.8 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 5,
+         "func": "lamp",
+         "code": "base = s3d.revolve(\"base\", [(0, 0), (70, 0), (60, 20), (0, 20)])",
+         "params": {},
+         "literals": [
+          0,
+          0,
+          70,
+          0,
+          60,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.19
+  },
+  {
+   "name": "shade",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "e7f35442d1",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "shade",
+    "n_tris": 512,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     180.0,
+     180.0,
+     120.0
+    ],
+    "area": 108700.74057552035,
+    "volume": 80519.02094808158,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.4999971920350195,
+    "t_med": 1.4999991280791307,
+    "t_cv": 9.42708844398213e-07,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "-Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 1.0,
+    "turn_LD": 0.6675837854998513,
+    "turn_D": 179.7527180953779,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9876543290743691,
+    "freeform": 0.0,
+    "removal": 0.9792903752705552,
+    "verb_share": {
+     "cone": 0.512,
+     "shell": 0.488
+    }
+   },
+   "ranking": [
+    {
+     "process": "injection_molding",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "die_casting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "turning",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.117
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.117,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.4999971920350195,
+       "limit": 1.5,
+       "message": "wall 1.50 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 5,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 13,
+         "func": "add_shade",
+         "code": "shade = s3d.shell(s3d.cone(\"shade\", d, 120, d2=d / 2), 1.5, open=\"top bottom\")",
+         "params": {
+          "d": 180
+         },
+         "literals": [
+          120,
+          2,
+          1.5,
+          120,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.4999971920350195,
+       "limit": 1.5,
+       "message": "wall 1.50 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 5,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 13,
+         "func": "add_shade",
+         "code": "shade = s3d.shell(s3d.cone(\"shade\", d, 120, d2=d / 2), 1.5, open=\"top bottom\")",
+         "params": {
+          "d": 180
+         },
+         "literals": [
+          120,
+          2,
+          1.5,
+          120,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.4999971920350195,
+       "limit": 3.0,
+       "message": "wall 1.50 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 5,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 13,
+         "func": "add_shade",
+         "code": "shade = s3d.shell(s3d.cone(\"shade\", d, 120, d2=d / 2), 1.5, open=\"top bottom\")",
+         "params": {
+          "d": 180
+         },
+         "literals": [
+          120,
+          2,
+          1.5,
+          120,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.32
+  },
+  {
+   "name": "stem",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "712c52c0cc",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "stem",
+    "n_tris": 96,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     300.0,
+     11.976320266723633,
+     11.952688217163086
+    ],
+    "area": 11503.811897335905,
+    "volume": 33573.13464186813,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 11.86263786299701,
+    "t_med": 11.90696999951265,
+    "t_cv": 0.003095077230913353,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 1.0,
+    "turn_LD": 24.905911892883562,
+    "turn_D": 12.045332902896838,
+    "prism": true,
+    "prism_t": 300.0,
+    "sheet_ratio": 0.4902062641526856,
+    "freeform": 0.0,
+    "removal": 0.21822523981937225,
+    "verb_share": {
+     "cylinder": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "turning",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "sand_casting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.66
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.57
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "slender",
+       "severity": "soft",
+       "fixable": true,
+       "value": 24.905911892883562,
+       "limit": 8,
+       "message": "L/D 24.9: needs a steady rest",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.66,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 11.949044791599608,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 11.9 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 6,
+         "func": "lamp",
+         "code": "stem = s3d.at(s3d.cylinder(\"stem\", 12, stem_h), on=base.face(\"top\"))",
+         "params": {
+          "stem_h": 300
+         },
+         "literals": [
+          12,
+          12
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.57,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 11.949044791599608,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 11.9 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 6,
+         "func": "lamp",
+         "code": "stem = s3d.at(s3d.cylinder(\"stem\", 12, stem_h), on=base.face(\"top\"))",
+         "params": {
+          "stem_h": 300
+         },
+         "literals": [
+          12,
+          12
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 300.0,
+       "limit": 20,
+       "message": "300.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 300.0,
+       "limit": 200,
+       "message": "300 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.17
+  }
+ ],
+ "calls": 8,
+ "seconds": 1.12
+}

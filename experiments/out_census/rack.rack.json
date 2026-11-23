@@ -1,0 +1,555 @@
+{
+ "program": "/home/claude/dl/s3drepo/docs/examples/rack.py",
+ "entry": "rack",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "base",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "db53a95f88",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "base",
+    "n_tris": 918,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     120.0,
+     40.0,
+     25.0
+    ],
+    "area": 13480.84259417817,
+    "volume": 27238.124513615654,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 5.0,
+    "t_med": 5.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 5.95559853788072e-06,
+    "undercut_area": 0.08028648644328763,
+    "inaccessible": 5.955598537887852e-06,
+    "inaccessible_area": 0.08028648644328763,
+    "setups": [
+     "+Y",
+     "+Z"
+    ],
+    "support_frac": 5.95559853788072e-06,
+    "build_dir": "+Z",
+    "axisym": 0.19666666666666666,
+    "turn_LD": 0.20014901033899088,
+    "turn_D": 124.90693787422525,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.808202434627601,
+    "freeform": 0.0,
+    "removal": 0.7730156290532029,
+    "verb_share": {
+     "cylinder": 0.116,
+     "extrude": 0.869,
+     "hole": 0.009,
+     "chamfer": 0.005
+    }
+   },
+   "ranking": [
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.582
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.51
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.582,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 20% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 40.0,
+       "limit": 4.0,
+       "message": "98% of the surface sits on sections thicker than 4.0 mm (up to 40.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.821,
+         "verb": "extrude",
+         "line": 5,
+         "func": "rack",
+         "code": "base = s3d.extrude(\"base\", s3d.rect(n * pitch, depth, r=3), t)",
+         "params": {
+          "depth": 40,
+          "pitch": 30,
+          "t": 5,
+          "n": 4
+         },
+         "literals": [
+          3,
+          3
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.142,
+         "verb": "cylinder",
+         "line": 6,
+         "func": "rack",
+         "code": "pegs = s3d.at(s3d.cylinder(\"peg\", 6, 20), on=s3d.grid(n, 1, pitch), z=t)         # a copy per frame",
+         "params": {
+          "n": 4,
+          "t": 5,
+          "pitch": 30
+         },
+         "literals": [
+          6,
+          20,
+          1,
+          6,
+          20,
+          1
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.022,
+         "verb": "extrude",
+         "line": 7,
+         "func": "rack",
+         "code": "hook = s3d.at(s3d.extrude(\"hook\", s3d.rect(4, 12), 12), x=n * pitch / 2 - 4, z=t)",
+         "params": {
+          "n": 4,
+          "t": 5,
+          "pitch": 30
+         },
+         "literals": [
+          12,
+          4,
+          12,
+          4,
+          2,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.29121591050549095,
+       "limit": 0.05,
+       "message": "29% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.532,
+         "verb": "cylinder",
+         "line": 6,
+         "func": "rack",
+         "code": "pegs = s3d.at(s3d.cylinder(\"peg\", 6, 20), on=s3d.grid(n, 1, pitch), z=t)         # a copy per frame",
+         "params": {
+          "n": 4,
+          "t": 5,
+          "pitch": 30
+         },
+         "literals": [
+          6,
+          20,
+          1,
+          6,
+          20,
+          1
+         ]
+        },
+        {
+         "call": 10,
+         "share": 0.269,
+         "verb": "hole",
+         "line": 10,
+         "func": "rack",
+         "code": "s3d.hole(base, 4, on=s3d.grid(2, 1, (n - 1) * pitch).move(y=depth / 2 - 6))",
+         "params": {
+          "depth": 40,
+          "pitch": 30,
+          "t": 5,
+          "n": 4
+         },
+         "literals": [
+          4,
+          2,
+          1,
+          6,
+          2,
+          1
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.155,
+         "verb": "extrude",
+         "line": 5,
+         "func": "rack",
+         "code": "base = s3d.extrude(\"base\", s3d.rect(n * pitch, depth, r=3), t)",
+         "params": {
+          "depth": 40,
+          "pitch": 30,
+          "t": 5,
+          "n": 4
+         },
+         "literals": [
+          3,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 40.0,
+       "limit": 6.0,
+       "message": "11% of the surface sits on sections thicker than 6.0 mm (up to 40.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.667,
+         "verb": "extrude",
+         "line": 5,
+         "func": "rack",
+         "code": "base = s3d.extrude(\"base\", s3d.rect(n * pitch, depth, r=3), t)",
+         "params": {
+          "depth": 40,
+          "pitch": 30,
+          "t": 5,
+          "n": 4
+         },
+         "literals": [
+          3,
+          3
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.187,
+         "verb": "extrude",
+         "line": 7,
+         "func": "rack",
+         "code": "hook = s3d.at(s3d.extrude(\"hook\", s3d.rect(4, 12), 12), x=n * pitch / 2 - 4, z=t)",
+         "params": {
+          "n": 4,
+          "t": 5,
+          "pitch": 30
+         },
+         "literals": [
+          12,
+          4,
+          12,
+          4,
+          2,
+          4
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.107,
+         "verb": "cylinder",
+         "line": 6,
+         "func": "rack",
+         "code": "pegs = s3d.at(s3d.cylinder(\"peg\", 6, 20), on=s3d.grid(n, 1, pitch), z=t)         # a copy per frame",
+         "params": {
+          "n": 4,
+          "t": 5,
+          "pitch": 30
+         },
+         "literals": [
+          6,
+          20,
+          1,
+          6,
+          20,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.29121591050549095,
+       "limit": 0.05,
+       "message": "29% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.532,
+         "verb": "cylinder",
+         "line": 6,
+         "func": "rack",
+         "code": "pegs = s3d.at(s3d.cylinder(\"peg\", 6, 20), on=s3d.grid(n, 1, pitch), z=t)         # a copy per frame",
+         "params": {
+          "n": 4,
+          "t": 5,
+          "pitch": 30
+         },
+         "literals": [
+          6,
+          20,
+          1,
+          6,
+          20,
+          1
+         ]
+        },
+        {
+         "call": 10,
+         "share": 0.269,
+         "verb": "hole",
+         "line": 10,
+         "func": "rack",
+         "code": "s3d.hole(base, 4, on=s3d.grid(2, 1, (n - 1) * pitch).move(y=depth / 2 - 6))",
+         "params": {
+          "depth": 40,
+          "pitch": 30,
+          "t": 5,
+          "n": 4
+         },
+         "literals": [
+          4,
+          2,
+          1,
+          6,
+          2,
+          1
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.155,
+         "verb": "extrude",
+         "line": 5,
+         "func": "rack",
+         "code": "base = s3d.extrude(\"base\", s3d.rect(n * pitch, depth, r=3), t)",
+         "params": {
+          "depth": 40,
+          "pitch": 30,
+          "t": 5,
+          "n": 4
+         },
+         "literals": [
+          3,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.29121591050549095,
+       "limit": 0.1,
+       "message": "29% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.532,
+         "verb": "cylinder",
+         "line": 6,
+         "func": "rack",
+         "code": "pegs = s3d.at(s3d.cylinder(\"peg\", 6, 20), on=s3d.grid(n, 1, pitch), z=t)         # a copy per frame",
+         "params": {
+          "n": 4,
+          "t": 5,
+          "pitch": 30
+         },
+         "literals": [
+          6,
+          20,
+          1,
+          6,
+          20,
+          1
+         ]
+        },
+        {
+         "call": 10,
+         "share": 0.269,
+         "verb": "hole",
+         "line": 10,
+         "func": "rack",
+         "code": "s3d.hole(base, 4, on=s3d.grid(2, 1, (n - 1) * pitch).move(y=depth / 2 - 6))",
+         "params": {
+          "depth": 40,
+          "pitch": 30,
+          "t": 5,
+          "n": 4
+         },
+         "literals": [
+          4,
+          2,
+          1,
+          6,
+          2,
+          1
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.155,
+         "verb": "extrude",
+         "line": 5,
+         "func": "rack",
+         "code": "base = s3d.extrude(\"base\", s3d.rect(n * pitch, depth, r=3), t)",
+         "params": {
+          "depth": 40,
+          "pitch": 30,
+          "t": 5,
+          "n": 4
+         },
+         "literals": [
+          3,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.38
+  }
+ ],
+ "calls": 12,
+ "seconds": 0.94
+}

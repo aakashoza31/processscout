@@ -1,0 +1,334 @@
+[
+ {
+  "suite": "suite",
+  "defect": "molded_enclosure_nodraft_defect",
+  "process": "injection_molding",
+  "rule": "draft",
+  "params": [
+   "w",
+   "d",
+   "h",
+   "wall"
+  ],
+  "traced_params": [
+   "d",
+   "w",
+   "h",
+   "wall"
+  ],
+  "fixing_params": {},
+  "traced_cost": null,
+  "blind_cost": null,
+  "total_rebuilds": 32
+ },
+ {
+  "suite": "suite",
+  "defect": "molded_enclosure_window_defect",
+  "process": "injection_molding",
+  "rule": "undercut",
+  "params": [
+   "w",
+   "d",
+   "h",
+   "wall",
+   "draft",
+   "win"
+  ],
+  "traced_params": [
+   "draft",
+   "w",
+   "d",
+   "h",
+   "win",
+   "wall"
+  ],
+  "fixing_params": {},
+  "traced_cost": null,
+  "blind_cost": null,
+  "total_rebuilds": 48
+ },
+ {
+  "suite": "suite",
+  "defect": "molded_enclosure_thin_defect",
+  "process": "injection_molding",
+  "rule": "min_wall",
+  "params": [
+   "w",
+   "d",
+   "h",
+   "wall",
+   "draft"
+  ],
+  "traced_params": [
+   "wall",
+   "draft",
+   "w",
+   "d",
+   "h"
+  ],
+  "fixing_params": {
+   "wall": 1.0
+  },
+  "traced_cost": 6,
+  "blind_cost": 22.0,
+  "total_rebuilds": 38
+ },
+ {
+  "suite": "suite",
+  "defect": "molded_lid_boss_defect",
+  "process": "injection_molding",
+  "rule": "max_wall",
+  "params": [
+   "w",
+   "d",
+   "h",
+   "wall",
+   "draft",
+   "boss_d"
+  ],
+  "traced_params": [
+   "boss_d",
+   "wall",
+   "h",
+   "d",
+   "draft",
+   "w"
+  ],
+  "fixing_params": {
+   "h": 3.0,
+   "boss_d": 3.5
+  },
+  "traced_cost": 1,
+  "blind_cost": 11.666666666666666,
+  "total_rebuilds": 34
+ },
+ {
+  "suite": "suite",
+  "defect": "diecast_housing_thick_defect",
+  "process": "die_casting",
+  "rule": "max_wall",
+  "params": [
+   "w",
+   "d",
+   "h",
+   "wall",
+   "draft"
+  ],
+  "traced_params": [
+   "wall",
+   "draft",
+   "w",
+   "d",
+   "h"
+  ],
+  "fixing_params": {
+   "wall": 3.0
+  },
+  "traced_cost": 1,
+  "blind_cost": 17.0,
+  "total_rebuilds": 33
+ },
+ {
+  "suite": "suite",
+  "defect": "sand_cast_thin_defect",
+  "process": "sand_casting",
+  "rule": "min_wall",
+  "params": [
+   "w",
+   "d",
+   "h",
+   "wall",
+   "draft"
+  ],
+  "traced_params": [
+   "wall",
+   "draft",
+   "w",
+   "d",
+   "h"
+  ],
+  "fixing_params": {
+   "wall": 4.0
+  },
+  "traced_cost": 6,
+  "blind_cost": 22.0,
+  "total_rebuilds": 38
+ },
+ {
+  "suite": "suite",
+  "defect": "pocketed_block_tslot_defect",
+  "process": "cnc_milling",
+  "rule": "tool_access",
+  "params": [
+   "w",
+   "d",
+   "h"
+  ],
+  "traced_params": [
+   "d",
+   "w",
+   "h"
+  ],
+  "fixing_params": {
+   "w": 20.0
+  },
+  "traced_cost": 9,
+  "blind_cost": 9.0,
+  "total_rebuilds": 17
+ },
+ {
+  "suite": "suite",
+  "defect": "printed_bracket_thin_defect",
+  "process": "fdm",
+  "rule": "min_wall",
+  "params": [
+   "w",
+   "d",
+   "h",
+   "ch",
+   "rib"
+  ],
+  "traced_params": [
+   "rib",
+   "d",
+   "h",
+   "w"
+  ],
+  "fixing_params": {
+   "w": 90.0,
+   "d": 10.0,
+   "h": 60.0,
+   "ch": 12.0,
+   "rib": 1.2000000000000002
+  },
+  "traced_cost": 7,
+  "blind_cost": 4.8,
+  "total_rebuilds": 24
+ },
+ {
+  "suite": "heldout",
+  "defect": "bottle_cap_nodraft_defect",
+  "process": "injection_molding",
+  "rule": "draft",
+  "params": [
+   "d",
+   "h",
+   "wall"
+  ],
+  "traced_params": [
+   "d",
+   "h",
+   "wall"
+  ],
+  "fixing_params": {},
+  "traced_cost": null,
+  "blind_cost": null,
+  "total_rebuilds": 24
+ },
+ {
+  "suite": "heldout",
+  "defect": "ribbed_housing_thick_rib_defect",
+  "process": "injection_molding",
+  "rule": "max_wall",
+  "params": [
+   "w",
+   "d",
+   "h",
+   "wall",
+   "draft",
+   "rib"
+  ],
+  "traced_params": [
+   "wall",
+   "rib",
+   "d",
+   "h",
+   "draft",
+   "w"
+  ],
+  "fixing_params": {},
+  "traced_cost": null,
+  "blind_cost": null,
+  "total_rebuilds": 48
+ },
+ {
+  "suite": "heldout",
+  "defect": "heat_sink_thin_fin_defect",
+  "process": "die_casting",
+  "rule": "min_wall",
+  "params": [
+   "w",
+   "d",
+   "base",
+   "fin_h",
+   "fin_t",
+   "n",
+   "draft"
+  ],
+  "traced_params": [
+   "fin_h",
+   "d",
+   "base",
+   "draft",
+   "w",
+   "n",
+   "fin_t"
+  ],
+  "fixing_params": {},
+  "traced_cost": null,
+  "blind_cost": null,
+  "total_rebuilds": 56
+ },
+ {
+  "suite": "heldout",
+  "defect": "clevis_hidden_groove_defect",
+  "process": "cnc_milling",
+  "rule": "tool_access",
+  "params": [
+   "w",
+   "d",
+   "h",
+   "gap",
+   "pin"
+  ],
+  "traced_params": [
+   "w",
+   "h",
+   "pin",
+   "d"
+  ],
+  "fixing_params": {
+   "h": 12.5,
+   "pin": 40.0
+  },
+  "traced_cost": 9,
+  "blind_cost": 12.5,
+  "total_rebuilds": 33
+ },
+ {
+  "suite": "heldout",
+  "defect": "flywheel_thin_web_defect",
+  "process": "sand_casting",
+  "rule": "min_wall",
+  "params": [
+   "d",
+   "hub_d",
+   "bore",
+   "rim_w",
+   "web_t",
+   "h"
+  ],
+  "traced_params": [
+   "web_t",
+   "h",
+   "bore"
+  ],
+  "fixing_params": {
+   "hub_d": 480.0,
+   "web_t": 3.0
+  },
+  "traced_cost": 5,
+  "blind_cost": 17.166666666666668,
+  "total_rebuilds": 45
+ }
+]

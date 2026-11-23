@@ -1,0 +1,558 @@
+{
+ "program": "/home/claude/dl/s3drepo/programs/cutlery.py",
+ "entry": "fork",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "head",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "9f355174ae",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "head",
+    "n_tris": 14728,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     188.9550323486328,
+     24.46881103515625,
+     18.709712505340576
+    ],
+    "area": 7192.225691571457,
+    "volume": 7627.860521523803,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 2.2000000079428306,
+    "t_med": 2.7766814228922874,
+    "t_cv": 0.1274111373611546,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.007269304340259294,
+    "undercut_area": 52.28247743586479,
+    "inaccessible": 0.007017507904305664,
+    "inaccessible_area": 50.471500640153394,
+    "setups": [
+     "-Y",
+     "+Y",
+     "-Z"
+    ],
+    "support_frac": 0.0037337554424689704,
+    "build_dir": "+X",
+    "axisym": 0.04,
+    "turn_LD": 0.07230507973845968,
+    "turn_D": 189.40033665053505,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.7639120789136153,
+    "freeform": 0.8970448568131371,
+    "removal": 0.9118211766721505,
+    "verb_share": {
+     "sweep": 0.266,
+     "extrude": 0.103,
+     "loft": 0.631
+    }
+   },
+   "ranking": [
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.673
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.673
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.673
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": -0.088
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": -0.088,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.007017507904305664,
+       "limit": 0.02,
+       "message": "50 mm\u00b2 (0.7%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.99,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.01,
+         "verb": "extrude",
+         "line": 55,
+         "func": "fork",
+         "code": "prism = s3d.extrude(\"head\", outline, 60, both=True)",
+         "params": {
+          "gap": 2.2,
+          "root": 17
+         },
+         "literals": [
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 4% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 4.262705695563639,
+       "limit": 4.0,
+       "message": "6% of the surface sits on sections thicker than 4.0 mm (up to 4.3 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.771,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.229,
+         "verb": "extrude",
+         "line": 55,
+         "func": "fork",
+         "code": "prism = s3d.extrude(\"head\", outline, 60, both=True)",
+         "params": {
+          "gap": 2.2,
+          "root": 17
+         },
+         "literals": [
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.11173712173972049,
+       "limit": 0.05,
+       "message": "11% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 3,
+         "share": 0.525,
+         "verb": "extrude",
+         "line": 55,
+         "func": "fork",
+         "code": "prism = s3d.extrude(\"head\", outline, 60, both=True)",
+         "params": {
+          "gap": 2.2,
+          "root": 17
+         },
+         "literals": [
+          60
+         ]
+        },
+        {
+         "call": 19,
+         "share": 0.475,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.007269304340259294,
+       "limit": 0.01,
+       "message": "52 mm\u00b2 (0.7%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.99,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.01,
+         "verb": "extrude",
+         "line": 55,
+         "func": "fork",
+         "code": "prism = s3d.extrude(\"head\", outline, 60, both=True)",
+         "params": {
+          "gap": 2.2,
+          "root": 17
+         },
+         "literals": [
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 4.262705695563639,
+       "limit": 6.0,
+       "message": "4% of the surface sits on sections thicker than 6.0 mm (up to 4.3 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.913,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.087,
+         "verb": "extrude",
+         "line": 55,
+         "func": "fork",
+         "code": "prism = s3d.extrude(\"head\", outline, 60, both=True)",
+         "params": {
+          "gap": 2.2,
+          "root": 17
+         },
+         "literals": [
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.11173712173972049,
+       "limit": 0.05,
+       "message": "11% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 3,
+         "share": 0.525,
+         "verb": "extrude",
+         "line": 55,
+         "func": "fork",
+         "code": "prism = s3d.extrude(\"head\", outline, 60, both=True)",
+         "params": {
+          "gap": 2.2,
+          "root": 17
+         },
+         "literals": [
+          60
+         ]
+        },
+        {
+         "call": 19,
+         "share": 0.475,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.007269304340259294,
+       "limit": 0.01,
+       "message": "52 mm\u00b2 (0.7%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.99,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.01,
+         "verb": "extrude",
+         "line": 55,
+         "func": "fork",
+         "code": "prism = s3d.extrude(\"head\", outline, 60, both=True)",
+         "params": {
+          "gap": 2.2,
+          "root": 17
+         },
+         "literals": [
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 2.2000000079428306,
+       "limit": 3.0,
+       "message": "wall 2.20 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.717,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 4,
+         "share": 0.283,
+         "verb": "sweep",
+         "line": 59,
+         "func": "fork",
+         "code": "plate = s3d.sweep(\"bend\", s3d.rect(t, 4 * width), curve)",
+         "params": {
+          "bend_r": 140,
+          "t": 2.2,
+          "head": [
+           48,
+           25
+          ]
+         },
+         "literals": [
+          4,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.11506192228789283,
+       "limit": 0.1,
+       "message": "12% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.532,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.468,
+         "verb": "extrude",
+         "line": 55,
+         "func": "fork",
+         "code": "prism = s3d.extrude(\"head\", outline, 60, both=True)",
+         "params": {
+          "gap": 2.2,
+          "root": 17
+         },
+         "literals": [
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.007269304340259294,
+       "limit": 0.05,
+       "message": "52 mm\u00b2 (0.7%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 19,
+         "share": 0.99,
+         "verb": "loft",
+         "line": 31,
+         "func": "handle",
+         "code": "return s3d.loft(\"handle\", *sections, follow=True)",
+         "params": {},
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.01,
+         "verb": "extrude",
+         "line": 55,
+         "func": "fork",
+         "code": "prism = s3d.extrude(\"head\", outline, 60, both=True)",
+         "params": {
+          "gap": 2.2,
+          "root": 17
+         },
+         "literals": [
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.673,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.673,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.673,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 1.91
+  }
+ ],
+ "calls": 21,
+ "seconds": 2.55
+}

@@ -1,0 +1,2303 @@
+{
+ "program": "/home/claude/dl/s3drepo/docs/examples/gate.py",
+ "entry": "gate",
+ "error": null,
+ "n_parts": 6,
+ "n_unique": 3,
+ "parts": [
+  {
+   "name": "board",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "74ce9d6511",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "board",
+    "n_tris": 12,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     1200.0,
+     750.0,
+     40.0
+    ],
+    "area": 1956000.0,
+    "volume": 36000000.0,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 40.0,
+    "t_med": 40.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+X",
+    "axisym": 0.52,
+    "turn_LD": 0.028376584368471562,
+    "turn_D": 1409.6129217173507,
+    "prism": true,
+    "prism_t": 40.0,
+    "sheet_ratio": 0.9202453987730062,
+    "freeform": 0.0,
+    "removal": 0.0,
+    "verb_share": {
+     "box": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "sand_casting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.8
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.51
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.42
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 1000,
+       "message": "1200 mm exceeds a typical mill",
+       "trace": []
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 52% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1409.6129217173507,
+       "limit": 400,
+       "message": "\u00d81410 mm too large for a lathe",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 600,
+       "message": "1200 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 750.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 750.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 7,
+         "func": "gate",
+         "code": "board = s3d.at(s3d.box(\"board\", w, 40, h), x=-w / 2, z=150)                    # from the post to x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          40,
+          2,
+          150,
+          40
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.07975460122699386,
+       "limit": 0.05,
+       "message": "8% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 7,
+         "func": "gate",
+         "code": "board = s3d.at(s3d.box(\"board\", w, 40, h), x=-w / 2, z=150)                    # from the post to x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          40,
+          2,
+          150,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 600,
+       "message": "1200 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 750.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 750.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 7,
+         "func": "gate",
+         "code": "board = s3d.at(s3d.box(\"board\", w, 40, h), x=-w / 2, z=150)                    # from the post to x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          40,
+          2,
+          150,
+          40
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.07975460122699386,
+       "limit": 0.05,
+       "message": "8% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 7,
+         "func": "gate",
+         "code": "board = s3d.at(s3d.box(\"board\", w, 40, h), x=-w / 2, z=150)                    # from the post to x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          40,
+          2,
+          150,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 40.0,
+       "limit": 20,
+       "message": "40.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 300,
+       "message": "1200 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 200,
+       "message": "1200 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 300,
+       "message": "1200 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.06
+  },
+  {
+   "name": "board.001",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "74ce9d6511",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "board.001",
+    "n_tris": 12,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     1200.0,
+     750.0,
+     40.0
+    ],
+    "area": 1956000.0,
+    "volume": 36000000.0,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 40.0,
+    "t_med": 40.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+X",
+    "axisym": 0.52,
+    "turn_LD": 0.028376584368471562,
+    "turn_D": 1409.6129217173507,
+    "prism": true,
+    "prism_t": 40.0,
+    "sheet_ratio": 0.9202453987730062,
+    "freeform": 0.0,
+    "removal": 0.0,
+    "verb_share": {
+     "box": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "sand_casting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.8
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.51
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.42
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 1000,
+       "message": "1200 mm exceeds a typical mill",
+       "trace": []
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 52% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1409.6129217173507,
+       "limit": 400,
+       "message": "\u00d81410 mm too large for a lathe",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 600,
+       "message": "1200 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 750.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 750.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 7,
+         "func": "gate",
+         "code": "board = s3d.at(s3d.box(\"board\", w, 40, h), x=-w / 2, z=150)                    # from the post to x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          40,
+          2,
+          150,
+          40
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.07975460122699386,
+       "limit": 0.05,
+       "message": "8% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 7,
+         "func": "gate",
+         "code": "board = s3d.at(s3d.box(\"board\", w, 40, h), x=-w / 2, z=150)                    # from the post to x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          40,
+          2,
+          150,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 600,
+       "message": "1200 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 750.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 750.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 7,
+         "func": "gate",
+         "code": "board = s3d.at(s3d.box(\"board\", w, 40, h), x=-w / 2, z=150)                    # from the post to x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          40,
+          2,
+          150,
+          40
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.07975460122699386,
+       "limit": 0.05,
+       "message": "8% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 7,
+         "func": "gate",
+         "code": "board = s3d.at(s3d.box(\"board\", w, 40, h), x=-w / 2, z=150)                    # from the post to x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          40,
+          2,
+          150,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 40.0,
+       "limit": 20,
+       "message": "40.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 300,
+       "message": "1200 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 200,
+       "message": "1200 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1200.0,
+       "limit": 300,
+       "message": "1200 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.05
+  },
+  {
+   "name": "handle",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "4a6d1ee45e",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "handle",
+    "n_tris": 124,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     60.0,
+     20.0,
+     20.0
+    ],
+    "area": 4388.147222349993,
+    "volume": 18728.670937784755,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 19.903694455662148,
+    "t_med": 19.90369460035599,
+    "t_cv": 9.669313044485316e-09,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 1.0,
+    "turn_LD": 3.0000368638283432,
+    "turn_D": 19.999754244164215,
+    "prism": true,
+    "prism_t": 60.0,
+    "sheet_ratio": 0.42886644296050985,
+    "freeform": 0.0,
+    "removal": 0.21963871092563525,
+    "verb_share": {
+     "cylinder": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "turning",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.51
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.42
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.14226711175044968,
+       "limit": 0.05,
+       "message": "14% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.14226711175044968,
+       "limit": 0.05,
+       "message": "14% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.14226711175044968,
+       "limit": 0.1,
+       "message": "14% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 60.0,
+       "limit": 20,
+       "message": "60.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.17
+  },
+  {
+   "name": "handle.001",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "4a6d1ee45e",
+   "route": "conventional_as_is",
+   "measures": {
+    "name": "handle.001",
+    "n_tris": 124,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     60.0,
+     20.0,
+     20.0
+    ],
+    "area": 4388.147222349993,
+    "volume": 18728.670937784755,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 19.903694455662148,
+    "t_med": 19.90369460035599,
+    "t_cv": 9.669313044485316e-09,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 1.0,
+    "turn_LD": 3.0000368638283432,
+    "turn_D": 19.999754244164215,
+    "prism": true,
+    "prism_t": 60.0,
+    "sheet_ratio": 0.42886644296050985,
+    "freeform": 0.0,
+    "removal": 0.21963871092563525,
+    "verb_share": {
+     "cylinder": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "turning",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.51
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.42
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.14226711175044968,
+       "limit": 0.05,
+       "message": "14% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.14226711175044968,
+       "limit": 0.05,
+       "message": "14% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.14226711175044968,
+       "limit": 0.1,
+       "message": "14% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 8,
+         "func": "gate",
+         "code": "handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0",
+         "params": {
+          "w": 750,
+          "h": 1200
+         },
+         "literals": [
+          20,
+          60,
+          60,
+          2,
+          20,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 60.0,
+       "limit": 20,
+       "message": "60.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.17
+  },
+  {
+   "name": "post",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "a9b53fe9b7",
+   "route": "after_edits",
+   "measures": {
+    "name": "post",
+    "n_tris": 12,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     1500.0,
+     100.0,
+     100.0
+    ],
+    "area": 620000.0,
+    "volume": 15000000.0,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 100.0,
+    "t_med": 100.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+X",
+    "axisym": 0.03666666666666667,
+    "turn_LD": 0.06652306388666847,
+    "turn_D": 1503.2380374175832,
+    "prism": true,
+    "prism_t": 100.0,
+    "sheet_ratio": 0.4838709677419355,
+    "freeform": 0.0,
+    "removal": 0.0,
+    "verb_share": {
+     "box": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.8
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.51
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.42
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 1000,
+       "message": "1500 mm exceeds a typical mill",
+       "trace": []
+      },
+      {
+       "rule": "solid_bulk",
+       "severity": "soft",
+       "fixable": true,
+       "value": 100.0,
+       "limit": 50,
+       "message": "solid 15 L block, walls 100 mm: most of the stock is machined to keep, not to remove; likely should be a shell",
+       "trace": []
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 4% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1503.2380374175832,
+       "limit": 400,
+       "message": "\u00d81503 mm too large for a lathe",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 600,
+       "message": "1500 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 100.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 100.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5161290322580645,
+       "limit": 0.05,
+       "message": "52% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 600,
+       "message": "1500 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 100.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 100.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5161290322580645,
+       "limit": 0.05,
+       "message": "52% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5161290322580645,
+       "limit": 0.1,
+       "message": "52% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 100.0,
+       "limit": 20,
+       "message": "100.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 300,
+       "message": "1500 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 200,
+       "message": "1500 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 300,
+       "message": "1500 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.06
+  },
+  {
+   "name": "post.001",
+   "material": null,
+   "family": null,
+   "inferred_material": true,
+   "geometry": "a9b53fe9b7",
+   "route": "after_edits",
+   "measures": {
+    "name": "post.001",
+    "n_tris": 12,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     1500.0,
+     100.0,
+     100.0
+    ],
+    "area": 620000.0,
+    "volume": 15000000.0,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 100.0,
+    "t_med": 100.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+X",
+    "axisym": 0.03666666666666667,
+    "turn_LD": 0.06652306388666847,
+    "turn_D": 1503.2380374175832,
+    "prism": true,
+    "prism_t": 100.0,
+    "sheet_ratio": 0.4838709677419355,
+    "freeform": 0.0,
+    "removal": 0.0,
+    "verb_share": {
+     "box": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.8
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.51
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.42
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.3
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 1000,
+       "message": "1500 mm exceeds a typical mill",
+       "trace": []
+      },
+      {
+       "rule": "solid_bulk",
+       "severity": "soft",
+       "fixable": true,
+       "value": 100.0,
+       "limit": 50,
+       "message": "solid 15 L block, walls 100 mm: most of the stock is machined to keep, not to remove; likely should be a shell",
+       "trace": []
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 4% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1503.2380374175832,
+       "limit": 400,
+       "message": "\u00d81503 mm too large for a lathe",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 600,
+       "message": "1500 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 100.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 100.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5161290322580645,
+       "limit": 0.05,
+       "message": "52% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 600,
+       "message": "1500 mm exceeds a typical tool",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 100.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 100.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5161290322580645,
+       "limit": 0.05,
+       "message": "52% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5161290322580645,
+       "limit": 0.1,
+       "message": "52% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 5,
+         "func": "gate",
+         "code": "l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)",
+         "params": {
+          "w": 750,
+          "h": 1200,
+          "post": 100
+         },
+         "literals": [
+          300,
+          2,
+          300
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 100.0,
+       "limit": 20,
+       "message": "100.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 300,
+       "message": "1500 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 200,
+       "message": "1500 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 1500.0,
+       "limit": 300,
+       "message": "1500 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.06
+  }
+ ],
+ "calls": 16,
+ "seconds": 0.62
+}
