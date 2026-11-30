@@ -1,0 +1,38 @@
+[
+ {
+  "case": "molded_enclosure_window_defect",
+  "rule": "undercut",
+  "line": 252,
+  "verb": "pocket",
+  "code": "s3d.pocket(e, s3d.rect(win, 10), wall + 1, on=s3d.bbox(e, \"+X\"))  # DEFECT: undercut",
+  "share": 1.0,
+  "message": "120 mm\u00b2 (0.5%) of the surface locks the tool (undercut): side action or redesign"
+ },
+ {
+  "case": "pocketed_block_tslot_defect",
+  "rule": "tool_access",
+  "line": 296,
+  "verb": "cut",
+  "code": "s3d.cut(b, slot)",
+  "share": 1.0,
+  "message": "334 mm\u00b2 (1.8%) unreachable along any axis"
+ },
+ {
+  "case": "washer",
+  "rule": "undercut",
+  "line": 28,
+  "verb": "seat",
+  "code": "s3d.seat(ring, glass)",
+  "share": 1.0,
+  "message": "35525 mm\u00b2 (10.1%) of the surface locks the tool (undercut): side action or redesign"
+ },
+ {
+  "case": "heat_sink_thin_fin_defect",
+  "rule": "min_wall",
+  "line": 165,
+  "verb": "extrude",
+  "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
+  "share": 1.0,
+  "message": "wall 0.07 mm below 1.0 mm"
+ }
+]

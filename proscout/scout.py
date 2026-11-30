@@ -47,7 +47,8 @@ def trace_violation(v, part, tracer, b, top=3):
     return out
 
 
-FREEFORM = {"sweep", "wire", "loft", "body", "knurl", "thread", "dent"}
+FREEFORM = {"sweep", "wire", "loft", "body", "dent"}
+LATHE = {"thread", "knurl"}          # helical, so not axisymmetric, but cut on a lathe
 
 
 def program_features(part, tracer, b, m):
@@ -61,7 +62,9 @@ def program_features(part, tracer, b, m):
     share = float(area[free].sum() / max(area.sum(), 1e-9))
     bb = np.prod(m["bbox"]) if all(m["bbox"]) else 0
     removal = float(1 - m["volume"] / bb) if bb else 0.0
+    lathe = float(area[np.isin(verbs, list(LATHE))].sum() / max(area.sum(), 1e-9))
     return dict(freeform=share if USE_PROGRAM_FEATURES else 0.0, removal=removal,
+                lathe=lathe if USE_PROGRAM_FEATURES else 0.0,
                 verb_share={v: round(float(area[verbs == v].sum() / max(area.sum(), 1e-9)), 3)
                             for v in set(verbs) if v})
 
@@ -86,7 +89,7 @@ def scout_build(b, thresholds=None, material_override=None):
         ranked = rules.rank(assess)
         parts.append(dict(
             name=part.name, material=mat, family=fam, inferred_material=mat is None,
-            geometry=geometry_key(m), route=rules.route(assess, fam),
+            geometry=geometry_key(m), route=rules.route(assess, fam, m),
             measures={k: v for k, v in m.items() if not k.startswith("_")},
             ranking=[dict(process=a.process, feasible=a.feasible, after_edits=a.feasible_after_edits,
                           fit=round(a.fit, 3)) for a in ranked],
@@ -139,7 +142,7 @@ def summary(report):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("program")
-    ap.add_argument("entry")
+    ap.add_argument("entry", nargs="?", default=None)
     ap.add_argument("--json")
     ap.add_argument("--material")
     a = ap.parse_args(argv)

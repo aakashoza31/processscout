@@ -236,8 +236,9 @@ def build(program, entry, kwargs=None):
     src = open(program).read()
     err = None
     try:
-        mod = _load(program)
-        getattr(mod, entry)(**(kwargs or {}))
+        mod = _load(program)                 # a module-level program builds on import
+        if entry:
+            getattr(mod, entry)(**(kwargs or {}))
     except Exception as e:  # noqa: BLE001
         err = f"{type(e).__name__}: {e}"
     finally:
@@ -296,6 +297,13 @@ def call_parameters(source, line, func):
             params[arg.arg] = ast.literal_eval(d) if d is not None and _literal(d) else None
         for arg, d in zip(a.kwonlyargs, a.kw_defaults):
             params[arg.arg] = ast.literal_eval(d) if d is not None and _literal(d) else None
+    if fdef is None:
+        # a module-level program: its parameters are the module's literal constants
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and _literal(node.value):
+                for t in node.targets:
+                    if isinstance(t, ast.Name):
+                        params[t.id] = ast.literal_eval(node.value)
     scope = fdef if fdef is not None else tree
     local = {}
     for node in ast.walk(scope):

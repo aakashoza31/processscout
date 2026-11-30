@@ -1,0 +1,97 @@
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Wu et~al.(2021)Wu, Xiao, and Zheng]{wu2021deepcad}
+Rundi Wu, Chang Xiao, and Changxi Zheng.
+\newblock {DeepCAD}: A deep generative network for computer-aided design
+  models.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, 2021.
+
+\bibitem[Willis et~al.(2021)Willis, Pu, Luo, Chu, Du, Lambourne, Solar-Lezama,
+  and Matusik]{willis2021fusion}
+Karl D.~D. Willis, Yewen Pu, Jieliang Luo, Hang Chu, Tao Du, Joseph~G.
+  Lambourne, Armando Solar-Lezama, and Wojciech Matusik.
+\newblock Fusion 360 gallery: A dataset and environment for programmatic {CAD}
+  construction from human design sequences.
+\newblock \emph{ACM Transactions on Graphics}, 40\penalty0 (4), 2021.
+
+\bibitem[Badagabettu et~al.(2024)Badagabettu, Yarlagadda, and
+  Barati~Farimani]{badagabettu2024query2cad}
+Akshay Badagabettu, Sai~Sravan Yarlagadda, and Amir Barati~Farimani.
+\newblock {Query2CAD}: Generating {CAD} models using natural language queries.
+\newblock \emph{arXiv preprint arXiv:2406.00144}, 2024.
+
+\bibitem[Alrashedy et~al.(2024)Alrashedy, Tambwekar, Zaidi, Langwasser, Xu, and
+  Gombolay]{alrashedy2024cadcodeverify}
+Kamel Alrashedy, Pradyumna Tambwekar, Zulfiqar Zaidi, Megan Langwasser, Wei Xu,
+  and Matthew Gombolay.
+\newblock Generating {CAD} code with vision-language models for {3D} designs.
+\newblock \emph{arXiv preprint arXiv:2410.05340}, 2024.
+
+\bibitem[Rukhovich et~al.(2024)Rukhovich, Dupont, Mallis, Cherenkova, Kacem,
+  and Aouada]{rukhovich2024cadrecode}
+Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, Anis
+  Kacem, and Djamila Aouada.
+\newblock {CAD-Recode}: Reverse engineering {CAD} code from point clouds.
+\newblock \emph{arXiv preprint arXiv:2412.14042}, 2024.
+
+\bibitem[{Sandflow}(2026)]{sand3d}
+{Sandflow}.
+\newblock sand3d: 3d modeling in python, built for llms.
+\newblock \url{https://github.com/Sandflow-ai/sand3d}, version 1.6.3,
+  Apache-2.0; datasets at
+  \url{https://huggingface.co/collections/Sandflow/sand3d}, CC BY 4.0, 2026.
+\newblock Accessed November 2026.
+
+\bibitem[Deitke et~al.(2023)Deitke, Schwenk, Salvador, Weihs, Michel,
+  VanderBilt, Schmidt, Ehsani, Kembhavi, and Farhadi]{deitke2023objaverse}
+Matt Deitke, Dustin Schwenk, Jordi Salvador, Luca Weihs, Oscar Michel, Eli
+  VanderBilt, Ludwig Schmidt, Kiana Ehsani, Aniruddha Kembhavi, and Ali
+  Farhadi.
+\newblock Objaverse: A universe of annotated {3D} objects.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2023.
+
+\bibitem[Gupta et~al.(1997)Gupta, Regli, Das, and Nau]{gupta1997survey}
+Satyandra~K. Gupta, William~C. Regli, Diganta Das, and Dana~S. Nau.
+\newblock Automated manufacturability analysis: A survey.
+\newblock \emph{Research in Engineering Design}, 9\penalty0 (3):\penalty0
+  168--190, 1997.
+
+\bibitem[Boothroyd et~al.(2010)Boothroyd, Dewhurst, and
+  Knight]{boothroyd2010dfma}
+Geoffrey Boothroyd, Peter Dewhurst, and Winston~A. Knight.
+\newblock \emph{Product Design for Manufacture and Assembly}.
+\newblock CRC Press, 3rd edition, 2010.
+
+\bibitem[Koch et~al.(2019)Koch, Matveev, Jiang, Williams, Artemov, Burnaev,
+  Alexa, Zorin, and Panozzo]{koch2019abc}
+Sebastian Koch, Albert Matveev, Zhongshi Jiang, Francis Williams, Alexey
+  Artemov, Evgeny Burnaev, Marc Alexa, Denis Zorin, and Daniele Panozzo.
+\newblock {ABC}: A big {CAD} model dataset for geometric deep learning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2019.
+
+\bibitem[Dawson-Haggerty et~al.(2019)]{trimesh}
+Michael Dawson-Haggerty et~al.
+\newblock trimesh.
+\newblock \url{https://trimesh.org}, 2019.
+
+\bibitem[Wald et~al.(2014)Wald, Woop, Benthin, Johnson, and
+  Ernst]{wald2014embree}
+Ingo Wald, Sven Woop, Carsten Benthin, Gregory~S. Johnson, and Manfred Ernst.
+\newblock Embree: A kernel framework for efficient {CPU} ray tracing.
+\newblock \emph{ACM Transactions on Graphics}, 33\penalty0 (4), 2014.
+
+\bibitem[Shapira et~al.(2008)Shapira, Shamir, and Cohen-Or]{shapira2008sdf}
+Lior Shapira, Ariel Shamir, and Daniel Cohen-Or.
+\newblock Consistent mesh partitioning and skeletonisation using the shape
+  diameter function.
+\newblock \emph{The Visual Computer}, 24\penalty0 (4):\penalty0 249--259, 2008.
+
+\end{thebibliography}

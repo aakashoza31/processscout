@@ -293,6 +293,28 @@ def measure(part):
     out["axisym"] = float(ax["score"])
     out["turn_LD"] = float(ax["length"] / ax["diameter"]) if ax["diameter"] else None
     out["turn_D"] = float(ax["diameter"])
+    # a part over 500 mm whose every extent is a whole number of eighth-inches was
+    # probably drawn in inches and read as mm
+    inch = [e / 25.4 * 8 for e in ext]
+    out["units_suspect"] = bool(max(ext) > 500 and all(abs(x - round(x)) < 0.05 for x in inch))
+    # share of surface that runs along (walls) or faces (caps) its best axis: a profile
+    # a straight wire could cut, with side features allowed
+    best = (0.0, None, None)
+    for a in AXES:
+        s_ = np.abs(m.face_normals @ a)
+        frac = float(m.area_faces[(s_ > 0.999) | (s_ < 0.001)].sum() / max(m.area, 1e-9))
+        if frac > best[0]:
+            best = (frac, float(np.ptp(m.vertices @ a)), a)
+    out["straight_frac"], out["straight_t"] = best[0], best[1]
+    # unreachable faces a straight wire along that axis cannot cut either (not parallel to it)
+    if best[2] is not None and len(cnc["inaccessible_faces"]):
+        f = cnc["inaccessible_faces"]
+        off = np.abs(m.face_normals[f] @ best[2]) > 0.001
+        out["wire_blocked_area"] = float(m.area_faces[f[off]].sum())
+        out["_wire_blocked_faces"] = f[off]
+    else:
+        out["wire_blocked_area"] = 0.0
+        out["_wire_blocked_faces"] = np.zeros(0, int)
     pr = prism(m)
     out["prism"] = pr["is_prism"]
     out["prism_t"] = pr["thickness"]

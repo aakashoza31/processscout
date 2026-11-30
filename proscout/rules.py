@@ -23,12 +23,12 @@ MATERIAL_FAMILY = {
 OUT_OF_SCOPE = {"glass", "ceramic", "stone", "soft", "none", "elastomer"}
 
 PROCESSES = ["cnc_milling", "turning", "injection_molding", "die_casting", "sand_casting",
-             "sheet_metal", "laser_cutting", "fdm", "sla", "lpbf"]
-CONVENTIONAL = set(PROCESSES[:7])
+             "sheet_metal", "laser_cutting", "wire_edm", "fdm", "sla", "lpbf"]
+CONVENTIONAL = set(PROCESSES[:8])
 AM = {"fdm", "sla", "lpbf"}
 LABEL = {"cnc_milling": "CNC milling", "turning": "Turning", "injection_molding": "Injection molding",
          "die_casting": "Die casting", "sand_casting": "Sand casting", "sheet_metal": "Sheet metal",
-         "laser_cutting": "Laser cutting", "fdm": "FDM", "sla": "SLA", "lpbf": "LPBF"}
+         "laser_cutting": "Laser cutting", "wire_edm": "Wire EDM", "fdm": "FDM", "sla": "SLA", "lpbf": "LPBF"}
 
 FAMILIES = {
     "cnc_milling": {"ferrous", "nonferrous", "polymer", "wood"},
@@ -38,6 +38,7 @@ FAMILIES = {
     "sand_casting": {"ferrous", "nonferrous"},
     "sheet_metal": {"ferrous", "nonferrous"},
     "laser_cutting": {"ferrous", "nonferrous", "wood", "polymer"},
+    "wire_edm": {"ferrous", "nonferrous"},
     "fdm": {"polymer"},
     "sla": {"polymer"},
     "lpbf": {"ferrous", "nonferrous"},
@@ -57,6 +58,7 @@ THRESHOLDS = {
     "sand_casting": dict(min_wall=3.0, draft=1.0, draft_frac=0.10, undercut=0.05, envelope=3000),
     "sheet_metal": dict(min_t=0.5, max_t=6.0, t_cv=0.2, sheet_ratio=(0.6, 1.5), envelope=3000),
     "laser_cutting": dict(max_t={"ferrous": 20, "nonferrous": 12, "wood": 25, "polymer": 20}, envelope=3000),
+    "wire_edm": dict(max_t=300, envelope=600, min_wall=0.2, straight_frac=0.9),
 }
 
 
@@ -187,7 +189,7 @@ def assess(m, process, family, th=None):
         fit = (0.6 + (0.2 if len(m["setups"]) <= 2 else 0) - 0.3 * max(0.0, m["axisym"] - 0.8) / 0.2
                - 0.4 * max(0.0, m["removal"] - 0.5) / 0.5 - 0.4 * m.get("freeform", 0.0))
     elif process == "turning":
-        if m["axisym"] < th["axisym"]:
+        if m["axisym"] < th["axisym"] and m.get("lathe", 0) < 0.5:
             applicable, reason = False, f"not turned: {100 * m['axisym']:.0f}% axisymmetric"
         wl = _val(th["min_wall"], fam)
         if m["turn_D"] > th["max_D"] or m["bbox"][0] > th["max_L"]:
@@ -196,7 +198,7 @@ def assess(m, process, family, th=None):
             add("min_wall", "hard", True, t_min, wl, f"wall {t_min:.2f} mm below {wl} mm", _thin_faces(m, wl))
         if m["turn_LD"] and m["turn_LD"] > th["slender_LD"]:
             add("slender", "soft", True, m["turn_LD"], th["slender_LD"], f"L/D {m['turn_LD']:.1f}: needs a steady rest")
-        fit = float(np.clip((m["axisym"] - 0.6) / 0.35, 0, 1))
+        fit = float(np.clip((max(m["axisym"], m.get("lathe", 0)) - 0.6) / 0.35, 0, 1))
         if t_med is not None and m["turn_D"] and t_med < 0.05 * m["turn_D"]:
             fit *= 0.5          # a thin-walled shell of revolution: spun, molded or drawn rather than turned
     elif process in ("injection_molding", "die_casting", "sand_casting"):
@@ -239,6 +241,25 @@ def assess(m, process, family, th=None):
         if size > th["envelope"]:
             add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a typical brake")
         fit = 0.85 if not m["prism"] else 0.6
+    elif process == "wire_edm":
+        # a straight wire cuts a profile through the part: most of the surface must run
+        # along one axis (walls) or face it (caps); side holes are drilled after
+        if m.get("straight_frac", 0) < th["straight_frac"]:
+            applicable, reason = False, "not a through profile a straight wire can cut"
+        elif (m.get("straight_t") or 0) > th["max_t"]:
+            add("thickness", "hard", False, m["straight_t"], th["max_t"], f"{m['straight_t']:.0f} mm too tall for a wire cut")
+        if size > th["envelope"]:
+            add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a wire EDM table")
+        if m.get("wire_blocked_area", 0) > 25.0:
+            add("wire_access", "hard", True, m["wire_blocked_area"], 25.0,
+                f"{m['wire_blocked_area']:.0f} mm² enclosed or curved across the wire: no straight cut reaches it",
+                m["_wire_blocked_faces"])
+        if m["voids"] > 0:
+            add("enclosed_void", "hard", True, m["voids"], 0, "an enclosed void no wire can reach")
+        if t_min is not None and t_min < th["min_wall"]:
+            add("min_wall", "hard", True, t_min, th["min_wall"], f"wall {t_min:.2f} mm below {th['min_wall']} mm",
+                _thin_faces(m, th["min_wall"]))
+        fit = 0.5            # slower and dearer than milling: chosen when milling cannot reach
     elif process == "laser_cutting":
         tl = _val(th["max_t"], fam)
         if not m["prism"]:
@@ -253,8 +274,10 @@ def assess(m, process, family, th=None):
     return Assessment(process, applicable, float(fit), V, reason)
 
 
-def route(assessments, family):
+def route(assessments, family, m=None):
     """The part's manufacturing route class."""
+    if m is not None and m.get("units_suspect"):
+        return "check_units"
     if family in OUT_OF_SCOPE:
         return "out_of_scope"
     conv = [a for a in assessments if a.process in CONVENTIONAL]
