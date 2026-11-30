@@ -293,8 +293,12 @@ def route(assessments, family, m=None):
 
 
 def rank(assessments):
+    milled = any(a.process == "cnc_milling" and a.feasible for a in assessments)
+
     def key(a):
-        return (0 if a.feasible else 1 if a.feasible_after_edits else 2, -a.fit,
+        # wire EDM is the fallback for what milling cannot reach, never ahead of a feasible mill
+        demote = 1 if (a.process == "wire_edm" and milled) else 0
+        return (0 if a.feasible else 1 if a.feasible_after_edits else 2, demote, -a.fit,
                 sum(v.severity == "soft" for v in a.violations))
     return sorted([a for a in assessments if a.applicable], key=key)
 
