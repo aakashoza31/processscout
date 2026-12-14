@@ -15,7 +15,7 @@ sys.path.insert(0, ROOT)
 from processscout.rules import LABEL  # noqa: E402
 
 N, SEED = 50, 2026
-PARQUET = "/home/claude/data_s3dcad/validation.parquet"
+PARQUET = os.environ.get("S3D_PARQUET", "validation-00000-of-00001.parquet")  # Sand3D-CAD validation split
 RESULTS = os.path.join(ROOT, "experiments", "out_dataset", "val.jsonl")
 
 

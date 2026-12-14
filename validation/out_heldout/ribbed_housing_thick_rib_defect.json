@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/processscout/validation/heldout.py",
+ "program": "validation/heldout.py",
  "entry": "ribbed_housing_thick_rib_defect",
  "error": null,
  "n_parts": 1,

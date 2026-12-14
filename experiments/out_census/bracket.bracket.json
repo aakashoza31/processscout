@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/dl/s3drepo/docs/examples/bracket.py",
+ "program": "sand3d/docs/examples/bracket.py",
  "entry": "bracket",
  "error": null,
  "n_parts": 1,

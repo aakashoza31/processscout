@@ -74,7 +74,7 @@ def fig_diagnostics():
          (22, -35), "Undercut (molding)"),
         (os.path.join(V, "suite.py"), "pocketed_block_tslot_defect", "block", "cnc_milling", "tool_access",
          (35, -60), "Unreachable (milling)"),
-        ("/home/claude/dl/s3drepo/programs/washing_machine.py", "washer", "ring", "injection_molding", "undercut",
+        ("sand3d/programs/washing_machine.py", "washer", "ring", "injection_molding", "undercut",
          (38, 115), "Undercut (washer door ring)"),
         (os.path.join(V, "heldout.py"), "heat_sink_thin_fin_defect", "heatsink", "die_casting", "min_wall",
          (25, -60), "Thin wall (die casting)"),

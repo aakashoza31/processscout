@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/dl/s3drepo/programs/weight_stack.py",
+ "program": "sand3d/programs/weight_stack.py",
  "entry": "weight_stack",
  "error": null,
  "n_parts": 23,

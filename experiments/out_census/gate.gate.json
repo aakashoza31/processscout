@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/dl/s3drepo/docs/examples/gate.py",
+ "program": "sand3d/docs/examples/gate.py",
  "entry": "gate",
  "error": null,
  "n_parts": 6,

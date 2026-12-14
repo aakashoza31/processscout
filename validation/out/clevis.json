@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/processscout/validation/heldout.py",
+ "program": "validation/heldout.py",
  "entry": "clevis",
  "error": null,
  "n_parts": 1,

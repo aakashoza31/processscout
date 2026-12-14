@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/dl/s3drepo/docs/examples/chair.py",
+ "program": "sand3d/docs/examples/chair.py",
  "entry": "chair",
  "error": null,
  "n_parts": 14,

@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/processscout/validation/heldout.py",
+ "program": "validation/heldout.py",
  "entry": "heat_sink_thin_fin_defect",
  "error": null,
  "n_parts": 1,

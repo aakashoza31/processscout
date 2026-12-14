@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/dl/s3drepo/programs/cutlery.py",
+ "program": "sand3d/programs/cutlery.py",
  "entry": "fork",
  "error": null,
  "n_parts": 1,

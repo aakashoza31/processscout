@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/dl/s3drepo/programs/tufted_chair.py",
+ "program": "sand3d/programs/tufted_chair.py",
  "entry": "tufted_chair",
  "error": null,
  "n_parts": 118,

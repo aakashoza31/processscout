@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/processscout/validation/suite.py",
+ "program": "validation/suite.py",
  "entry": "molded_lid_boss_defect",
  "error": null,
  "n_parts": 1,

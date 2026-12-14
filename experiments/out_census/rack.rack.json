@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/dl/s3drepo/docs/examples/rack.py",
+ "program": "sand3d/docs/examples/rack.py",
  "entry": "rack",
  "error": null,
  "n_parts": 1,

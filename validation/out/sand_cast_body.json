@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/processscout/validation/suite.py",
+ "program": "validation/suite.py",
  "entry": "sand_cast_body",
  "error": null,
  "n_parts": 1,

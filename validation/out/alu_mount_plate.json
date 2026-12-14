@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/processscout/validation/suite.py",
+ "program": "validation/suite.py",
  "entry": "alu_mount_plate",
  "error": null,
  "n_parts": 1,

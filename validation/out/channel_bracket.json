@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/processscout/validation/suite.py",
+ "program": "validation/suite.py",
  "entry": "channel_bracket",
  "error": null,
  "n_parts": 1,

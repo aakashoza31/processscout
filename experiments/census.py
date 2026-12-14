@@ -7,7 +7,7 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from processscout.scout import scout, dump  # noqa: E402
 
-REPO = os.environ.get("S3D_REPO", "/home/claude/dl/s3drepo")
+REPO = os.environ.get("S3D_REPO", "sand3d")  # a clone of github.com/Sandflow-ai/sand3d
 PROGRAMS = {"programs/weight_stack.py": ["weight_stack"], "programs/tufted_chair.py": ["tufted_chair"],
             "programs/cutlery.py": ["spoon", "fork"], "programs/washing_machine.py": ["washer"],
             "docs/examples/bracket.py": ["bracket"], "docs/examples/lamp.py": ["lamp"],

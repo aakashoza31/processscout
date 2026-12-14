@@ -1,5 +1,5 @@
 {
- "program": "/home/claude/dl/s3drepo/programs/washing_machine.py",
+ "program": "sand3d/programs/washing_machine.py",
  "entry": "washer",
  "error": null,
  "n_parts": 7,
