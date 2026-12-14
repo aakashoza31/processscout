@@ -106,9 +106,11 @@ def cmd_check(a):
 def _programs(src, tmp):
     """(id, file) for every program in a folder of .py files or a Sand3D parquet file."""
     if os.path.isdir(src):
-        for f in sorted(os.listdir(src)):
-            if f.endswith(".py") or geometry_input.supported(f):
-                yield os.path.splitext(f)[0], os.path.abspath(os.path.join(src, f))
+        for root, dirs, files in os.walk(src):   # sub-folders too (e.g. ABC: one folder per part)
+            dirs.sort()
+            for f in sorted(files):
+                if f.endswith(".py") or geometry_input.supported(f):
+                    yield os.path.splitext(f)[0], os.path.abspath(os.path.join(root, f))
         return
     import pyarrow.parquet as pq
     t = pq.read_table(src, columns=["id", "program"]).to_pandas()
