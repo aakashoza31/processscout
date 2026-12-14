@@ -54,7 +54,7 @@
 
 Notes
 - ABC sample: 300 OBJ meshes picked at random (fixed seed) from the 11,481 in the MAIL-10 obj_cache; list in abc300_list.txt. Run on a 4-core, 4 GB laptop with ProcessScout 0.5.x.
-- All 300 finished. Meshes over 250,000 triangles were simplified to 250,000 before measuring (noted per part).
+- All 300 finished. 15 meshes over 250,000 triangles were simplified to 250,000 before measuring (noted per part).
 - Sand3D column: census with v0.3.0. Later versions change nothing for Sand3D programs (all under 12,000 triangles).
 - ABC files are meshes with unknown units (read as mm). Sand3D programs are in mm.
 - Detail checks (drill sizes, threads, hole depth, pocket corners) read program numbers, so they run on Sand3D only. Zero for ABC means "not checked", not "no problem".

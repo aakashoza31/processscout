@@ -3,8 +3,10 @@
 Manufacturability screening for CAD written as code. ProcessScout builds a
 [Sand3D](https://github.com/Sandflow-ai/sand3d) program, measures each part, checks it against
 eleven manufacturing processes, ranks them, and traces every problem it finds to the line of code
-and the parameters that caused it. It runs locally, in plain Python, with no AI model or network
-service. Research code, version 0.3.0.
+and the parameters that caused it. It also reads STEP and mesh files (problems are then traced to
+CAD faces). For each part it gives a verdict, the processes that fit, achievable tolerance and finish,
+a rough cost, and an HTML report with a 3D view of each problem. It runs locally, in plain Python,
+with no AI model or network service. Research code, version 0.5.1.
 
 ## Install
 
@@ -12,9 +14,12 @@ service. Research code, version 0.3.0.
     pip install ".[fast]"       # + Embree ray casting (much faster)
     pip install ".[data]"       # + reading Sand3D parquet datasets
     pip install -e ".[dev]"     # development: editable install and tests
-    pytest -q                   # 69 tests, about half a minute
+    pip install ".[step]"       # + STEP files (OpenCascade)
+    pytest -q                   # 76 tests, about a minute
 
-Sand3D brings Blender's `bpy` as a dependency.
+Sand3D brings Blender's `bpy` as a dependency and needs Python 3.11 or newer. To check only STEP
+and mesh files, install with `pip install --no-deps .` and then numpy, scipy, trimesh, rtree,
+networkx and pyyaml.
 
 ## Use
 
@@ -70,11 +75,25 @@ processes and finding crossovers, not for quoting, until it is calibrated agains
 Limits are common design-guide rules of thumb, kept in `processscout/data/default_rules.yaml` and
 `processscout/data/standards.yaml`.
 
+## Can be used for
+
+- A first screen of many CAD programs or files: which process fits, what blocks the others, and
+  which line of code or CAD face to change.
+- Comparing datasets or generators by how makeable their parts are.
+- Ranking processes and seeing roughly where tooled processes become cheaper with volume.
+
+## Cannot be used for
+
+- Signing off a part for production, quoting, or replacing a manufacturing engineer's review.
+- Tolerance stack-ups, GD&T, structural or process simulation, or repairing the part.
+- Trusting the verdicts as expert-level: the independent expert check is still open
+  (see `docs/VALIDATION.md`).
+
 ## What it does not do (yet)
 
 Exact prices, tolerance stack-ups or GD&T, simulation of any process, or automatic repair. Inside corners
 made by `cut` with a box tool (rather than `pocket` with a profile) are not yet checked. Hole, thread
-and corner checks are not yet done for STEP or mesh files. See `experiments/validation/` for what has and has not been
+and corner checks are not yet done for STEP or mesh files. See `docs/VALIDATION.md` for what has and has not been
 validated.
 
 ## Layout
@@ -90,4 +109,4 @@ validated.
 The code, tests and documentation were written with the help of Claude (Anthropic). The package
 itself uses no AI model.
 
-MIT licence.
+Licence: to be chosen with the lab before the repository is made public.
