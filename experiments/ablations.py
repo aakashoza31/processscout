@@ -10,7 +10,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "validation"))
 import numpy as np  # noqa: E402
 
-from proscout import measure as M, scout as S, trace as T  # noqa: E402
+from processscout import measure as M, scout as S, trace as T  # noqa: E402
 
 SUITES = ["suite", "heldout"]
 

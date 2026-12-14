@@ -1,0 +1,135 @@
+version: 1
+note: Default process limits (design-guide rules of thumb). Copy this file and edit
+  values; any key left out keeps its default.
+processes:
+  fdm:
+    min_wall: 0.8
+    envelope: 300
+    support_frac: 0.25
+  sla:
+    min_wall: 0.6
+    envelope: 200
+    support_frac: 0.25
+  lpbf:
+    min_wall: 0.4
+    envelope: 300
+    support_frac: 0.15
+  cnc_milling:
+    min_wall:
+      ferrous: 0.8
+      nonferrous: 0.8
+      polymer: 1.5
+      wood: 3.0
+    envelope: 1000
+    inaccessible: 0.02
+    max_setups: 3
+  turning:
+    axisym: 0.9
+    max_D: 400
+    max_L: 1500
+    slender_LD: 8
+    min_wall:
+      ferrous: 0.8
+      nonferrous: 0.8
+      polymer: 1.5
+      wood: 3.0
+  injection_molding:
+    min_wall: 0.8
+    max_wall: 4.0
+    wall_cv: 0.5
+    draft: 0.5
+    draft_frac: 0.05
+    undercut: 0.01
+    envelope: 600
+  die_casting:
+    min_wall: 1.0
+    max_wall: 6.0
+    draft: 0.5
+    draft_frac: 0.05
+    undercut: 0.01
+    envelope: 600
+  sand_casting:
+    min_wall: 3.0
+    draft: 1.0
+    draft_frac: 0.1
+    undercut: 0.05
+    envelope: 3000
+  sheet_metal:
+    min_t: 0.5
+    max_t: 6.0
+    t_cv: 0.2
+    sheet_ratio:
+    - 0.6
+    - 1.5
+    envelope: 3000
+  laser_cutting:
+    max_t:
+      ferrous: 20
+      nonferrous: 12
+      wood: 25
+      polymer: 20
+    envelope: 3000
+  wire_edm:
+    max_t: 300
+    envelope: 600
+    min_wall: 0.2
+    straight_frac: 0.9
+material_family:
+  steel: ferrous
+  brushed_steel: ferrous
+  chrome: ferrous
+  painted_metal: ferrous
+  aluminium: nonferrous
+  brass: nonferrous
+  copper: nonferrous
+  plastic: polymer
+  glossy_plastic: polymer
+  rubber: elastomer
+  oak: wood
+  walnut: wood
+  pine: wood
+  birch: wood
+  glass: glass
+  ceramic: ceramic
+  marble: stone
+  concrete: stone
+  fabric: soft
+  velvet: soft
+  leather: soft
+  light: none
+process_families:
+  cnc_milling:
+  - ferrous
+  - nonferrous
+  - polymer
+  - wood
+  turning:
+  - ferrous
+  - nonferrous
+  - polymer
+  - wood
+  injection_molding:
+  - polymer
+  die_casting:
+  - nonferrous
+  sand_casting:
+  - ferrous
+  - nonferrous
+  sheet_metal:
+  - ferrous
+  - nonferrous
+  laser_cutting:
+  - ferrous
+  - nonferrous
+  - polymer
+  - wood
+  wire_edm:
+  - ferrous
+  - nonferrous
+  fdm:
+  - polymer
+  sla:
+  - polymer
+  lpbf:
+  - ferrous
+  - nonferrous

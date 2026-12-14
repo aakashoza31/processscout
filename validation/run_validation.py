@@ -1,8 +1,8 @@
 """Run ProcessScout on the validation suite: ranking accuracy and tracing accuracy."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from proscout.scout import scout, dump
-from proscout import rules
+from processscout.scout import scout, dump
+from processscout import rules
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import importlib

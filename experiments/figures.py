@@ -14,11 +14,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
 
-from proscout import rules  # noqa: E402
-from proscout.measure import measure  # noqa: E402
-from proscout.runner import build, source_line  # noqa: E402
-from proscout.scout import program_features, trace_violation  # noqa: E402
-from proscout.trace import Tracer  # noqa: E402
+from processscout import rules  # noqa: E402
+from processscout.measure import measure  # noqa: E402
+from processscout.runner import build, source_line  # noqa: E402
+from processscout.scout import program_features, trace_violation  # noqa: E402
+from processscout.trace import Tracer  # noqa: E402
 
 OUT = os.path.join(ROOT, "paper", "figs")
 os.makedirs(OUT, exist_ok=True)

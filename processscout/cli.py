@@ -1,0 +1,139 @@
+"""processscout command line.
+
+    processscout check PROGRAM [ENTRY] [--material M] [--config rules.yaml] [--json out.json]
+    processscout census FOLDER_OR_PARQUET --out DIR [--workers N] [--config rules.yaml]
+    processscout rules [--out my_rules.yaml]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import sys
+
+from . import __version__, config, rules
+from .scout import dump, scout
+
+ROUTE = {"conventional_as_is": "makeable as-is (conventional process)",
+         "after_edits": "makeable after design edits",
+         "am_only": "3D printing only",
+         "no_route": "no manufacturing route found",
+         "check_units": "check units (size looks like inches read as mm)",
+         "out_of_scope": "material out of scope"}
+
+
+def _label(p):
+    return rules.LABEL.get(p, p)
+
+
+def report_text(r: dict, top: int = 3) -> str:
+    out = [f"ProcessScout {__version__}   {r['program']}" + (f"::{r['entry']}" if r["entry"] else "")]
+    if r["error"]:
+        out.append(f"  program failed to build: {r['error']}")
+        return "\n".join(out)
+    out.append(f"  {r['n_parts']} part(s), {r['n_unique']} unique, {r['seconds']} s")
+    for p in r["parts"]:
+        mat = p["material"] or "not declared (all material families allowed)"
+        out.append("")
+        out.append(f"Part {p['name']}   material: {mat}")
+        b = p["measures"]["bbox"]
+        out.append(f"  size {b[0]:.1f} x {b[1]:.1f} x {b[2]:.1f} mm   verdict: {ROUTE.get(p['route'], p['route'])}")
+        out.append("  Processes:")
+        for i, x in enumerate(p["ranking"][:top], 1):
+            state = "feasible" if x["feasible"] else ("after edits" if x["after_edits"] else "not feasible")
+            out.append(f"    {i}. {_label(x['process']):<18} {state:<13} fit {x['fit']:.2f}")
+        shown = [x["process"] for x in p["ranking"][:top]]
+        edits = [x["process"] for x in p["ranking"] if not x["feasible"] and x["after_edits"]
+                 and x["process"] not in shown][:top]
+        if edits:
+            out.append("  Also possible after edits: " + ", ".join(_label(e) for e in edits))
+        for proc in shown + edits:
+            for v in p["assessments"][proc]["violations"]:
+                out.append(f"  [{_label(proc)}] {v['severity']}: {v['message']}")
+                for t in v["trace"][:2]:
+                    if t.get("call", -1) < 0:
+                        continue
+                    params = ", ".join(f"{k}={val}" for k, val in (t.get("params") or {}).items())
+                    out.append(f"      -> line {t['line']} ({t['verb']}, {100 * t['share']:.0f}% of flagged area): "
+                               f"{t['code'][:90]}")
+                    if params:
+                        out.append(f"         parameters: {params[:110]}")
+    return "\n".join(out)
+
+
+def cmd_check(a):
+    th = config.apply(config.load(a.config))
+    r = scout(a.program, a.entry, thresholds=th, material_override=a.material)
+    print(report_text(r, a.top))
+    if a.json:
+        dump(r, a.json)
+    return 1 if r["error"] else 0
+
+
+def _programs(src, tmp):
+    """(id, file) for every program in a folder of .py files or a Sand3D parquet file."""
+    if os.path.isdir(src):
+        for f in sorted(os.listdir(src)):
+            if f.endswith(".py"):
+                yield f[:-3], os.path.abspath(os.path.join(src, f))
+        return
+    import pyarrow.parquet as pq
+    t = pq.read_table(src, columns=["id", "program"]).to_pandas()
+    os.makedirs(tmp, exist_ok=True)
+    for row in t.itertuples():
+        safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in row.id)
+        path = os.path.join(tmp, safe + ".py")
+        with open(path, "w") as fh:
+            fh.write(row.program)
+        yield row.id, path
+
+
+def cmd_census(a):
+    from .census import run
+    os.makedirs(a.out, exist_ok=True)
+    items = [dict(id=i, file=f) for i, f in _programs(a.source, os.path.join(a.out, "_programs"))]
+    if a.limit:
+        items = items[:a.limit]
+    run(items, a.out, workers=a.workers, timeout=a.timeout, config_path=a.config)
+    return 0
+
+
+def cmd_rules(a):
+    if a.out:
+        shutil.copy(config.DEFAULT, a.out)
+        print(f"wrote {a.out}")
+    else:
+        sys.stdout.write(open(config.DEFAULT).read())
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="processscout", description="Manufacturability screening for Sand3D CAD programs.")
+    ap.add_argument("--version", action="version", version=__version__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check", help="check one program")
+    c.add_argument("program")
+    c.add_argument("entry", nargs="?", default=None, help="function to call (omit for module-level programs)")
+    c.add_argument("--material", help="material preset for every part, e.g. aluminium, steel, plastic")
+    c.add_argument("--config", help="YAML rule file overriding the defaults")
+    c.add_argument("--json", help="write the full report as JSON")
+    c.add_argument("--top", type=int, default=3, help="processes to show per part")
+    c.set_defaults(fn=cmd_check)
+    s = sub.add_parser("census", help="check every program in a folder or a Sand3D parquet file")
+    s.add_argument("source")
+    s.add_argument("--out", required=True)
+    s.add_argument("--workers", type=int, default=2)
+    s.add_argument("--timeout", type=int, default=90)
+    s.add_argument("--limit", type=int, default=0)
+    s.add_argument("--config")
+    s.set_defaults(fn=cmd_census)
+    r = sub.add_parser("rules", help="print or copy the default rule file")
+    r.add_argument("--out")
+    r.set_defaults(fn=cmd_rules)
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

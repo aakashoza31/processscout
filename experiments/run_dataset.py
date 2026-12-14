@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHILD = r'''
 import sys, json
 sys.path.insert(0, sys.argv[1])
-from proscout.scout import scout
+from processscout.scout import scout
 r = scout(sys.argv[2], None)
 out = dict(error=r["error"], seconds=r["seconds"], n_parts=r["n_parts"], n_unique=r["n_unique"], parts=[])
 for p in r["parts"]:

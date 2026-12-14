@@ -106,8 +106,14 @@ def family_of(material):
     return None
 
 
-def _val(x, fam):
-    return x.get(fam, min(x.values())) if isinstance(x, dict) else x
+def _val(x, fam, unknown=min):
+    """A per-family limit. With no declared material (fam None) every family is allowed, so the
+    most permissive value is used (`unknown` = min for a lower limit, max for an upper one)."""
+    if not isinstance(x, dict):
+        return x
+    if fam is None:
+        return unknown(x.values())
+    return x.get(fam, min(x.values()))
 
 
 def _thin_faces(m, limit):
@@ -144,7 +150,7 @@ def assess(m, process, family, th=None):
     th = th or THRESHOLDS[process]
     V = []
     fam_ok = family is None or family in FAMILIES[process]
-    fam = family if family is not None else next(iter(FAMILIES[process]))
+    fam = family          # None: no material declared; limits take their most permissive value
     size = m["bbox"][0]
     t_min, t_med, t_cv = m["t_min"], m["t_med"], m["t_cv"]
     applicable, reason, fit = True, "", 0.0
@@ -261,7 +267,7 @@ def assess(m, process, family, th=None):
                 _thin_faces(m, th["min_wall"]))
         fit = 0.5            # slower and dearer than milling: chosen when milling cannot reach
     elif process == "laser_cutting":
-        tl = _val(th["max_t"], fam)
+        tl = _val(th["max_t"], fam, unknown=max)
         if not m["prism"]:
             applicable, reason = False, "not a through-profile plate"
         elif m["prism_t"] > tl:

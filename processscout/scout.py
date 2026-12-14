@@ -1,6 +1,6 @@
 """ProcessScout: triage a Sand3D program to manufacturing processes, traced to its code.
 
-    python -m proscout.scout program.py entry [--json out.json]
+    python -m processscout.scout program.py entry [--json out.json]
 """
 from __future__ import annotations
 

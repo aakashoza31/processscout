@@ -1,0 +1,17 @@
+sand3d>=1.6
+numpy
+scipy
+trimesh>=4
+rtree
+networkx
+pyyaml
+
+[data]
+pyarrow
+pandas
+
+[dev]
+pytest
+
+[fast]
+embreex

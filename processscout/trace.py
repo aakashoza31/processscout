@@ -41,7 +41,7 @@ class Tracer:
         return self._cache[key]
 
     def _face(self, tags, geo):
-        qual = [t.split(".", 1) for t in tags if "." in t]
+        qual = [t.split(".", 1) for t in sorted(tags) if "." in t]
         owners = {o for o, k in qual if k in {"cut", "fillet", "chamfer"} | CAPS}
         # 1. an edge edit: X.fillet / X.chamfer
         for o, k in qual:
@@ -55,13 +55,13 @@ class Tracer:
                 continue
             if k in CAPS and "cut" in tags:
                 if o == "hole":
-                    for owner in owners:
+                    for owner in sorted(owners):
                         c = self._edit(owner, "hole")
                         if c is not None:
                             return c
                     return self._last("hole", geo)
-                for owner in owners:
-                    for v in CUTTERS:
+                for owner in sorted(owners):
+                    for v in sorted(CUTTERS):
                         for cid in reversed(self.edits.get((owner, v), [])):
                             if o in {base(x) for x in self.calls[cid].tools}:
                                 return cid
@@ -70,7 +70,7 @@ class Tracer:
         # 3. X.cut with no tool: the cutting edits on X
         for o, k in qual:
             if k == "cut":
-                cands = [cid for v in CUTTERS for cid in self.edits.get((o, v), [])]
+                cands = [cid for v in sorted(CUTTERS) for cid in self.edits.get((o, v), [])]
                 if geo in cands:
                     return geo
                 if cands:
