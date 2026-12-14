@@ -306,6 +306,7 @@ def measure(part):
         if frac > best[0]:
             best = (frac, float(np.ptp(m.vertices @ a)), a)
     out["straight_frac"], out["straight_t"] = best[0], best[1]
+    out["_straight_axis"] = best[2]
     # a wire cuts one profile through the whole height: caps (faces across the axis) must sit at
     # the two ends, apart from small side features; a stepped shaft has caps at every step
     out["wire_through"] = False
@@ -328,6 +329,7 @@ def measure(part):
         out["_wire_blocked_faces"] = np.zeros(0, int)
     pr = prism(m)
     out["prism"] = pr["is_prism"]
+    out["_prism_axis"] = pr["axis"]
     out["prism_t"] = pr["thickness"]
     # sheet: thin, near-constant wall, volume ~ area/2 * t
     if out["t_med"]:

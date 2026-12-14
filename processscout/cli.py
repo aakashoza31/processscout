@@ -52,7 +52,21 @@ def report_text(r: dict, top: int = 3) -> str:
             capt = (f"   holds ±{cap['tol_typical']:.3g} mm (best ±{cap['tol_best']:.3g}), Ra {cap['ra'][0]:g}–{cap['ra'][1]:g} µm"
                     if cap else "")
             out.append(f"    {i}. {_label(x['process']):<18} {state:<13} fit {x['fit']:.2f}{capt}")
+            est = (p.get("cost") or {}).get(x["process"])
+            if est:
+                out.append(f"       ~${est['unit']:,.2f}/part at {est['qty']} (one-time ${est['fixed']:,.0f}, then "
+                           f"${est['per_part']:,.2f}/part; priced as {est['priced_as']}; {'; '.join(est['notes'])})")
         shown = [x["process"] for x in p["ranking"][:top]]
+        lead = next((x["process"] for x in p["ranking"] if x["feasible"]), None)
+        costs = p.get("cost") or {}
+        if lead in costs:
+            from .cost import crossover
+            for alt, est in costs.items():
+                q = crossover(costs[lead], est)
+                ok = p["assessments"][alt]["feasible"] or p["assessments"][alt]["after_edits"]
+                if q and ok and q < 1_000_000:
+                    edit = "" if p["assessments"][alt]["feasible"] else " (after design edits)"
+                    out.append(f"  Volume: {_label(alt)}{edit} becomes cheaper than {_label(lead)} above about {q:,} parts")
         edits = [x["process"] for x in p["ranking"] if not x["feasible"] and x["after_edits"]
                  and x["process"] not in shown][:top]
         if edits:
@@ -74,7 +88,7 @@ def report_text(r: dict, top: int = 3) -> str:
 def cmd_check(a):
     th = config.apply(config.load(a.config))
     req = {k: v for k, v in (("tolerance", a.tolerance), ("roughness", a.roughness)) if v is not None}
-    r = scout(a.program, a.entry, thresholds=th, material_override=a.material, requirements=req or None)
+    r = scout(a.program, a.entry, thresholds=th, material_override=a.material, requirements=req or None, qty=a.qty)
     print(report_text(r, a.top))
     if a.json:
         dump(r, a.json)
@@ -137,6 +151,7 @@ def main(argv=None):
     c.add_argument("--config", help="YAML rule file overriding the defaults")
     c.add_argument("--tolerance", type=float, help="required general tolerance, +/- mm")
     c.add_argument("--roughness", type=float, help="required surface roughness Ra, micrometres")
+    c.add_argument("--qty", type=int, default=100, help="batch size for cost estimates (default 100)")
     c.add_argument("--json", help="write the full report as JSON")
     c.add_argument("--top", type=int, default=3, help="processes to show per part")
     c.set_defaults(fn=cmd_check)

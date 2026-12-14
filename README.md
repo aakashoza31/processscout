@@ -4,7 +4,7 @@ Manufacturability screening for CAD written as code. ProcessScout builds a
 [Sand3D](https://github.com/Sandflow-ai/sand3d) program, measures each part, checks it against
 eleven manufacturing processes, ranks them, and traces every problem it finds to the line of code
 and the parameters that caused it. It runs locally, in plain Python, with no AI model or network
-service. Research code, version 0.2.0.
+service. Research code, version 0.3.0.
 
 ## Install
 
@@ -12,7 +12,7 @@ service. Research code, version 0.2.0.
     pip install ".[fast]"       # + Embree ray casting (much faster)
     pip install ".[data]"       # + reading Sand3D parquet datasets
     pip install -e ".[dev]"     # development: editable install and tests
-    pytest -q                   # 59 tests, about half a minute
+    pytest -q                   # 69 tests, about half a minute
 
 Sand3D brings Blender's `bpy` as a dependency.
 
@@ -20,7 +20,8 @@ Sand3D brings Blender's `bpy` as a dependency.
 
     processscout check part.py                     # a module-level Sand3D program
     processscout check parts.py bracket            # a program with an entry function
-    processscout check part.py --material aluminium --json report.json
+    processscout check part.py --material aluminium_6061 --qty 500 --json report.json
+    processscout check part.py --tolerance 0.02 --roughness 0.8   # a requirement: +/- mm and Ra um
     processscout census sand3d-cad/validation.parquet --out results/   # a dataset, one subprocess per program
     processscout materials                         # list the material grades
     processscout rules --out my_shop.yaml          # copy the default limits, edit, then --config my_shop.yaml
@@ -47,12 +48,22 @@ them. `--material` takes a grade, a Sand3D preset or a family. A part that decla
 judged with every family allowed (the most permissive limit, so optimistic), and the report adds a
 table of the verdict for aluminium 6061, mild steel, stainless 304 and ABS.
 
+Capability: each process's typical and best tolerance (growing with part size) and surface
+roughness (`processscout/data/capability.yaml`). With `--tolerance` and `--roughness` a process that
+cannot meet the requirement is flagged (soft: needs care; hard: needs a finishing operation).
+
+Cost: a first-order estimate per process, as a one-time cost (tooling, pattern, set-ups) plus a cost
+per part (material and machine time), at the batch size given by `--qty`, with the quantity at which
+a tooled process (molding, die casting) becomes cheaper. All rates and prices are indicative
+placeholders in `processscout/data/cost.yaml` and `materials.yaml`: the estimate is for ranking
+processes and finding crossovers, not for quoting, until it is calibrated against real quotes.
+
 Limits are common design-guide rules of thumb, kept in `processscout/data/default_rules.yaml` and
 `processscout/data/standards.yaml`.
 
 ## What it does not do (yet)
 
-Cost, tolerances, surface finish, simulation of any process, or automatic repair. Inside corners
+Exact prices, tolerance stack-ups or GD&T, simulation of any process, or automatic repair. Inside corners
 made by `cut` with a box tool (rather than `pocket` with a profile) are not yet checked. See `experiments/validation/` for what has and has not been
 validated.
 

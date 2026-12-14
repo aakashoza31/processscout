@@ -1,0 +1,80 @@
+# First-order cost model. Every number is an indicative placeholder (USD, minutes, hours) of the
+# kind used in design-stage cost estimating (e.g. Boothroyd, Dewhurst & Knight; Ulrich & Eppinger);
+# results are for ranking processes and finding quantity crossovers, not for quoting. Calibrate
+# against real quotes and edit freely.
+version: 1
+labor_overhead: 1.0          # multiplier on machine-hour rates
+cost:
+  cnc_milling:
+    rate_per_hour: 75
+    setup_hours: 1.0          # per setup, shared by the batch
+    stock_allowance_mm: 3     # added to each bounding-box dimension for the stock
+    finish_cm2_per_min: 25    # finishing passes, by surface area
+    handling_min: 3           # load, unload, deburr per part
+  turning:
+    rate_per_hour: 60
+    setup_hours: 0.75
+    stock_allowance_mm: 3
+    mrr_factor: 2.0           # removal rate relative to milling for the same material
+    finish_cm2_per_min: 40
+    handling_min: 2
+  wire_edm:
+    rate_per_hour: 70
+    setup_hours: 1.0
+    cut_mm2_per_min: 100      # cut area rate (length x height)
+    stock_allowance_mm: 3
+    handling_min: 5
+  laser_cutting:
+    rate_per_hour: 120
+    setup_hours: 0.25
+    speed_mm_min_at_1mm: 9000 # cutting speed falls roughly as 1/thickness
+    pierce_s: 2
+    sheet_allowance_mm: 5
+    handling_min: 1
+  sheet_metal:
+    rate_per_hour: 90
+    setup_hours: 0.5          # per bend set-up
+    blank_as: laser_cutting
+    bend_min: 0.5             # per bend per part
+    handling_min: 2
+  injection_molding:
+    rate_per_hour: 50
+    tool_base: 5000           # simple two-plate steel or aluminium tool
+    tool_per_cm2: 25          # by projected area
+    tool_side_action: 4000    # per undercut needing a side action
+    cycle_base_s: 10
+    cooling_s_per_mm2: 2.0    # cooling time ~ 2 s per mm^2 of wall thickness squared
+    scrap: 0.05
+  die_casting:
+    rate_per_hour: 90
+    tool_base: 15000
+    tool_per_cm2: 60
+    tool_side_action: 6000
+    cycle_base_s: 30
+    cycle_s_per_kg: 30
+    scrap: 0.1
+    trim_min: 1
+  sand_casting:
+    pattern_base: 1500
+    pattern_per_cm2: 2
+    mold_per_part: 15
+    labor_per_kg: 3
+    yield: 0.6                # poured metal that ends in the part
+    melt_factor: 1.0          # melt price relative to the grade's price per kg
+    cleanup_min: 10
+    rate_per_hour: 45
+  fdm:
+    rate_per_hour: 8
+    cm3_per_hour: 15
+    support_factor: 0.5       # extra printed volume per unit of support-needing surface share
+    labor_per_part: 5
+  sla:
+    rate_per_hour: 20
+    mm_per_hour: 20           # build height rate
+    cm3_per_hour: 40
+    labor_per_part: 10
+  lpbf:
+    rate_per_hour: 100
+    mm_per_hour: 5
+    cm3_per_hour: 10
+    labor_per_part: 60        # depowder, support removal, stress relief
