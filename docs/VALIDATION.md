@@ -14,6 +14,7 @@ tuned on the cases they are scored on.
 | Process ranking, held-out suite | 14 parts written after the freeze (commit 53264db) | 12/14 at the freeze; 13/14 after one later fix (threaded stud). The remaining miss is an author labelling error (ribbed housing). | Partial |
 | Planted defects found, development | 8 parts with one known defect each | 8/8 found; the right code line ranked first 7/8 | Calibrated |
 | Planted defects found, held-out | 5 parts with one known defect each | 5/5 found; right line ranked first 5/5 | Blind |
+| Traced parameter order | Repair study, 13 defects, 2 hash seeds | Order of the listed parameters depended on the Python hash seed (found while re-running the repair study); fixed in 0.5.2, test added | Pass after fix |
 | Same answer every run | 4 suite parts under 3 Python hash seeds (automated test); a census re-run found and fixed 42/1,142 parts that changed before this | Identical results | Pass |
 | Runs on a real dataset | Sand3D-CAD validation split, 1,132 programs | 1,130 built; 1,142 parts checked; 89% of problems (7,144/8,055) traced to a code line | Coverage only (says nothing about correctness) |
 | Runs on CAD meshes | 300 random ABC meshes | 300/300 checked on a 4 GB laptop | Coverage only |

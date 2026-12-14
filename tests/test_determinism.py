@@ -26,3 +26,23 @@ def run(seed):
 
 def test_same_result_for_different_hash_seeds():
     assert run(1) == run(2) == run(99)
+
+
+PARAMS = r'''
+import sys
+sys.path.insert(0, sys.argv[1])
+from processscout.scout import scout
+p = scout(sys.argv[1] + "/validation/suite.py", "molded_enclosure_thin_defect")["parts"][0]
+v = [x for x in p["assessments"]["injection_molding"]["violations"] if x["rule"] == "min_wall"][0]
+print(list(v["trace"][0]["params"]))
+'''
+
+
+def test_traced_parameter_order_is_stable():
+    outs = []
+    for seed in (1, 2, 99):
+        env = dict(os.environ, PYTHONHASHSEED=str(seed))
+        cp = subprocess.run([sys.executable, "-c", PARAMS, ROOT], capture_output=True, text=True, env=env, cwd="/tmp")
+        outs.append(cp.stdout.strip().splitlines()[-1])
+    assert outs[0] == outs[1] == outs[2]
+    assert outs[0].startswith("['wall'")        # the parameter the call reads directly comes first

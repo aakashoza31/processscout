@@ -6,7 +6,7 @@ eleven manufacturing processes, ranks them, and traces every problem it finds to
 and the parameters that caused it. It also reads STEP and mesh files (problems are then traced to
 CAD faces). For each part it gives a verdict, the processes that fit, achievable tolerance and finish,
 a rough cost, and an HTML report with a 3D view of each problem. It runs locally, in plain Python,
-with no AI model or network service. Research code, version 0.5.1.
+with no AI model or network service. Research code, version 0.5.2.
 
 ## Install
 
@@ -15,7 +15,7 @@ with no AI model or network service. Research code, version 0.5.1.
     pip install ".[data]"       # + reading Sand3D parquet datasets
     pip install -e ".[dev]"     # development: editable install and tests
     pip install ".[step]"       # + STEP files (OpenCascade)
-    pytest -q                   # 76 tests, about a minute
+    pytest -q                   # 77 tests, about a minute
 
 Sand3D brings Blender's `bpy` as a dependency and needs Python 3.11 or newer. To check only STEP
 and mesh files, install with `pip install --no-deps .` and then numpy, scipy, trimesh, rtree,

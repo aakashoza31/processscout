@@ -354,28 +354,33 @@ def call_parameters(source, line, func):
     local = {}
     for node in ast.walk(scope):
         if isinstance(node, ast.Assign):
-            names = {n.id for n in ast.walk(node.value) if isinstance(n, ast.Name)}
+            names = [n.id for n in ast.walk(node.value) if isinstance(n, ast.Name)]
             for t in node.targets:
                 for n in ast.walk(t):
                     if isinstance(n, ast.Name):
-                        local.setdefault(n.id, set()).update(names)
-    used = set()
+                        d = local.setdefault(n.id, {})
+                        for x in names:
+                            d.setdefault(x, None)          # ordered set: first appearance first
+    used = {}
     literals = []
     for node in ast.walk(scope):
         if isinstance(node, ast.Call) and getattr(node, "lineno", None) == line:
             for sub in list(node.args) + [k.value for k in node.keywords]:
                 for n in ast.walk(sub):
                     if isinstance(n, ast.Name):
-                        used.add(n.id)
+                        used.setdefault(n.id, None)
                     elif isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) \
                             and not isinstance(n.value, bool):
                         literals.append(n.value)
     found = {}
+    # deterministic order: parameters the call reads directly (in source order), then those it
+    # reads through a local variable
     for u in used:
         if u in params:
             found[u] = params[u]
+    for u in used:
         for v in local.get(u, ()):
-            if v in params:
+            if v in params and v not in found:
                 found[v] = params[v]
     return found, literals
 

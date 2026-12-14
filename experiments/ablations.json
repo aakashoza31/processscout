@@ -20,13 +20,9 @@
    "misses": []
   },
   "heldout": {
-   "top1": 12,
+   "top1": 13,
    "n": 14,
    "misses": [
-    [
-     "threaded_stud",
-     "lpbf"
-    ],
     [
      "ribbed_housing",
      "fdm"

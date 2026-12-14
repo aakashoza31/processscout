@@ -11,8 +11,8 @@
    "wall"
   ],
   "traced_params": [
-   "d",
    "w",
+   "d",
    "h",
    "wall"
   ],
@@ -35,12 +35,12 @@
    "win"
   ],
   "traced_params": [
-   "draft",
+   "win",
+   "wall",
+   "h",
    "w",
    "d",
-   "h",
-   "win",
-   "wall"
+   "draft"
   ],
   "fixing_params": {},
   "traced_cost": null,
@@ -61,10 +61,10 @@
   ],
   "traced_params": [
    "wall",
-   "draft",
+   "h",
    "w",
    "d",
-   "h"
+   "draft"
   ],
   "fixing_params": {
    "wall": 1.0
@@ -88,11 +88,11 @@
   ],
   "traced_params": [
    "boss_d",
-   "wall",
    "h",
+   "wall",
+   "w",
    "d",
-   "draft",
-   "w"
+   "draft"
   ],
   "fixing_params": {
    "h": 3.0,
@@ -116,10 +116,10 @@
   ],
   "traced_params": [
    "wall",
-   "draft",
+   "h",
    "w",
    "d",
-   "h"
+   "draft"
   ],
   "fixing_params": {
    "wall": 3.0
@@ -142,10 +142,10 @@
   ],
   "traced_params": [
    "wall",
-   "draft",
+   "h",
    "w",
    "d",
-   "h"
+   "draft"
   ],
   "fixing_params": {
    "wall": 4.0
@@ -165,14 +165,14 @@
    "h"
   ],
   "traced_params": [
-   "d",
    "w",
+   "d",
    "h"
   ],
   "fixing_params": {
    "w": 20.0
   },
-  "traced_cost": 9,
+  "traced_cost": 1,
   "blind_cost": 9.0,
   "total_rebuilds": 17
  },
@@ -191,8 +191,8 @@
   "traced_params": [
    "rib",
    "d",
-   "h",
-   "w"
+   "w",
+   "h"
   ],
   "fixing_params": {
    "w": 90.0,
@@ -239,12 +239,12 @@
    "rib"
   ],
   "traced_params": [
+   "h",
    "wall",
    "rib",
    "d",
-   "h",
-   "draft",
-   "w"
+   "w",
+   "draft"
   ],
   "fixing_params": {},
   "traced_cost": null,
@@ -267,12 +267,12 @@
   ],
   "traced_params": [
    "fin_h",
+   "fin_t",
    "d",
-   "base",
    "draft",
    "w",
-   "n",
-   "fin_t"
+   "base",
+   "n"
   ],
   "fixing_params": {},
   "traced_cost": null,
@@ -293,15 +293,15 @@
   ],
   "traced_params": [
    "w",
+   "d",
    "h",
-   "pin",
-   "d"
+   "pin"
   ],
   "fixing_params": {
    "h": 12.5,
    "pin": 40.0
   },
-  "traced_cost": 9,
+  "traced_cost": 17,
   "blind_cost": 12.5,
   "total_rebuilds": 33
  },
@@ -319,15 +319,15 @@
    "h"
   ],
   "traced_params": [
-   "web_t",
    "h",
-   "bore"
+   "bore",
+   "web_t"
   ],
   "fixing_params": {
    "hub_d": 480.0,
    "web_t": 3.0
   },
-  "traced_cost": 5,
+  "traced_cost": 21,
   "blind_cost": 17.166666666666668,
   "total_rebuilds": 45
  }

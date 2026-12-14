@@ -12,14 +12,14 @@ eleven manufacturing processes, ranks them, and traces every problem it finds to
 and the parameters that caused it. It also reads STEP and mesh files (problems are then traced to
 CAD faces). For each part it gives a verdict, the processes that fit, achievable tolerance and finish,
 a rough cost, and an HTML report with a 3D view of each problem. It runs locally, in plain Python,
-with no AI model or network service. Research code, version 0.5.1.</p>
+with no AI model or network service. Research code, version 0.5.2.</p>
 <h2 id="install">Install</h2>
 <pre><code>pip install .               # core
 pip install ".[fast]"       # + Embree ray casting (much faster)
 pip install ".[data]"       # + reading Sand3D parquet datasets
 pip install -e ".[dev]"     # development: editable install and tests
 pip install ".[step]"       # + STEP files (OpenCascade)
-pytest -q                   # 76 tests, about a minute
+pytest -q                   # 77 tests, about a minute
 </code></pre>
 <p>Sand3D brings Blender's <code>bpy</code> as a dependency and needs Python 3.11 or newer. To check only STEP
 and mesh files, install with <code>pip install --no-deps .</code> and then numpy, scipy, trimesh, rtree,
@@ -141,6 +141,12 @@ tuned on the cases they are scored on.</p>
 <td>5 parts with one known defect each</td>
 <td>5/5 found; right line ranked first 5/5</td>
 <td>Blind</td>
+</tr>
+<tr>
+<td>Traced parameter order</td>
+<td>Repair study, 13 defects, 2 hash seeds</td>
+<td>Order of the listed parameters depended on the Python hash seed (found while re-running the repair study); fixed in 0.5.2, test added</td>
+<td>Pass after fix</td>
 </tr>
 <tr>
 <td>Same answer every run</td>
