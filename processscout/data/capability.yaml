@@ -1,0 +1,21 @@
+# Indicative process capability, for screening only. Values are typical ranges of the kind given in
+# manufacturing handbooks and supplier design guides (e.g. Kalpakjian & Schmid, Manufacturing
+# Engineering and Technology; Boothroyd, Dewhurst & Knight, Product Design for Manufacture and
+# Assembly); a real shop's numbers may differ, so edit them for your machines.
+#   tol_typical: general linear tolerance, +/- mm, as normally held without special care
+#   tol_best:    tighter value held with care or a finishing pass, +/- mm
+#   per_100mm:   added to both for every 100 mm of part size (shrinkage, thermal growth, springback)
+#   ra:          surface roughness Ra, micrometres, [best, typical] as made
+version: 1
+capability:
+  cnc_milling:   {tol_typical: 0.05,  tol_best: 0.01,  per_100mm: 0.01, ra: [0.8, 3.2]}
+  turning:       {tol_typical: 0.025, tol_best: 0.005, per_100mm: 0.01, ra: [0.4, 1.6]}
+  wire_edm:      {tol_typical: 0.01,  tol_best: 0.003, per_100mm: 0.002, ra: [0.4, 1.6]}
+  injection_molding: {tol_typical: 0.1, tol_best: 0.05, per_100mm: 0.1, ra: [0.2, 1.6]}
+  die_casting:   {tol_typical: 0.1,   tol_best: 0.05,  per_100mm: 0.1,  ra: [0.8, 3.2]}
+  sand_casting:  {tol_typical: 0.8,   tol_best: 0.4,   per_100mm: 0.3,  ra: [6.3, 25.0]}
+  sheet_metal:   {tol_typical: 0.25,  tol_best: 0.1,   per_100mm: 0.05, ra: [0.8, 3.2]}
+  laser_cutting: {tol_typical: 0.1,   tol_best: 0.05,  per_100mm: 0.02, ra: [3.2, 12.5]}
+  fdm:           {tol_typical: 0.3,   tol_best: 0.15,  per_100mm: 0.2,  ra: [6.3, 25.0]}
+  sla:           {tol_typical: 0.15,  tol_best: 0.05,  per_100mm: 0.1,  ra: [0.8, 3.2]}
+  lpbf:          {tol_typical: 0.1,   tol_best: 0.05,  per_100mm: 0.1,  ra: [6.3, 12.5]}

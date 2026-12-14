@@ -306,6 +306,17 @@ def measure(part):
         if frac > best[0]:
             best = (frac, float(np.ptp(m.vertices @ a)), a)
     out["straight_frac"], out["straight_t"] = best[0], best[1]
+    # a wire cuts one profile through the whole height: caps (faces across the axis) must sit at
+    # the two ends, apart from small side features; a stepped shaft has caps at every step
+    out["wire_through"] = False
+    if best[2] is not None:
+        s_ = m.face_normals @ best[2]
+        cap = np.abs(s_) > 0.999
+        if cap.any():
+            h = m.triangles_center[cap] @ best[2]
+            a_ = m.area_faces[cap]
+            ends = (np.abs(h - h.min()) < 0.05) | (np.abs(h - h.max()) < 0.05)
+            out["wire_through"] = bool(a_[~ends].sum() <= 0.1 * a_.sum())
     # unreachable faces a straight wire along that axis cannot cut either (not parallel to it)
     if best[2] is not None and len(cnc["inaccessible_faces"]):
         f = cnc["inaccessible_faces"]

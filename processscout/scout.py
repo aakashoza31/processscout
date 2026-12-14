@@ -13,7 +13,7 @@ from collections import Counter
 
 import numpy as np
 
-from . import features, materials, rules
+from . import capability, features, materials, rules
 from .measure import measure
 from .runner import build, call_parameters, source_line
 from .trace import Tracer
@@ -73,7 +73,7 @@ USE_PROGRAM_FEATURES = True
 USE_FEATURES = True          # exact-detail checks from the program's numbers (v0.2)
 
 
-def scout_build(b, thresholds=None, material_override=None):
+def scout_build(b, thresholds=None, material_override=None, requirements=None):
     th = thresholds or rules.THRESHOLDS
     tracer = Tracer(b.calls)
     parts = []
@@ -95,7 +95,16 @@ def scout_build(b, thresholds=None, material_override=None):
             for proc, v in features.checks(b, part.name, m, m["_mesh"], cids):
                 if by_proc[proc].applicable:
                     by_proc[proc].violations.append(v)
+        req = requirements or {}
+        if req.get("tolerance") is not None or req.get("roughness") is not None:
+            for a in assess:
+                if a.applicable:
+                    a.violations.extend(capability.check(a.process, m["bbox"][0], req.get("tolerance"),
+                                                         req.get("roughness")))
         ranked = rules.rank(assess)
+        caps = {a.process: dict(zip(("tol_typical", "tol_best"), [round(x, 4) for x in capability.achievable(a.process, m["bbox"][0])[0]]),
+                                ra=list(capability.achievable(a.process, m["bbox"][0])[1]))
+                for a in ranked[:5]}
         by_material = None
         if grade is None:
             # no material declared: the same geometry judged for a few common grades
@@ -113,7 +122,7 @@ def scout_build(b, thresholds=None, material_override=None):
             name=part.name, material=mat, family=fam, inferred_material=mat is None,
             grade=grade.key if grade else None, grade_label=grade.label if grade else None,
             mass_kg=round(m["volume"] * 1e-9 * grade.density, 4) if (grade and grade.density) else None,
-            by_material=by_material,
+            by_material=by_material, capability=caps, requirements=req or None,
             geometry=geometry_key(m), route=rules.route(assess, fam, m),
             measures={k: v for k, v in m.items() if not k.startswith("_")},
             ranking=[dict(process=a.process, feasible=a.feasible, after_edits=a.feasible_after_edits,
@@ -128,10 +137,10 @@ def scout_build(b, thresholds=None, material_override=None):
     return parts
 
 
-def scout(program, entry, kwargs=None, thresholds=None, material_override=None):
+def scout(program, entry, kwargs=None, thresholds=None, material_override=None, requirements=None):
     t0 = time.time()
     b = build(program, entry, kwargs)
-    parts = scout_build(b, thresholds, material_override) if b.error is None else []
+    parts = scout_build(b, thresholds, material_override, requirements) if b.error is None else []
     return dict(program=program, entry=entry, error=b.error, n_parts=len(parts),
                 n_unique=len({p["geometry"] for p in parts}), parts=parts,
                 calls=len(b.calls), seconds=round(time.time() - t0, 2))

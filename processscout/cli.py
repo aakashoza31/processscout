@@ -48,7 +48,10 @@ def report_text(r: dict, top: int = 3) -> str:
         out.append("  Processes:")
         for i, x in enumerate(p["ranking"][:top], 1):
             state = "feasible" if x["feasible"] else ("after edits" if x["after_edits"] else "not feasible")
-            out.append(f"    {i}. {_label(x['process']):<18} {state:<13} fit {x['fit']:.2f}")
+            cap = (p.get("capability") or {}).get(x["process"])
+            capt = (f"   holds ±{cap['tol_typical']:.3g} mm (best ±{cap['tol_best']:.3g}), Ra {cap['ra'][0]:g}–{cap['ra'][1]:g} µm"
+                    if cap else "")
+            out.append(f"    {i}. {_label(x['process']):<18} {state:<13} fit {x['fit']:.2f}{capt}")
         shown = [x["process"] for x in p["ranking"][:top]]
         edits = [x["process"] for x in p["ranking"] if not x["feasible"] and x["after_edits"]
                  and x["process"] not in shown][:top]
@@ -70,7 +73,8 @@ def report_text(r: dict, top: int = 3) -> str:
 
 def cmd_check(a):
     th = config.apply(config.load(a.config))
-    r = scout(a.program, a.entry, thresholds=th, material_override=a.material)
+    req = {k: v for k, v in (("tolerance", a.tolerance), ("roughness", a.roughness)) if v is not None}
+    r = scout(a.program, a.entry, thresholds=th, material_override=a.material, requirements=req or None)
     print(report_text(r, a.top))
     if a.json:
         dump(r, a.json)
@@ -131,6 +135,8 @@ def main(argv=None):
     c.add_argument("entry", nargs="?", default=None, help="function to call (omit for module-level programs)")
     c.add_argument("--material", help="material for every part: a grade (see `processscout materials`), a Sand3D preset or a family")
     c.add_argument("--config", help="YAML rule file overriding the defaults")
+    c.add_argument("--tolerance", type=float, help="required general tolerance, +/- mm")
+    c.add_argument("--roughness", type=float, help="required surface roughness Ra, micrometres")
     c.add_argument("--json", help="write the full report as JSON")
     c.add_argument("--top", type=int, default=3, help="processes to show per part")
     c.set_defaults(fn=cmd_check)

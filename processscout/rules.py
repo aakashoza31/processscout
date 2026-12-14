@@ -250,7 +250,7 @@ def assess(m, process, family, th=None, grade=None):
     elif process == "wire_edm":
         # a straight wire cuts a profile through the part: most of the surface must run
         # along one axis (walls) or face it (caps); side holes are drilled after
-        if m.get("straight_frac", 0) < th["straight_frac"]:
+        if m.get("straight_frac", 0) < th["straight_frac"] or not m.get("wire_through", True):
             applicable, reason = False, "not a through profile a straight wire can cut"
         elif (m.get("straight_t") or 0) > th["max_t"]:
             add("thickness", "hard", False, m["straight_t"], th["max_t"], f"{m['straight_t']:.0f} mm too tall for a wire cut")
