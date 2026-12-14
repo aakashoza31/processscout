@@ -1,22 +1,62 @@
 # ProcessScout
 
-DfM triage for Sand3D programs: builds a program, measures each part, checks 10 process rule
-packs, ranks processes, and traces every violation to the program line and parameters.
+Manufacturability screening for CAD written as code. ProcessScout builds a
+[Sand3D](https://github.com/Sandflow-ai/sand3d) program, measures each part, checks it against
+eleven manufacturing processes, ranks them, and traces every problem it finds to the line of code
+and the parameters that caused it. It runs locally, in plain Python, with no AI model or network
+service. Research code, version 0.1.1.
 
-    pip install sand3d trimesh rtree embreex manifold3d scipy networkx   # sand3d pulls in bpy
-    python -m proscout.scout path/to/program.py entry_function --json report.json
+## Install
 
-Layout
-- proscout/      runner (build + call recorder), measure, rules, trace, scout (CLI)
-- validation/    suite.py (22 dev parts + 8 defects), heldout.py (14 parts + 5 defects, written
-                 after the rules were frozen at git commit 53264db), run_validation.py
-- experiments/   census.py, ablations.py, repair_search.py, figures.py, and their outputs
-- paper/         main.tex, refs.bib, figs/
+    pip install .               # core
+    pip install ".[fast]"       # + Embree ray casting (much faster)
+    pip install ".[data]"       # + reading Sand3D parquet datasets
+    pip install -e ".[dev]"     # development: editable install and tests
+    pytest -q                   # 44 tests, about half a minute
 
-Reproduce: python validation/run_validation.py; SUITE=heldout python validation/run_validation.py
-validation/out_heldout; python experiments/census.py (needs the Sand3D repo programs, set
-S3D_REPO); python experiments/ablations.py; python experiments/repair_search.py;
-python experiments/figures.py.
+Sand3D brings Blender's `bpy` as a dependency.
 
-Before posting: verify every bibliography entry in paper/refs.bib, confirm authors, and add
-the repository URL.
+## Use
+
+    processscout check part.py                     # a module-level Sand3D program
+    processscout check parts.py bracket            # a program with an entry function
+    processscout check part.py --material aluminium --json report.json
+    processscout census sand3d-cad/validation.parquet --out results/   # a dataset, one subprocess per program
+    processscout rules --out my_shop.yaml          # copy the default limits, edit, then --config my_shop.yaml
+
+`check` prints, for each part: size, verdict (makeable as-is, after edits, 3D printing only, no
+route, check units), the best processes, and each problem with the line of code, the call and the
+parameters it reads. `census` writes `parts.jsonl` (one line per program) and `summary.json`.
+
+## What it checks
+
+Processes: CNC milling, turning, wire EDM, injection molding, die casting, sand casting, sheet
+metal, laser cutting, FDM, SLA, LPBF.
+Measurements: wall thickness, draft, undercuts for a two-part tool, tool access along six axes,
+overhang and support area, enclosed voids, axisymmetry, through-profile prisms, constant-thickness
+sheets, size, and units that look like inches.
+
+Limits are common design-guide rules of thumb, kept in `processscout/data/default_rules.yaml`.
+A material is taken from the program when it declares one; otherwise every material family is
+allowed and the most permissive limit is used, so results without a material are optimistic.
+
+## What it does not do (yet)
+
+Cost, tolerances, surface finish, exact fillet radii against cutter size, simulation of any
+process, or automatic repair. See `experiments/validation/` for what has and has not been
+validated.
+
+## Layout
+
+    processscout/      runner (build + call record), measure, rules, trace, scout, config, census, cli
+    tests/             verification on primitives, config, regression suite, CLI, determinism
+    validation/        hand-written parts with known processes and planted defects
+    experiments/       census, ablations, repair study, figures, blind-check packs and pre-registration
+    paper/             manuscript draft
+
+## AI use
+
+The code, tests and documentation were written with the help of Claude (Anthropic). The package
+itself uses no AI model.
+
+MIT licence.

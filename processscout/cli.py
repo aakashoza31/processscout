@@ -80,6 +80,7 @@ def _programs(src, tmp):
         return
     import pyarrow.parquet as pq
     t = pq.read_table(src, columns=["id", "program"]).to_pandas()
+    tmp = os.path.abspath(tmp)            # the census runs each program from another directory
     os.makedirs(tmp, exist_ok=True)
     for row in t.itertuples():
         safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in row.id)
