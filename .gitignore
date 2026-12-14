@@ -1,9 +1,12 @@
 __pycache__/
+*.pyc
 *.egg-info/
 .pytest_cache/
 build/
 dist/
+_programs/
 experiments/out_full/*/
+!experiments/out_full/results/
 experiments/out_full/*.log
 experiments/out_full/*.flag
 paper/*.aux
