@@ -1,0 +1,158 @@
+{
+ "CAD (validation)": {
+  "programs": 1132,
+  "failed": 2,
+  "errors": {
+   "ValueError": 2
+  },
+  "parts": 1142,
+  "unique": 1142,
+  "watertight": 96.7600700525394,
+  "routes": {
+   "conventional_as_is": 87.04028021015762,
+   "after_edits": 11.295971978984237,
+   "check_units": 1.4010507880910683,
+   "no_route": 0.2626970227670753
+  },
+  "top": {
+   "turning": 12.259194395796847,
+   "cnc_milling": 34.85113835376532,
+   "sheet_metal": 24.605954465849386,
+   "injection_molding": 1.926444833625219,
+   "laser_cutting": 15.586690017513135,
+   "fdm": 7.705779334500876,
+   "sla": 0.7880910683012259,
+   "die_casting": 0.2626970227670753,
+   "sand_casting": 0.7880910683012259,
+   "lpbf": 0.3502626970227671,
+   "none": 0.5253940455341506,
+   "wire_edm": 0.3502626970227671
+  },
+  "traced": 88.69025450031036,
+  "violations": 8055,
+  "detail": {
+   "corner_radius": 75,
+   "drill_size": 49,
+   "hole_depth": 57,
+   "thread_standard": 0,
+   "blind_pocket": 36
+  },
+  "size_med": 80.0
+ },
+ "CAD (train)": {
+  "programs": 23363,
+  "failed": 8,
+  "errors": {
+   "ValueError": 8
+  },
+  "parts": 23655,
+  "unique": 23588,
+  "watertight": 96.51659268653562,
+  "routes": {
+   "conventional_as_is": 85.65208201225957,
+   "after_edits": 12.284929190445995,
+   "check_units": 1.6317903191714225,
+   "no_route": 0.43119847812301837
+  },
+  "top": {
+   "fdm": 8.877615726062142,
+   "turning": 16.24603677869372,
+   "cnc_milling": 33.37983512999366,
+   "sheet_metal": 24.13443246670894,
+   "laser_cutting": 12.120059184104841,
+   "sla": 0.321285140562249,
+   "lpbf": 0.35510462904248574,
+   "injection_molding": 2.024941872754175,
+   "wire_edm": 0.30014796026210105,
+   "sand_casting": 1.4161910801099133,
+   "die_casting": 0.19023462270133165,
+   "none": 0.6341154090044389
+  },
+  "traced": 87.39822882445365,
+  "violations": 168024,
+  "detail": {
+   "corner_radius": 1730,
+   "drill_size": 830,
+   "hole_depth": 1131,
+   "thread_standard": 0,
+   "blind_pocket": 498
+  },
+  "size_med": 80.0
+ },
+ "AutoMate parts": {
+  "programs": 2297,
+  "failed": 0,
+  "errors": {},
+  "parts": 2325,
+  "unique": 2286,
+  "watertight": 95.6989247311828,
+  "routes": {
+   "conventional_as_is": 82.27956989247312,
+   "after_edits": 13.67741935483871,
+   "check_units": 3.3118279569892475,
+   "no_route": 0.7311827956989247
+  },
+  "top": {
+   "laser_cutting": 20.258064516129032,
+   "turning": 13.24731182795699,
+   "sheet_metal": 15.913978494623656,
+   "sand_casting": 3.6129032258064515,
+   "cnc_milling": 31.096774193548388,
+   "fdm": 8.64516129032258,
+   "die_casting": 0.6021505376344086,
+   "none": 1.032258064516129,
+   "injection_molding": 3.4838709677419355,
+   "wire_edm": 0.3870967741935484,
+   "sla": 0.6881720430107527,
+   "lpbf": 1.032258064516129
+  },
+  "traced": 80.30525542851149,
+  "violations": 19066,
+  "detail": {
+   "corner_radius": 74,
+   "drill_size": 388,
+   "hole_depth": 70,
+   "thread_standard": 8,
+   "blind_pocket": 16
+  },
+  "size_med": 91.19000244140625
+ },
+ "AutoMate assemblies": {
+  "programs": 872,
+  "failed": 0,
+  "errors": {},
+  "parts": 4863,
+  "unique": 3193,
+  "watertight": 97.55295085338268,
+  "routes": {
+   "conventional_as_is": 83.87826444581535,
+   "check_units": 5.798889574336829,
+   "after_edits": 9.973267530331071,
+   "no_route": 0.3495784495167592
+  },
+  "top": {
+   "turning": 25.807114949619578,
+   "laser_cutting": 24.367674275138803,
+   "sheet_metal": 9.685379395434916,
+   "sla": 0.329015011309891,
+   "injection_molding": 3.804236068270615,
+   "cnc_milling": 22.455274521900062,
+   "sand_casting": 5.531564877647543,
+   "fdm": 6.148468023853589,
+   "lpbf": 0.4935225169648365,
+   "wire_edm": 0.45239564055110015,
+   "none": 0.5963397079991775,
+   "die_casting": 0.329015011309891
+  },
+  "traced": 71.71663990312476,
+  "violations": 37987,
+  "detail": {
+   "corner_radius": 97,
+   "drill_size": 552,
+   "hole_depth": 79,
+   "thread_standard": 13,
+   "blind_pocket": 15
+  },
+  "size_med": 100.62798603648594
+ }
+}
