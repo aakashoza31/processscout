@@ -10,6 +10,91 @@
    "material": "aluminium",
    "family": "nonferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.04,
+     "tol_best": 0.64,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 19.89,
+     "unit": 21.39,
+     "material": 3.16,
+     "qty": 100,
+     "notes": [
+      "13.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1564.78,
+     "unit": 1564.78,
+     "material": 23.32,
+     "qty": 100,
+     "notes": [
+      "14.8 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1594.65,
+     "per_part": 24.6,
+     "unit": 40.55,
+     "material": 1.32,
+     "qty": 100,
+     "notes": [
+      "pattern for 47 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 17839.41,
+     "per_part": 3.33,
+     "unit": 181.72,
+     "material": 0.88,
+     "qty": 100,
+     "notes": [
+      "tool for 47 cm\u00b2 projected area, 38 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    }
+   },
    "geometry": "623dc3411c",
    "route": "conventional_as_is",
    "measures": {
@@ -47,15 +132,21 @@
     "axisym": 0.19333333333333333,
     "turn_LD": 0.2510316903761577,
     "turn_D": 99.5890198665309,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 25.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.39394496017558034,
     "freeform": 0.0,
     "removal": 0.1821177869449735,
+    "lathe": 0.0,
     "verb_share": {
-     "hole": 0.052,
      "box": 0.729,
-     "pocket": 0.219
+     "pocket": 0.219,
+     "hole": 0.052
     }
    },
    "ranking": [
@@ -125,8 +216,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         },
@@ -138,10 +229,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           30,
@@ -160,10 +251,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           20,
@@ -202,8 +293,8 @@
          "code": "s3d.hole(b, 6.6, on=s3d.grid(2, 1, w - 12, 0, on=b.face(\"bottom\").move(y=d / 2 - 8)))",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": [
           6.6,
@@ -222,10 +313,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           30,
@@ -244,10 +335,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           20,
@@ -286,8 +377,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         },
@@ -299,10 +390,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           30,
@@ -321,10 +412,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           20,
@@ -354,8 +445,8 @@
          "code": "s3d.hole(b, 6.6, on=s3d.grid(2, 1, w - 12, 0, on=b.face(\"bottom\").move(y=d / 2 - 8)))",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": [
           6.6,
@@ -374,10 +465,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           30,
@@ -396,10 +487,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           20,
@@ -438,8 +529,8 @@
          "code": "s3d.hole(b, 6.6, on=s3d.grid(2, 1, w - 12, 0, on=b.face(\"bottom\").move(y=d / 2 - 8)))",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": [
           6.6,
@@ -458,10 +549,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           30,
@@ -480,10 +571,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
+          "pocket_r": 6,
           "w": 80,
-          "h": 25,
           "d": 60,
-          "pocket_r": 6
+          "h": 25
          },
          "literals": [
           20,
@@ -514,6 +605,14 @@
      "after_edits": false,
      "violations": []
     },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
     "fdm": {
      "applicable": false,
      "reason": "material family nonferrous not processed by FDM",
@@ -539,9 +638,9 @@
      "violations": []
     }
    },
-   "seconds": 0.33
+   "seconds": 0.22
   }
  ],
  "calls": 6,
- "seconds": 0.65
+ "seconds": 0.49
 }

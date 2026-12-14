@@ -10,6 +10,72 @@
    "material": "steel",
    "family": "ferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "sand_casting": {
+     "tol_typical": 2.06,
+     "tol_best": 1.66,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.092,
+     "tol_best": 0.052,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.52,
+     "tol_best": 0.47,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "sand_casting": {
+     "fixed": 4004.43,
+     "per_part": 219.51,
+     "unit": 259.55,
+     "material": 103.69,
+     "qty": 100,
+     "notes": [
+      "pattern for 1252 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 5986.89,
+     "unit": 5988.39,
+     "material": 449.88,
+     "qty": 100,
+     "notes": [
+      "4429.6 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 46070.17,
+     "unit": 46070.17,
+     "material": 2084.35,
+     "qty": 100,
+     "notes": [
+      "439.3 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    }
+   },
    "geometry": "3384240ff7",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +113,17 @@
     "axisym": 0.18,
     "turn_LD": 0.4471489341279556,
     "turn_D": 492.00609284477264,
+    "units_suspect": false,
+    "straight_frac": 0.9272666421775323,
+    "straight_t": 420.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.9827428091041945,
     "freeform": 0.0,
     "removal": 0.8574104790771299,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.533,
      "shell": 0.467
@@ -128,10 +200,10 @@
          "code": "s3d.shell(b, wall, open=\"bottom\")",
          "params": {
           "wall": 10,
-          "draft": 2.0,
           "w": 420,
+          "d": 300,
           "h": 220,
-          "d": 300
+          "draft": 2.0
          },
          "literals": []
         },
@@ -143,9 +215,9 @@
          "func": "sand_cast_body",
          "code": "b = s3d.extrude(\"pump_body\", s3d.rect(w, d, r=30), h, taper=draft)",
          "params": {
-          "w": 420,
           "h": 220,
           "draft": 2.0,
+          "w": 420,
           "d": 300
          },
          "literals": [
@@ -181,10 +253,10 @@
          "code": "s3d.shell(b, wall, open=\"bottom\")",
          "params": {
           "wall": 10,
-          "draft": 2.0,
           "w": 420,
+          "d": 300,
           "h": 220,
-          "d": 300
+          "draft": 2.0
          },
          "literals": []
         },
@@ -196,9 +268,9 @@
          "func": "sand_cast_body",
          "code": "b = s3d.extrude(\"pump_body\", s3d.rect(w, d, r=30), h, taper=draft)",
          "params": {
-          "w": 420,
           "h": 220,
           "draft": 2.0,
+          "w": 420,
           "d": 300
          },
          "literals": [
@@ -230,6 +302,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -289,9 +369,9 @@
      ]
     }
    },
-   "seconds": 0.38
+   "seconds": 0.23
   }
  ],
  "calls": 3,
- "seconds": 0.62
+ "seconds": 0.4
 }

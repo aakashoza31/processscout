@@ -22,13 +22,20 @@ Sand3D brings Blender's `bpy` as a dependency.
     processscout check parts.py bracket            # a program with an entry function
     processscout check part.py --material aluminium_6061 --qty 500 --json report.json
     processscout check part.py --tolerance 0.02 --roughness 0.8   # a requirement: +/- mm and Ra um
+    processscout check bracket.step                # a STEP file (needs: pip install processscout[step])
+    processscout check scan.stl --units in --split # a mesh in inches; each separate body is a part
     processscout census sand3d-cad/validation.parquet --out results/   # a dataset, one subprocess per program
+    processscout census abc_sample/ --out results/ # a folder of .py, .step/.stp, .stl, .obj, .ply files
     processscout materials                         # list the material grades
     processscout rules --out my_shop.yaml          # copy the default limits, edit, then --config my_shop.yaml
 
 `check` prints, for each part: size, verdict (makeable as-is, after edits, 3D printing only, no
 route, check units), the best processes, and each problem with the line of code, the call and the
-parameters it reads. `census` writes `parts.jsonl` (one line per program) and `summary.json`.
+parameters it reads. For a STEP file there is no code, so each problem points to the CAD faces it
+covers (face number in the file, surface type, and radius for cylinders). For a mesh (STL/OBJ) there
+are no faces to name, so only the verdict, processes and problems are given. The exact-detail checks
+(drill sizes, threads, hole depth, pocket corners) read the program's numbers, so they run on Sand3D
+programs only. `census` writes `parts.jsonl` (one line per program) and `summary.json`.
 
 ## What it checks
 
@@ -64,7 +71,8 @@ Limits are common design-guide rules of thumb, kept in `processscout/data/defaul
 ## What it does not do (yet)
 
 Exact prices, tolerance stack-ups or GD&T, simulation of any process, or automatic repair. Inside corners
-made by `cut` with a box tool (rather than `pocket` with a profile) are not yet checked. See `experiments/validation/` for what has and has not been
+made by `cut` with a box tool (rather than `pocket` with a profile) are not yet checked. Hole, thread
+and corner checks are not yet done for STEP or mesh files. See `experiments/validation/` for what has and has not been
 validated.
 
 ## Layout

@@ -10,6 +10,91 @@
    "material": "plastic",
    "family": "polymer",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "injection_molding": {
+     "tol_typical": 0.1816,
+     "tol_best": 0.1316,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.0582,
+     "tol_best": 0.0182,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.4631,
+     "tol_best": 0.3131,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.2316,
+     "tol_best": 0.1316,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "injection_molding": {
+     "fixed": 6046.61,
+     "per_part": 0.16,
+     "unit": 60.63,
+     "material": 0.02,
+     "qty": 100,
+     "notes": [
+      "tool for 42 cm\u00b2 projected area, 10 s cycle"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 21.88,
+     "unit": 23.38,
+     "material": 0.48,
+     "qty": 100,
+     "notes": [
+      "17.1 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 8.23,
+     "unit": 8.23,
+     "material": 0.17,
+     "qty": 100,
+     "notes": [
+      "0.4 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 40.99,
+     "unit": 40.99,
+     "material": 0.99,
+     "qty": 100,
+     "notes": [
+      "1.5 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    }
+   },
    "geometry": "6d496a7fa2",
    "route": "after_edits",
    "measures": {
@@ -47,11 +132,17 @@
     "axisym": 0.20333333333333334,
     "turn_LD": 0.3234232802339464,
     "turn_D": 92.75770123381245,
+    "units_suspect": false,
+    "straight_frac": 0.9332036204994771,
+    "straight_t": 81.57115173339844,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.9944122905234527,
     "freeform": 0.0,
     "removal": 0.9545052557732694,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.51,
      "shell": 0.49
@@ -107,11 +198,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "draft": 1.5,
+          "wall": 0.5,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 0.5
+          "h": 30,
+          "draft": 1.5
          },
          "literals": []
         }
@@ -142,11 +233,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "draft": 1.5,
+          "wall": 0.5,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 0.5
+          "h": 30,
+          "draft": 1.5
          },
          "literals": []
         }
@@ -177,11 +268,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "draft": 1.5,
+          "wall": 0.5,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 0.5
+          "h": 30,
+          "draft": 1.5
          },
          "literals": []
         }
@@ -212,11 +303,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "draft": 1.5,
+          "wall": 0.5,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 0.5
+          "h": 30,
+          "draft": 1.5
          },
          "literals": []
         }
@@ -247,11 +338,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "draft": 1.5,
+          "wall": 0.5,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 0.5
+          "h": 30,
+          "draft": 1.5
          },
          "literals": []
         }
@@ -271,6 +362,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -298,11 +397,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "draft": 1.5,
+          "wall": 0.5,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 0.5
+          "h": 30,
+          "draft": 1.5
          },
          "literals": []
         }
@@ -333,11 +432,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "draft": 1.5,
+          "wall": 0.5,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 0.5
+          "h": 30,
+          "draft": 1.5
          },
          "literals": []
         }
@@ -354,9 +453,9 @@
      "violations": []
     }
    },
-   "seconds": 0.18
+   "seconds": 0.2
   }
  ],
  "calls": 3,
- "seconds": 0.29
+ "seconds": 0.31
 }

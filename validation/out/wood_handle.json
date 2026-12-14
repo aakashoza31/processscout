@@ -10,6 +10,53 @@
    "material": "birch",
    "family": "wood",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "birch",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "turning": {
+     "tol_typical": 0.037,
+     "tol_best": 0.017,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.062,
+     "tol_best": 0.022,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 5.79,
+     "unit": 6.24,
+     "material": 0.18,
+     "qty": 100,
+     "notes": [
+      "5.6 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Birch plywood"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 12.68,
+     "unit": 14.18,
+     "material": 0.23,
+     "qty": 100,
+     "notes": [
+      "10.0 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Birch plywood"
+    }
+   },
    "geometry": "3a552b4714",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +94,17 @@
     "axisym": 1.0,
     "turn_LD": 3.527370063253928,
     "turn_D": 33.90104070596179,
+    "units_suspect": false,
+    "straight_frac": 0.07527393437102588,
+    "straight_t": 33.97505187988281,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.4332293751528064,
     "freeform": 0.0,
     "removal": 0.4376512070723718,
+    "lathe": 0.0,
     "verb_share": {
      "revolve": 1.0
     }
@@ -110,8 +163,8 @@
          "func": "wood_handle",
          "code": "h = s3d.revolve(\"handle\", prof)",
          "params": {
-          "l": 120,
-          "d": 32
+          "d": 32,
+          "l": 120
          },
          "literals": []
         }
@@ -133,8 +186,8 @@
          "func": "wood_handle",
          "code": "h = s3d.revolve(\"handle\", prof)",
          "params": {
-          "l": 120,
-          "d": 32
+          "d": 32,
+          "l": 120
          },
          "literals": []
         }
@@ -165,8 +218,8 @@
          "func": "wood_handle",
          "code": "h = s3d.revolve(\"handle\", prof)",
          "params": {
-          "l": 120,
-          "d": 32
+          "d": 32,
+          "l": 120
          },
          "literals": []
         }
@@ -188,8 +241,8 @@
          "func": "wood_handle",
          "code": "h = s3d.revolve(\"handle\", prof)",
          "params": {
-          "l": 120,
-          "d": 32
+          "d": 32,
+          "l": 120
          },
          "literals": []
         }
@@ -221,6 +274,14 @@
      "after_edits": false,
      "violations": []
     },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family wood not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
     "fdm": {
      "applicable": false,
      "reason": "material family wood not processed by FDM",
@@ -246,9 +307,9 @@
      "violations": []
     }
    },
-   "seconds": 0.24
+   "seconds": 0.21
   }
  ],
  "calls": 2,
- "seconds": 0.29
+ "seconds": 0.26
 }

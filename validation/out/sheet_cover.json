@@ -10,6 +10,92 @@
    "material": "steel",
    "family": "ferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "sheet_metal": {
+     "tol_typical": 0.35,
+     "tol_best": 0.2,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.07,
+     "tol_best": 0.03,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.3,
+     "tol_best": 0.25,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.4,
+     "tol_best": 1.0,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "sheet_metal": {
+     "fixed": 210.0,
+     "per_part": 9.97,
+     "unit": 12.07,
+     "material": 1.62,
+     "qty": 100,
+     "notes": [
+      "4 bend(s)",
+      "1068 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 495.78,
+     "unit": 497.28,
+     "material": 30.8,
+     "qty": 100,
+     "notes": [
+      "372.0 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 2155.38,
+     "unit": 2155.38,
+     "material": 44.85,
+     "qty": 100,
+     "notes": [
+      "20.5 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "sand_casting": {
+     "fixed": 2100.0,
+     "per_part": 26.74,
+     "unit": 47.74,
+     "material": 2.23,
+     "qty": 100,
+     "notes": [
+      "pattern for 300 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
    "geometry": "463504008a",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +133,17 @@
     "axisym": 0.2866666666666667,
     "turn_LD": 0.2434093996041614,
     "turn_D": 246.4982868269407,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 200.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.9941105457355389,
     "freeform": 0.0,
     "removal": 0.9527482164644372,
+    "lathe": 0.0,
     "verb_share": {
      "box": 0.511,
      "shell": 0.489
@@ -124,8 +216,8 @@
          "code": "c = s3d.box(\"cover\", w, d, h)",
          "params": {
           "w": 200,
-          "h": 60,
-          "d": 150
+          "d": 150,
+          "h": 60
          },
          "literals": []
         },
@@ -139,8 +231,8 @@
          "params": {
           "t": 1.2,
           "w": 200,
-          "h": 60,
-          "d": 150
+          "d": 150,
+          "h": 60
          },
          "literals": []
         }
@@ -172,8 +264,8 @@
          "code": "c = s3d.box(\"cover\", w, d, h)",
          "params": {
           "w": 200,
-          "h": 60,
-          "d": 150
+          "d": 150,
+          "h": 60
          },
          "literals": []
         },
@@ -187,8 +279,8 @@
          "params": {
           "t": 1.2,
           "w": 200,
-          "h": 60,
-          "d": 150
+          "d": 150,
+          "h": 60
          },
          "literals": []
         }
@@ -221,8 +313,8 @@
          "params": {
           "t": 1.2,
           "w": 200,
-          "h": 60,
-          "d": 150
+          "d": 150,
+          "h": 60
          },
          "literals": []
         }
@@ -245,8 +337,8 @@
          "code": "c = s3d.box(\"cover\", w, d, h)",
          "params": {
           "w": 200,
-          "h": 60,
-          "d": 150
+          "d": 150,
+          "h": 60
          },
          "literals": []
         },
@@ -260,8 +352,8 @@
          "params": {
           "t": 1.2,
           "w": 200,
-          "h": 60,
-          "d": 150
+          "d": 150,
+          "h": 60
          },
          "literals": []
         }
@@ -281,6 +373,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -310,9 +410,9 @@
      "violations": []
     }
    },
-   "seconds": 0.1
+   "seconds": 0.08
   }
  ],
  "calls": 3,
- "seconds": 0.16
+ "seconds": 0.13
 }

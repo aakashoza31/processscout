@@ -10,6 +10,110 @@
    "material": "aluminium",
    "family": "nonferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "turning": {
+     "tol_typical": 0.033,
+     "tol_best": 0.013,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.0399,
+     "tol_best": 0.6399,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 25.08,
+     "unit": 25.53,
+     "material": 9.7,
+     "qty": 100,
+     "notes": [
+      "15.4 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1387.65,
+     "unit": 1387.65,
+     "material": 21.53,
+     "qty": 100,
+     "notes": [
+      "13.1 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "cnc_milling": {
+     "fixed": 225.0,
+     "per_part": 20.21,
+     "unit": 22.46,
+     "material": 3.42,
+     "qty": 100,
+     "notes": [
+      "13.4 min/part, 3 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1535.51,
+     "per_part": 24.44,
+     "unit": 39.8,
+     "material": 1.21,
+     "qty": 100,
+     "notes": [
+      "pattern for 18 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 22065.27,
+     "per_part": 3.24,
+     "unit": 223.9,
+     "material": 0.81,
+     "qty": 100,
+     "notes": [
+      "tool for 18 cm\u00b2 projected area, side action, 37 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    }
+   },
    "geometry": "ced41216a2",
    "route": "conventional_as_is",
    "measures": {
@@ -48,11 +152,17 @@
     "axisym": 1.0,
     "turn_LD": 0.24989789678483235,
     "turn_D": 80.03268637839096,
+    "units_suspect": false,
+    "straight_frac": 0.7706756485798888,
+    "straight_t": 20.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.5142710801665773,
     "freeform": 0.0,
     "removal": 0.29143077751277346,
+    "lathe": 0.0,
     "verb_share": {
      "revolve": 1.0
     }
@@ -130,8 +240,8 @@
          "code": "p = s3d.revolve(\"pulley\", prof)",
          "params": {
           "w": 20,
-          "groove": 8,
-          "bore": 12
+          "bore": 12,
+          "groove": 8
          },
          "literals": []
         }
@@ -163,8 +273,8 @@
          "code": "p = s3d.revolve(\"pulley\", prof)",
          "params": {
           "w": 20,
-          "groove": 8,
-          "bore": 12
+          "bore": 12,
+          "groove": 8
          },
          "literals": []
         }
@@ -187,8 +297,8 @@
          "code": "p = s3d.revolve(\"pulley\", prof)",
          "params": {
           "w": 20,
-          "groove": 8,
-          "bore": 12
+          "bore": 12,
+          "groove": 8
          },
          "literals": []
         }
@@ -220,8 +330,8 @@
          "code": "p = s3d.revolve(\"pulley\", prof)",
          "params": {
           "w": 20,
-          "groove": 8,
-          "bore": 12
+          "bore": 12,
+          "groove": 8
          },
          "literals": []
         }
@@ -244,8 +354,8 @@
          "code": "p = s3d.revolve(\"pulley\", prof)",
          "params": {
           "w": 20,
-          "groove": 8,
-          "bore": 12
+          "bore": 12,
+          "groove": 8
          },
          "literals": []
         }
@@ -268,8 +378,8 @@
          "code": "p = s3d.revolve(\"pulley\", prof)",
          "params": {
           "w": 20,
-          "groove": 8,
-          "bore": 12
+          "bore": 12,
+          "groove": 8
          },
          "literals": []
         }
@@ -301,8 +411,8 @@
          "code": "p = s3d.revolve(\"pulley\", prof)",
          "params": {
           "w": 20,
-          "groove": 8,
-          "bore": 12
+          "bore": 12,
+          "groove": 8
          },
          "literals": []
         }
@@ -325,8 +435,8 @@
          "code": "p = s3d.revolve(\"pulley\", prof)",
          "params": {
           "w": 20,
-          "groove": 8,
-          "bore": 12
+          "bore": 12,
+          "groove": 8
          },
          "literals": []
         }
@@ -346,6 +456,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -375,9 +493,9 @@
      "violations": []
     }
    },
-   "seconds": 0.37
+   "seconds": 0.28
   }
  ],
  "calls": 2,
- "seconds": 0.43
+ "seconds": 0.37
 }

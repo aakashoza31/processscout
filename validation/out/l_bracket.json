@@ -10,6 +10,122 @@
    "material": "steel",
    "family": "ferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "sheet_metal": {
+     "tol_typical": 0.2755,
+     "tol_best": 0.1255,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.0551,
+     "tol_best": 0.0151,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.151,
+     "tol_best": 0.101,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "wire_edm": {
+     "tol_typical": 0.011,
+     "tol_best": 0.004,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 0.953,
+     "tol_best": 0.553,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "sheet_metal": {
+     "fixed": 75.0,
+     "per_part": 6.06,
+     "unit": 6.81,
+     "material": 0.14,
+     "qty": 100,
+     "notes": [
+      "1 bend(s)",
+      "240 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 26.24,
+     "unit": 27.74,
+     "material": 1.43,
+     "qty": 100,
+     "notes": [
+      "19.9 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 850.49,
+     "unit": 850.49,
+     "material": 3.53,
+     "qty": 100,
+     "notes": [
+      "7.9 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 87.24,
+     "unit": 87.94,
+     "material": 1.43,
+     "qty": 100,
+     "notes": [
+      "73.6 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1540.8,
+     "per_part": 22.83,
+     "unit": 38.24,
+     "material": 0.18,
+     "qty": 100,
+     "notes": [
+      "pattern for 20 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "laser_cutting": {
+     "fixed": 30.0,
+     "per_part": 5.18,
+     "unit": 5.48,
+     "material": 1.59,
+     "qty": 100,
+     "notes": [
+      "171 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
    "geometry": "e6baecc08d",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +163,17 @@
     "axisym": 0.37666666666666665,
     "turn_LD": 0.5572455147093726,
     "turn_D": 64.6034811701398,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 40.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
     "prism": true,
     "prism_t": 40.0,
     "sheet_ratio": 0.9311896002426145,
     "freeform": 0.0,
     "removal": 0.9088246780789252,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 1.0
     }
@@ -74,6 +196,12 @@
      "feasible": true,
      "after_edits": true,
      "fit": 0.3
+    },
+    {
+     "process": "wire_edm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
     },
     {
      "process": "sand_casting",
@@ -128,11 +256,11 @@
          "func": "l_bracket",
          "code": "br = s3d.extrude(\"lbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "leg_a": 50,
           "leg_b": 35,
           "r": 3,
-          "t": 2,
-          "w": 40
+          "leg_a": 50,
+          "w": 40,
+          "t": 2
          },
          "literals": []
         }
@@ -163,11 +291,11 @@
          "func": "l_bracket",
          "code": "br = s3d.extrude(\"lbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "leg_a": 50,
           "leg_b": 35,
           "r": 3,
-          "t": 2,
-          "w": 40
+          "leg_a": 50,
+          "w": 40,
+          "t": 2
          },
          "literals": []
         }
@@ -198,11 +326,11 @@
          "func": "l_bracket",
          "code": "br = s3d.extrude(\"lbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "leg_a": 50,
           "leg_b": 35,
           "r": 3,
-          "t": 2,
-          "w": 40
+          "leg_a": 50,
+          "w": 40,
+          "t": 2
          },
          "literals": []
         }
@@ -224,11 +352,11 @@
          "func": "l_bracket",
          "code": "br = s3d.extrude(\"lbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "leg_a": 50,
           "leg_b": 35,
           "r": 3,
-          "t": 2,
-          "w": 40
+          "leg_a": 50,
+          "w": 40,
+          "t": 2
          },
          "literals": []
         }
@@ -262,6 +390,14 @@
       }
      ]
     },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
     "fdm": {
      "applicable": false,
      "reason": "material family ferrous not processed by FDM",
@@ -287,9 +423,9 @@
      "violations": []
     }
    },
-   "seconds": 0.1
+   "seconds": 0.08
   }
  ],
  "calls": 2,
- "seconds": 0.15
+ "seconds": 0.12
 }

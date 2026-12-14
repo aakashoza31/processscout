@@ -10,6 +10,91 @@
    "material": "aluminium",
    "family": "nonferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.059,
+     "tol_best": 0.019,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.19,
+     "tol_best": 0.14,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.07,
+     "tol_best": 0.67,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.19,
+     "tol_best": 0.14,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 20.77,
+     "unit": 22.27,
+     "material": 3.08,
+     "qty": 100,
+     "notes": [
+      "14.2 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 950.4,
+     "unit": 950.4,
+     "material": 12.31,
+     "qty": 100,
+     "notes": [
+      "8.8 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1621.44,
+     "per_part": 23.61,
+     "unit": 39.83,
+     "material": 0.69,
+     "qty": 100,
+     "notes": [
+      "pattern for 61 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 18643.14,
+     "per_part": 2.82,
+     "unit": 189.25,
+     "material": 0.46,
+     "qty": 100,
+     "notes": [
+      "tool for 61 cm\u00b2 projected area, 34 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    }
+   },
    "geometry": "55f6cdf756",
    "route": "conventional_as_is",
    "measures": {
@@ -47,15 +132,21 @@
     "axisym": 0.61,
     "turn_LD": 0.16738472868049498,
     "turn_D": 107.53669191864282,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 18.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.7832223848362193,
     "freeform": 0.0,
     "removal": 0.543128235592854,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.86,
-     "cylinder": 0.061,
-     "hole": 0.079
+     "hole": 0.079,
+     "cylinder": 0.061
     }
    },
    "ranking": [
@@ -134,8 +225,57 @@
          ]
         },
         {
+         "call": 4,
+         "share": 0.103,
+         "verb": "hole",
+         "line": 146,
+         "func": "stepped_cover",
+         "code": "s3d.hole(p, 10, cbore=(16, 4))",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          10,
+          16,
+          4
+         ]
+        },
+        {
          "call": 6,
-         "share": 0.154,
+         "share": 0.051,
+         "verb": "hole",
+         "line": 147,
+         "func": "stepped_cover",
+         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          5.5,
+          2,
+          2,
+          14,
+          14,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.2656689094770683,
+       "limit": 0.05,
+       "message": "27% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 6,
+         "share": 0.433,
          "verb": "hole",
          "line": 147,
          "func": "stepped_cover",
@@ -155,48 +295,21 @@
          ]
         },
         {
-         "call": 1,
-         "share": 0.023,
-         "verb": "cylinder",
-         "line": 144,
-         "func": "stepped_cover",
-         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
-         "params": {
-          "boss_h": 10,
-          "t": 8,
-          "boss_d": 24
-         },
-         "literals": []
-        }
-       ]
-      },
-      {
-       "rule": "draft",
-       "severity": "hard",
-       "fixable": true,
-       "value": 0.2656689094770683,
-       "limit": 0.05,
-       "message": "27% of the surface has < 0.5\u00b0 draft",
-       "trace": [
-        {
-         "call": 6,
-         "share": 0.688,
+         "call": 4,
+         "share": 0.255,
          "verb": "hole",
-         "line": 147,
+         "line": 146,
          "func": "stepped_cover",
-         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
+         "code": "s3d.hole(p, 10, cbore=(16, 4))",
          "params": {
           "w": 90,
           "d": 70,
           "t": 8
          },
          "literals": [
-          5.5,
-          2,
-          2,
-          14,
-          14,
-          2
+          10,
+          16,
+          4
          ]
         },
         {
@@ -215,20 +328,6 @@
           8,
           8
          ]
-        },
-        {
-         "call": 1,
-         "share": 0.154,
-         "verb": "cylinder",
-         "line": 144,
-         "func": "stepped_cover",
-         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
-         "params": {
-          "boss_h": 10,
-          "t": 8,
-          "boss_d": 24
-         },
-         "literals": []
         }
        ]
       }
@@ -267,8 +366,50 @@
          ]
         },
         {
+         "call": 4,
+         "share": 0.098,
+         "verb": "hole",
+         "line": 146,
+         "func": "stepped_cover",
+         "code": "s3d.hole(p, 10, cbore=(16, 4))",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          10,
+          16,
+          4
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.025,
+         "verb": "cylinder",
+         "line": 144,
+         "func": "stepped_cover",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
+         "params": {
+          "boss_h": 10,
+          "boss_d": 24,
+          "t": 8
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.2656689094770683,
+       "limit": 0.05,
+       "message": "27% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
          "call": 6,
-         "share": 0.116,
+         "share": 0.433,
          "verb": "hole",
          "line": 147,
          "func": "stepped_cover",
@@ -288,48 +429,21 @@
          ]
         },
         {
-         "call": 1,
-         "share": 0.025,
-         "verb": "cylinder",
-         "line": 144,
-         "func": "stepped_cover",
-         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
-         "params": {
-          "boss_h": 10,
-          "t": 8,
-          "boss_d": 24
-         },
-         "literals": []
-        }
-       ]
-      },
-      {
-       "rule": "draft",
-       "severity": "hard",
-       "fixable": true,
-       "value": 0.2656689094770683,
-       "limit": 0.05,
-       "message": "27% of the surface has < 0.5\u00b0 draft",
-       "trace": [
-        {
-         "call": 6,
-         "share": 0.688,
+         "call": 4,
+         "share": 0.255,
          "verb": "hole",
-         "line": 147,
+         "line": 146,
          "func": "stepped_cover",
-         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
+         "code": "s3d.hole(p, 10, cbore=(16, 4))",
          "params": {
           "w": 90,
           "d": 70,
           "t": 8
          },
          "literals": [
-          5.5,
-          2,
-          2,
-          14,
-          14,
-          2
+          10,
+          16,
+          4
          ]
         },
         {
@@ -348,20 +462,6 @@
           8,
           8
          ]
-        },
-        {
-         "call": 1,
-         "share": 0.154,
-         "verb": "cylinder",
-         "line": 144,
-         "func": "stepped_cover",
-         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
-         "params": {
-          "boss_h": 10,
-          "t": 8,
-          "boss_d": 24
-         },
-         "literals": []
         }
        ]
       }
@@ -384,7 +484,7 @@
        "trace": [
         {
          "call": 6,
-         "share": 0.688,
+         "share": 0.433,
          "verb": "hole",
          "line": 147,
          "func": "stepped_cover",
@@ -404,6 +504,24 @@
          ]
         },
         {
+         "call": 4,
+         "share": 0.255,
+         "verb": "hole",
+         "line": 146,
+         "func": "stepped_cover",
+         "code": "s3d.hole(p, 10, cbore=(16, 4))",
+         "params": {
+          "w": 90,
+          "d": 70,
+          "t": 8
+         },
+         "literals": [
+          10,
+          16,
+          4
+         ]
+        },
+        {
          "call": 0,
          "share": 0.158,
          "verb": "extrude",
@@ -419,20 +537,6 @@
           8,
           8
          ]
-        },
-        {
-         "call": 1,
-         "share": 0.154,
-         "verb": "cylinder",
-         "line": 144,
-         "func": "stepped_cover",
-         "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
-         "params": {
-          "boss_h": 10,
-          "t": 8,
-          "boss_d": 24
-         },
-         "literals": []
         }
        ]
       }
@@ -450,6 +554,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -479,9 +591,9 @@
      "violations": []
     }
    },
-   "seconds": 0.39
+   "seconds": 0.44
   }
  ],
  "calls": 8,
- "seconds": 0.91
+ "seconds": 0.84
 }

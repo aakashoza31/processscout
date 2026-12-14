@@ -10,6 +10,91 @@
    "material": "steel",
    "family": "ferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "lpbf": {
+     "tol_typical": 0.15,
+     "tol_best": 0.1,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.055,
+     "tol_best": 0.015,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "wire_edm": {
+     "tol_typical": 0.011,
+     "tol_best": 0.004,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 0.95,
+     "tol_best": 0.55,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1895.71,
+     "unit": 1895.71,
+     "material": 51.88,
+     "qty": 100,
+     "notes": [
+      "17.8 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 17.44,
+     "unit": 18.94,
+     "material": 1.9,
+     "qty": 100,
+     "notes": [
+      "12.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 112.9,
+     "unit": 113.6,
+     "material": 1.9,
+     "qty": 100,
+     "notes": [
+      "95.1 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1545.93,
+     "per_part": 27.4,
+     "unit": 42.86,
+     "material": 2.58,
+     "qty": 100,
+     "notes": [
+      "pattern for 23 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
    "geometry": "62670be5d1",
    "route": "after_edits",
    "measures": {
@@ -47,11 +132,17 @@
     "axisym": 0.31666666666666665,
     "turn_LD": 0.5659395621166657,
     "turn_D": 70.67892523787584,
+    "units_suspect": false,
+    "straight_frac": 0.9085076720335503,
+    "straight_t": 50.0,
+    "wire_through": true,
+    "wire_blocked_area": 1207.3230695642321,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.34538572520890104,
     "freeform": 0.0,
     "removal": 0.01617308175478671,
+    "lathe": 0.0,
     "verb_share": {
      "cut": 0.091,
      "box": 0.909
@@ -69,6 +160,12 @@
      "feasible": false,
      "after_edits": true,
      "fit": 0.8
+    },
+    {
+     "process": "wire_edm",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.5
     },
     {
      "process": "sand_casting",
@@ -103,8 +200,8 @@
          "params": {
           "w": 50,
           "ch": 5,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         }
@@ -144,8 +241,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         },
@@ -159,8 +256,8 @@
          "params": {
           "w": 50,
           "ch": 5,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         }
@@ -184,8 +281,8 @@
          "params": {
           "w": 50,
           "ch": 5,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         },
@@ -198,8 +295,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         }
@@ -223,8 +320,8 @@
          "params": {
           "w": 50,
           "ch": 5,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         }
@@ -256,8 +353,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         },
@@ -271,8 +368,8 @@
          "params": {
           "w": 50,
           "ch": 5,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         }
@@ -296,8 +393,8 @@
          "params": {
           "w": 50,
           "ch": 5,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         },
@@ -310,8 +407,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         }
@@ -335,8 +432,8 @@
          "params": {
           "w": 50,
           "ch": 5,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         }
@@ -369,8 +466,8 @@
          "params": {
           "w": 50,
           "ch": 5,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         },
@@ -383,8 +480,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         }
@@ -408,8 +505,8 @@
          "params": {
           "w": 50,
           "ch": 5,
-          "h": 40,
-          "d": 50
+          "d": 50,
+          "h": 40
          },
          "literals": []
         }
@@ -432,6 +529,40 @@
      "feasible": false,
      "after_edits": false,
      "violations": []
+    },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1207.3230695642321,
+       "limit": 25.0,
+       "message": "1207 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "w": 50,
+          "ch": 5,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
     },
     "fdm": {
      "applicable": false,
@@ -458,9 +589,9 @@
      "violations": []
     }
    },
-   "seconds": 0.65
+   "seconds": 0.55
   }
  ],
  "calls": 4,
- "seconds": 0.8
+ "seconds": 0.66
 }

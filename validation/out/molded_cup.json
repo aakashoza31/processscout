@@ -10,6 +10,110 @@
    "material": "glossy_plastic",
    "family": "polymer",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "glossy_plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "injection_molding": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    },
+    "turning": {
+     "tol_typical": 0.033,
+     "tol_best": 0.013,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.46,
+     "tol_best": 0.31,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.23,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "injection_molding": {
+     "fixed": 6119.95,
+     "per_part": 0.32,
+     "unit": 61.52,
+     "material": 0.11,
+     "qty": 100,
+     "notes": [
+      "tool for 45 cm\u00b2 projected area, 15 s cycle"
+     ],
+     "priced_as": "ABS"
+    },
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 20.18,
+     "unit": 20.63,
+     "material": 1.26,
+     "qty": 100,
+     "notes": [
+      "18.9 min/part, 1 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 24.29,
+     "unit": 24.29,
+     "material": 1.03,
+     "qty": 100,
+     "notes": [
+      "2.3 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 91.45,
+     "unit": 91.45,
+     "material": 5.91,
+     "qty": 100,
+     "notes": [
+      "3.8 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 46.87,
+     "unit": 48.37,
+     "material": 1.61,
+     "qty": 100,
+     "notes": [
+      "36.2 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    }
+   },
    "geometry": "51fee71ddb",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +151,17 @@
     "axisym": 1.0,
     "turn_LD": 1.0599831609444856,
     "turn_D": 75.47289706821091,
+    "units_suspect": false,
+    "straight_frac": 0.2206027019297201,
+    "straight_t": 75.5684585571289,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.9912046304954449,
     "freeform": 0.0,
     "removal": 0.9250293938050023,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.521,
      "shell": 0.479
@@ -146,9 +256,9 @@
          "code": "s3d.shell(c, wall, open=\"top\")",
          "params": {
           "wall": 1.6,
-          "draft": 2.0,
+          "d": 70,
           "h": 80,
-          "d": 70
+          "draft": 2.0
          },
          "literals": []
         }
@@ -168,6 +278,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -197,9 +315,9 @@
      "violations": []
     }
    },
-   "seconds": 0.26
+   "seconds": 0.24
   }
  ],
  "calls": 3,
- "seconds": 0.49
+ "seconds": 0.41
 }

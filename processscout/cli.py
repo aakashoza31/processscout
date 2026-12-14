@@ -12,7 +12,7 @@ import os
 import shutil
 import sys
 
-from . import __version__, config, rules
+from . import __version__, config, geometry_input, rules
 from .scout import dump, scout
 
 ROUTE = {"conventional_as_is": "makeable as-is (conventional process)",
@@ -75,6 +75,10 @@ def report_text(r: dict, top: int = 3) -> str:
             for v in p["assessments"][proc]["violations"]:
                 out.append(f"  [{_label(proc)}] {v['severity']}: {v['message']}")
                 for t in v["trace"][:2]:
+                    if "brep_face" in t:
+                        surf = t.get("surface", "surface") + (f" r={t['radius']:g} mm" if "radius" in t else "")
+                        out.append(f"      -> CAD face #{t['brep_face']} ({surf}, {100 * t['share']:.0f}% of flagged area)")
+                        continue
                     if t.get("call", -1) < 0:
                         continue
                     params = ", ".join(f"{k}={val}" for k, val in (t.get("params") or {}).items())
@@ -85,10 +89,14 @@ def report_text(r: dict, top: int = 3) -> str:
     return "\n".join(out)
 
 
+UNITS = {"mm": 1.0, "cm": 10.0, "m": 1000.0, "in": 25.4}
+
+
 def cmd_check(a):
     th = config.apply(config.load(a.config))
     req = {k: v for k, v in (("tolerance", a.tolerance), ("roughness", a.roughness)) if v is not None}
-    r = scout(a.program, a.entry, thresholds=th, material_override=a.material, requirements=req or None, qty=a.qty)
+    r = scout(a.program, a.entry, thresholds=th, material_override=a.material, requirements=req or None, qty=a.qty,
+              scale=UNITS[a.units], split=a.split)
     print(report_text(r, a.top))
     if a.json:
         dump(r, a.json)
@@ -99,8 +107,8 @@ def _programs(src, tmp):
     """(id, file) for every program in a folder of .py files or a Sand3D parquet file."""
     if os.path.isdir(src):
         for f in sorted(os.listdir(src)):
-            if f.endswith(".py"):
-                yield f[:-3], os.path.abspath(os.path.join(src, f))
+            if f.endswith(".py") or geometry_input.supported(f):
+                yield os.path.splitext(f)[0], os.path.abspath(os.path.join(src, f))
         return
     import pyarrow.parquet as pq
     t = pq.read_table(src, columns=["id", "program"]).to_pandas()
@@ -145,7 +153,7 @@ def main(argv=None):
     ap.add_argument("--version", action="version", version=__version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check", help="check one program")
-    c.add_argument("program")
+    c.add_argument("program", help="a Sand3D program (.py) or a CAD/mesh file (.step .stp .stl .obj .ply .glb)")
     c.add_argument("entry", nargs="?", default=None, help="function to call (omit for module-level programs)")
     c.add_argument("--material", help="material for every part: a grade (see `processscout materials`), a Sand3D preset or a family")
     c.add_argument("--config", help="YAML rule file overriding the defaults")
@@ -153,6 +161,9 @@ def main(argv=None):
     c.add_argument("--roughness", type=float, help="required surface roughness Ra, micrometres")
     c.add_argument("--qty", type=int, default=100, help="batch size for cost estimates (default 100)")
     c.add_argument("--json", help="write the full report as JSON")
+    c.add_argument("--units", choices=sorted(UNITS), default="mm",
+                   help="units of a CAD/mesh file (STEP files are read in mm; default mm)")
+    c.add_argument("--split", action="store_true", help="treat each separate body in a mesh as its own part")
     c.add_argument("--top", type=int, default=3, help="processes to show per part")
     c.set_defaults(fn=cmd_check)
     s = sub.add_parser("census", help="check every program in a folder or a Sand3D parquet file")

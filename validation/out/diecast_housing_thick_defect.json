@@ -10,6 +10,91 @@
    "material": "aluminium",
    "family": "nonferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.062,
+     "tol_best": 0.022,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.16,
+     "tol_best": 0.76,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 225.0,
+     "per_part": 49.14,
+     "unit": 51.39,
+     "material": 9.48,
+     "qty": 100,
+     "notes": [
+      "31.7 min/part, 3 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1707.05,
+     "per_part": 27.36,
+     "unit": 44.43,
+     "material": 3.04,
+     "qty": 100,
+     "notes": [
+      "pattern for 104 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 27211.36,
+     "per_part": 4.74,
+     "unit": 276.85,
+     "material": 2.03,
+     "qty": 100,
+     "notes": [
+      "tool for 104 cm\u00b2 projected area, side action, 48 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 3181.3,
+     "unit": 3181.3,
+     "material": 53.87,
+     "qty": 100,
+     "notes": [
+      "30.7 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    }
+   },
    "geometry": "e7a00d810c",
    "route": "after_edits",
    "measures": {
@@ -48,11 +133,17 @@
     "axisym": 0.22,
     "turn_LD": 0.2910536050471954,
     "turn_D": 137.43172840451112,
+    "units_suspect": false,
+    "straight_frac": 0.9442173768083555,
+    "straight_t": 120.0,
+    "wire_through": false,
+    "wire_blocked_area": 1063.244258128738,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.8345734725390026,
     "freeform": 0.0,
     "removal": 0.4095232571169969,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.632,
      "shell": 0.368
@@ -117,11 +208,11 @@
          "func": "diecast_housing_thick_defect",
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
-          "wall": 12.0,
-          "draft": 1.5,
           "w": 120,
+          "d": 80,
           "h": 40,
-          "d": 80
+          "draft": 1.5,
+          "wall": 12.0
          },
          "literals": []
         }
@@ -179,11 +270,11 @@
          "func": "diecast_housing_thick_defect",
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
-          "wall": 12.0,
-          "draft": 1.5,
           "w": 120,
+          "d": 80,
           "h": 40,
-          "d": 80
+          "draft": 1.5,
+          "wall": 12.0
          },
          "literals": []
         },
@@ -195,9 +286,9 @@
          "func": "diecast_housing_thick_defect",
          "code": "hsg = s3d.extrude(\"housing\", s3d.rect(w, d, r=8), h, taper=draft)",
          "params": {
-          "w": 120,
           "h": 40,
           "draft": 1.5,
+          "w": 120,
           "d": 80
          },
          "literals": [
@@ -223,11 +314,11 @@
          "func": "diecast_housing_thick_defect",
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
-          "wall": 12.0,
-          "draft": 1.5,
           "w": 120,
+          "d": 80,
           "h": 40,
-          "d": 80
+          "draft": 1.5,
+          "wall": 12.0
          },
          "literals": []
         }
@@ -267,11 +358,11 @@
          "func": "diecast_housing_thick_defect",
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
-          "wall": 12.0,
-          "draft": 1.5,
           "w": 120,
+          "d": 80,
           "h": 40,
-          "d": 80
+          "draft": 1.5,
+          "wall": 12.0
          },
          "literals": []
         },
@@ -283,9 +374,9 @@
          "func": "diecast_housing_thick_defect",
          "code": "hsg = s3d.extrude(\"housing\", s3d.rect(w, d, r=8), h, taper=draft)",
          "params": {
-          "w": 120,
           "h": 40,
           "draft": 1.5,
+          "w": 120,
           "d": 80
          },
          "literals": [
@@ -311,11 +402,11 @@
          "func": "diecast_housing_thick_defect",
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
-          "wall": 12.0,
-          "draft": 1.5,
           "w": 120,
+          "d": 80,
           "h": 40,
-          "d": 80
+          "draft": 1.5,
+          "wall": 12.0
          },
          "literals": []
         }
@@ -355,11 +446,11 @@
          "func": "diecast_housing_thick_defect",
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
-          "wall": 12.0,
-          "draft": 1.5,
           "w": 120,
+          "d": 80,
           "h": 40,
-          "d": 80
+          "draft": 1.5,
+          "wall": 12.0
          },
          "literals": []
         }
@@ -400,6 +491,50 @@
        "limit": null,
        "message": "surface is not closed: no solid to make",
        "trace": []
+      }
+     ]
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1063.244258128738,
+       "limit": 25.0,
+       "message": "1063 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "h": 40,
+          "draft": 1.5,
+          "wall": 12.0
+         },
+         "literals": []
+        }
+       ]
       }
      ]
     },
@@ -458,9 +593,9 @@
      ]
     }
    },
-   "seconds": 0.29
+   "seconds": 0.28
   }
  ],
  "calls": 3,
- "seconds": 0.45
+ "seconds": 0.41
 }

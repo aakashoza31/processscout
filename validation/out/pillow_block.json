@@ -10,6 +10,91 @@
    "material": "steel",
    "family": "ferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.062,
+     "tol_best": 0.022,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "wire_edm": {
+     "tol_typical": 0.0124,
+     "tol_best": 0.0054,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.16,
+     "tol_best": 0.76,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 78.7,
+     "unit": 80.2,
+     "material": 6.91,
+     "qty": 100,
+     "notes": [
+      "57.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 2760.48,
+     "unit": 2760.48,
+     "material": 95.2,
+     "qty": 100,
+     "notes": [
+      "26.1 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 225.18,
+     "unit": 225.88,
+     "material": 6.91,
+     "qty": 100,
+     "notes": [
+      "187.1 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1598.27,
+     "per_part": 31.5,
+     "unit": 47.48,
+     "material": 4.74,
+     "qty": 100,
+     "notes": [
+      "pattern for 49 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
    "geometry": "f3c6a218dd",
    "route": "conventional_as_is",
    "measures": {
@@ -47,15 +132,21 @@
     "axisym": 0.14666666666666667,
     "turn_LD": 0.2775850009018409,
     "turn_D": 144.10000493558636,
+    "units_suspect": false,
+    "straight_frac": 0.96361228261978,
+    "straight_t": 40.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.7090358642983933,
     "freeform": 0.0,
     "removal": 0.5298038676249783,
+    "lathe": 0.0,
     "verb_share": {
+     "box": 0.581,
      "hole": 0.147,
-     "cylinder": 0.272,
-     "box": 0.581
+     "cylinder": 0.272
     }
    },
    "ranking": [
@@ -70,6 +161,12 @@
      "feasible": true,
      "after_edits": true,
      "fit": 0.373
+    },
+    {
+     "process": "wire_edm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
     },
     {
      "process": "sand_casting",
@@ -111,24 +208,26 @@
        "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 71.3 mm): sinks and long cycles; core it out",
        "trace": [
         {
-         "call": 7,
-         "share": 0.443,
+         "call": 5,
+         "share": 0.362,
          "verb": "hole",
-         "line": 125,
+         "line": 124,
          "func": "pillow_block",
-         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
+          "base_d": 40,
+          "h": 50,
+          "shaft_d": 25,
           "base_w": 120,
-          "base_t": 15,
-          "base_d": 40
+          "base_t": 15
          },
          "literals": [
-          11,
+          0,
           2,
+          0,
           1,
           0,
-          24,
-          2
+          0
          ]
         },
         {
@@ -153,8 +252,8 @@
          "func": "pillow_block",
          "code": "web = s3d.box(\"web\", 50, base_d, h)",
          "params": {
-          "h": 50,
-          "base_d": 40
+          "base_d": 40,
+          "h": 50
          },
          "literals": [
           50
@@ -201,8 +300,8 @@
          "func": "pillow_block",
          "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
          "params": {
-          "base_d": 40,
-          "h": 50
+          "h": 50,
+          "base_d": 40
          },
          "literals": [
           60,
@@ -212,24 +311,26 @@
          ]
         },
         {
-         "call": 7,
+         "call": 5,
          "share": 0.261,
          "verb": "hole",
-         "line": 125,
+         "line": 124,
          "func": "pillow_block",
-         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
+          "base_d": 40,
+          "h": 50,
+          "shaft_d": 25,
           "base_w": 120,
-          "base_t": 15,
-          "base_d": 40
+          "base_t": 15
          },
          "literals": [
-          11,
+          0,
           2,
+          0,
           1,
           0,
-          24,
-          2
+          0
          ]
         }
        ]
@@ -283,24 +384,26 @@
        "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 71.3 mm): sinks and long cycles; core it out",
        "trace": [
         {
-         "call": 7,
-         "share": 0.443,
+         "call": 5,
+         "share": 0.362,
          "verb": "hole",
-         "line": 125,
+         "line": 124,
          "func": "pillow_block",
-         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
+          "base_d": 40,
+          "h": 50,
+          "shaft_d": 25,
           "base_w": 120,
-          "base_t": 15,
-          "base_d": 40
+          "base_t": 15
          },
          "literals": [
-          11,
+          0,
           2,
+          0,
           1,
           0,
-          24,
-          2
+          0
          ]
         },
         {
@@ -325,8 +428,8 @@
          "func": "pillow_block",
          "code": "web = s3d.box(\"web\", 50, base_d, h)",
          "params": {
-          "h": 50,
-          "base_d": 40
+          "base_d": 40,
+          "h": 50
          },
          "literals": [
           50
@@ -364,8 +467,8 @@
          "func": "pillow_block",
          "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
          "params": {
-          "base_d": 40,
-          "h": 50
+          "h": 50,
+          "base_d": 40
          },
          "literals": [
           60,
@@ -375,24 +478,26 @@
          ]
         },
         {
-         "call": 7,
+         "call": 5,
          "share": 0.261,
          "verb": "hole",
-         "line": 125,
+         "line": 124,
          "func": "pillow_block",
-         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
+          "base_d": 40,
+          "h": 50,
+          "shaft_d": 25,
           "base_w": 120,
-          "base_t": 15,
-          "base_d": 40
+          "base_t": 15
          },
          "literals": [
-          11,
+          0,
           2,
+          0,
           1,
           0,
-          24,
-          2
+          0
          ]
         }
        ]
@@ -467,8 +572,8 @@
          "func": "pillow_block",
          "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
          "params": {
-          "base_d": 40,
-          "h": 50
+          "h": 50,
+          "base_d": 40
          },
          "literals": [
           60,
@@ -478,24 +583,26 @@
          ]
         },
         {
-         "call": 7,
+         "call": 5,
          "share": 0.261,
          "verb": "hole",
-         "line": 125,
+         "line": 124,
          "func": "pillow_block",
-         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
+          "base_d": 40,
+          "h": 50,
+          "shaft_d": 25,
           "base_w": 120,
-          "base_t": 15,
-          "base_d": 40
+          "base_t": 15
          },
          "literals": [
-          11,
+          0,
           2,
+          0,
           1,
           0,
-          24,
-          2
+          0
          ]
         }
        ]
@@ -549,6 +656,14 @@
      "after_edits": false,
      "violations": []
     },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
     "fdm": {
      "applicable": false,
      "reason": "material family ferrous not processed by FDM",
@@ -574,9 +689,9 @@
      "violations": []
     }
    },
-   "seconds": 0.3
+   "seconds": 0.26
   }
  ],
  "calls": 9,
- "seconds": 0.71
+ "seconds": 0.6
 }

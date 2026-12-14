@@ -10,6 +10,92 @@
    "material": "steel",
    "family": "ferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "sheet_metal": {
+     "tol_typical": 0.46,
+     "tol_best": 0.31,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.092,
+     "tol_best": 0.052,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 2.06,
+     "tol_best": 1.66,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.52,
+     "tol_best": 0.47,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "sheet_metal": {
+     "fixed": 210.0,
+     "per_part": 24.79,
+     "unit": 26.89,
+     "material": 15.58,
+     "qty": 100,
+     "notes": [
+      "4 bend(s)",
+      "2569 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 6649.31,
+     "unit": 6650.81,
+     "material": 449.88,
+     "qty": 100,
+     "notes": [
+      "4959.5 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 4004.43,
+     "per_part": 63.48,
+     "unit": 103.52,
+     "material": 21.57,
+     "qty": 100,
+     "notes": [
+      "pattern for 1252 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 13114.48,
+     "unit": 13114.48,
+     "material": 433.52,
+     "qty": 100,
+     "notes": [
+      "126.2 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    }
+   },
    "geometry": "c9954e695c",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +133,17 @@
     "axisym": 0.18333333333333332,
     "turn_LD": 0.4473295081283364,
     "turn_D": 491.8074841977186,
+    "units_suspect": false,
+    "straight_frac": 0.9154339774257795,
+    "straight_t": 420.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.9966319811449703,
     "freeform": 0.0,
     "removal": 0.9703428596806255,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.507,
      "shell": 0.493
@@ -150,10 +242,10 @@
          "code": "s3d.shell(b, wall, open=\"bottom\")  # DEFECT: min_wall",
          "params": {
           "wall": 2.0,
-          "draft": 2.0,
           "w": 420,
+          "d": 300,
           "h": 220,
-          "d": 300
+          "draft": 2.0
          },
          "literals": []
         }
@@ -173,6 +265,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -232,9 +332,9 @@
      ]
     }
    },
-   "seconds": 0.28
+   "seconds": 0.21
   }
  ],
  "calls": 3,
- "seconds": 0.49
+ "seconds": 0.38
 }

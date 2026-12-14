@@ -10,6 +10,91 @@
    "material": "plastic",
    "family": "polymer",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "fdm": {
+     "tol_typical": 0.42,
+     "tol_best": 0.27,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.21,
+     "tol_best": 0.11,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.056,
+     "tol_best": 0.016,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "injection_molding": {
+     "tol_typical": 0.16,
+     "tol_best": 0.11,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 58.06,
+     "unit": 58.06,
+     "material": 2.83,
+     "qty": 100,
+     "notes": [
+      "6.3 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 73.13,
+     "unit": 73.13,
+     "material": 16.19,
+     "qty": 100,
+     "notes": [
+      "2.3 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 12.15,
+     "unit": 13.65,
+     "material": 0.37,
+     "qty": 100,
+     "notes": [
+      "9.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "injection_molding": {
+     "fixed": 9446.69,
+     "per_part": 44.89,
+     "unit": 139.36,
+     "material": 0.31,
+     "qty": 100,
+     "notes": [
+      "tool for 18 cm\u00b2 projected area, side action, 3210 s cycle"
+     ],
+     "priced_as": "ABS"
+    }
+   },
    "geometry": "fe5e30efb0",
    "route": "after_edits",
    "measures": {
@@ -47,11 +132,17 @@
     "axisym": 0.2633333333333333,
     "turn_LD": 0.5603137854240388,
     "turn_D": 71.38857019148384,
+    "units_suspect": false,
+    "straight_frac": 0.8983585342227325,
+    "straight_t": 60.0,
+    "wire_through": true,
+    "wire_blocked_area": 1079.472728459055,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.3308715034770731,
     "freeform": 0.0,
     "removal": 0.02219638156538606,
+    "lathe": 0.0,
     "verb_share": {
      "cut": 0.102,
      "box": 0.898
@@ -107,10 +198,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
+          "ch": 6,
           "w": 60,
-          "h": 40,
           "d": 40,
-          "ch": 6
+          "h": 40
          },
          "literals": []
         }
@@ -150,8 +241,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "h": 40,
-          "d": 40
+          "d": 40,
+          "h": 40
          },
          "literals": []
         },
@@ -163,10 +254,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
+          "ch": 6,
           "w": 60,
-          "h": 40,
           "d": 40,
-          "ch": 6
+          "h": 40
          },
          "literals": []
         }
@@ -189,8 +280,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "h": 40,
-          "d": 40
+          "d": 40,
+          "h": 40
          },
          "literals": []
         }
@@ -212,10 +303,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
+          "ch": 6,
           "w": 60,
-          "h": 40,
           "d": 40,
-          "ch": 6
+          "h": 40
          },
          "literals": []
         }
@@ -247,8 +338,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "h": 40,
-          "d": 40
+          "d": 40,
+          "h": 40
          },
          "literals": []
         },
@@ -260,10 +351,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
+          "ch": 6,
           "w": 60,
-          "h": 40,
           "d": 40,
-          "ch": 6
+          "h": 40
          },
          "literals": []
         }
@@ -286,8 +377,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "h": 40,
-          "d": 40
+          "d": 40,
+          "h": 40
          },
          "literals": []
         }
@@ -309,10 +400,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
+          "ch": 6,
           "w": 60,
-          "h": 40,
           "d": 40,
-          "ch": 6
+          "h": 40
          },
          "literals": []
         }
@@ -343,10 +434,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
+          "ch": 6,
           "w": 60,
-          "h": 40,
           "d": 40,
-          "ch": 6
+          "h": 40
          },
          "literals": []
         },
@@ -359,8 +450,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "h": 40,
-          "d": 40
+          "d": 40,
+          "h": 40
          },
          "literals": []
         }
@@ -382,10 +473,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
+          "ch": 6,
           "w": 60,
-          "h": 40,
           "d": 40,
-          "ch": 6
+          "h": 40
          },
          "literals": []
         }
@@ -408,6 +499,40 @@
      "feasible": false,
      "after_edits": false,
      "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1079.472728459055,
+       "limit": 25.0,
+       "message": "1079 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 203,
+         "func": "channel_bracket",
+         "code": "s3d.cut(b, tool)",
+         "params": {
+          "ch": 6,
+          "w": 60,
+          "d": 40,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
     },
     "fdm": {
      "applicable": true,
@@ -434,9 +559,9 @@
      "violations": []
     }
    },
-   "seconds": 0.7
+   "seconds": 0.65
   }
  ],
  "calls": 4,
- "seconds": 0.83
+ "seconds": 0.76
 }

@@ -1,0 +1,531 @@
+{
+ "program": "/home/claude/processscout/validation/heldout.py",
+ "entry": "bottle_cap_nodraft_defect",
+ "error": null,
+ "n_parts": 1,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "cap",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "fdm": {
+     "tol_typical": 0.364,
+     "tol_best": 0.214,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.182,
+     "tol_best": 0.082,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "injection_molding": {
+     "tol_typical": 0.132,
+     "tol_best": 0.082,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    },
+    "turning": {
+     "tol_typical": 0.0282,
+     "tol_best": 0.0082,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.0532,
+     "tol_best": 0.0132,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 6.74,
+     "unit": 6.74,
+     "material": 0.09,
+     "qty": 100,
+     "notes": [
+      "0.2 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 26.53,
+     "unit": 26.53,
+     "material": 0.53,
+     "qty": 100,
+     "notes": [
+      "0.8 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "injection_molding": {
+     "fixed": 5200.24,
+     "per_part": 0.2,
+     "unit": 52.21,
+     "material": 0.01,
+     "qty": 100,
+     "notes": [
+      "tool for 8 cm\u00b2 projected area, 14 s cycle"
+     ],
+     "priced_as": "ABS"
+    },
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 3.75,
+     "unit": 4.2,
+     "material": 0.11,
+     "qty": 100,
+     "notes": [
+      "3.6 min/part, 1 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 6.94,
+     "unit": 8.44,
+     "material": 0.07,
+     "qty": 100,
+     "notes": [
+      "5.5 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    }
+   },
+   "geometry": "3d7537f03c",
+   "route": "after_edits",
+   "measures": {
+    "name": "cap",
+    "n_tris": 316,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     32.0,
+     32.0,
+     16.0
+    ],
+    "area": 4546.281831558512,
+    "volume": 3083.9780012520073,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.3999996185302734,
+    "t_med": 1.399999945826133,
+    "t_cv": 3.466063286498984e-07,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "-Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "-Z",
+    "axisym": 1.0,
+    "turn_LD": 0.5000027511581785,
+    "turn_D": 31.999823926845384,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 16.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.96907389217042,
+    "freeform": 0.0,
+    "removal": 0.811768920822021,
+    "lathe": 0.0,
+    "verb_share": {
+     "extrude": 0.559,
+     "shell": 0.441
+    }
+   },
+   "ranking": [
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "turning",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.251
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.251,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.3999996185302734,
+       "limit": 1.5,
+       "message": "wall 1.40 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 144,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "s3d.shell(c, wall, open=\"bottom\")",
+         "params": {
+          "d": 32,
+          "h": 16,
+          "wall": 1.4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.3999996185302734,
+       "limit": 1.5,
+       "message": "wall 1.40 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 144,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "s3d.shell(c, wall, open=\"bottom\")",
+         "params": {
+          "d": 32,
+          "h": 16,
+          "wall": 1.4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.4137789848475166,
+       "limit": 4.0,
+       "message": "4% of the surface sits on sections thicker than 4.0 mm (up to 1.4 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 143,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
+         "params": {
+          "d": 32,
+          "h": 16
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6476485604701665,
+       "limit": 0.05,
+       "message": "65% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.5,
+         "verb": "extrude",
+         "line": 143,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
+         "params": {
+          "d": 32,
+          "h": 16
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.5,
+         "verb": "shell",
+         "line": 144,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "s3d.shell(c, wall, open=\"bottom\")",
+         "params": {
+          "d": 32,
+          "h": 16,
+          "wall": 1.4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.4137789848475166,
+       "limit": 6.0,
+       "message": "4% of the surface sits on sections thicker than 6.0 mm (up to 1.4 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 143,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
+         "params": {
+          "d": 32,
+          "h": 16
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6476485604701665,
+       "limit": 0.05,
+       "message": "65% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.5,
+         "verb": "extrude",
+         "line": 143,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
+         "params": {
+          "d": 32,
+          "h": 16
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.5,
+         "verb": "shell",
+         "line": 144,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "s3d.shell(c, wall, open=\"bottom\")",
+         "params": {
+          "d": 32,
+          "h": 16,
+          "wall": 1.4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.3999996185302734,
+       "limit": 3.0,
+       "message": "wall 1.40 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 144,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "s3d.shell(c, wall, open=\"bottom\")",
+         "params": {
+          "d": 32,
+          "h": 16,
+          "wall": 1.4
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6476485604701665,
+       "limit": 0.1,
+       "message": "65% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.5,
+         "verb": "extrude",
+         "line": 143,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
+         "params": {
+          "d": 32,
+          "h": 16
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.5,
+         "verb": "shell",
+         "line": 144,
+         "func": "bottle_cap_nodraft_defect",
+         "code": "s3d.shell(c, wall, open=\"bottom\")",
+         "params": {
+          "d": 32,
+          "h": 16,
+          "wall": 1.4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.18
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.3
+}

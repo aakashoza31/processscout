@@ -10,6 +10,91 @@
    "material": "steel",
    "family": "ferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "turning": {
+     "tol_typical": 0.037,
+     "tol_best": 0.017,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.062,
+     "tol_best": 0.022,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.16,
+     "tol_best": 0.76,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 10.0,
+     "unit": 10.45,
+     "material": 1.66,
+     "qty": 100,
+     "notes": [
+      "8.3 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 26.19,
+     "unit": 27.69,
+     "material": 2.1,
+     "qty": 100,
+     "notes": [
+      "19.3 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1315.56,
+     "unit": 1315.56,
+     "material": 32.89,
+     "qty": 100,
+     "notes": [
+      "12.2 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "sand_casting": {
+     "fixed": 1560.95,
+     "per_part": 25.61,
+     "unit": 41.22,
+     "material": 1.64,
+     "qty": 100,
+     "notes": [
+      "pattern for 30 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
    "geometry": "bb98a1c63d",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +132,17 @@
     "axisym": 1.0,
     "turn_LD": 3.99448257816705,
     "turn_D": 30.041437821232023,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 120.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.38039967857779894,
     "freeform": 0.0,
     "removal": 0.42114000967764664,
+    "lathe": 0.0,
     "verb_share": {
      "revolve": 1.0
     }
@@ -122,12 +213,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d2": 30,
-          "l2": 50,
-          "d1": 20,
           "d3": 25,
+          "d1": 20,
+          "d2": 30,
           "l1": 40,
-          "l3": 30
+          "l3": 30,
+          "l2": 50
          },
          "literals": []
         }
@@ -149,12 +240,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d2": 30,
-          "l2": 50,
-          "d1": 20,
           "d3": 25,
+          "d1": 20,
+          "d2": 30,
           "l1": 40,
-          "l3": 30
+          "l3": 30,
+          "l2": 50
          },
          "literals": []
         }
@@ -185,12 +276,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d2": 30,
-          "l2": 50,
-          "d1": 20,
           "d3": 25,
+          "d1": 20,
+          "d2": 30,
           "l1": 40,
-          "l3": 30
+          "l3": 30,
+          "l2": 50
          },
          "literals": []
         }
@@ -212,12 +303,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d2": 30,
-          "l2": 50,
-          "d1": 20,
           "d3": 25,
+          "d1": 20,
+          "d2": 30,
           "l1": 40,
-          "l3": 30
+          "l3": 30,
+          "l2": 50
          },
          "literals": []
         }
@@ -248,12 +339,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d2": 30,
-          "l2": 50,
-          "d1": 20,
           "d3": 25,
+          "d1": 20,
+          "d2": 30,
           "l1": 40,
-          "l3": 30
+          "l3": 30,
+          "l2": 50
          },
          "literals": []
         }
@@ -273,6 +364,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -302,9 +401,9 @@
      "violations": []
     }
    },
-   "seconds": 0.28
+   "seconds": 0.26
   }
  ],
  "calls": 2,
- "seconds": 0.35
+ "seconds": 0.31
 }

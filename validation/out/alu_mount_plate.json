@@ -10,6 +10,133 @@
    "material": "aluminium",
    "family": "nonferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "laser_cutting": {
+     "tol_typical": 0.12,
+     "tol_best": 0.07,
+     "ra": [
+      3.2,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.06,
+     "tol_best": 0.02,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sheet_metal": {
+     "tol_typical": 0.3,
+     "tol_best": 0.15,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.2,
+     "tol_best": 0.15,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "wire_edm": {
+     "tol_typical": 0.012,
+     "tol_best": 0.005,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "laser_cutting": {
+     "fixed": 30.0,
+     "per_part": 5.0,
+     "unit": 5.3,
+     "material": 1.19,
+     "qty": 100,
+     "notes": [
+      "607 mm cut, 17 pierce(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 19.02,
+     "unit": 20.52,
+     "material": 1.83,
+     "qty": 100,
+     "notes": [
+      "13.7 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sheet_metal": {
+     "fixed": 30.0,
+     "per_part": 8.05,
+     "unit": 8.35,
+     "material": 1.44,
+     "qty": 100,
+     "notes": [
+      "0 bend(s)",
+      "422 mm cut, 17 pierce(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 652.45,
+     "unit": 652.45,
+     "material": 11.43,
+     "qty": 100,
+     "notes": [
+      "5.8 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 43.06,
+     "unit": 43.76,
+     "material": 1.83,
+     "qty": 100,
+     "notes": [
+      "35.3 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "die_casting": {
+     "fixed": 20772.26,
+     "per_part": 2.78,
+     "unit": 210.5,
+     "material": 0.43,
+     "qty": 100,
+     "notes": [
+      "tool for 96 cm\u00b2 projected area, 34 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "sand_casting": {
+     "fixed": 1692.41,
+     "per_part": 23.53,
+     "unit": 40.46,
+     "material": 0.64,
+     "qty": 100,
+     "notes": [
+      "pattern for 96 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    }
+   },
    "geometry": "6415bf25cb",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +174,17 @@
     "axisym": 0.7733333333333333,
     "turn_LD": 0.03831188553905658,
     "turn_D": 130.5078027262013,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 5.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
     "prism": true,
     "prism_t": 5.0,
     "sheet_ratio": 0.863791820801193,
     "freeform": 0.0,
     "removal": 0.037957205055830556,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.949,
      "hole": 0.051
@@ -81,6 +214,12 @@
      "feasible": true,
      "after_edits": true,
      "fit": 0.3
+    },
+    {
+     "process": "wire_edm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
     },
     {
      "process": "die_casting",
@@ -153,8 +292,8 @@
          "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
          "params": {
           "w": 100,
-          "t": 5,
-          "d": 100
+          "d": 100,
+          "t": 5
          },
          "literals": [
           4.5,
@@ -184,8 +323,8 @@
          "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
          "params": {
           "w": 100,
-          "t": 5,
-          "d": 100
+          "d": 100,
+          "t": 5
          },
          "literals": [
           4.5,
@@ -241,8 +380,8 @@
          "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
          "params": {
           "w": 100,
-          "t": 5,
-          "d": 100
+          "d": 100,
+          "t": 5
          },
          "literals": [
           4.5,
@@ -289,8 +428,8 @@
          "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
          "params": {
           "w": 100,
-          "t": 5,
-          "d": 100
+          "d": 100,
+          "t": 5
          },
          "literals": [
           4.5,
@@ -346,8 +485,8 @@
          "code": "s3d.hole(p, 4.5, on=s3d.grid(4, 4, 20, 20))",
          "params": {
           "w": 100,
-          "t": 5,
-          "d": 100
+          "d": 100,
+          "t": 5
          },
          "literals": [
           4.5,
@@ -395,6 +534,14 @@
      "after_edits": true,
      "violations": []
     },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
     "fdm": {
      "applicable": false,
      "reason": "material family nonferrous not processed by FDM",
@@ -420,9 +567,9 @@
      "violations": []
     }
    },
-   "seconds": 0.66
+   "seconds": 0.6
   }
  ],
  "calls": 4,
- "seconds": 1.46
+ "seconds": 1.19
 }

@@ -10,6 +10,53 @@
    "material": "birch",
    "family": "wood",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "birch",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "laser_cutting": {
+     "tol_typical": 0.16,
+     "tol_best": 0.11,
+     "ra": [
+      3.2,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.08,
+     "tol_best": 0.04,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "laser_cutting": {
+     "fixed": 30.0,
+     "per_part": 4.46,
+     "unit": 4.76,
+     "material": 0.31,
+     "qty": 100,
+     "notes": [
+      "1361 mm cut, 5 pierce(s)"
+     ],
+     "priced_as": "Birch plywood"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 45.63,
+     "unit": 47.13,
+     "material": 0.46,
+     "qty": 100,
+     "notes": [
+      "36.1 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Birch plywood"
+    }
+   },
    "geometry": "af5e7d56be",
    "route": "conventional_as_is",
    "measures": {
@@ -47,15 +94,21 @@
     "axisym": 0.20333333333333334,
     "turn_LD": 0.018949188834821825,
     "turn_D": 316.63624508159154,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 6.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
     "prism": true,
     "prism_t": 6.0,
     "sheet_ratio": 0.8900460090252612,
     "freeform": 0.0,
     "removal": 0.0817410476945638,
+    "lathe": 0.0,
     "verb_share": {
+     "pocket": 0.041,
      "extrude": 0.957,
-     "hole": 0.003,
-     "pocket": 0.041
+     "hole": 0.003
     }
    },
    "ranking": [
@@ -129,9 +182,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "t": 6,
           "w": 300,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           120,
@@ -150,9 +203,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, 20, t)))",
          "params": {
-          "t": 6,
           "w": 300,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           120,
@@ -182,8 +235,8 @@
          "code": "s3d.hole(p, 5, on=s3d.grid(2, 1, w - 30, 0))",
          "params": {
           "w": 300,
-          "t": 6,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           5,
@@ -219,9 +272,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "t": 6,
           "w": 300,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           120,
@@ -276,9 +329,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "t": 6,
           "w": 300,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           120,
@@ -297,9 +350,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, 20, t)))",
          "params": {
-          "t": 6,
           "w": 300,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           120,
@@ -329,8 +382,8 @@
          "code": "s3d.hole(p, 5, on=s3d.grid(2, 1, w - 30, 0))",
          "params": {
           "w": 300,
-          "t": 6,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           5,
@@ -366,9 +419,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "t": 6,
           "w": 300,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           120,
@@ -407,8 +460,8 @@
          "code": "s3d.hole(p, 5, on=s3d.grid(2, 1, w - 30, 0))",
          "params": {
           "w": 300,
-          "t": 6,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           5,
@@ -444,9 +497,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "t": 6,
           "w": 300,
-          "d": 120
+          "d": 120,
+          "t": 6
          },
          "literals": [
           120,
@@ -475,6 +528,14 @@
      "fit": 0.9,
      "feasible": true,
      "after_edits": true,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family wood not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
      "violations": []
     },
     "fdm": {
@@ -512,9 +573,9 @@
      "violations": []
     }
    },
-   "seconds": 0.46
+   "seconds": 0.33
   }
  ],
  "calls": 6,
- "seconds": 0.85
+ "seconds": 0.59
 }

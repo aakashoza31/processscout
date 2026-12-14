@@ -10,6 +10,111 @@
    "material": "aluminium",
    "family": "nonferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "die_casting": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sheet_metal": {
+     "tol_typical": 0.31,
+     "tol_best": 0.16,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.062,
+     "tol_best": 0.022,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.16,
+     "tol_best": 0.76,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "die_casting": {
+     "fixed": 20726.26,
+     "per_part": 3.01,
+     "unit": 210.27,
+     "material": 0.62,
+     "qty": 100,
+     "notes": [
+      "tool for 95 cm\u00b2 projected area, 36 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "sheet_metal": {
+     "fixed": 165.0,
+     "per_part": 9.56,
+     "unit": 11.21,
+     "material": 1.83,
+     "qty": 100,
+     "notes": [
+      "3 bend(s)",
+      "614 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 59.93,
+     "unit": 61.43,
+     "material": 9.48,
+     "qty": 100,
+     "notes": [
+      "40.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1566.04,
+     "unit": 1566.04,
+     "material": 16.39,
+     "qty": 100,
+     "notes": [
+      "14.9 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1690.88,
+     "per_part": 23.98,
+     "unit": 40.89,
+     "material": 0.92,
+     "qty": 100,
+     "notes": [
+      "pattern for 95 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    }
+   },
    "geometry": "6a852a4a5c",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +152,17 @@
     "axisym": 0.22666666666666666,
     "turn_LD": 0.2906835727044963,
     "turn_D": 137.60667528558034,
+    "units_suspect": false,
+    "straight_frac": 0.9367881291531986,
+    "straight_t": 120.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.9754277522834962,
     "freeform": 0.0,
     "removal": 0.8204030832031394,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.543,
      "shell": 0.457
@@ -145,11 +256,11 @@
          "func": "diecast_housing",
          "code": "s3d.shell(hsg, wall, open=\"bottom\")",
          "params": {
-          "wall": 3.0,
-          "draft": 1.5,
           "w": 120,
+          "d": 80,
           "h": 40,
-          "d": 80
+          "draft": 1.5,
+          "wall": 3.0
          },
          "literals": []
         }
@@ -169,6 +280,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -198,9 +317,9 @@
      "violations": []
     }
    },
-   "seconds": 0.23
+   "seconds": 0.14
   }
  ],
  "calls": 3,
- "seconds": 0.39
+ "seconds": 0.27
 }

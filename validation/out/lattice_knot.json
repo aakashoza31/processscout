@@ -10,6 +10,91 @@
    "material": "plastic",
    "family": "polymer",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "fdm": {
+     "tol_typical": 0.4488,
+     "tol_best": 0.2988,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.2244,
+     "tol_best": 0.1244,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.0574,
+     "tol_best": 0.0174,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "injection_molding": {
+     "tol_typical": 0.1744,
+     "tol_best": 0.1244,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 11.01,
+     "unit": 11.01,
+     "material": 0.32,
+     "qty": 100,
+     "notes": [
+      "0.7 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 42.73,
+     "unit": 42.73,
+     "material": 1.74,
+     "qty": 100,
+     "notes": [
+      "1.5 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "cnc_milling": {
+     "fixed": 300.0,
+     "per_part": 15.24,
+     "unit": 18.24,
+     "material": 0.6,
+     "qty": 100,
+     "notes": [
+      "11.7 min/part, 4 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "injection_molding": {
+     "fixed": 9477.15,
+     "per_part": 1.16,
+     "unit": 95.93,
+     "material": 0.03,
+     "qty": 100,
+     "notes": [
+      "tool for 19 cm\u00b2 projected area, side action, 81 s cycle"
+     ],
+     "priced_as": "ABS"
+    }
+   },
    "geometry": "39b9cad64c",
    "route": "conventional_as_is",
    "measures": {
@@ -49,11 +134,17 @@
     "axisym": 0.006666666666666667,
     "turn_LD": 0.9018189652443828,
     "turn_D": 75.88164976731207,
+    "units_suspect": false,
+    "straight_frac": 0.0019407345582060497,
+    "straight_t": 74.3840103149414,
+    "wire_through": false,
+    "wire_blocked_area": 4.998220734458367,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.4999471846515559,
     "freeform": 1.0,
     "removal": 0.9369462880177021,
+    "lathe": 0.0,
     "verb_share": {
      "wire": 1.0
     }
@@ -242,6 +333,14 @@
      "after_edits": false,
      "violations": []
     },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
     "fdm": {
      "applicable": true,
      "reason": "",
@@ -267,9 +366,9 @@
      "violations": []
     }
    },
-   "seconds": 1.76
+   "seconds": 1.52
   }
  ],
  "calls": 2,
- "seconds": 1.98
+ "seconds": 1.69
 }

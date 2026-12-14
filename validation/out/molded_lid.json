@@ -10,6 +10,91 @@
    "material": "plastic",
    "family": "polymer",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "injection_molding": {
+     "tol_typical": 0.16,
+     "tol_best": 0.11,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.056,
+     "tol_best": 0.016,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.42,
+     "tol_best": 0.27,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.21,
+     "tol_best": 0.11,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "injection_molding": {
+     "fixed": 5892.04,
+     "per_part": 0.26,
+     "unit": 59.18,
+     "material": 0.03,
+     "qty": 100,
+     "notes": [
+      "tool for 36 cm\u00b2 projected area, 16 s cycle"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 11.95,
+     "unit": 13.45,
+     "material": 0.19,
+     "qty": 100,
+     "notes": [
+      "9.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 10.83,
+     "unit": 10.83,
+     "material": 0.31,
+     "qty": 100,
+     "notes": [
+      "0.7 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 23.79,
+     "unit": 23.79,
+     "material": 1.79,
+     "qty": 100,
+     "notes": [
+      "0.6 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    }
+   },
    "geometry": "b79c2d06fb",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +132,17 @@
     "axisym": 0.48,
     "turn_LD": 0.1505573113233756,
     "turn_D": 79.70386754732698,
+    "units_suspect": false,
+    "straight_frac": 0.9410592799834121,
+    "straight_t": 60.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.9653361140495179,
     "freeform": 0.0,
     "removal": 0.7602608176891003,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.555,
      "shell": 0.445
@@ -139,11 +230,11 @@
          "func": "molded_lid",
          "code": "s3d.shell(lid, wall, open=\"bottom\")",
          "params": {
-          "wall": 1.8,
-          "draft": 2.0,
           "w": 60,
+          "d": 60,
           "h": 12,
-          "d": 60
+          "draft": 2.0,
+          "wall": 1.8
          },
          "literals": []
         }
@@ -163,6 +254,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -196,5 +295,5 @@
   }
  ],
  "calls": 3,
- "seconds": 0.33
+ "seconds": 0.31
 }

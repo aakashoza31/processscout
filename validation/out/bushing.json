@@ -10,6 +10,122 @@
    "material": "brass",
    "family": "nonferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "brass",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "turning": {
+     "tol_typical": 0.029,
+     "tol_best": 0.009,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "sheet_metal": {
+     "tol_typical": 0.27,
+     "tol_best": 0.12,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.054,
+     "tol_best": 0.014,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.14,
+     "tol_best": 0.09,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.14,
+     "tol_best": 0.09,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 9.95,
+     "unit": 10.4,
+     "material": 4.78,
+     "qty": 100,
+     "notes": [
+      "5.2 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Brass C360 (free machining)"
+    },
+    "sheet_metal": {
+     "fixed": 30.0,
+     "per_part": 6.74,
+     "unit": 7.04,
+     "material": 1.36,
+     "qty": 100,
+     "notes": [
+      "0 bend(s)",
+      "218 mm cut, 2 pierce(s)"
+     ],
+     "priced_as": "Brass C360 (free machining)"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 13.98,
+     "unit": 15.48,
+     "material": 3.95,
+     "qty": 100,
+     "notes": [
+      "8.0 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Brass C360 (free machining)"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 703.23,
+     "unit": 703.23,
+     "material": 23.36,
+     "qty": 100,
+     "notes": [
+      "6.2 h of machine time"
+     ],
+     "priced_as": "Titanium Ti-6Al-4V"
+    },
+    "die_casting": {
+     "fixed": 15564.25,
+     "per_part": 2.38,
+     "unit": 158.02,
+     "material": 0.11,
+     "qty": 100,
+     "notes": [
+      "tool for 9 cm\u00b2 projected area, 31 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "sand_casting": {
+     "fixed": 1518.81,
+     "per_part": 24.33,
+     "unit": 39.52,
+     "material": 1.53,
+     "qty": 100,
+     "notes": [
+      "pattern for 9 cm\u00b2 projected area"
+     ],
+     "priced_as": "Brass C360 (free machining)"
+    }
+   },
    "geometry": "a5ffb1ce50",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +163,17 @@
     "axisym": 1.0,
     "turn_LD": 0.6245231389483458,
     "turn_D": 40.03054241048344,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 25.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.8075502853536529,
     "freeform": 0.0,
     "removal": 0.699788849036612,
+    "lathe": 0.0,
     "verb_share": {
      "tube": 1.0
     }
@@ -148,9 +270,9 @@
          "func": "bushing",
          "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
          "params": {
+          "flange_t": 4,
           "d_in": 20,
-          "flange_d": 40,
-          "flange_t": 4
+          "flange_d": 40
          },
          "literals": []
         }
@@ -186,9 +308,9 @@
          "func": "bushing",
          "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
          "params": {
+          "flange_t": 4,
           "d_in": 20,
-          "flange_d": 40,
-          "flange_t": 4
+          "flange_d": 40
          },
          "literals": []
         }
@@ -233,9 +355,9 @@
          "func": "bushing",
          "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
          "params": {
+          "flange_t": 4,
           "d_in": 20,
-          "flange_d": 40,
-          "flange_t": 4
+          "flange_d": 40
          },
          "literals": []
         }
@@ -271,9 +393,9 @@
          "func": "bushing",
          "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
          "params": {
+          "flange_t": 4,
           "d_in": 20,
-          "flange_d": 40,
-          "flange_t": 4
+          "flange_d": 40
          },
          "literals": []
         }
@@ -318,9 +440,9 @@
          "func": "bushing",
          "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
          "params": {
+          "flange_t": 4,
           "d_in": 20,
-          "flange_d": 40,
-          "flange_t": 4
+          "flange_d": 40
          },
          "literals": []
         }
@@ -340,6 +462,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -369,9 +499,9 @@
      "violations": []
     }
    },
-   "seconds": 0.24
+   "seconds": 0.22
   }
  ],
  "calls": 4,
- "seconds": 0.58
+ "seconds": 0.53
 }

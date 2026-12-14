@@ -10,6 +10,91 @@
    "material": "plastic",
    "family": "polymer",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.46,
+     "tol_best": 0.31,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.23,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "injection_molding": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 20.5,
+     "unit": 22.0,
+     "material": 0.46,
+     "qty": 100,
+     "notes": [
+      "16.0 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 17.27,
+     "unit": 17.27,
+     "material": 0.65,
+     "qty": 100,
+     "notes": [
+      "1.5 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 43.76,
+     "unit": 43.76,
+     "material": 3.76,
+     "qty": 100,
+     "notes": [
+      "1.5 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "injection_molding": {
+     "fixed": 5996.42,
+     "per_part": 0.32,
+     "unit": 60.29,
+     "material": 0.07,
+     "qty": 100,
+     "notes": [
+      "tool for 40 cm\u00b2 projected area, 18 s cycle"
+     ],
+     "priced_as": "ABS"
+    }
+   },
    "geometry": "ae53b27200",
    "route": "conventional_as_is",
    "measures": {
@@ -47,11 +132,17 @@
     "axisym": 0.23,
     "turn_LD": 0.3284384576704499,
     "turn_D": 91.34131311169881,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 30.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.9772991442479394,
     "freeform": 0.0,
     "removal": 0.8184235394126306,
+    "lathe": 0.0,
     "verb_share": {
      "extrude": 0.541,
      "shell": 0.459
@@ -124,8 +215,8 @@
          "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
          "params": {
           "w": 80,
-          "d": 50,
-          "h": 30
+          "h": 30,
+          "d": 50
          },
          "literals": [
           4,
@@ -151,8 +242,8 @@
          "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
          "params": {
           "w": 80,
-          "d": 50,
-          "h": 30
+          "h": 30,
+          "d": 50
          },
          "literals": [
           4,
@@ -167,10 +258,10 @@
          "func": "molded_enclosure_nodraft_defect",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
+          "wall": 2.0,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 2.0
+          "h": 30
          },
          "literals": []
         }
@@ -202,8 +293,8 @@
          "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
          "params": {
           "w": 80,
-          "d": 50,
-          "h": 30
+          "h": 30,
+          "d": 50
          },
          "literals": [
           4,
@@ -229,8 +320,8 @@
          "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
          "params": {
           "w": 80,
-          "d": 50,
-          "h": 30
+          "h": 30,
+          "d": 50
          },
          "literals": [
           4,
@@ -245,10 +336,10 @@
          "func": "molded_enclosure_nodraft_defect",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
+          "wall": 2.0,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 2.0
+          "h": 30
          },
          "literals": []
         }
@@ -279,10 +370,10 @@
          "func": "molded_enclosure_nodraft_defect",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
+          "wall": 2.0,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 2.0
+          "h": 30
          },
          "literals": []
         }
@@ -305,8 +396,8 @@
          "code": "e = s3d.extrude(\"enclosure\", s3d.rect(w, d, r=4), h)  # DEFECT: draft",
          "params": {
           "w": 80,
-          "d": 50,
-          "h": 30
+          "h": 30,
+          "d": 50
          },
          "literals": [
           4,
@@ -321,10 +412,10 @@
          "func": "molded_enclosure_nodraft_defect",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
+          "wall": 2.0,
           "w": 80,
-          "h": 30,
           "d": 50,
-          "wall": 2.0
+          "h": 30
          },
          "literals": []
         }
@@ -344,6 +435,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -377,5 +476,5 @@
   }
  ],
  "calls": 3,
- "seconds": 0.29
+ "seconds": 0.3
 }

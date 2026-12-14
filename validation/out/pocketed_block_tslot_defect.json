@@ -10,6 +10,91 @@
    "material": "aluminium",
    "family": "nonferrous",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "lpbf": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.04,
+     "tol_best": 0.64,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1619.2,
+     "unit": 1619.2,
+     "material": 24.58,
+     "qty": 100,
+     "notes": [
+      "15.3 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 19.06,
+     "unit": 20.56,
+     "material": 3.16,
+     "qty": 100,
+     "notes": [
+      "12.7 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1598.4,
+     "per_part": 24.72,
+     "unit": 40.7,
+     "material": 1.39,
+     "qty": 100,
+     "notes": [
+      "pattern for 49 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 23952.0,
+     "per_part": 3.39,
+     "unit": 242.91,
+     "material": 0.93,
+     "qty": 100,
+     "notes": [
+      "tool for 49 cm\u00b2 projected area, side action, 38 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    }
+   },
    "geometry": "b7105e398a",
    "route": "after_edits",
    "measures": {
@@ -47,15 +132,21 @@
     "axisym": 0.23666666666666666,
     "turn_LD": 0.2510316903761577,
     "turn_D": 99.5890198665309,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 25.0,
+    "wire_through": false,
+    "wire_blocked_area": 120.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 0.4371155429162603,
     "freeform": 0.0,
     "removal": 0.1378150550608077,
+    "lathe": 0.0,
     "verb_share": {
-     "cut": 0.138,
+     "cut": 0.061,
      "box": 0.815,
-     "pocket": 0.047
+     "pocket": 0.124
     }
    },
    "ranking": [
@@ -109,8 +200,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         }
@@ -150,36 +241,22 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
-         },
-         "literals": []
-        },
-        {
-         "call": 4,
-         "share": 0.238,
-         "verb": "cut",
-         "line": 296,
-         "func": "pocketed_block_tslot_defect",
-         "code": "s3d.cut(b, slot)",
-         "params": {
-          "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         },
         {
          "call": 1,
-         "share": 0.083,
+         "share": 0.214,
          "verb": "pocket",
          "line": 294,
          "func": "pocketed_block_tslot_defect",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": [
           30,
@@ -189,6 +266,20 @@
           18,
           30
          ]
+        },
+        {
+         "call": 4,
+         "share": 0.107,
+         "verb": "cut",
+         "line": 296,
+         "func": "pocketed_block_tslot_defect",
+         "code": "s3d.cut(b, slot)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 25
+         },
+         "literals": []
         }
        ]
       },
@@ -211,15 +302,15 @@
        "trace": [
         {
          "call": 1,
-         "share": 0.625,
+         "share": 0.75,
          "verb": "pocket",
          "line": 294,
          "func": "pocketed_block_tslot_defect",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": [
           30,
@@ -232,15 +323,15 @@
         },
         {
          "call": 4,
-         "share": 0.292,
+         "share": 0.167,
          "verb": "cut",
          "line": 296,
          "func": "pocketed_block_tslot_defect",
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         },
@@ -253,8 +344,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         }
@@ -277,8 +368,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         }
@@ -310,36 +401,22 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
-         },
-         "literals": []
-        },
-        {
-         "call": 4,
-         "share": 0.238,
-         "verb": "cut",
-         "line": 296,
-         "func": "pocketed_block_tslot_defect",
-         "code": "s3d.cut(b, slot)",
-         "params": {
-          "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         },
         {
          "call": 1,
-         "share": 0.083,
+         "share": 0.214,
          "verb": "pocket",
          "line": 294,
          "func": "pocketed_block_tslot_defect",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": [
           30,
@@ -349,6 +426,20 @@
           18,
           30
          ]
+        },
+        {
+         "call": 4,
+         "share": 0.107,
+         "verb": "cut",
+         "line": 296,
+         "func": "pocketed_block_tslot_defect",
+         "code": "s3d.cut(b, slot)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 25
+         },
+         "literals": []
         }
        ]
       },
@@ -362,15 +453,15 @@
        "trace": [
         {
          "call": 1,
-         "share": 0.625,
+         "share": 0.75,
          "verb": "pocket",
          "line": 294,
          "func": "pocketed_block_tslot_defect",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": [
           30,
@@ -383,15 +474,15 @@
         },
         {
          "call": 4,
-         "share": 0.292,
+         "share": 0.167,
          "verb": "cut",
          "line": 296,
          "func": "pocketed_block_tslot_defect",
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         },
@@ -404,8 +495,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         }
@@ -428,8 +519,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         }
@@ -454,15 +545,15 @@
        "trace": [
         {
          "call": 1,
-         "share": 0.625,
+         "share": 0.75,
          "verb": "pocket",
          "line": 294,
          "func": "pocketed_block_tslot_defect",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": [
           30,
@@ -475,15 +566,15 @@
         },
         {
          "call": 4,
-         "share": 0.292,
+         "share": 0.167,
          "verb": "cut",
          "line": 296,
          "func": "pocketed_block_tslot_defect",
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         },
@@ -496,8 +587,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         }
@@ -520,8 +611,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "h": 25,
-          "d": 60
+          "d": 60,
+          "h": 25
          },
          "literals": []
         }
@@ -544,6 +635,39 @@
      "feasible": false,
      "after_edits": false,
      "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 120.0,
+       "limit": 25.0,
+       "message": "120 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 296,
+         "func": "pocketed_block_tslot_defect",
+         "code": "s3d.cut(b, slot)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 25
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
     },
     "fdm": {
      "applicable": false,
@@ -570,9 +694,9 @@
      "violations": []
     }
    },
-   "seconds": 0.27
+   "seconds": 0.18
   }
  ],
  "calls": 6,
- "seconds": 0.35
+ "seconds": 0.26
 }

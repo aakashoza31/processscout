@@ -10,6 +10,91 @@
    "material": "plastic",
    "family": "polymer",
    "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.056,
+     "tol_best": 0.016,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.42,
+     "tol_best": 0.27,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.21,
+     "tol_best": 0.11,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "injection_molding": {
+     "tol_typical": 0.16,
+     "tol_best": 0.11,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 12.09,
+     "unit": 13.59,
+     "material": 0.19,
+     "qty": 100,
+     "notes": [
+      "9.5 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 11.65,
+     "unit": 11.65,
+     "material": 0.35,
+     "qty": 100,
+     "notes": [
+      "0.8 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 24.04,
+     "unit": 24.04,
+     "material": 2.04,
+     "qty": 100,
+     "notes": [
+      "0.6 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "injection_molding": {
+     "fixed": 5892.04,
+     "per_part": 0.27,
+     "unit": 59.19,
+     "material": 0.04,
+     "qty": 100,
+     "notes": [
+      "tool for 36 cm\u00b2 projected area, 16 s cycle"
+     ],
+     "priced_as": "ABS"
+    }
+   },
    "geometry": "31cf77708a",
    "route": "conventional_as_is",
    "measures": {
@@ -47,14 +132,20 @@
     "axisym": 0.5066666666666667,
     "turn_LD": 0.1504611376154252,
     "turn_D": 79.75481370260334,
+    "units_suspect": false,
+    "straight_frac": 0.9092799698854626,
+    "straight_t": 60.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
     "prism": false,
     "prism_t": null,
     "sheet_ratio": 1.0635783602600577,
     "freeform": 0.0,
     "removal": 0.726753052638428,
+    "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.537,
      "cone": 0.046,
+     "extrude": 0.537,
      "shell": 0.418
     }
    },
@@ -125,8 +216,8 @@
          "code": "boss = s3d.at(s3d.cone(\"boss\", boss_d - 1, h - wall, d2=boss_d), z=0)  # DEFECT: max_wall",
          "params": {
           "h": 12,
-          "wall": 1.8,
-          "boss_d": 14
+          "boss_d": 14,
+          "wall": 1.8
          },
          "literals": [
           1,
@@ -142,9 +233,9 @@
          "func": "molded_lid_boss_defect",
          "code": "lid = s3d.extrude(\"lid\", s3d.rect(w, d, r=6), h, taper=draft)",
          "params": {
-          "w": 60,
           "h": 12,
           "draft": 2.0,
+          "w": 60,
           "d": 60
          },
          "literals": [
@@ -180,8 +271,8 @@
          "code": "boss = s3d.at(s3d.cone(\"boss\", boss_d - 1, h - wall, d2=boss_d), z=0)  # DEFECT: max_wall",
          "params": {
           "h": 12,
-          "wall": 1.8,
-          "boss_d": 14
+          "boss_d": 14,
+          "wall": 1.8
          },
          "literals": [
           1,
@@ -197,9 +288,9 @@
          "func": "molded_lid_boss_defect",
          "code": "lid = s3d.extrude(\"lid\", s3d.rect(w, d, r=6), h, taper=draft)",
          "params": {
-          "w": 60,
           "h": 12,
           "draft": 2.0,
+          "w": 60,
           "d": 60
          },
          "literals": [
@@ -234,11 +325,11 @@
          "func": "molded_lid_boss_defect",
          "code": "s3d.shell(lid, wall, open=\"bottom\")",
          "params": {
-          "wall": 1.8,
-          "draft": 2.0,
           "w": 60,
+          "d": 60,
           "h": 12,
-          "d": 60
+          "draft": 2.0,
+          "wall": 1.8
          },
          "literals": []
         }
@@ -258,6 +349,14 @@
      "applicable": false,
      "reason": "not a through-profile plate",
      "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
      "feasible": false,
      "after_edits": false,
      "violations": []
@@ -287,9 +386,9 @@
      "violations": []
     }
    },
-   "seconds": 0.21
+   "seconds": 0.22
   }
  ],
  "calls": 6,
- "seconds": 0.35
+ "seconds": 0.37
 }

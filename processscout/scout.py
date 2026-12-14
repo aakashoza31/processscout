@@ -34,6 +34,8 @@ def trace_violation(v, part, tracer, b, top=3):
         cids = [max(tf(a), tf(c)) if c >= 0 else tf(a) for a, c in faces]
     else:
         cids = [tf(f) for f in faces]
+    if not b.calls:
+        return trace_faces(faces, part, top)
     cnt = Counter(cids)
     out = []
     for cid, n in cnt.most_common(top):
@@ -47,6 +49,30 @@ def trace_violation(v, part, tracer, b, top=3):
     return out
 
 
+def trace_faces(faces, part, top=3):
+    """For CAD files: the B-rep faces a violation covers (STEP face index, surface type, radius)."""
+    tris = [int(a) for a in (faces.reshape(-1) if faces.ndim == 2 else faces) if int(a) >= 0]
+    keys = []
+    for t in tris:
+        tags = part.face_tags[t]
+        fid = next((x.split(":", 1)[1] for x in tags if x.startswith("brep_face:")), None)
+        if fid is not None:
+            keys.append(fid)
+    if not keys:
+        return []
+    out = []
+    for fid, n in Counter(keys).most_common(top):
+        tags = next(part.face_tags[t] for t in tris if f"brep_face:{fid}" in part.face_tags[t])
+        d = dict(call=-1, share=round(n / len(keys), 3), brep_face=int(fid))
+        for x in tags:
+            if x.startswith("surface:"):
+                d["surface"] = x.split(":", 1)[1]
+            elif x.startswith("radius:"):
+                d["radius"] = float(x.split(":", 1)[1])
+        out.append(d)
+    return out
+
+
 FREEFORM = {"sweep", "wire", "loft", "body", "dent"}
 LATHE = {"thread", "knurl"}          # helical, so not axisymmetric, but cut on a lathe
 
@@ -57,8 +83,11 @@ def program_features(part, tracer, b, m):
     area = m["_mesh"].area_faces
     cids = np.array([tracer.face(part.face_tags[i], int(part.face_call[i])) for i in range(len(area))])
     verbs = np.array([b.calls[c].verb if c >= 0 else "" for c in cids])
+    if not b.calls:
+        # CAD file: freeform share from the B-rep surface types (B-spline / other) instead of verbs
+        verbs = np.array(["freeform_surface" if "surface:freeform" in t else "" for t in part.face_tags])
     tw = {c.id for c in b.calls.values() if c.verb == "extrude"}
-    free = np.isin(verbs, list(FREEFORM))
+    free = np.isin(verbs, list(FREEFORM) + ["freeform_surface"])
     share = float(area[free].sum() / max(area.sum(), 1e-9))
     bb = np.prod(m["bbox"]) if all(m["bbox"]) else 0
     removal = float(1 - m["volume"] / bb) if bb else 0.0
@@ -144,9 +173,15 @@ def scout_build(b, thresholds=None, material_override=None, requirements=None, q
     return parts
 
 
-def scout(program, entry, kwargs=None, thresholds=None, material_override=None, requirements=None, qty=100):
+def scout(program, entry, kwargs=None, thresholds=None, material_override=None, requirements=None, qty=100,
+          scale=1.0, split=False):
+    """`program` is a Sand3D program (.py) or a CAD/mesh file (.step/.stp/.stl/.obj/...)."""
     t0 = time.time()
-    b = build(program, entry, kwargs)
+    from . import geometry_input
+    if geometry_input.supported(program):
+        b = geometry_input.load(program, split=split, scale=scale)
+    else:
+        b = build(program, entry, kwargs)
     parts = scout_build(b, thresholds, material_override, requirements, qty) if b.error is None else []
     return dict(program=program, entry=entry, error=b.error, n_parts=len(parts),
                 n_unique=len({p["geometry"] for p in parts}), parts=parts,
