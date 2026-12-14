@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BODY_OUTER_DIA = 40.0
+BODY_LENGTH = 80.0
+WALL_THICKNESS = 4.0
+POCKET_WIDTH = 20.0
+POCKET_HEIGHT = 30.0
+POCKET_DEPTH = 2.5
+POCKET_CIRC_FACTOR = 0.5
+
+body = s3d.tube("body", BODY_OUTER_DIA, BODY_OUTER_DIA - 2 * WALL_THICKNESS, BODY_LENGTH)
+rect_pocket = s3d.at(s3d.box("rect pocket tool", POCKET_WIDTH, POCKET_DEPTH + WALL_THICKNESS / 100.0, POCKET_HEIGHT), y=BODY_OUTER_DIA / 2 - POCKET_DEPTH / 2 - (POCKET_DEPTH + WALL_THICKNESS / 100.0) / 2, z=BODY_LENGTH / 2)
+s3d.cut(body, rect_pocket)
+circle_pocket = s3d.at(s3d.cylinder("circle pocket tool", POCKET_WIDTH / 2, POCKET_DEPTH * POCKET_CIRC_FACTOR), rx=90, y=BODY_OUTER_DIA / 2 - POCKET_DEPTH - POCKET_DEPTH * POCKET_CIRC_FACTOR / 2, z=BODY_LENGTH / 2)
+s3d.cut(body, circle_pocket)

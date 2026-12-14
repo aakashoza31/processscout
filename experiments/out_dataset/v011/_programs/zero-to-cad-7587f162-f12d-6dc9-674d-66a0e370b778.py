@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+CHANNEL_WIDTH = 80.0
+CHANNEL_HEIGHT = 30.0
+WALL_THICKNESS = 5.0
+LENGTH = 100.0
+GROOVE_WIDTH = 60.0
+GROOVE_DEPTH = 2.0
+CHAMFER_SIZE = 1.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 20.0
+HOLE_COUNT = 4
+HOLE_EDGE_MARGIN = 10.0
+
+channel_profile = s3d.poly([
+    (-CHANNEL_WIDTH / 2, -CHANNEL_HEIGHT / 2),
+    (CHANNEL_WIDTH / 2, -CHANNEL_HEIGHT / 2),
+    (CHANNEL_WIDTH / 2, CHANNEL_HEIGHT / 2),
+    (CHANNEL_WIDTH / 2 - WALL_THICKNESS, CHANNEL_HEIGHT / 2),
+    (CHANNEL_WIDTH / 2 - WALL_THICKNESS, -CHANNEL_HEIGHT / 2 + WALL_THICKNESS),
+    (-CHANNEL_WIDTH / 2 + WALL_THICKNESS, -CHANNEL_HEIGHT / 2 + WALL_THICKNESS),
+    (-CHANNEL_WIDTH / 2 + WALL_THICKNESS, CHANNEL_HEIGHT / 2),
+    (-CHANNEL_WIDTH / 2, CHANNEL_HEIGHT / 2),
+])
+channel = s3d.extrude("Channel", channel_profile, LENGTH)
+s3d.chamfer(channel, CHAMFER_SIZE, edges="side")
+groove_tool = s3d.box("groove tool", GROOVE_WIDTH, GROOVE_DEPTH + 2 * CHAMFER_SIZE, GROOVE_DEPTH)
+groove_tool = s3d.at(groove_tool, x=0, y=-CHANNEL_HEIGHT / 2 - GROOVE_DEPTH / 2, z=LENGTH / 2)
+s3d.cut(channel, groove_tool)

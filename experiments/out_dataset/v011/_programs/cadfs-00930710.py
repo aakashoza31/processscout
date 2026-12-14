@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+WIDTH = 108.0
+HEIGHT = 140.0
+DEPTH = 154.0
+FASTENER_SPACING_X = 42.0
+FASTENER_SPACING_Z = 47.0
+FASTENER_RADIUS = 6.5
+FASTENER_DEPTH = 25.0
+BORE_RADIUS = 16.0
+COUNTERBORE_RADIUS = 10.0
+COUNTERBORE_DEPTH = 20.0
+BAND_HEIGHT = 55.0
+BAND_DEPTH = 50.0
+RELIEF_WIDTH = 40.0
+RELIEF_HEIGHT = 108.0
+RELIEF_DEPTH = 5.0
+SLOT_WIDTH = 20.0
+SLOT_HEIGHT = 140.0
+SLOT_DEPTH = 5.0
+
+body = s3d.box("Body", DEPTH, WIDTH, HEIGHT)
+s3d.hole(body, FASTENER_RADIUS * 2, depth=FASTENER_DEPTH, on=s3d.grid(2, 2, FASTENER_SPACING_X, FASTENER_SPACING_Z, on=s3d.bbox(body, "+X")))
+s3d.hole(body, FASTENER_RADIUS * 2, depth=FASTENER_DEPTH, on=s3d.grid(2, 2, FASTENER_SPACING_X, FASTENER_SPACING_Z, on=s3d.bbox(body, "-X")))
+s3d.cut(body, s3d.at(s3d.box("Lower band recess", BAND_DEPTH, WIDTH, BAND_HEIGHT), x=DEPTH / 2 - BAND_DEPTH / 2))
+s3d.cut(body, s3d.at(s3d.box("End relief", RELIEF_DEPTH, RELIEF_WIDTH, RELIEF_HEIGHT), x=-DEPTH / 2 + RELIEF_DEPTH / 2, y=-RELIEF_WIDTH / 2, z=HEIGHT / 2 - RELIEF_HEIGHT / 2))
+s3d.hole(body, COUNTERBORE_RADIUS * 2, depth=COUNTERBORE_DEPTH, on=s3d.grid(2, 1, FASTENER_SPACING_X * 2, 0, on=s3d.bbox(body, "+X").move(x=-BAND_DEPTH, z=-FASTENER_SPACING_Z)))
+s3d.hole(body, COUNTERBORE_RADIUS * 2, depth=COUNTERBORE_DEPTH, on=s3d.grid(2, 1, FASTENER_SPACING_X * 2, 0, on=s3d.bbox(body, "-X").move(x=RELIEF_DEPTH, z=-FASTENER_SPACING_Z)))
+s3d.cut(body, s3d.at(s3d.box("Cross slot", SLOT_DEPTH, SLOT_WIDTH, SLOT_HEIGHT), x=DEPTH / 2 - SLOT_DEPTH / 2))
+s3d.cut(body, s3d.at(s3d.box("Cross slot", SLOT_DEPTH, SLOT_WIDTH, SLOT_HEIGHT), x=-DEPTH / 2 + SLOT_DEPTH / 2))

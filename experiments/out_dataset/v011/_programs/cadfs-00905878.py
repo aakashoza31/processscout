@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+HALF_BASE = 94
+HALF_SIDE = 99
+BASE_Y = -116
+CORNER_Y = -111
+SHOULDER_Y = -36
+TOP_Y = 116
+HALF_TOP = 14
+EXTRUSION_DEPTH = 25
+TOTAL_DEPTH = 2 * EXTRUSION_DEPTH
+
+plate = s3d.extrude("Plate", s3d.poly([
+    (-HALF_BASE, BASE_Y),
+    (HALF_BASE, BASE_Y),
+    (HALF_SIDE, CORNER_Y),
+    (HALF_SIDE, SHOULDER_Y),
+    (HALF_TOP, TOP_Y),
+    (-HALF_TOP, TOP_Y),
+    (-HALF_SIDE, SHOULDER_Y),
+    (-HALF_SIDE, CORNER_Y),
+]), TOTAL_DEPTH)

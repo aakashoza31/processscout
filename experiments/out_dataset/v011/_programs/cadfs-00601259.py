@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 12.7
+INNER_RADIUS = 11.1125
+CROSS_HALF_THICKNESS = 0.635
+CROSS_THICKNESS = 2.0 * CROSS_HALF_THICKNESS
+EXTRUSION_DEPTH = 76.2
+CIRCLE_SEGMENTS = 128
+
+part = s3d.tube("Part", 2.0 * OUTER_RADIUS, 2.0 * INNER_RADIUS, EXTRUSION_DEPTH)
+bar_length = 2.0 * INNER_RADIUS
+bar_x = s3d.box("CrossBar_X", bar_length, CROSS_THICKNESS, EXTRUSION_DEPTH)
+bar_y = s3d.box("CrossBar_Y", CROSS_THICKNESS, bar_length, EXTRUSION_DEPTH)
+s3d.join(part, bar_x, bar_y)

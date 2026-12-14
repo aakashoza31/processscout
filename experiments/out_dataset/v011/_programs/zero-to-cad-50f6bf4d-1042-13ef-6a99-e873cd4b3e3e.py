@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+LEG1_LENGTH = 50
+LEG2_LENGTH = 30
+WIDTH = 20
+THICKNESS = 5
+RIB_THICKNESS = 6
+RIB_SPACING = 8
+CLEARANCE_HOLE_DIAMETER = 6
+
+plate = s3d.extrude("bracket", s3d.poly([(0, 0), (LEG1_LENGTH, 0), (LEG1_LENGTH, WIDTH), (WIDTH, WIDTH), (WIDTH, LEG2_LENGTH), (0, LEG2_LENGTH)]), THICKNESS)
+s3d.hole(plate, CLEARANCE_HOLE_DIAMETER, on=(LEG1_LENGTH / 2, WIDTH / 2))
+s3d.transform(plate, x=-LEG1_LENGTH / 2, y=-LEG2_LENGTH / 2)

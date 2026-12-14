@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 70.0
+PLATE_HEIGHT = 50.0
+PLATE_THICKNESS = 8.0
+CENTRAL_HOLE_DIA = 30.0
+HEX_RADIUS = 5.0
+HEX_SPACING = 12.0
+HEX_ROWS = 3
+HEX_COLS = 4
+CHAMFER_DIST = 0.5
+
+plate = s3d.box("mount_surface", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_DIST)
+s3d.hole(plate, CENTRAL_HOLE_DIA)
+s3d.hole(plate, HEX_RADIUS, on=s3d.grid(HEX_COLS, HEX_ROWS, HEX_SPACING, HEX_SPACING).turn(rz=30))

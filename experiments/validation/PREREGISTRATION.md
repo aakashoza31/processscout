@@ -57,3 +57,27 @@ time-stamped.
 No threshold is fixed for success. The paper reports the rates as measured. Any change to
 `proscout/` after the labels are seen is reported as calibrated (post-hoc) and its new rates are
 shown beside the blind ones, never in place of them.
+
+## Addendum, 2026-12-13 (before any human label was received)
+
+- While packaging, a nondeterminism was found in the frozen version 23e0605: for parts with no
+  declared material, the wall-thickness and plate-thickness limits were taken from whichever
+  material family a Python set returned first, which depends on the hash seed of the run; the order
+  of face tags in tracing depended on it too. Rerunning the 1,132 programs changed the first-ranked
+  process of 42 parts (3.7%).
+- Fix (v0.1.1): with no material, the most permissive limit of the allowed families is used; tags
+  are read in sorted order. A test now checks identical results under three hash seeds.
+- The check is re-frozen at v0.1.1, commit 04c0a94 (code) on top of 7cfabc7, before any human label:
+  - processscout/measure.py `e70289322efd0a63` (unchanged)
+  - processscout/rules.py `dae3757523095f7e`
+  - processscout/runner.py `7ad6d558f2aa0105` (unchanged)
+  - processscout/scout.py `181d0a2f1955ca68`
+  - processscout/trace.py `8530b5ab0f58c596`
+  - experiments/out_dataset/v011/parts.jsonl `ffd6e506e42a4cf4`
+  - experiments/validation/blind_key_v011.json `0f9a270bd352de47` (same 50 parts, same order;
+    1 of the 50 changed answer from the v0.1.0 key)
+- Labels from ChatGPT (AI rater, see returned/PROVENANCE.md) had been received and read by the
+  developers before this change, but had not been compared with either key. The change is
+  unrelated to those labels. The comparison of human labels will use blind_key_v011.json; the
+  v0.1.0 key is kept for the record.
+- The blind pack shown to raters is unchanged (pictures and sizes only).

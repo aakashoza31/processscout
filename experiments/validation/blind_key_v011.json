@@ -1,0 +1,957 @@
+[
+ {
+  "n": 1,
+  "id": "zero-to-cad-20ec8cc8-9343-2d7d-d375-f6bd36af264e",
+  "name": "guide",
+  "top": "turning",
+  "route": "conventional_as_is",
+  "feasible": [
+   "turning",
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 2,
+  "id": "zero-to-cad-20ed3853-a2a7-3d22-2906-df9f61be86b1",
+  "name": "Clamp",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 3,
+  "id": "zero-to-cad-0dbc4a03-1b3c-43de-a5d8-0181e022e536",
+  "name": "L_bracket",
+  "top": "laser_cutting",
+  "route": "conventional_as_is",
+  "feasible": [
+   "laser_cutting",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 4,
+  "id": "zero-to-cad-3e0f0dd0-a783-731b-a4a6-74a41dd2d536",
+  "name": "CylindricalCap",
+  "top": "injection_molding",
+  "route": "after_edits",
+  "feasible": [],
+  "after_edits": [
+   "injection_molding",
+   "sheet_metal",
+   "die_casting",
+   "turning",
+   "wire_edm",
+   "sand_casting",
+   "fdm",
+   "sla",
+   "lpbf",
+   "cnc_milling"
+  ]
+ },
+ {
+  "n": 5,
+  "id": "zero-to-cad-e5a5a07d-c84c-b8ad-018f-f407e35f3399",
+  "name": "plate",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 6,
+  "id": "zero-to-cad-388fac4d-649a-6a5e-806f-71513d046c57",
+  "name": "panel",
+  "top": "laser_cutting",
+  "route": "conventional_as_is",
+  "feasible": [
+   "laser_cutting",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 7,
+  "id": "zero-to-cad-f6bbca88-3f47-c07d-fd83-d7dcb9ad80df",
+  "name": "Bracket",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 8,
+  "id": "zero-to-cad-40b3b82c-41c3-7ac3-fa58-6c5c3695ee6d",
+  "name": "Bracket",
+  "top": "laser_cutting",
+  "route": "conventional_as_is",
+  "feasible": [
+   "laser_cutting",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 9,
+  "id": "zero-to-cad-7256e170-e79b-3444-c643-c7f90c2f978e",
+  "name": "LMountPlate",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 10,
+  "id": "zero-to-cad-e0c618ec-54dd-ea5b-4ffb-1e4c9507c0f9",
+  "name": "Strap",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 11,
+  "id": "zero-to-cad-5044605a-9922-a8e6-5189-7d843f58d68a",
+  "name": "Mold",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 12,
+  "id": "zero-to-cad-2a7cebe4-0770-0425-51fe-d4272845b858",
+  "name": "Base",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 13,
+  "id": "zero-to-cad-fe8477ce-8737-ad72-a9da-58b2c70337dd",
+  "name": "L plate",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 14,
+  "id": "zero-to-cad-91081df2-bbb2-aaee-468e-f5c3fd17ed8c",
+  "name": "Annular body",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 15,
+  "id": "cadfs-00210908",
+  "name": "Trapezoidal prism",
+  "top": "sand_casting",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sand_casting"
+  ],
+  "after_edits": []
+ },
+ {
+  "n": 16,
+  "id": "zero-to-cad-275c9307-4094-4865-65cd-0dcd5bebcbf9",
+  "name": "bracket",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 17,
+  "id": "zero-to-cad-6c52cac3-6992-bbe3-ceb7-cba9b0ae3987",
+  "name": "XMountSocket",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 18,
+  "id": "zero-to-cad-8689f991-6487-cb9a-c620-dd85f67d7f01",
+  "name": "Result",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 19,
+  "id": "zero-to-cad-a0c63c9e-947e-457d-65f3-77ba8f95af40",
+  "name": "arm",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 20,
+  "id": "zero-to-cad-13d02dd3-165d-8b8e-53ce-358becc8b4ba",
+  "name": "plate",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 21,
+  "id": "zero-to-cad-ca2c2a57-1ffc-5220-5463-8d6d504de8ae",
+  "name": "Panel",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "die_casting",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 22,
+  "id": "zero-to-cad-7d690cd2-f12f-2438-7419-c31b546a819b",
+  "name": "base_plate",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 23,
+  "id": "zero-to-cad-84ce5e41-b266-3606-e86a-9c5294514639",
+  "name": "Flange",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 24,
+  "id": "cadfs-00223092",
+  "name": "Part",
+  "top": "turning",
+  "route": "conventional_as_is",
+  "feasible": [
+   "turning",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 25,
+  "id": "cadfs-00817522",
+  "name": "AnglePlate",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 26,
+  "id": "cadfs-00273056",
+  "name": "AnnularExtrusion",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "wire_edm",
+   "sla",
+   "lpbf"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "die_casting",
+   "turning",
+   "sand_casting",
+   "fdm",
+   "cnc_milling"
+  ]
+ },
+ {
+  "n": 27,
+  "id": "zero-to-cad-478e26f4-f2e3-e9fd-55bd-cc162c8384fa",
+  "name": "plate",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "fdm",
+   "sla",
+   "lpbf"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "die_casting",
+   "cnc_milling",
+   "wire_edm",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 28,
+  "id": "zero-to-cad-0cd03753-c57b-5819-805a-445de154d119",
+  "name": "base",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 29,
+  "id": "zero-to-cad-d5d9ccd9-4c26-f686-b44a-7821d58ccd49",
+  "name": "base",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 30,
+  "id": "zero-to-cad-cee64519-842f-d80e-a81e-cd13f0b7d921",
+  "name": "impeller",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 31,
+  "id": "zero-to-cad-8a75a14f-188a-2a74-7d47-7add42cd8144",
+  "name": "Parametric plate",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 32,
+  "id": "zero-to-cad-e25d5cb4-fca9-fcac-fd1e-a6f3e8df34f1",
+  "name": "socket_body",
+  "top": "laser_cutting",
+  "route": "conventional_as_is",
+  "feasible": [
+   "laser_cutting",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 33,
+  "id": "cadfs-00554315",
+  "name": "arrow",
+  "top": "laser_cutting",
+  "route": "conventional_as_is",
+  "feasible": [
+   "laser_cutting",
+   "sand_casting"
+  ],
+  "after_edits": []
+ },
+ {
+  "n": 34,
+  "id": "zero-to-cad-1cf94f95-f092-c86a-c190-8ed49fc8173f",
+  "name": "flanged hub",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 35,
+  "id": "zero-to-cad-12dca44b-805c-2c8e-9061-1cc66ae89c8c",
+  "name": "Body",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "fdm",
+   "sla",
+   "lpbf",
+   "turning"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "die_casting",
+   "wire_edm",
+   "sand_casting",
+   "cnc_milling"
+  ]
+ },
+ {
+  "n": 36,
+  "id": "zero-to-cad-71e0aa1c-d527-0686-a6ce-9c0dee390df2",
+  "name": "ZSpacer",
+  "top": "turning",
+  "route": "conventional_as_is",
+  "feasible": [
+   "turning",
+   "die_casting",
+   "sheet_metal",
+   "sand_casting",
+   "fdm",
+   "sla",
+   "lpbf",
+   "cnc_milling"
+  ],
+  "after_edits": [
+   "injection_molding"
+  ]
+ },
+ {
+  "n": 37,
+  "id": "zero-to-cad-91840425-ce1a-aa7f-2354-5eac27d8b3e4",
+  "name": "Socket",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "fdm",
+   "sla",
+   "lpbf"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "cnc_milling",
+   "die_casting",
+   "wire_edm",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 38,
+  "id": "zero-to-cad-5e9bfccd-ea75-2258-4af7-68e5d3f954d9",
+  "name": "Gear",
+  "top": "die_casting",
+  "route": "after_edits",
+  "feasible": [],
+  "after_edits": [
+   "die_casting",
+   "cnc_milling",
+   "injection_molding",
+   "wire_edm",
+   "sand_casting",
+   "fdm",
+   "sla",
+   "lpbf"
+  ]
+ },
+ {
+  "n": 39,
+  "id": "zero-to-cad-d64d3d91-feed-4918-8b5d-19c43cc3cf99",
+  "name": "SpacerAssembly",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "die_casting",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 40,
+  "id": "zero-to-cad-11e7fd84-a665-4fb6-f0df-21e9e74ff2dd",
+  "name": "Base",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 41,
+  "id": "zero-to-cad-8bbeb4ed-d226-68a0-e1b7-97d5667cdf70",
+  "name": "base",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 42,
+  "id": "cadfs-00995573",
+  "name": "HexagonProfile",
+  "top": "laser_cutting",
+  "route": "conventional_as_is",
+  "feasible": [
+   "laser_cutting",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 43,
+  "id": "zero-to-cad-019cee9c-4b17-7d13-6128-ba00055f9232",
+  "name": "Cap",
+  "top": "fdm",
+  "route": "after_edits",
+  "feasible": [
+   "fdm",
+   "sla",
+   "lpbf"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "wire_edm",
+   "sand_casting",
+   "cnc_milling"
+  ]
+ },
+ {
+  "n": 44,
+  "id": "zero-to-cad-f08089cb-0460-4095-8421-64781f053752",
+  "name": "plate",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "fdm",
+   "sla",
+   "lpbf"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "cnc_milling",
+   "die_casting",
+   "wire_edm",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 45,
+  "id": "zero-to-cad-538776e3-0a5b-2d53-e79c-924ea4c5c5e3",
+  "name": "Body",
+  "top": "cnc_milling",
+  "route": "conventional_as_is",
+  "feasible": [
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "sand_casting",
+   "die_casting"
+  ]
+ },
+ {
+  "n": 46,
+  "id": "zero-to-cad-08e56fb6-4184-6e21-2a7f-97408ddeb06e",
+  "name": "main",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "die_casting",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 47,
+  "id": "cadfs-00028144",
+  "name": "Tube",
+  "top": "sheet_metal",
+  "route": "check_units",
+  "feasible": [
+   "sheet_metal",
+   "turning",
+   "cnc_milling"
+  ],
+  "after_edits": [
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 48,
+  "id": "zero-to-cad-37b1d913-9ac3-0c5a-8244-7b14807d2395",
+  "name": "Ring",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "wire_edm",
+   "lpbf"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting",
+   "cnc_milling",
+   "fdm",
+   "sla"
+  ]
+ },
+ {
+  "n": 49,
+  "id": "zero-to-cad-fad9563d-e546-ef50-f30a-d4161430f41f",
+  "name": "Housing",
+  "top": "sheet_metal",
+  "route": "conventional_as_is",
+  "feasible": [
+   "sheet_metal",
+   "cnc_milling",
+   "fdm",
+   "sla",
+   "lpbf",
+   "wire_edm"
+  ],
+  "after_edits": [
+   "die_casting",
+   "injection_molding",
+   "sand_casting"
+  ]
+ },
+ {
+  "n": 50,
+  "id": "cadfs-00476676",
+  "name": "TriangularExtrusion",
+  "top": "laser_cutting",
+  "route": "conventional_as_is",
+  "feasible": [
+   "laser_cutting"
+  ],
+  "after_edits": [
+   "injection_molding",
+   "die_casting",
+   "cnc_milling",
+   "sand_casting",
+   "wire_edm",
+   "fdm",
+   "sla",
+   "lpbf"
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+CORE_RADIUS = 20.0
+CORE_HEIGHT = 30.0
+RIB_THICKNESS = 2.0
+RIB_LENGTH = 8.0
+RIB_COUNT = 8
+CENTRAL_HOLE_DIAMETER = 6.0
+CHAMFER_DEPTH = 0.8
+
+core = s3d.at(s3d.cylinder("core", CORE_RADIUS * 2, CORE_HEIGHT), z=CORE_HEIGHT / 2)
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_LENGTH, CORE_HEIGHT), on=s3d.ring(RIB_COUNT, CORE_RADIUS - RIB_THICKNESS / 2).move(y=RIB_LENGTH / 2))
+s3d.join(core, ribs)
+s3d.hole(core, CENTRAL_HOLE_DIAMETER, on=core.face("top"), cbore=(CENTRAL_HOLE_DIAMETER + 2 * CHAMFER_DEPTH, CHAMFER_DEPTH))

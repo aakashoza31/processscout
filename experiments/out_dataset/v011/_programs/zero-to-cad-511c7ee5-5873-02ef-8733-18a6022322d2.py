@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+HUB_RADIUS = 20.0
+HUB_THICKNESS = 8.0
+SHAFT_RADIUS = 5.0
+NUM_MOUNT_HOLES = 4
+MOUNT_HOLE_DIAMETER = 2.0
+MOUNT_HOLE_DISTANCE = 15.0
+BLADE_LENGTH = 30.0
+BLADE_ROOT_WIDTH = 6.0
+BLADE_TIP_WIDTH = 3.0
+BLADE_THICKNESS = 4.0
+NUM_BLADES = 9
+ROOT_RELIEF_RADIUS = 2.0
+ROOT_RELIEF_DEPTH = 3.0
+BLADE_CHAMFER = 0.5
+BLADE_ROOT_OVERLAP = 0.5
+
+hub = s3d.cylinder("Hub", HUB_RADIUS * 2, HUB_THICKNESS)
+s3d.hole(hub, SHAFT_RADIUS * 2)
+s3d.hole(hub, MOUNT_HOLE_DIAMETER, on=s3d.ring(NUM_MOUNT_HOLES, MOUNT_HOLE_DISTANCE))
+
+blade_root_x = HUB_RADIUS - BLADE_ROOT_OVERLAP
+blade_tip_x = HUB_RADIUS + BLADE_LENGTH
+blade = s3d.extrude("Blade", s3d.poly([
+    (blade_root_x + BLADE_CHAMFER, -BLADE_ROOT_WIDTH / 2),
+    (blade_tip_x - BLADE_CHAMFER, -BLADE_TIP_WIDTH / 2),
+    (blade_tip_x, -BLADE_TIP_WIDTH / 2 + BLADE_CHAMFER),
+    (blade_tip_x, BLADE_TIP_WIDTH / 2 - BLADE_CHAMFER),
+    (blade_tip_x - BLADE_CHAMFER, BLADE_TIP_WIDTH / 2),
+    (blade_root_x + BLADE_CHAMFER, BLADE_ROOT_WIDTH / 2),
+    (blade_root_x, BLADE_ROOT_WIDTH / 2 - BLADE_CHAMFER),
+    (blade_root_x, -BLADE_ROOT_WIDTH / 2 + BLADE_CHAMFER),
+]), BLADE_THICKNESS)
+s3d.join(hub, blade)

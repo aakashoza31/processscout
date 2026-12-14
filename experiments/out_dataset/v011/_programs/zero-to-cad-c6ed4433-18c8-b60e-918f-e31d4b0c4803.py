@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40
+INNER_RADIUS = 20
+CASING_LENGTH = 30
+RIB_RADIAL = 4
+RIB_THICKNESS = 2
+RIB_COUNT = 12
+SHAFT_RADIUS = 5
+MOUNT_HOLE_DIAMETER = 4
+MOUNT_HOLE_COUNT = 4
+MOUNT_HOLE_RADIUS = 30
+CHAMFER_DISTANCE = 0.5
+RIB_OVERLAP = 0.5
+
+casing = s3d.at(s3d.cylinder("Casing", OUTER_RADIUS * 2, CASING_LENGTH), z=CASING_LENGTH / 2)
+s3d.hole(casing, INNER_RADIUS * 2)
+s3d.hole(casing, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))
+s3d.chamfer(casing, CHAMFER_DISTANCE, edges="top bottom", angle=45)
+rib = s3d.box("Rib", RIB_RADIAL, RIB_THICKNESS, CASING_LENGTH)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, OUTER_RADIUS + RIB_RADIAL / 2 - RIB_OVERLAP), z=0)
+s3d.join(casing, ribs)

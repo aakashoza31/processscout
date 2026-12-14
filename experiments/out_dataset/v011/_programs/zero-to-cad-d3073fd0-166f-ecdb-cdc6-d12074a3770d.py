@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+TUBE_LENGTH = 80.0
+OUTER_DIA = 30.0
+WALL_THK = 4.0
+INNER_DIA = OUTER_DIA - 2 * WALL_THK
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_PROTRUDE = 2.0
+RIB_SPACING = 12.0
+TAP_DIA = 6.0
+TAP_DEPTH = 30.0
+FILLET_RADIUS = 0.5
+CLEARANCE = WALL_THK
+CUTTER_LENGTH = TUBE_LENGTH + 2 * CLEARANCE
+
+tube = s3d.at(s3d.tube("Tube", OUTER_DIA, INNER_DIA, TUBE_LENGTH), x=-RIB_PROTRUDE)
+tube = s3d.fillet(tube, FILLET_RADIUS, edges="top bottom")
+
+def rib(z):
+    block = s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_PROTRUDE)
+    return s3d.at(block, x=OUTER_DIA / 2 + RIB_PROTRUDE / 2 - RIB_PROTRUDE, z=z)
+
+ribs = [rib(RIB_PROTRUDE / 2), rib(RIB_SPACING + RIB_PROTRUDE / 2), rib(2 * RIB_SPACING + RIB_PROTRUDE / 2), rib(3 * RIB_SPACING + RIB_PROTRUDE / 2), rib(4 * RIB_SPACING + RIB_PROTRUDE / 2), rib(5 * RIB_SPACING + RIB_PROTRUDE / 2), rib(6 * RIB_SPACING + RIB_PROTRUDE / 2)]
+s3d.join(tube, ribs)

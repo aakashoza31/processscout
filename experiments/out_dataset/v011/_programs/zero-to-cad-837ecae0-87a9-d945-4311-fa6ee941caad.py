@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60
+INNER_DIAMETER = 40
+HEIGHT = 30
+WALL_THICKNESS = (OUTER_DIAMETER - INNER_DIAMETER) / 2
+RIB_WIDTH = 5
+RIB_THICKNESS = 3
+RIB_HEIGHT = HEIGHT - 5
+NUM_RIBS = 6
+RIB_OFFSET = OUTER_DIAMETER / 2 - 2 * RIB_THICKNESS
+SLOT_WIDTH = 8
+SLOT_HEIGHT = 15
+FILLET_RADIUS = 1
+
+part = s3d.at(s3d.extrude("sleeve", s3d.circle(OUTER_DIAMETER), HEIGHT), z=RIB_HEIGHT / 2)
+s3d.hole(part, INNER_DIAMETER)
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_WIDTH, RIB_HEIGHT), z=0, on=s3d.ring(NUM_RIBS, RIB_OFFSET + RIB_THICKNESS / 2))
+s3d.join(part, ribs)
+slot = s3d.at(s3d.box("slot cutter", WALL_THICKNESS * 2, SLOT_WIDTH, SLOT_HEIGHT), x=OUTER_DIAMETER / 2 - WALL_THICKNESS / 2, z=HEIGHT / 2 - SLOT_HEIGHT / 2 + RIB_HEIGHT / 2)
+s3d.cut(part, slot)
+s3d.fillet(part, FILLET_RADIUS, edges="top")

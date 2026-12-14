@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+LEFT_X = -152.33
+TOP_Y = 811.83
+TOP_WIDTH = 148.0
+BOTTOM_WIDTH = 300.0
+EXTRUDE_OFFSET = 25.0
+EXTRUDE_DEPTH = 9.0
+
+RIGHT_X = LEFT_X + TOP_WIDTH
+RIGHT_BOTTOM_X = BOTTOM_WIDTH
+LEFT_BOTTOM_X = 0.0
+BOTTOM_Y = 0.0
+CENTER_X = (LEFT_X + RIGHT_BOTTOM_X) / 2
+CENTER_Y = TOP_Y / 2
+
+profile = s3d.poly([
+    (LEFT_X - CENTER_X, TOP_Y - CENTER_Y),
+    (RIGHT_X - CENTER_X, TOP_Y - CENTER_Y),
+    (RIGHT_BOTTOM_X - CENTER_X, BOTTOM_Y - CENTER_Y),
+    (LEFT_BOTTOM_X - CENTER_X, BOTTOM_Y - CENTER_Y),
+])
+part = s3d.extrude("mesh", profile, EXTRUDE_DEPTH)
+part = s3d.at(part, z=0)

@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+
+KNOB_BODY_RADIUS = 30.0
+KNOB_BODY_HEIGHT = 15.0
+KNOB_CENTRAL_HOLE_RADIUS = 5.0
+THREAD_BOSS_RADIUS = 8.0
+THREAD_DEPTH = 6.0
+KNURL_CYLINDER_RADIUS = 2.0
+KNURL_HEIGHT = 3.0
+KNURL_RING_RADIUS = KNOB_BODY_RADIUS - 1.0
+KNURL_COUNT = 12
+CHAMFER_DIST = 0.8
+TAB_WIDTH = 10.0
+TAB_THICK = 4.0
+TAB_HEIGHT = 8.0
+
+body = s3d.cylinder("Knob", KNOB_BODY_RADIUS * 2, KNOB_BODY_HEIGHT)
+s3d.hole(body, KNOB_CENTRAL_HOLE_RADIUS * 2)
+boss = s3d.at(s3d.cylinder("Thread boss", THREAD_BOSS_RADIUS * 2, THREAD_DEPTH), z=KNOB_BODY_HEIGHT - THREAD_DEPTH)
+s3d.join(body, boss)
+knurls = s3d.at(s3d.cylinder("Knurl", KNURL_CYLINDER_RADIUS * 2, KNURL_HEIGHT), on=s3d.ring(KNURL_COUNT, KNURL_RING_RADIUS, start=0, angle=360.0 / KNURL_COUNT), z=KNOB_BODY_HEIGHT - KNURL_HEIGHT)
+s3d.join(body, knurls)
+tab = s3d.extrude("Mounting tab", s3d.rect(TAB_WIDTH, TAB_THICK, chamfer=CHAMFER_DIST), TAB_HEIGHT)
+tab = s3d.at(tab, x=KNOB_BODY_RADIUS, z=KNOB_BODY_HEIGHT / 2 - TAB_HEIGHT / 2)
+s3d.join(body, tab)

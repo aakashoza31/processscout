@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+TOTAL_LENGTH = 80.0
+TOTAL_WIDTH = 50.0
+PLATE_THICKNESS = 8.0
+CYLINDER_OUTER_RADIUS = 15.0
+CYLINDER_HEIGHT = 60.0
+WALL_THICKNESS = 3.0
+RIB_THICKNESS = 2.0
+RIB_WIDTH = 4.0
+HOLE_DIAMETER = 6.0
+COUNTERSINK_DIAMETER = 10.0
+COUNTERSINK_ANGLE = 45.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 15.0
+CHAMFER_SIZE = 1.0
+
+INNER_RADIUS = CYLINDER_OUTER_RADIUS - WALL_THICKNESS
+
+plate = s3d.box("Plate", TOTAL_LENGTH, TOTAL_WIDTH, PLATE_THICKNESS)
+outer = s3d.extrude("Outer", s3d.circle(2 * CYLINDER_OUTER_RADIUS), CYLINDER_HEIGHT)
+inner = s3d.extrude("Inner", s3d.circle(2 * INNER_RADIUS), CYLINDER_HEIGHT)
+ring = s3d.cut(outer, inner)
+ring = s3d.at(ring, z=PLATE_THICKNESS)
+s3d.chamfer(ring, CHAMFER_SIZE, edges="top")
+s3d.join(plate, ring)
+
+rib = s3d.box("Rib", RIB_THICKNESS, CYLINDER_HEIGHT, RIB_WIDTH)
+ribs = s3d.at(rib, on=s3d.ring(6, 0), x=INNER_RADIUS + WALL_THICKNESS / 2, y=-CYLINDER_HEIGHT / 2, z=PLATE_THICKNESS - RIB_WIDTH / 2)
+s3d.join(plate, ribs)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))

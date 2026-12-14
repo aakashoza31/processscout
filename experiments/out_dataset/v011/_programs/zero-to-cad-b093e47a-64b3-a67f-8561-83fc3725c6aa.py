@@ -1,0 +1,21 @@
+import sand3d as s3d
+OUTER_DIAMETER = 30.0
+INNER_DIAMETER = 20.0
+LENGTH = 15.0
+WALL_THICKNESS = (OUTER_DIAMETER - INNER_DIAMETER) / 2.0
+SET_SCREW_DIAMETER = 2.0
+FILLET_RADIUS = 0.5
+RIB_WIDTH = 3.0
+RIB_HEIGHT = WALL_THICKNESS
+RIB_LENGTH = 8.0
+
+MID_RADIUS = INNER_DIAMETER / 2.0 + WALL_THICKNESS / 2.0
+
+base = s3d.cylinder("Collar", OUTER_DIAMETER, LENGTH)
+s3d.fillet(base, FILLET_RADIUS, edges="top")
+
+def rib(x, y):
+    return s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_WIDTH), x=x, y=y)
+
+ribs = [rib(MID_RADIUS, MID_RADIUS), rib(-MID_RADIUS, MID_RADIUS), rib(-MID_RADIUS, -MID_RADIUS), rib(MID_RADIUS, -MID_RADIUS)]
+s3d.join(base, ribs)
