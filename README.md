@@ -24,6 +24,7 @@ Sand3D brings Blender's `bpy` as a dependency.
     processscout check part.py --tolerance 0.02 --roughness 0.8   # a requirement: +/- mm and Ra um
     processscout check bracket.step                # a STEP file (needs: pip install processscout[step])
     processscout check scan.stl --units in --split # a mesh in inches; each separate body is a part
+    processscout check part.py --html report.html  # one HTML file: the report plus a 3D view of each problem
     processscout census sand3d-cad/validation.parquet --out results/   # a dataset, one subprocess per program
     processscout census abc_sample/ --out results/ # a folder of .py, .step/.stp, .stl, .obj, .ply files
     processscout materials                         # list the material grades
@@ -33,7 +34,8 @@ Sand3D brings Blender's `bpy` as a dependency.
 route, check units), the best processes, and each problem with the line of code, the call and the
 parameters it reads. For a STEP file there is no code, so each problem points to the CAD faces it
 covers (face number in the file, surface type, and radius for cylinders). For a mesh (STL/OBJ) there
-are no faces to name, so only the verdict, processes and problems are given. The exact-detail checks
+are no faces to name, so only the verdict, processes and problems are given. Meshes over 250,000
+triangles are simplified before measuring (noted in the report) so they fit on a 4 GB machine. The exact-detail checks
 (drill sizes, threads, hole depth, pocket corners) read the program's numbers, so they run on Sand3D
 programs only. `census` writes `parts.jsonl` (one line per program) and `summary.json`.
 

@@ -102,7 +102,7 @@ USE_PROGRAM_FEATURES = True
 USE_FEATURES = True          # exact-detail checks from the program's numbers (v0.2)
 
 
-def scout_build(b, thresholds=None, material_override=None, requirements=None, qty=100):
+def scout_build(b, thresholds=None, material_override=None, requirements=None, qty=100, viz=None):
     th = thresholds or rules.THRESHOLDS
     tracer = Tracer(b.calls)
     parts = []
@@ -131,6 +131,9 @@ def scout_build(b, thresholds=None, material_override=None, requirements=None, q
                     a.violations.extend(capability.check(a.process, m["bbox"][0], req.get("tolerance"),
                                                          req.get("roughness")))
         ranked = rules.rank(assess)
+        if viz is not None:
+            from .html_report import viz_data
+            viz[len(parts)] = viz_data(m["_mesh"], assess)
         costs = {}
         for a in ranked:
             g_ = materials.for_cost(grade, a.process)
@@ -174,7 +177,7 @@ def scout_build(b, thresholds=None, material_override=None, requirements=None, q
 
 
 def scout(program, entry, kwargs=None, thresholds=None, material_override=None, requirements=None, qty=100,
-          scale=1.0, split=False):
+          scale=1.0, split=False, viz=None):
     """`program` is a Sand3D program (.py) or a CAD/mesh file (.step/.stp/.stl/.obj/...)."""
     t0 = time.time()
     from . import geometry_input
@@ -182,8 +185,8 @@ def scout(program, entry, kwargs=None, thresholds=None, material_override=None, 
         b = geometry_input.load(program, split=split, scale=scale)
     else:
         b = build(program, entry, kwargs)
-    parts = scout_build(b, thresholds, material_override, requirements, qty) if b.error is None else []
-    return dict(program=program, entry=entry, error=b.error, n_parts=len(parts),
+    parts = scout_build(b, thresholds, material_override, requirements, qty, viz) if b.error is None else []
+    return dict(program=program, entry=entry, error=b.error, n_parts=len(parts), notes=b.meta or None,
                 n_unique=len({p["geometry"] for p in parts}), parts=parts,
                 calls=len(b.calls), seconds=round(time.time() - t0, 2))
 

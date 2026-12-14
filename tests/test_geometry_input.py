@@ -85,3 +85,14 @@ def test_census_on_cad_folder(tmp_path):
     rows = [json.loads(l) for l in open(out / "parts.jsonl")]
     assert sorted(r["id"] for r in rows) == ["cube", "cup"]
     assert all(r["error"] is None for r in rows)
+
+
+def test_large_mesh_is_simplified(tmp_path, monkeypatch):
+    from processscout import geometry_input
+    monkeypatch.setattr(geometry_input, "MAX_TRIS", 2000)
+    p = _stl(tmp_path, trimesh.creation.icosphere(subdivisions=4, radius=20), "ball.stl")   # 5,120 tris
+    r = scout(p, None)
+    assert r["error"] is None
+    assert r["notes"]["simplified"][0]["from_tris"] == 5120
+    assert r["parts"][0]["measures"]["n_tris"] <= 2000
+    assert abs(max(r["parts"][0]["measures"]["bbox"]) - 40) < 1

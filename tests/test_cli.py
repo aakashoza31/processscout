@@ -25,3 +25,14 @@ def test_census_on_a_folder_with_relative_out(tmp_path, monkeypatch):
     assert main(["census", "progs", "--out", "res", "--workers", "1"]) == 0
     s = json.load(open(tmp_path / "res" / "summary.json"))
     assert s["programs"] == 1 and s["failed"] == 0 and s["parts"] == 1
+
+
+def test_html_report(tmp_path):
+    import trimesh
+    from processscout.cli import main as cli_main
+    stl = tmp_path / "plate.stl"
+    trimesh.creation.box((80, 60, 0.3)).export(str(stl))      # too thin for most processes
+    out = tmp_path / "r.html"
+    assert cli_main(["check", str(stl), "--html", str(out)]) == 0
+    h = out.read_text(encoding="utf-8")
+    assert h.startswith("<!DOCTYPE html>") and "const DATA=" in h and "li class='hard click'" in h

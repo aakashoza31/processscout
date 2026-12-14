@@ -33,6 +33,9 @@ def report_text(r: dict, top: int = 3) -> str:
         out.append(f"  program failed to build: {r['error']}")
         return "\n".join(out)
     out.append(f"  {r['n_parts']} part(s), {r['n_unique']} unique, {r['seconds']} s")
+    for n in (r.get("notes") or {}).get("simplified", []):
+        out.append(f"  note: large mesh simplified from {n['from_tris']:,} to {n['to_tris']:,} triangles before measuring;"
+                   " the thinnest walls may be slightly off")
     for p in r["parts"]:
         mat = p.get("grade_label") or p["material"] or "not declared (all material families allowed)"
         out.append("")
@@ -95,9 +98,15 @@ UNITS = {"mm": 1.0, "cm": 10.0, "m": 1000.0, "in": 25.4}
 def cmd_check(a):
     th = config.apply(config.load(a.config))
     req = {k: v for k, v in (("tolerance", a.tolerance), ("roughness", a.roughness)) if v is not None}
+    viz = {} if a.html else None
     r = scout(a.program, a.entry, thresholds=th, material_override=a.material, requirements=req or None, qty=a.qty,
-              scale=UNITS[a.units], split=a.split)
+              scale=UNITS[a.units], split=a.split, viz=viz)
     print(report_text(r, a.top))
+    if a.html:
+        from .html_report import render
+        with open(a.html, "w", encoding="utf-8") as fh:
+            fh.write(render(r, viz, a.top))
+        print(f"\nHTML report: {a.html}")
     if a.json:
         dump(r, a.json)
     return 1 if r["error"] else 0
@@ -163,6 +172,7 @@ def main(argv=None):
     c.add_argument("--roughness", type=float, help="required surface roughness Ra, micrometres")
     c.add_argument("--qty", type=int, default=100, help="batch size for cost estimates (default 100)")
     c.add_argument("--json", help="write the full report as JSON")
+    c.add_argument("--html", help="write a report with a 3D view of each problem (one self-contained .html file)")
     c.add_argument("--units", choices=sorted(UNITS), default="mm",
                    help="units of a CAD/mesh file (STEP files are read in mm; default mm)")
     c.add_argument("--split", action="store_true", help="treat each separate body in a mesh as its own part")

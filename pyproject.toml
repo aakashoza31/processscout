@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "processscout"
-version = "0.4.1"
+version = "0.5.0"
 description = "Manufacturability screening for CAD written as code (Sand3D): ranks processes and traces each problem to the line of code behind it."
 readme = "README.md"
 license = {text = "MIT"}
@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 dependencies = ["sand3d>=1.6", "numpy", "scipy", "trimesh>=4", "rtree", "networkx", "pyyaml"]
 
 [project.optional-dependencies]
-fast = ["embreex"]
+fast = ["embreex", "fast-simplification"]
 data = ["pyarrow", "pandas"]
 step = ["cadquery-ocp"]
 dev = ["pytest"]

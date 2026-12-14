@@ -92,7 +92,23 @@ def _step_parts(path, tol=0.05):
     return parts
 
 
-def _mesh_parts(path, split=False, scale=1.0):
+MAX_TRIS = 250_000   # larger meshes are simplified before measuring, to fit a 4 GB machine
+
+
+def _simplify(mesh, note):
+    """Quadric decimation to MAX_TRIS (keeps shape and closedness; thinnest walls may shift slightly)."""
+    n = len(mesh.faces)
+    if n <= MAX_TRIS:
+        return mesh
+    try:
+        d = mesh.simplify_quadric_decimation(face_count=MAX_TRIS)
+    except Exception:  # fast-simplification not installed
+        return mesh
+    note.append((n, len(d.faces)))
+    return d
+
+
+def _mesh_parts(path, split=False, scale=1.0, note=None):
     import trimesh
     m = trimesh.load(path, force="mesh", process=True)
     m.merge_vertices()
@@ -102,6 +118,7 @@ def _mesh_parts(path, split=False, scale=1.0):
     stem = os.path.splitext(os.path.basename(path))[0]
     out = []
     for i, b in enumerate(bodies):
+        b = _simplify(b, note if note is not None else [])
         out.append(Part(stem + (f"_{i}" if len(bodies) > 1 else ""), np.asarray(b.vertices, float),
                         np.asarray(b.faces, np.int64), np.full(len(b.faces), -1),
                         [frozenset()] * len(b.faces), None, np.eye(4)))
@@ -113,11 +130,15 @@ def load(path, split=False, scale=1.0, material=None):
     STEP files carry their own units (converted to mm); `scale` applies to meshes only."""
     ext = os.path.splitext(path)[1].lower()
     err = None
+    note = []
     try:
-        parts = _step_parts(path) if ext in STEP_EXT else _mesh_parts(path, split, scale)
+        parts = _step_parts(path) if ext in STEP_EXT else _mesh_parts(path, split, scale, note)
     except Exception as e:  # noqa: BLE001
         parts, err = [], f"{type(e).__name__}: {e}"
     if material:
         for p in parts:
             p.material = material
-    return Build(path, None, parts, {}, "", err)
+    b = Build(path, None, parts, {}, "", err)
+    if note:
+        b.meta["simplified"] = [dict(from_tris=a, to_tris=c) for a, c in note]
+    return b
