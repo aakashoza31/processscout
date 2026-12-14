@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+WIDTH = 30.0
+THICKNESS = 6.0
+FILLET_RADIUS = 2.0
+CHAMFER_DIST = 0.5
+DOVETAIL_TOP_WIDTH = 12.0
+DOVETAIL_BOTTOM_WIDTH = 18.0
+DOVETAIL_DEPTH = 4.0
+HOLE_SPACING = 40.0
+HOLE_DIAMETER = 4.0
+CBORE_DIAMETER = 6.0
+CBORE_DEPTH = 2.0
+
+plate = s3d.extrude("result", s3d.rect(LENGTH, WIDTH, r=FILLET_RADIUS), THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING), cbore=(CBORE_DIAMETER, CBORE_DEPTH))
+dovetail = s3d.extrude("dovetail cutter", s3d.poly([(-DOVETAIL_BOTTOM_WIDTH / 2, 0), (-DOVETAIL_TOP_WIDTH / 2, DOVETAIL_DEPTH), (DOVETAIL_TOP_WIDTH / 2, DOVETAIL_DEPTH), (DOVETAIL_BOTTOM_WIDTH / 2, 0)]), DOVETAIL_DEPTH)
+s3d.cut(plate, dovetail)
+s3d.chamfer(plate, CHAMFER_DIST, edges="bottom", angle=30)

@@ -1,0 +1,42 @@
+import sand3d as s3d
+import math
+
+PLATE_WIDTH = 80
+PLATE_DEPTH = 60
+PLATE_THICKNESS = 5
+EDGE_FILLET = 1.5
+CHAMFER_SIZE = 0.8
+KEYWAY_WIDTH = 4
+KEYWAY_OFFSET = 8
+KEYWAY_LENGTH_X = PLATE_WIDTH - 2 * KEYWAY_OFFSET
+KEYWAY_LENGTH_Y = PLATE_DEPTH - 2 * KEYWAY_OFFSET
+KEYWAY_DEPTH = PLATE_THICKNESS / 2
+DIAMOND_DIAG = 30
+DIAMOND_SIDE = DIAMOND_DIAG / math.sqrt(2)
+COUNTERSINK_SCREW_DIA = 4
+COUNTERSINK_DIA = 8
+COUNTERSINK_ANGLE = 82
+HOLE_PITCH = 30
+HOLE_ROWS = 2
+HOLE_COLS = 3
+BOOLEAN_EXTRA_DEPTH = PLATE_THICKNESS
+ROUNDED_CORNER_SEGMENTS = 12
+HOLE_RADIUS = COUNTERSINK_SCREW_DIA / 2
+COUNTERSINK_RADIUS = COUNTERSINK_DIA / 2
+COUNTERSINK_DEPTH = (COUNTERSINK_RADIUS - HOLE_RADIUS) / math.tan(math.radians(COUNTERSINK_ANGLE) / 2)
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, r=EDGE_FILLET), PLATE_THICKNESS)
+s3d.at(plate, z=0)
+s3d.cut(plate, s3d.extrude("diamond cutter", s3d.polygon(4, DIAMOND_SIDE), PLATE_THICKNESS + 2 * BOOLEAN_EXTRA_DEPTH, both=True))
+keyway_profile_x = s3d.rect(KEYWAY_LENGTH_X, KEYWAY_WIDTH)
+keyway_profile_y = s3d.rect(KEYWAY_WIDTH, KEYWAY_LENGTH_Y)
+keyway_a = s3d.extrude("keyway", keyway_profile_x, KEYWAY_DEPTH)
+s3d.at(keyway_a, x=0, y=PLATE_DEPTH / 2 - KEYWAY_OFFSET, z=PLATE_THICKNESS - KEYWAY_DEPTH)
+keyway_b = s3d.extrude("keyway", keyway_profile_x, KEYWAY_DEPTH)
+s3d.at(keyway_b, x=0, y=-(PLATE_DEPTH / 2 - KEYWAY_OFFSET), z=PLATE_THICKNESS - KEYWAY_DEPTH)
+keyway_c = s3d.extrude("keyway", keyway_profile_y, KEYWAY_DEPTH)
+s3d.at(keyway_c, x=-(PLATE_WIDTH / 2 - KEYWAY_OFFSET), y=0, z=PLATE_THICKNESS - KEYWAY_DEPTH)
+keyway_d = s3d.extrude("keyway", keyway_profile_y, KEYWAY_DEPTH)
+s3d.at(keyway_d, x=PLATE_WIDTH / 2 - KEYWAY_OFFSET, y=0, z=PLATE_THICKNESS - KEYWAY_DEPTH)
+s3d.cut(plate, keyway_a, keyway_b, keyway_c, keyway_d)
+s3d.hole(plate, COUNTERSINK_SCREW_DIA, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_PITCH, HOLE_PITCH), csk=(COUNTERSINK_DIA, COUNTERSINK_ANGLE))

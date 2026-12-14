@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+BASE_RADIUS = 25.0
+BASE_DEPTH = 5.0
+WALL_HALF_WIDTH = 24.27
+WALL_WIDTH = 2.0 * WALL_HALF_WIDTH
+WALL_THICKNESS = 12.0
+WALL_HEIGHT = 25.0
+GROOVE_HALF_WIDTH = WALL_HALF_WIDTH
+GROOVE_WIDTH = 2.0 * GROOVE_HALF_WIDTH
+GROOVE_HALF_THICKNESS = 2.0
+GROOVE_WIDTH_Y = 2.0 * GROOVE_HALF_THICKNESS
+GROOVE_DEPTH = 4.0
+HOLE_RADIUS = 2.5
+HOLE_X = 16.74
+HOLE_Z = 10.33
+HOLE_COUNT = 2
+
+part = s3d.cylinder("Part", 2.0 * BASE_RADIUS, BASE_DEPTH)
+wall = s3d.at(s3d.box("wall", WALL_WIDTH, WALL_THICKNESS, WALL_HEIGHT), z=BASE_DEPTH)
+s3d.join(part, wall)
+groove = s3d.at(s3d.box("groove", GROOVE_WIDTH, GROOVE_WIDTH_Y, GROOVE_DEPTH), z=BASE_DEPTH + WALL_HEIGHT - GROOVE_DEPTH / 2.0)
+s3d.cut(part, groove)
+s3d.hole(part, 2.0 * HOLE_RADIUS, on=[s3d.Frame((-HOLE_X, 0, HOLE_Z), normal=(0, -1, 0)), s3d.Frame((HOLE_X, 0, HOLE_Z), normal=(0, -1, 0))])

@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 70.0
+THICKNESS = 20.0
+GROOVE_DEPTH = 2.0
+HOLE_DIAMETER = 4.0
+HOLE_COUNT = 7
+HOLE_CENTER_RADIUS = (INNER_DIAMETER / 2.0 + OUTER_DIAMETER / 2.0) / 2.0
+
+ring = s3d.tube("Ring", OUTER_DIAMETER, INNER_DIAMETER, THICKNESS)
+recess = s3d.cylinder("top recess", OUTER_DIAMETER - 2.0 * GROOVE_DEPTH, GROOVE_DEPTH)
+recess = s3d.at(recess, z=THICKNESS - GROOVE_DEPTH)
+s3d.cut(ring, recess)
+s3d.hole(ring, HOLE_DIAMETER, depth=THICKNESS, on=s3d.ring(HOLE_COUNT, HOLE_CENTER_RADIUS))

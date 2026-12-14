@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+WALL_THICKNESS = 5.0
+COUPLER_LENGTH = 60.0
+CAVITY_SIZE = 30.0
+KEY_SLOT_WIDTH = 6.0
+KEY_SLOT_DEPTH = WALL_THICKNESS + 2.0
+KEY_SLOT_LENGTH = 40.0
+CHAMFER_SIZE = 2.0
+MOUNTING_HOLE_DIA = 5.0
+MOUNTING_HOLE_SPACING = 40.0
+RIB_HEIGHT = 8.0
+RIB_WIDTH = 4.0
+RIB_COUNT = 4
+RIB_MARGIN = 5.0
+
+INNER_RADIUS = OUTER_DIAMETER / 2 - WALL_THICKNESS
+RIB_LENGTH = COUPLER_LENGTH - 2 * RIB_MARGIN
+RIB_CENTER_RADIUS = INNER_RADIUS + RIB_LENGTH / 2
+
+part = s3d.cylinder("Coupler", OUTER_DIAMETER, COUPLER_LENGTH)
+inner_void = s3d.at(s3d.cylinder("Shell cavity", INNER_RADIUS * 2, COUPLER_LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(part, inner_void)
+square_cavity = s3d.at(s3d.box("Square cavity", CAVITY_SIZE, CAVITY_SIZE, COUPLER_LENGTH), z=0)
+s3d.cut(part, square_cavity)
+s3d.hole(part, MOUNTING_HOLE_DIA, on=s3d.grid(2, 1, MOUNTING_HOLE_SPACING))
+slot = s3d.at(s3d.box("Key slot", KEY_SLOT_DEPTH, KEY_SLOT_WIDTH, KEY_SLOT_LENGTH), x=OUTER_DIAMETER / 2 - WALL_THICKNESS / 2, z=(COUPLER_LENGTH - KEY_SLOT_LENGTH) / 2)
+s3d.cut(part, slot)
+rib = s3d.at(s3d.box("Reinforcement rib", RIB_LENGTH, RIB_HEIGHT, RIB_WIDTH), z=RIB_MARGIN)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, RIB_CENTER_RADIUS))
+s3d.join(part, ribs)

@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 30.0
+BASE_THICKNESS = 8.0
+VERTICAL_LENGTH = 70.0
+RIB_WIDTH = 5.0
+RIB_SPACING = 12.0
+RIB_DEPTH = 3.0
+CLEARANCE_HOLE_DIAMETER = 6.0
+EDGE_CHAMFER = 1.0
+
+plate = s3d.extrude("LBracket", s3d.poly([(0, 0), (BASE_LENGTH, 0), (BASE_LENGTH, BASE_WIDTH), (BASE_WIDTH, BASE_WIDTH), (BASE_WIDTH, BASE_WIDTH + VERTICAL_LENGTH), (0, BASE_WIDTH + VERTICAL_LENGTH)]), BASE_THICKNESS)
+rib_count = int((BASE_LENGTH - RIB_WIDTH) // RIB_SPACING) + 1
+groove = s3d.at(s3d.box("groove", RIB_WIDTH, BASE_WIDTH + 2 * RIB_WIDTH, BASE_THICKNESS + RIB_DEPTH), y=BASE_WIDTH / 2, z=BASE_THICKNESS - RIB_DEPTH / 2 - BASE_THICKNESS / 2)
+s3d.cut(plate, s3d.at(groove, on=s3d.grid(rib_count, 1, RIB_SPACING)))
+s3d.chamfer(plate, EDGE_CHAMFER, edges="side")
+s3d.at(plate, x=-BASE_LENGTH / 2, y=-(BASE_WIDTH + VERTICAL_LENGTH) / 2)

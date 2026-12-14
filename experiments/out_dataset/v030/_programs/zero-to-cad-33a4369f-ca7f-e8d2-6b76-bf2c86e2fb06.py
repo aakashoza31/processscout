@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+MODULE = 2.0
+TOOTH_COUNT = 24
+PITCH_DIA = TOOTH_COUNT * MODULE
+ADDENDUM = MODULE
+DEDENDUM = 1.25 * MODULE
+OUTER_DIA = PITCH_DIA + 2 * ADDENDUM
+ROOT_DIA = PITCH_DIA - 2 * DEDENDUM
+HUB_DIA = ROOT_DIA + 2
+THICKNESS = 10.0
+KEYWAY_WIDTH = 6.0
+KEYWAY_DEPTH = 5.0
+TOOTH_TOP_WIDTH = MODULE * 1.5
+TOOTH_THICKNESS = MODULE * 0.8
+CHAMFER = 0.5
+
+ROOT_RADIUS = ROOT_DIA / 2
+OUTER_RADIUS = OUTER_DIA / 2
+
+gear = s3d.cylinder("gear", HUB_DIA, THICKNESS)
+tooth = s3d.extrude("tooth", s3d.poly([
+    (ROOT_RADIUS, -TOOTH_THICKNESS / 2),
+    (OUTER_RADIUS, -TOOTH_TOP_WIDTH / 2),
+    (OUTER_RADIUS, TOOTH_TOP_WIDTH / 2),
+    (ROOT_RADIUS, TOOTH_THICKNESS / 2),
+]), THICKNESS)
+teeth = s3d.at(tooth, on=s3d.ring(TOOTH_COUNT, 0, angle=360))
+s3d.join(gear, teeth)
+s3d.pocket(gear, s3d.rect(KEYWAY_WIDTH, KEYWAY_DEPTH), depth=KEYWAY_DEPTH, on=gear.face("top"))
+s3d.chamfer(gear, CHAMFER, edges="side")

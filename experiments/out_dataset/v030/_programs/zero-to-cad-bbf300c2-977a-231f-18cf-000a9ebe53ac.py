@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_WIDTH = 60.0
+BASE_LENGTH = 30.0
+BASE_THICKNESS = 8.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 30.0
+SLOT_DEPTH = 4.0
+RIB_COUNT = 3
+RIB_WIDTH = 2.0
+RIB_GAP = 1.5
+RIB_HEIGHT = 3.0
+INNER_RIB_RADIUS = 8.0
+BLIND_HOLE_DIAMETER = 6.0
+BLIND_HOLE_DEPTH = 5.0
+CHAMFER_DIST = 0.5
+
+base = s3d.box("Base", BASE_WIDTH, BASE_LENGTH, BASE_THICKNESS)
+slot = s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_LENGTH, SLOT_DEPTH), z=BASE_THICKNESS-SLOT_DEPTH)
+s3d.cut(base, slot)
+rib1 = s3d.at(s3d.cylinder("Inner rib", 2*INNER_RIB_RADIUS, RIB_HEIGHT), z=BASE_THICKNESS)
+rib2 = s3d.at(s3d.cylinder("Middle rib", 2*(INNER_RIB_RADIUS+RIB_WIDTH+RIB_GAP), RIB_HEIGHT), z=BASE_THICKNESS)
+rib3 = s3d.at(s3d.cylinder("Outer rib", 2*(INNER_RIB_RADIUS+2*(RIB_WIDTH+RIB_GAP)), RIB_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, rib1, rib2, rib3)
+s3d.hole(base, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=s3d.Frame((0, 0, BASE_THICKNESS+RIB_HEIGHT)))
+s3d.chamfer(base, CHAMFER_DIST, edges="side")

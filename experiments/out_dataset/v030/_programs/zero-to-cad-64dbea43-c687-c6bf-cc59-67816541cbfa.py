@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+FLANGE_RADIUS = 45.0
+HUB_RADIUS = 30.0
+CENTRAL_BORE_DIA = 12.0
+BOLT_PATTERN_RADIUS = 35.0
+BOLT_HOLE_DIA = 5.0
+NUM_BOLTS = 6
+FLANGE_THICKNESS = 8.0
+HUB_HEIGHT = 40.0
+SLOT_WIDTH = 12.0
+SLOT_LENGTH = 20.0
+SLOT_DEPTH = 4.0
+CHAMFER_SIZE = 1.0
+RIB_COUNT = 8
+RIB_HEIGHT = 5.0
+RIB_THICKNESS = 2.0
+
+flange = s3d.cylinder("Parametric part", FLANGE_RADIUS * 2, FLANGE_THICKNESS)
+s3d.hole(flange, BOLT_HOLE_DIA, depth=FLANGE_THICKNESS, on=s3d.ring(NUM_BOLTS, BOLT_PATTERN_RADIUS))
+s3d.pocket(flange, s3d.rect(SLOT_WIDTH, SLOT_LENGTH), depth=SLOT_DEPTH, on=flange.face("top"))
+hub = s3d.at(s3d.cone("hub", FLANGE_RADIUS * 2, HUB_HEIGHT, d2=HUB_RADIUS * 2), z=FLANGE_THICKNESS)
+s3d.join(flange, hub)
+s3d.hole(flange, CENTRAL_BORE_DIA, depth=FLANGE_THICKNESS + HUB_HEIGHT)
+rib = s3d.at(s3d.box("rib", RIB_THICKNESS, FLANGE_RADIUS * 2, RIB_HEIGHT), z=FLANGE_THICKNESS + HUB_HEIGHT / 2 - RIB_HEIGHT / 2, rz=90)
+s3d.join(flange, s3d.at(rib, on=s3d.ring(RIB_COUNT, FLANGE_RADIUS)))

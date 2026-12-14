@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+CLAMP_LENGTH = 80.0
+OUTER_DIAMETER = 30.0
+WALL_THICKNESS = 2.0
+COUNTERBORE_DIAMETER = 12.0
+COUNTERBORE_DEPTH = 8.0
+THROUGH_HOLE_DIAMETER = 6.0
+FILLET_RADIUS = 0.8
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 15.0
+
+body = s3d.cylinder("Clamp", OUTER_DIAMETER, CLAMP_LENGTH)
+cavity = s3d.at(s3d.cylinder("Cavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, CLAMP_LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+s3d.hole(body, THROUGH_HOLE_DIAMETER, on=body.face("top"), cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))
+rib = s3d.box("Rib", RIB_WIDTH, CLAMP_LENGTH, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.ring(4, OUTER_DIAMETER / 2 - WALL_THICKNESS - RIB_HEIGHT / 2))
+s3d.join(body, ribs)
+s3d.fillet(body, FILLET_RADIUS, edges="all")

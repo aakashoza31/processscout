@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+HALF_WIDTH = 21.1
+CORNER_RADIUS = 5.0
+BODY_HEIGHT = 47.3
+MOUNT_HOLE_OFFSET = 15.52
+MOUNT_HOLE_DIAMETER = 3.0
+BOSS_DIAMETER = 22.0
+BOSS_INNER_DIAMETER = 8.0
+BOSS_HEIGHT = 2.0
+SHAFT_DIAMETER = 5.0
+SHAFT_EXTRUSION = 24.0
+
+body = s3d.extrude("body", s3d.rect(2 * HALF_WIDTH, 2 * HALF_WIDTH, r=CORNER_RADIUS), BODY_HEIGHT)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET, 2 * MOUNT_HOLE_OFFSET))
+boss = s3d.tube("boss", BOSS_DIAMETER, BOSS_INNER_DIAMETER, BOSS_HEIGHT)
+boss = s3d.at(boss, z=BODY_HEIGHT)
+s3d.join(body, boss)
+shaft = s3d.cylinder("shaft", SHAFT_DIAMETER, SHAFT_EXTRUSION)
+shaft = s3d.at(shaft, z=BODY_HEIGHT)
+s3d.join(body, shaft)

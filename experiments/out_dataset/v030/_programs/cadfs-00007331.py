@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+VERTEX_X = 51.1048
+VERTEX_Y = 28.2702
+LOWER_VERTEX_X = 36.068
+LOWER_VERTEX_Y = -8.9916
+EXTRUSION_DEPTH = 0.565
+EXTRUSION_OFFSET = 25.4
+
+plate = s3d.extrude("TriangularPlate", s3d.poly([(0, 0), (0, VERTEX_Y), (VERTEX_X, 4.4196), (LOWER_VERTEX_X, LOWER_VERTEX_Y)]), 2 * EXTRUSION_DEPTH)
+s3d.at(plate, z=EXTRUSION_OFFSET - EXTRUSION_DEPTH)
+s3d.at(plate, x=-(VERTEX_X / 2), y=-(VERTEX_Y + LOWER_VERTEX_Y) / 2)

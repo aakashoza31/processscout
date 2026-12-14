@@ -1,0 +1,21 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 50.0
+THICKNESS = 12.0
+BORE_DIAMETER = 20.0
+NUM_TEETH = 20
+TOOTH_HEIGHT = 5.0
+TOOTH_WIDTH = (2 * math.pi * (INNER_DIAMETER / 2.0)) / NUM_TEETH * 0.8
+STEP_DIAMETER = BORE_DIAMETER + 2.0
+STEP_DEPTH = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_RADIUS = 30.0
+MOUNT_HOLE_COUNT = 4
+
+ring = s3d.extrude("Ring", s3d.circle(OUTER_DIAMETER), THICKNESS)
+s3d.hole(ring, INNER_DIAMETER)
+tooth_cutter = s3d.at(s3d.box("tooth cutter", TOOTH_WIDTH, TOOTH_HEIGHT, THICKNESS), x=0, y=INNER_DIAMETER / 2.0 - TOOTH_HEIGHT / 2.0)
+s3d.cut(ring, s3d.at(tooth_cutter, on=s3d.ring(NUM_TEETH, 0)))
+s3d.hole(ring, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))

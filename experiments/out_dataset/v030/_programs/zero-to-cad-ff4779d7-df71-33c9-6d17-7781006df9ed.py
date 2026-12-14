@@ -1,0 +1,44 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+WIDTH = 50.0
+THICKNESS = 4.0
+TAB_LENGTH = 10.0
+TAB_HEIGHT = 8.0
+BEARING_RADIUS = 15.0
+BEARING_DEPTH = 3.0
+HOLE_DIA = 6.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 12.0
+RELIEF_RADIUS = 6.0
+RELIEF_OFFSET = 10.0
+NOTCH_WIDTH = 12.0
+NOTCH_HEIGHT = 18.0
+NOTCH_DEPTH = 2.5
+CHAMFER_SIZE = 0.8
+
+plate = s3d.extrude("base_plate", s3d.poly([
+    (-LENGTH / 2 + CHAMFER_SIZE, -WIDTH / 2),
+    (LENGTH / 2 - CHAMFER_SIZE, -WIDTH / 2),
+    (LENGTH / 2, -WIDTH / 2 + CHAMFER_SIZE),
+    (LENGTH / 2, -WIDTH / 2 + TAB_HEIGHT / 2 - CHAMFER_SIZE),
+    (LENGTH / 2 + CHAMFER_SIZE, -WIDTH / 2 + TAB_HEIGHT / 2),
+    (LENGTH / 2 + TAB_LENGTH - CHAMFER_SIZE, -WIDTH / 2 + TAB_HEIGHT / 2),
+    (LENGTH / 2 + TAB_LENGTH - CHAMFER_SIZE, -WIDTH / 2 + TAB_HEIGHT / 2),
+    (LENGTH / 2 + CHAMFER_SIZE, -WIDTH / 2 + TAB_HEIGHT - CHAMFER_SIZE),
+    (LENGTH / 2, -WIDTH / 2 + TAB_HEIGHT),
+    (LENGTH / 2, WIDTH / 2 - CHAMFER_SIZE),
+    (LENGTH / 2 - CHAMFER_SIZE, WIDTH / 2),
+    (-LENGTH / 2 + CHAMFER_SIZE, WIDTH / 2),
+    (-LENGTH / 2, WIDTH / 2 - CHAMFER_SIZE),
+    (-LENGTH / 2, -WIDTH / 2 + CHAMFER_SIZE),
+]), THICKNESS)
+
+s3d.pocket(plate, s3d.circle(BEARING_RADIUS * 2), depth=BEARING_DEPTH)
+s3d.hole(plate, HOLE_DIA, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y).move(x=0, y=0))
+relief_x = LENGTH / 2 - RELIEF_OFFSET - RELIEF_RADIUS
+relief = s3d.at(s3d.box("relief_tool", RELIEF_RADIUS * 2, THICKNESS * 2, THICKNESS + 2 * THICKNESS), x=relief_x, y=0, z=-THICKNESS)
+s3d.cut(plate, relief)
+notch_x = -LENGTH / 2 + RELIEF_OFFSET + NOTCH_WIDTH / 2
+notch = s3d.at(s3d.box("notch_tool", NOTCH_WIDTH, NOTCH_HEIGHT, NOTCH_DEPTH + THICKNESS), x=notch_x, y=0, z=THICKNESS - NOTCH_DEPTH)
+s3d.cut(plate, notch)

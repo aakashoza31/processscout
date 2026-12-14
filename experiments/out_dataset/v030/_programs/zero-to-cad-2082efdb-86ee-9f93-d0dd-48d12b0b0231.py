@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 100.0
+PANEL_HEIGHT = 60.0
+PANEL_THICKNESS = 5.0
+HOLE_DIAMETER = 6.0
+COUNTERSINK_DIAMETER = 12.0
+NUM_HOLES = 5
+HOLE_SPACING = 15.0
+CUTOUT_WIDTH = 30.0
+CUTOUT_HEIGHT = 15.0
+CUTOUT_DEPTH = 3.0
+CHAMFER_SIZE = 0.5
+
+panel = s3d.box("panel", PANEL_WIDTH, PANEL_HEIGHT, PANEL_THICKNESS)
+s3d.hole(panel, COUNTERSINK_DIAMETER, on=s3d.grid(NUM_HOLES, 1, HOLE_SPACING), depth=PANEL_THICKNESS)
+cutout = s3d.extrude("back cutout", s3d.slot(CUTOUT_WIDTH + 10.0, CUTOUT_HEIGHT), CUTOUT_DEPTH)
+s3d.at(cutout, z=-PANEL_THICKNESS / 2.0)
+s3d.cut(panel, cutout)
+s3d.chamfer(panel, CHAMFER_SIZE, angle=30.0)

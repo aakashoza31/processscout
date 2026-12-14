@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80
+BRACKET_WIDTH = 30
+BRACKET_THICKNESS = 8
+WALL_THICKNESS = 2
+STEP_CUT_WIDTH = BRACKET_WIDTH / 2
+BOSS_HEIGHT = 25
+BOSS_BASE = 20
+HOLE_DIAMETER = 4.5
+HOLE_SPACING_X = 20
+HOLE_SPACING_Y = 15
+NUM_HOLES_X = 3
+NUM_HOLES_Y = 2
+CHAMFER_DISTANCE = 1
+
+plate = s3d.extrude("base_plate", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH, chamfer=CHAMFER_DISTANCE), BRACKET_THICKNESS)
+s3d.pocket(plate, s3d.rect(BRACKET_LENGTH - 2 * WALL_THICKNESS, BRACKET_WIDTH - 2 * WALL_THICKNESS, chamfer=CHAMFER_DISTANCE), depth=BRACKET_THICKNESS - WALL_THICKNESS, on=s3d.bbox(plate, "+Z"))
+step = s3d.box("step_cut", STEP_CUT_WIDTH + WALL_THICKNESS, BRACKET_WIDTH + 2 * WALL_THICKNESS, BRACKET_THICKNESS * 2)
+step = s3d.at(step, x=BRACKET_LENGTH / 2 - STEP_CUT_WIDTH / 2 + WALL_THICKNESS / 2, z=-BRACKET_THICKNESS / 2)
+s3d.cut(plate, step)
+tri_height = (3**0.5) / 2 * BOSS_BASE
+boss_x = BRACKET_LENGTH / 2 - WALL_THICKNESS - BOSS_BASE / 2
+boss = s3d.extrude("triangular_boss", s3d.poly([(-BOSS_BASE / 2 + boss_x, 0), (BOSS_BASE / 2 + boss_x, 0), (boss_x, tri_height)]), BOSS_HEIGHT)
+boss = s3d.at(boss, z=BRACKET_THICKNESS / 2)
+s3d.join(plate, boss)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES_X, NUM_HOLES_Y, HOLE_SPACING_X, HOLE_SPACING_Y).move(z=BRACKET_THICKNESS))

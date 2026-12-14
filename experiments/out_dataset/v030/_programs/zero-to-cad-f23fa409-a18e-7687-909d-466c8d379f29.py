@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+HEAD_THICKNESS = 15.0
+SEAL_GROOVE_RADIUS = 30.0
+SEAL_GROOVE_WIDTH = 4.0
+SEAL_GROOVE_DEPTH = 2.0
+PRESSURE_PORT_DIAMETER = 12.0
+PRESSURE_PORT_OFFSET = 20.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 30.0
+TAB_THICKNESS = 5.0
+TAB_HOLE_DIA = 5.0
+POCKET_WIDTH = 30.0
+POCKET_DEPTH = 20.0
+POCKET_HEIGHT = 5.0
+RIB_WIDTH = 5.0
+RIB_LENGTH = 40.0
+RIB_HEIGHT = 10.0
+
+def make_tab(y):
+    tab = s3d.at(s3d.box("tab", TAB_THICKNESS, TAB_WIDTH, TAB_HEIGHT), x=TAB_THICKNESS / 2, y=y, z=-TAB_HEIGHT / 2)
+    frame = s3d.Frame((TAB_THICKNESS / 2, y, 0), normal=(1, 0, 0), up=(0, 0, 1))
+    s3d.hole(tab, TAB_HOLE_DIA, on=frame)
+    return tab
+
+head = s3d.cylinder("head", OUTER_DIAMETER, HEAD_THICKNESS)
+groove = s3d.at(s3d.tube("groove tool", 2 * SEAL_GROOVE_RADIUS + SEAL_GROOVE_WIDTH, 2 * SEAL_GROOVE_RADIUS - SEAL_GROOVE_WIDTH, SEAL_GROOVE_DEPTH), z=HEAD_THICKNESS - SEAL_GROOVE_DEPTH)
+s3d.cut(head, groove)
+s3d.hole(head, PRESSURE_PORT_DIAMETER, on=(0, PRESSURE_PORT_OFFSET))
+s3d.join(head, make_tab(-OUTER_DIAMETER / 2), make_tab(OUTER_DIAMETER / 2))
+s3d.cut(head, s3d.box("pocket tool", POCKET_WIDTH, POCKET_DEPTH, POCKET_HEIGHT))
+s3d.join(head, s3d.at(s3d.box("rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), z=HEAD_THICKNESS))

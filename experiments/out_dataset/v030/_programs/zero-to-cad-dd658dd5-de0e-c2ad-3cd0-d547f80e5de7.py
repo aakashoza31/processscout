@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 8.0
+GUSSET_HEIGHT = 30.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 10.0
+HOLE_DIAMETER = 8.0
+COUNTERSINK_DIAMETER = 12.0
+COUNTERSINK_ANGLE = 90.0
+CHAMFER_SIZE = 2.0
+
+base = s3d.at(s3d.extrude("Bracket", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH), BRACKET_THICKNESS), x=GUSSET_HEIGHT / 2)
+s3d.chamfer(base, CHAMFER_SIZE, angle=30)
+s3d.hole(base, HOLE_DIAMETER, on=(GUSSET_HEIGHT / 2, 0), csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))
+gusset = s3d.at(s3d.box("gusset", GUSSET_HEIGHT, BRACKET_WIDTH, BRACKET_THICKNESS), x=-BRACKET_LENGTH / 2 - GUSSET_HEIGHT / 2 + GUSSET_HEIGHT / 2)
+s3d.join(base, gusset)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT), x=-BRACKET_LENGTH / 2 - GUSSET_HEIGHT / 2 + GUSSET_HEIGHT / 2, y=-BRACKET_WIDTH / 2 + RIB_SPACING / 2)
+rib2 = s3d.transform(s3d.copy(ribs), y=RIB_SPACING)
+rib3 = s3d.transform(s3d.copy(ribs), y=2 * RIB_SPACING)
+s3d.join(base, ribs, rib2, rib3)

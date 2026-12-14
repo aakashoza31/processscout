@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+LEFT_X = -94.34
+RIGHT_X = 84.38
+BASE_Y = 17.21
+APEX_X = 19.87
+APEX_Y = 84.84
+OFFSET_DISTANCE = 25.4
+EXTRUSION_DEPTH = 2.54
+
+WIDTH = RIGHT_X - LEFT_X
+CENTRE_X = (LEFT_X + RIGHT_X) / 2
+BASE_OFFSET_Y = BASE_Y - BASE_Y
+APEX_OFFSET_Y = APEX_Y - BASE_Y
+
+prism = s3d.extrude("TriangularPrism", s3d.poly([(-WIDTH / 2, 0), (WIDTH / 2, 0), (APEX_X - CENTRE_X, APEX_OFFSET_Y)]), EXTRUSION_DEPTH)
+s3d.at(prism, z=0)

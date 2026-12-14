@@ -1,0 +1,41 @@
+import sand3d as s3d
+
+BASE_LENGTH = 125.0
+BASE_WIDTH = 100.0
+BASE_THICKNESS = 3.0
+RAIL_INNER_X = 25.0
+RAIL_BODY_OUTER_X = 35.0
+RAIL_LIP_OUTER_X = 36.5
+RAIL_LENGTH = 70.0
+RAIL_BODY_BOTTOM = 4.5
+RAIL_BODY_TOP = 24.5
+RAIL_LIP_BOTTOM = 3.0
+RAIL_LIP_TOP = 26.0
+BASE_HOLE_RADIUS = 2.0
+BASE_HOLE_X = 55.0
+BASE_HOLE_Y = 41.15
+RAIL_HOLE_RADIUS = 2.5
+RAIL_HOLE_Y = 30.0
+RAIL_HOLE_Z = 15.5
+RAIL_HOLE_AXIS_LENGTH = 20.0
+FILLET_RADIUS = 1.5
+
+base = s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+s3d.hole(base, BASE_HOLE_RADIUS * 2, on=[(BASE_HOLE_X, BASE_HOLE_Y), (-BASE_HOLE_X, BASE_HOLE_Y), (0, -BASE_HOLE_Y)])
+
+rail_profile = s3d.poly([
+    (RAIL_INNER_X, RAIL_LIP_BOTTOM),
+    (RAIL_LIP_OUTER_X, RAIL_LIP_BOTTOM),
+    (RAIL_LIP_OUTER_X, RAIL_LIP_TOP),
+    (RAIL_INNER_X, RAIL_LIP_TOP),
+    (RAIL_INNER_X, RAIL_BODY_TOP),
+    (RAIL_BODY_OUTER_X, RAIL_BODY_TOP),
+    (RAIL_BODY_OUTER_X, RAIL_BODY_BOTTOM),
+    (RAIL_INNER_X, RAIL_BODY_BOTTOM),
+])
+rail = s3d.extrude("rail", rail_profile, RAIL_LENGTH, both=True)
+rail = s3d.at(rail, rx=90)
+rail = s3d.join(base, rail, s3d.transform(s3d.copy(rail), mirror="x"))
+rail_frames = s3d.grid(2, 2, 0, 2 * RAIL_HOLE_Y).move(x=-(RAIL_INNER_X + RAIL_BODY_OUTER_X) / 2, z=RAIL_HOLE_Z)
+s3d.hole(rail, RAIL_HOLE_RADIUS * 2, on=rail_frames)
+s3d.soften(rail, FILLET_RADIUS, angle=30)

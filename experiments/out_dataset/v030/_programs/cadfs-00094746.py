@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 1003.3
+PLATE_HEIGHT = 723.9
+PLATE_DEPTH = 12.7
+RECT_HOLE_WIDTH = 69.85
+RECT_HOLE_HEIGHT = 57.15
+ROUND_HOLE_DIAMETER = 101.6
+RECT_HOLE_X = 155.575
+ROUND_HOLE_X = -266.7
+ROUND_HOLE_Y_TOP = 169.22
+ROUND_HOLE_Y_BOTTOM = -186.38
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT), PLATE_DEPTH)
+rect_tool = s3d.extrude("Rectangular hole tool", s3d.rect(RECT_HOLE_WIDTH, RECT_HOLE_HEIGHT), PLATE_DEPTH + 12.7, both=True)
+rect_tool = s3d.at(rect_tool, x=RECT_HOLE_X)
+s3d.cut(plate, rect_tool)
+s3d.hole(plate, ROUND_HOLE_DIAMETER, on=[s3d.Frame((ROUND_HOLE_X, ROUND_HOLE_Y_TOP, PLATE_DEPTH)), s3d.Frame((ROUND_HOLE_X, ROUND_HOLE_Y_BOTTOM, PLATE_DEPTH))])

@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+FLANGE_LENGTH = 80.0
+FLANGE_WIDTH = 60.0
+FLANGE_THICKNESS = 8.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 20.0
+HOLE_COUNT = 3
+LED_CAVITY_DIAMETER = 12.0
+LED_CAVITY_DEPTH = 6.0
+CHAMFER_DISTANCE = 0.8
+
+flange = s3d.extrude("flange", s3d.rect(FLANGE_LENGTH, FLANGE_WIDTH, chamfer=CHAMFER_DISTANCE), FLANGE_THICKNESS)
+s3d.hole(flange, HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING))
+s3d.pocket(flange, s3d.circle(LED_CAVITY_DIAMETER), depth=LED_CAVITY_DEPTH, on=flange.face("top"))

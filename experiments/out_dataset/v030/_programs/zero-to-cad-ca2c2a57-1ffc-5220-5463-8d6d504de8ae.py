@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80
+PANEL_HEIGHT = 50
+PANEL_THICKNESS = 3
+HOLE_DIAMETER = 5
+HOLE_SPACING = 6
+HOLE_ROW_COUNT = 9
+HOLE_ROW_Y = -PANEL_HEIGHT / 2 + 10
+CHAMFER_DISTANCE = 0.5
+POCKET_WIDTH = 20
+POCKET_HEIGHT = 10
+POCKET_DEPTH = 1.5
+CIRCULAR_POCKET_RADIUS = 6
+CIRCULAR_POCKET_DEPTH = 2.5
+
+panel = s3d.extrude("Panel", s3d.rect(PANEL_WIDTH, PANEL_HEIGHT), PANEL_THICKNESS)
+s3d.pocket(panel, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=s3d.bbox(panel, "+Z"))
+s3d.pocket(panel, s3d.circle(CIRCULAR_POCKET_RADIUS * 2), depth=CIRCULAR_POCKET_DEPTH, on=s3d.bbox(panel, "+Z"))
+s3d.chamfer(panel, CHAMFER_DISTANCE, edges="top", angle=45)
+s3d.hole(panel, HOLE_DIAMETER, on=s3d.grid(HOLE_ROW_COUNT, 1, HOLE_SPACING).move(y=HOLE_ROW_Y))

@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 100.0
+PANEL_HEIGHT = 80.0
+PANEL_THICKNESS = 4.0
+HOLE_DIAMETER = 8.0
+HOLES_PER_ROW = 5
+HOLE_MARGIN = 10.0
+ROW_SPACING = 20.0
+RIB_WIDTH = 20.0
+RIB_HEIGHT = 10.0
+RIB_THICKNESS = 2.0
+CHAMFER_DISTANCE = 0.5
+
+panel = s3d.extrude("panel", s3d.poly([
+    (-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, PANEL_HEIGHT / 2 - RIB_HEIGHT),
+    (RIB_WIDTH / 2, PANEL_HEIGHT / 2 - RIB_HEIGHT),
+    (RIB_WIDTH / 2, PANEL_HEIGHT / 2),
+    (-RIB_WIDTH / 2, PANEL_HEIGHT / 2),
+    (-RIB_WIDTH / 2, PANEL_HEIGHT / 2 - RIB_HEIGHT),
+    (-PANEL_WIDTH / 2, PANEL_HEIGHT / 2 - RIB_HEIGHT),
+]), PANEL_THICKNESS)
+panel = s3d.at(panel, z=PANEL_THICKNESS / 2)
+s3d.hole(panel, HOLE_DIAMETER, on=s3d.grid(HOLES_PER_ROW, 2, (PANEL_WIDTH - 2 * HOLE_MARGIN) / (HOLES_PER_ROW - 1), ROW_SPACING))
+rib = s3d.box("rear rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS)
+rib = s3d.at(rib, z=0)
+s3d.chamfer(rib, CHAMFER_DISTANCE, edges="bottom")
+s3d.join(panel, rib)

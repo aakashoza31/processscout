@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+ARM_LENGTH = 100.0
+INITIAL_WIDTH = 20.0
+FINAL_WIDTH = 80.0
+THICKNESS = 10.0
+SLOT_WIDTH = 5.0
+SLOT_HEIGHT = THICKNESS - 2.0
+SLOT_SPACING = 10.0
+FILLET_RADIUS = 1.5
+
+body = s3d.loft("TaperedArm", s3d.at(s3d.rect(INITIAL_WIDTH, THICKNESS), z=0), s3d.at(s3d.rect(FINAL_WIDTH, THICKNESS), z=ARM_LENGTH))
+s3d.pocket(body, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT, r=FILLET_RADIUS), depth=THICKNESS + 1.0, on=s3d.grid(4, 1, SLOT_WIDTH + SLOT_SPACING).move(x=-5, z=ARM_LENGTH))

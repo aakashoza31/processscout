@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BODY_WIDTH = 23.0
+BODY_DEPTH = 12.0
+BODY_HEIGHT = 16.0
+SHELF_WIDTH = 33.0
+SHELF_THICKNESS = 2.0
+UPPER_HEIGHT = 6.0
+DISK_CENTER_X = 5.5
+DISK_DIAMETER = 12.0
+DISK_HEIGHT = 3.0
+BOSS_DIAMETER = 4.0
+BOSS_HEIGHT = 3.0
+BORE_DIAMETER = 1.0
+MOUNT_CENTER = 14.0
+MOUNT_DIAMETER = 2.0
+SLOT_INNER_X = 14.87
+SLOT_WIDTH = 1.0
+
+body = s3d.box("Body", BODY_WIDTH, BODY_DEPTH, BODY_HEIGHT)
+shelf = s3d.at(s3d.box("Shelf", SHELF_WIDTH, BODY_DEPTH, SHELF_THICKNESS), z=BODY_HEIGHT)
+upper = s3d.at(s3d.box("Upper block", BODY_WIDTH, BODY_DEPTH, UPPER_HEIGHT), z=BODY_HEIGHT + SHELF_THICKNESS)
+disk = s3d.at(s3d.cylinder("Disk", DISK_DIAMETER, DISK_HEIGHT), x=DISK_CENTER_X, z=BODY_HEIGHT + SHELF_THICKNESS + UPPER_HEIGHT)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), x=DISK_CENTER_X, z=BODY_HEIGHT + SHELF_THICKNESS + UPPER_HEIGHT + DISK_HEIGHT)
+s3d.join(body, shelf, upper, disk, boss)
+s3d.hole(body, MOUNT_DIAMETER, on=s3d.grid(2, 1, 2 * MOUNT_CENTER))
+slot_length = SHELF_WIDTH / 2 - SLOT_INNER_X
+slot = s3d.extrude("Mounting slot", s3d.rect(slot_length, SLOT_WIDTH), BODY_HEIGHT + SHELF_THICKNESS + UPPER_HEIGHT + DISK_HEIGHT + BOSS_HEIGHT + 2)
+s3d.cut(body, s3d.at(slot, x=(SHELF_WIDTH / 2 + SLOT_INNER_X) / 2), s3d.transform(s3d.copy(s3d.at(slot, x=(SHELF_WIDTH / 2 + SLOT_INNER_X) / 2)), mirror="x"))
+s3d.hole(body, BORE_DIAMETER, depth=BOSS_HEIGHT + 1, on=s3d.Frame((DISK_CENTER_X, 0, BODY_HEIGHT + SHELF_THICKNESS + UPPER_HEIGHT + DISK_HEIGHT + BOSS_HEIGHT)))

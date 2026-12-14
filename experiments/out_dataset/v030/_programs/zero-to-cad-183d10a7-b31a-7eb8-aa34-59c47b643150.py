@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 50.0
+BASE_THICKNESS = 8.0
+EDGE_MARGIN = 5.0
+HOLE_DIAMETER = 5.0
+TAP_DEPTH = BASE_THICKNESS - 1.0
+WEB_HEIGHT = 40.0
+WEB_THICKNESS = 3.0
+WALL_THICKNESS = 0.8
+HINGE_PIN_DIAMETER = 5.0
+CHAMFER_SIZE = 0.5
+
+base = s3d.box("Base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+web_outer = s3d.at(s3d.box("Web", WEB_THICKNESS, BASE_WIDTH, WEB_HEIGHT), z=BASE_THICKNESS)
+web_cavity = s3d.at(s3d.box("Web cavity", WEB_THICKNESS - 2 * WALL_THICKNESS, BASE_WIDTH - 2 * WALL_THICKNESS, WEB_HEIGHT - 2 * WALL_THICKNESS), z=BASE_THICKNESS + WALL_THICKNESS)
+web = s3d.cut(web_outer, web_cavity)
+base = s3d.join(base, web)
+s3d.hole(base, HINGE_PIN_DIAMETER, on=s3d.Frame((0, 0, BASE_THICKNESS + WEB_HEIGHT / 2), normal=(1, 0, 0)))
+s3d.hole(base, HOLE_DIAMETER, depth=TAP_DEPTH, on=s3d.grid(2, 2, BASE_LENGTH - 2 * EDGE_MARGIN, BASE_WIDTH - 2 * EDGE_MARGIN).move(z=BASE_THICKNESS))
+s3d.chamfer(base, CHAMFER_SIZE, edges="all", angle=89)

@@ -1,0 +1,21 @@
+import sand3d as s3d
+KNOB_OUTER_RADIUS = 40.0
+KNOB_TOTAL_HEIGHT = 60.0
+SHAFT_LENGTH = 30.0
+KNOB_BASE_HEIGHT = 20.0
+KNOB_TOP_HEIGHT = 10.0
+RING_THICKNESS = 5.0
+RING_HEIGHT = 5.0
+RING_GAP_WIDTH = 8.0
+SET_SCREW_DIAMETER = 4.0
+LABEL_DEPTH = 1.0
+FILLET_RADIUS = 2.0
+body = s3d.cylinder("Knob", KNOB_OUTER_RADIUS * 2, KNOB_TOTAL_HEIGHT)
+ring = s3d.tube("Ring", (KNOB_OUTER_RADIUS + RING_THICKNESS) * 2, KNOB_OUTER_RADIUS * 2, RING_HEIGHT)
+ring = s3d.at(ring, z=SHAFT_LENGTH + KNOB_BASE_HEIGHT / 2)
+s3d.join(body, ring)
+gap = s3d.at(s3d.box("Ring gap", RING_GAP_WIDTH, RING_HEIGHT * 2, RING_THICKNESS * 2), x=KNOB_OUTER_RADIUS + RING_THICKNESS / 2, z=SHAFT_LENGTH + KNOB_BASE_HEIGHT / 2)
+s3d.cut(body, gap)
+screw = s3d.at(s3d.cylinder("Set screw cutter", SET_SCREW_DIAMETER, KNOB_OUTER_RADIUS * 2), x=0, y=KNOB_OUTER_RADIUS - SET_SCREW_DIAMETER / 2, z=KNOB_TOTAL_HEIGHT / 2, ry=90)
+s3d.cut(body, screw)
+s3d.fillet(body, FILLET_RADIUS, edges="top")

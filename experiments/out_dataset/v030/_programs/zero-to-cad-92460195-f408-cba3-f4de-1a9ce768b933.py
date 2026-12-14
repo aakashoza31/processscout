@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+VENT_WIDTH = 40.0
+VENT_HEIGHT = 20.0
+VENT_SLOT_WIDTH = 4.0
+VENT_SLOT_SPACING = 8.0
+THROUGH_HOLE_DIAMETER = 5.0
+THROUGH_HOLE_OFFSET_X = 25.0
+CORNER_HOLE_DIAMETER = 4.0
+CORNER_HOLE_OFFSET = 10.0
+RIB_WIDTH = 2.0
+RIB_HEIGHT = 30.0
+RIB_DEPTH = 3.0
+RIB_MARGIN = 5.0
+CHAMFER_SIZE = 0.5
+
+plate = s3d.at(s3d.box("BasePlate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS), z=3.0)
+s3d.hole(plate, CORNER_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * CORNER_HOLE_OFFSET, PLATE_WIDTH - 2 * CORNER_HOLE_OFFSET))
+s3d.hole(plate, THROUGH_HOLE_DIAMETER, on=s3d.grid(2, 1, 2 * THROUGH_HOLE_OFFSET_X))
+plate = s3d.cut(plate, s3d.at(s3d.box("VentCutter", VENT_WIDTH, VENT_HEIGHT, PLATE_THICKNESS + 2 * CHAMFER_SIZE), z=2.5))
+ribs_y = PLATE_WIDTH / 2 - RIB_HEIGHT / 2 - RIB_MARGIN
+rib = s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_DEPTH)
+rib1 = s3d.at(s3d.copy(rib), y=ribs_y, z=0)
+rib2 = s3d.at(rib, y=-ribs_y, z=0)
+plate = s3d.join(plate, rib1, rib2)
+s3d.chamfer(plate, CHAMFER_SIZE, angle=1.0)
