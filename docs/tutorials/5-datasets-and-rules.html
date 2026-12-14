@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5. Whole datasets and your own rules · ProcessScout</title><link rel="stylesheet" href="../site.css"></head><body><nav class="top"><a class="brand" href="../index.html">Process<b>Scout</b></a><div class="links"><a href="../index.html#tutorials">Tutorials</a><a href="../guide.html">Documentation</a><a href="../guide.html#validation">What is checked</a><a class="ext" href="https://github.com/aakashoza31/processscout">GitHub</a></div></nav><div class="doc"><aside><div class="h">Documentation</div><a href="../guide.html">Guide</a><a href="../guide.html#validation">Validation</a><div class="h">Tutorials</div><a href="../tutorials/1-first-check.html">1. Check your first part</a><a href="../tutorials/2-html-report.html">2. The HTML report</a><a href="../tutorials/3-materials-cost.html">3. Materials, tolerance and cost</a><a href="../tutorials/4-step-and-meshes.html">4. STEP and mesh files</a><a href="../tutorials/5-datasets-and-rules.html">5. Whole datasets and your own rules</a></aside><main><h1 id="5-whole-datasets-and-your-own-rules">5. Whole datasets and your own rules</h1>
+<p><em>Depends on the dataset: about 6,000 Sand3D programs an hour on two cores.</em></p>
+<h2 id="a-census">A census</h2>
+<pre><code class="language-bash">processscout census my_parts/ --out results/
+processscout census sand3d-cad/train-00000-of-00005.parquet --out results/ --batch 25
+</code></pre>
+<p><code>census</code> takes a folder (sub-folders included) of programs, STEP or mesh files, or a Sand3D
+parquet file (its <code>entry</code> column, when present, names the function to call). Programs in a folder
+are run as scripts, so they must build their parts at module level, as the Sand3D dataset programs
+do. Each program runs in its own worker process, so a program that crashes or hangs is
+recorded and the run goes on; <code>--batch 25</code> runs 25 programs per worker (faster, same results). A
+stopped run picks up where it left off. Results: <code>results/parts.jsonl</code> (one line per program) and
+<code>results/summary.json</code>.</p>
+<h2 id="your-own-limits">Your own limits</h2>
+<pre><code class="language-bash">processscout rules --out shop.yaml
+</code></pre>
+<p>writes every limit to <code>shop.yaml</code>, for example:</p>
+<pre><code class="language-yaml">  injection_molding:
+    min_wall: 0.8
+    max_wall: 4.0
+    draft: 0.5
+</code></pre>
+<p>Edit the numbers to match your shop, then use them everywhere:</p>
+<pre><code class="language-bash">processscout check examples/cover.py cover --config shop.yaml
+processscout census results-folder/ --out results/ --config shop.yaml
+</code></pre>
+<p>Unknown processes or keys are rejected, so a typo cannot pass silently.</p></main></div><footer>ProcessScout 0.6.0 · MIT licence · <a href="https://github.com/aakashoza31/processscout">GitHub</a></footer></body></html>

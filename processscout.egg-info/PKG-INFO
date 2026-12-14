@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: processscout
-Version: 0.1.0
+Version: 0.6.0
 Summary: Manufacturability screening for CAD written as code (Sand3D): ranks processes and traces each problem to the line of code behind it.
 License: MIT
 Requires-Python: >=3.10
@@ -14,31 +14,124 @@ Requires-Dist: networkx
 Requires-Dist: pyyaml
 Provides-Extra: fast
 Requires-Dist: embreex; extra == "fast"
+Requires-Dist: fast-simplification; extra == "fast"
 Provides-Extra: data
 Requires-Dist: pyarrow; extra == "data"
 Requires-Dist: pandas; extra == "data"
+Provides-Extra: step
+Requires-Dist: cadquery-ocp; extra == "step"
 Provides-Extra: dev
 Requires-Dist: pytest; extra == "dev"
 
 # ProcessScout
 
-DfM triage for Sand3D programs: builds a program, measures each part, checks 10 process rule
-packs, ranks processes, and traces every violation to the program line and parameters.
+Manufacturability screening for CAD written as code. ProcessScout builds a
+[Sand3D](https://github.com/Sandflow-ai/sand3d) program, measures each part, checks it against
+eleven manufacturing processes, ranks them, and traces every problem it finds to the line of code
+and the parameters that caused it. It also reads STEP and mesh files (problems are then traced to
+CAD faces). For each part it gives a verdict, the processes that fit, achievable tolerance and finish,
+a rough cost, and an HTML report with a 3D view of each problem. It runs locally, in plain Python,
+with no AI model or network service. Research code, version 0.5.2.
 
-    pip install sand3d trimesh rtree embreex manifold3d scipy networkx   # sand3d pulls in bpy
-    python -m proscout.scout path/to/program.py entry_function --json report.json
+## Install
 
-Layout
-- proscout/      runner (build + call recorder), measure, rules, trace, scout (CLI)
-- validation/    suite.py (22 dev parts + 8 defects), heldout.py (14 parts + 5 defects, written
-                 after the rules were frozen at git commit 53264db), run_validation.py
-- experiments/   census.py, ablations.py, repair_search.py, figures.py, and their outputs
-- paper/         main.tex, refs.bib, figs/
+    pip install .               # core
+    pip install ".[fast]"       # + Embree ray casting (much faster)
+    pip install ".[data]"       # + reading Sand3D parquet datasets
+    pip install -e ".[dev]"     # development: editable install and tests
+    pip install ".[step]"       # + STEP files (OpenCascade)
+    pytest -q                   # 77 tests, about a minute
 
-Reproduce: python validation/run_validation.py; SUITE=heldout python validation/run_validation.py
-validation/out_heldout; python experiments/census.py (needs the Sand3D repo programs, set
-S3D_REPO); python experiments/ablations.py; python experiments/repair_search.py;
-python experiments/figures.py.
+Sand3D brings Blender's `bpy` as a dependency and needs Python 3.11 or newer. To check only STEP
+and mesh files, install with `pip install --no-deps .` and then numpy, scipy, trimesh, rtree,
+networkx and pyyaml.
 
-Before posting: verify every bibliography entry in paper/refs.bib, confirm authors, and add
-the repository URL.
+## Use
+
+    processscout check part.py                     # a module-level Sand3D program
+    processscout check parts.py bracket            # a program with an entry function
+    processscout check part.py --material aluminium_6061 --qty 500 --json report.json
+    processscout check part.py --tolerance 0.02 --roughness 0.8   # a requirement: +/- mm and Ra um
+    processscout check bracket.step                # a STEP file (needs: pip install processscout[step])
+    processscout check scan.stl --units in --split # a mesh in inches; each separate body is a part
+    processscout check part.py --html report.html  # one HTML file: the report plus a 3D view of each problem
+    processscout census sand3d-cad/validation.parquet --out results/   # a dataset, one subprocess per program
+    processscout census abc_sample/ --out results/ # a folder of .py, .step/.stp, .stl, .obj, .ply files
+    processscout materials                         # list the material grades
+    processscout rules --out my_shop.yaml          # copy the default limits, edit, then --config my_shop.yaml
+
+`check` prints, for each part: size, verdict (makeable as-is, after edits, 3D printing only, no
+route, check units), the best processes, and each problem with the line of code, the call and the
+parameters it reads. For a STEP file there is no code, so each problem points to the CAD faces it
+covers (face number in the file, surface type, and radius for cylinders). For a mesh (STL/OBJ) there
+are no faces to name, so only the verdict, processes and problems are given. Meshes over 250,000
+triangles are simplified before measuring (noted in the report) so they fit on a 4 GB machine. The exact-detail checks
+(drill sizes, threads, hole depth, pocket corners) read the program's numbers, so they run on Sand3D
+programs only. `census` writes `parts.jsonl` (one line per program) and `summary.json`.
+
+## What it checks
+
+Processes: CNC milling, turning, wire EDM, injection molding, die casting, sand casting, sheet
+metal, laser cutting, FDM, SLA, LPBF.
+Measurements: wall thickness, draft, undercuts for a two-part tool, tool access along six axes,
+overhang and support area, enclosed voids, axisymmetry, through-profile prisms, constant-thickness
+sheets, size, and units that look like inches.
+
+Exact details read from the program's own numbers: hole diameters against stock drill sizes (and
+which are standard clearance or tap-drill holes), blind-hole depth against diameter, threads against
+ISO metric sizes and pitches, and the inside-corner radius of pockets against the cutter it implies
+and the pocket depth.
+
+Materials: 22 grades (`processscout/data/materials.yaml`) with density and the processes that use
+them. `--material` takes a grade, a Sand3D preset or a family. A part that declares no material is
+judged with every family allowed (the most permissive limit, so optimistic), and the report adds a
+table of the verdict for aluminium 6061, mild steel, stainless 304 and ABS.
+
+Capability: each process's typical and best tolerance (growing with part size) and surface
+roughness (`processscout/data/capability.yaml`). With `--tolerance` and `--roughness` a process that
+cannot meet the requirement is flagged (soft: needs care; hard: needs a finishing operation).
+
+Cost: a first-order estimate per process, as a one-time cost (tooling, pattern, set-ups) plus a cost
+per part (material and machine time), at the batch size given by `--qty`, with the quantity at which
+a tooled process (molding, die casting) becomes cheaper. All rates and prices are indicative
+placeholders in `processscout/data/cost.yaml` and `materials.yaml`: the estimate is for ranking
+processes and finding crossovers, not for quoting, until it is calibrated against real quotes.
+
+Limits are common design-guide rules of thumb, kept in `processscout/data/default_rules.yaml` and
+`processscout/data/standards.yaml`.
+
+## Can be used for
+
+- A first screen of many CAD programs or files: which process fits, what blocks the others, and
+  which line of code or CAD face to change.
+- Comparing datasets or generators by how makeable their parts are.
+- Ranking processes and seeing roughly where tooled processes become cheaper with volume.
+
+## Cannot be used for
+
+- Signing off a part for production, quoting, or replacing a manufacturing engineer's review.
+- Tolerance stack-ups, GD&T, structural or process simulation, or repairing the part.
+- Trusting the verdicts as expert-level: the independent expert check is still open
+  (see `docs/VALIDATION.md`).
+
+## What it does not do (yet)
+
+Exact prices, tolerance stack-ups or GD&T, simulation of any process, or automatic repair. Inside corners
+made by `cut` with a box tool (rather than `pocket` with a profile) are not yet checked. Hole, thread
+and corner checks are not yet done for STEP or mesh files. See `docs/VALIDATION.md` for what has and has not been
+validated.
+
+## Layout
+
+    processscout/      runner (build + call record), measure, rules, trace, scout, config, census, cli
+    tests/             verification on primitives, config, regression suite, CLI, determinism
+    validation/        hand-written parts with known processes and planted defects
+    experiments/       census, ablations, repair study, figures, blind-check packs and pre-registration
+    paper/             manuscript draft
+
+## AI use
+
+The code, tests and documentation were written with the help of Claude (Anthropic). The package
+itself uses no AI model.
+
+Licence: to be chosen with the lab before the repository is made public.

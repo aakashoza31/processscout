@@ -122,6 +122,8 @@ def scout_build(b, thresholds=None, material_override=None, requirements=None, q
             by_proc = {a.process: a for a in assess}
             cids = np.array([tracer.face(part.face_tags[i], int(part.face_call[i])) for i in range(len(part.faces))])
             for proc, v in features.checks(b, part.name, m, m["_mesh"], cids):
+                if v.faces is None and v.trace and v.trace[0].get("call", -1) >= 0:
+                    v.faces = np.nonzero(cids == v.trace[0]["call"])[0]   # the faces that call made
                 if by_proc[proc].applicable:
                     by_proc[proc].violations.append(v)
         req = requirements or {}

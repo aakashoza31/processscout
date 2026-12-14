@@ -20,7 +20,7 @@
 \title{\textbf{ProcessScout: Manufacturability Screening for Programmatic CAD,\\with Findings Traced to Code}}
 \author{Aakash Shailesh Oza\\Department of Mechanical Engineering, Carnegie Mellon University\\
 \textit{[Co-authors to be confirmed]}}
-\date{Preprint draft, December 2026 \quad (ProcessScout v0.5.2)}
+\date{Preprint draft, December 2026 \quad (ProcessScout v0.6.0)}
 
 \begin{document}
 \maketitle
@@ -39,9 +39,11 @@ we declare. We report validation in the style of a preregistered study, with eac
 calibrated, blind or not validated. On 36 hand-written parts the first-ranked process is acceptable
 for 22/22 development parts and 13/14 held-out parts (12/14 at the rule freeze); all 13 planted
 defects are found and the responsible line is ranked first for 12. Trying the traced parameter first
-reaches a one-parameter fix in 7.5 rebuilds on average against 14.5 for a blind order. On the
-Sand3D-CAD validation split (1{,}132 programs) 87\% of parts are makeable as-is by a conventional
-process; on 300 random ABC meshes only 50\% are, with far more undercuts and unreachable faces. The
+reaches a one-parameter fix in 7.5 rebuilds on average against 14.5 for a blind order. We ran the
+whole Sand3D CAD dataset (24{,}495 programs) and Sand3D AutoMate (3{,}169 programs), about 32{,}000
+parts in all: 86\% of CAD parts are makeable as-is by a conventional process and 87\% of their problems
+are traced to a code line; on 300 random ABC meshes only 50\% are makeable as-is, with far more
+undercuts and unreachable faces. The
 central claim we cannot yet make is agreement with a manufacturing engineer: that blind check is
 prepared and frozen but not done, and we list it as the main open item.
 \end{abstract}
@@ -81,7 +83,7 @@ meant as a first screen, not a sign-off. We are explicit about what has and has 
   (Section~\ref{sec:trace}).
 \item A \textbf{validation table} in which every result is labelled blind, calibrated, partial or
   not validated, with a preregistered blind expert check prepared but still open (Section~\ref{sec:val}).
-\item \textbf{Studies} on two datasets (Sand3D-CAD and ABC) and on one-parameter repair, with all
+\item \textbf{Studies} on three datasets (Sand3D CAD and AutoMate, about 32{,}000 parts, and ABC) and on one-parameter repair, with all
   outputs and scripts released (Section~\ref{sec:studies}).
 \end{enumerate}
 
@@ -111,7 +113,7 @@ an explicit outcome label and preregistration. We follow the same model and repo
 \section{Software Overview}
 \label{sec:overview}
 
-ProcessScout is a Python package (about 2{,}600 lines, plus 550 lines of tests) with five data files
+ProcessScout is a Python package (about 2{,}600 lines, plus 580 lines of tests) with five data files
 in YAML that hold every limit, material, standard size, capability and rate, so that a shop can
 replace them without touching code. Figure~\ref{fig:pipeline} shows the pipeline and
 Table~\ref{tab:modules} the modules.
@@ -158,7 +160,7 @@ Module & Role (and what it passes on)\\
 \cmd{cli}, \cmd{html\_report}, \cmd{census} & \cmd{check}, \cmd{census}, \cmd{materials}, \cmd{rules} commands; the HTML report; dataset runs, one isolated subprocess per file.\\
 \bottomrule
 \end{tabularx}
-\caption{Modules of ProcessScout v0.5.2.}
+\caption{Modules of ProcessScout v0.6.0.}
 \label{tab:modules}
 \end{table}
 
@@ -263,7 +265,7 @@ edge (\cmd{extrude} with \cmd{taper}).}
 \section{Verification}
 \label{sec:verif}
 Verification checks that the code computes what it is meant to; it says nothing about whether the
-rules are right. The 77 automated tests include: thickness, volume and draft of primitives with known
+rules are right. The 79 automated tests include: thickness, volume and draft of primitives with known
 answers (plates, shells, tapered blocks, cylinders); STEP and STL files generated with known size,
 volume and wall (0.40\,mm measured for a 0.40\,mm wall); each exact-detail check on parts built to
 pass and fail it; capability levels, cost falling with quantity and the crossover volume; configuration loading and rejection of unknown
@@ -293,7 +295,7 @@ Ranking, held-out & 14 parts after the freeze & 12/14 at the freeze; 13/14 after
 Defects, development & 8 planted defects & found 8/8; responsible line first 7/8 & calibrated\\
 Defects, held-out & 5 planted defects & found 5/5; responsible line first 5/5 & blind\\
 Determinism & 3 hash seeds & identical results and parameter order & pass\\
-Dataset coverage & 1{,}132 Sand3D-CAD programs & 1{,}130 built, 89\% of problems traced to a line & coverage only\\
+Dataset coverage & 27{,}664 Sand3D programs (CAD, AutoMate) & 27{,}654 built and checked; 87\% of CAD problems traced to a line & coverage only\\
 Mesh coverage & 300 ABC meshes & 300/300 checked on a 4\,GB laptop & coverage only\\
 Expert agreement & 50 random Sand3D parts & sheet and frozen key ready; not done & \textbf{open}\\
 Tolerance, finish & handbook ranges & not compared with shop data & not validated\\
@@ -352,27 +354,37 @@ process. These need an edit to the code, not to a number.
 \label{fig:repair}
 \end{figure}
 
-\subsection{Two datasets: Sand3D-CAD and ABC}
-We ran the census on the Sand3D-CAD validation split (1{,}132 programs; 788 from the zero-to-cad
-source, 344 from cadfs) and on 300 meshes drawn at random with a fixed seed from 11{,}481 ABC
-\citep{koch2019abc} meshes. Sand3D took a median 0.57\,s per program (16 CPU-minutes in total); two programs fail to build in Sand3D itself. All 300 ABC meshes were checked on a 4-core,
-4\,GB laptop; 15 were simplified first.
+\subsection{Three datasets: Sand3D CAD, Sand3D AutoMate and ABC}
+We ran the census on the whole Sand3D CAD dataset (24{,}495 programs: the 1{,}132-program validation
+split and the 23{,}363-program training split, from the zero-to-cad and cadfs sources), on Sand3D
+AutoMate (2{,}297 single-part and 872 assembly programs, 7{,}188 parts), and on 300 meshes drawn at
+random with a fixed seed from 11{,}481 ABC \citep{koch2019abc} meshes. Running 25 programs per worker
+process, two cores checked about 6{,}300 Sand3D programs an hour (4.5 hours for the training split and
+AutoMate). Ten programs fail to build, all inside Sand3D itself. All 300 ABC meshes were checked on a
+4-core, 4\,GB laptop; 15 were simplified first. The validation split was run with v0.3.0 and the rest
+with v0.5.3--0.5.4; no change between these versions alters a Sand3D verdict, and the two CAD splits
+agree (makeable as-is 87.0\% and 85.7\%).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/datasets.pdf}
-\caption{Verdict and best process for the Sand3D-CAD validation split and a random ABC sample, with
-the same rules. No materials are declared, so every material family is allowed.}
+\caption{Verdict and best process for the whole Sand3D CAD dataset, Sand3D AutoMate, and a random ABC
+sample, with the same rules. No materials are declared, so every material family is allowed.}
 \label{fig:datasets}
 \end{figure}
 
-Figure~\ref{fig:datasets} compares them. Sand3D-CAD parts are mostly makeable as-is (87\%), by
-milling (35\%), sheet metal (25\%), laser cutting (16\%) or turning (12\%). ABC parts are harder:
-50\% as-is and 44\% after edits; 72\% have a mold-locking undercut (Sand3D 25\%) and 63\% have faces
-no cutter reaches along an axis (Sand3D 11\%), so FDM is the best process for 27\% (Sand3D 8\%). We
-read this as the expected direction (ABC holds real, often complex mechanical CAD) rather than as
-accuracy. On Sand3D, the exact-detail checks found 74 parts with sharp inside pocket corners a cutter
-cannot make, 49 with a hole diameter that is not a stock drill size, and 57 with a deep blind hole.
+Figure~\ref{fig:datasets} compares them. Sand3D CAD parts are mostly makeable as-is (86\%), by
+milling (33\%), sheet metal (24\%), turning (16\%) or laser cutting (12\%). AutoMate parts are
+similar (83\% as-is) but more often turned (22\%) or laser cut (23\%): pins, shafts and plates of
+assembly fixtures. ABC parts are harder: 50\% as-is and 44\% after edits; 72\% have a mold-locking
+undercut (Sand3D CAD 25\%) and 63\% have faces no cutter reaches along an axis (Sand3D CAD 14\%), so
+FDM is the best process for 27\% (Sand3D CAD 9\%). We read this as the expected direction (ABC holds
+real, often complex mechanical CAD) rather than as accuracy. Problems are traced to a code line for
+87\% of CAD and 75\% of AutoMate violations; AutoMate assemblies build parts through more layers of
+helper functions, which the one-step parameter lookup does not follow. Across Sand3D CAD, the
+exact-detail checks found 1{,}805 parts with inside pocket corners a cutter cannot make (or only with a
+long-reach tool), 879 with a hole diameter that is not a stock drill size, and 1{,}188 with a deep
+blind hole.
 Three caveats apply: neither set declares materials, which makes both optimistic; ABC units are not
 stated (we read them as mm, and 4\% are flagged as possible inches); and exact-detail checks need a
 program, so they do not run on ABC.
@@ -401,20 +413,22 @@ its verdicts as expert-level before the open check is done.
   placeholder rates.
 \item \textbf{Inputs.} Exact details need a Sand3D program; plain meshes get no locations; mesh units
   must be supplied.
-\item \textbf{Corpus.} We ran the 1{,}132-program validation split of Sand3D-CAD, not the full
-  dataset, and a 300-part ABC sample.
+\item \textbf{Corpus.} We ran the Sand3D CAD and AutoMate datasets, not the Objaverse, Articraft and
+  SimReady sets of everyday objects, and only a 300-part ABC sample.
 \end{itemize}
 
 \section{Conclusion and Outlook}
 ProcessScout makes manufacturability screening of programmatic CAD a local, repeatable step, with
 findings addressed to the code that caused them. It ranks a sensible process for 35 of 36 author-
 labelled parts, finds all planted defects, names the responsible line first for 12 of 13, and runs
-over whole datasets. The most important next step is the preregistered expert check; then the full
-Sand3D census, calibrating cost against real quotes, corner checks for \cmd{cut}, and using traced
+over whole datasets (about 32{,}000 Sand3D parts). The most important next step is the preregistered
+expert check; then calibrating cost against real quotes, corner checks for \cmd{cut}, and using traced
 findings as feedback for code-writing models that repair parts.
 
-\paragraph{Software and data availability.} ProcessScout v0.5.2, its tests, the validation programs,
-the experiment scripts and their outputs will be released at \textit{[repository URL]}; each result
+\paragraph{Software and data availability.} ProcessScout v0.6.0 (MIT licence), its tests, worked
+examples, the validation programs, the experiment scripts and their outputs are at
+\url{https://github.com/aakashoza31/processscout}, with documentation and five tutorials at
+\url{https://aakashoza31.github.io/processscout/}; each result
 in this paper names the version behind it in \cmd{docs/VALIDATION.md}. Sand3D is Apache-2.0 and its
 datasets CC BY 4.0. The ABC sample list (file names and seed) is released; the ABC meshes are
 available from their original source \citep{koch2019abc}.
@@ -453,7 +467,7 @@ All & surface not closed (hard, fixable); size looks like inches (check units)\\
 \bottomrule
 \end{tabularx}}
 
-\section{Per-Part Results, Held-Out Suite (v0.5.2)}
+\section{Per-Part Results, Held-Out Suite (v0.6.0)}
 {\footnotesize
 \begin{tabular}{@{}llll@{}}
 \toprule

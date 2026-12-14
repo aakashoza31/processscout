@@ -6,7 +6,9 @@ eleven manufacturing processes, ranks them, and traces every problem it finds to
 and the parameters that caused it. It also reads STEP and mesh files (problems are then traced to
 CAD faces). For each part it gives a verdict, the processes that fit, achievable tolerance and finish,
 a rough cost, and an HTML report with a 3D view of each problem. It runs locally, in plain Python,
-with no AI model or network service. Research code, version 0.5.2.
+with no AI model or network service. Research code, version 0.6.0.
+
+Website and tutorials: https://aakashoza31.github.io/processscout/
 
 ## Install
 
@@ -15,13 +17,17 @@ with no AI model or network service. Research code, version 0.5.2.
     pip install ".[data]"       # + reading Sand3D parquet datasets
     pip install -e ".[dev]"     # development: editable install and tests
     pip install ".[step]"       # + STEP files (OpenCascade)
-    pytest -q                   # 77 tests, about a minute
+    pytest -q                   # 79 tests, about a minute
 
-Sand3D brings Blender's `bpy` as a dependency and needs Python 3.11 or newer. To check only STEP
+Sand3D brings Blender's `bpy` as a dependency and needs Python 3.11 or newer; ProcessScout is
+tested on Python 3.13 with Blender 5.2.4. To check only STEP
 and mesh files, install with `pip install --no-deps .` and then numpy, scipy, trimesh, rtree,
 networkx and pyyaml.
 
 ## Use
+
+Worked examples are in `examples/`, with five short tutorials in `docs/tutorials/`.
+
 
     processscout check part.py                     # a module-level Sand3D program
     processscout check parts.py bracket            # a program with an entry function
@@ -109,4 +115,4 @@ validated.
 The code, tests and documentation were written with the help of Claude (Anthropic). The package
 itself uses no AI model.
 
-Licence: to be chosen with the lab before the repository is made public.
+MIT licence (see `LICENSE`). To cite ProcessScout, see `CITATION.cff`.

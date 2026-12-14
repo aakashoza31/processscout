@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.6)  14 DEC 2026 03:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.6)  14 DEC 2026 09:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -882,7 +882,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
-6.
+8.
 
 (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -898,28 +898,38 @@ dvips/lm/lm-ec.enc}] [2]
 <figs/html_report.png, id=157, 2509.375pt x 1525.7pt>
 File: figs/html_report.png Graphic file (type png)
 <use figs/html_report.png>
-Package pdftex.def Info: figs/html_report.png  used on input line 177.
+Package pdftex.def Info: figs/html_report.png  used on input line 179.
 (pdftex.def)             Requested size: 469.75502pt x 285.60245pt.
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 2
-01.
+03.
 
 (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 202.
+(Font)              <10> on input line 204.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 202.
+(Font)              <7> on input line 204.
  [3{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/
 dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}] [4 <./f
 igs/html_report.png (PNG copy)>]
 <figs/diagnostics.pdf, id=184, 505.89pt x 169.8345pt>
 File: figs/diagnostics.pdf Graphic file (type pdf)
 <use figs/diagnostics.pdf>
-Package pdftex.def Info: figs/diagnostics.pdf  used on input line 255.
+Package pdftex.def Info: figs/diagnostics.pdf  used on input line 257.
 (pdftex.def)             Requested size: 469.75502pt x 157.70602pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 302--302
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/lmr/m/n/9 (+20) 27,664 Sand3D pro-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/lmr/m/n/9 (+20) grams (CAD, Au-to-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
 []|\T1/lmr/m/n/9 (+20) 50 ran-dom Sand3D
  []
 
@@ -927,29 +937,29 @@ Underfull \hbox (badness 10000) in paragraph at lines 302--302
 <figs/repair.pdf, id=222, 505.89pt x 158.99399pt>
 File: figs/repair.pdf Graphic file (type pdf)
 <use figs/repair.pdf>
-Package pdftex.def Info: figs/repair.pdf  used on input line 350.
+Package pdftex.def Info: figs/repair.pdf  used on input line 352.
 (pdftex.def)             Requested size: 469.75502pt x 147.63966pt.
-<figs/datasets.pdf, id=224, 505.89pt x 180.675pt>
+ [6{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+<figs/datasets.pdf, id=232, 505.89pt x 180.675pt>
 File: figs/datasets.pdf Graphic file (type pdf)
 <use figs/datasets.pdf>
-Package pdftex.def Info: figs/datasets.pdf  used on input line 363.
+Package pdftex.def Info: figs/datasets.pdf  used on input line 370.
 (pdftex.def)             Requested size: 469.75502pt x 167.77237pt.
- [6{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}] [7 <./figs/repair.pdf> 
-<./figs/datasets.pdf>] (./main.bbl [8]) [9]
+ [7 <./figs/repair.pdf> <./figs/datasets.pdf>] (./main.bbl [8]) [9]
 [10] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4D50EA059643B5147794015727F9E256;3065.
+(rerunfilecheck)             Checksum: 46729C70EF1A6A897BF40D397CB0F8FB;3169.
  ) 
 Here is how much of TeX's memory you used:
- 25612 strings out of 476106
- 468973 string characters out of 5793933
+ 25616 strings out of 476106
+ 469007 string characters out of 5793933
  1945975 words of memory out of 5000000
  46869 multiletter control sequences out of 15000+600000
- 654506 words of font info for 219 fonts, out of 8000000 for 9000
+ 654637 words of font info for 221 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  84i,11n,87p,1001b,883s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
@@ -966,10 +976,10 @@ lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/tex
 mf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt
 10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/texlive/te
 xmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (10 pages, 930759 bytes).
+Output written on main.pdf (10 pages, 932450 bytes).
 PDF statistics:
- 482 PDF objects out of 1000 (max. 8388607)
- 308 compressed objects within 4 object streams
+ 487 PDF objects out of 1000 (max. 8388607)
+ 311 compressed objects within 4 object streams
  68 named destinations out of 1000 (max. 500000)
  52409 words of extra memory for PDF output out of 61914 (max. 10000000)
 

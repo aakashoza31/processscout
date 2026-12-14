@@ -1,209 +1,189 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ProcessScout</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:15px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1d2330;margin:0;background:#f6f7f9}
-nav{position:fixed;top:0;left:0;bottom:0;width:220px;background:#1d2330;color:#c9cfda;padding:22px 18px;overflow:auto}
-nav b{color:#fff;font-size:17px;display:block;margin-bottom:14px}nav a{color:#c9cfda;text-decoration:none;display:block;padding:3px 0;font-size:13.5px}
-nav a:hover{color:#fff}main{margin-left:256px;max-width:880px;padding:28px 36px 60px;background:#fff;min-height:100vh}
-h1{font-size:28px;margin-top:0}h2{border-bottom:1px solid #e6e9ee;padding-bottom:4px;margin-top:34px}
-code,pre{background:#f0f2f5;border-radius:6px;font-size:13px}code{padding:1px 5px}pre{padding:12px 14px;overflow:auto}pre code{padding:0;background:none}
-table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}td,th{border:1px solid #e3e6eb;padding:6px 8px;vertical-align:top;text-align:left}
-th{background:#f6f7f9}strong{color:#111}</style></head><body><nav><b>ProcessScout</b><a href="#install">Install</a><a href="#use">Use</a><a href="#what-it-checks">What it checks</a><a href="#can-be-used-for">Can be used for</a><a href="#cannot-be-used-for">Cannot be used for</a><a href="#what-it-does-not-do-yet">What it does not do (yet)</a><a href="#layout">Layout</a><a href="#ai-use">AI use</a><a href="#validation">Validation</a></nav><main><h1 id="processscout">ProcessScout</h1>
-<p>Manufacturability screening for CAD written as code. ProcessScout builds a
-<a href="https://github.com/Sandflow-ai/sand3d">Sand3D</a> program, measures each part, checks it against
-eleven manufacturing processes, ranks them, and traces every problem it finds to the line of code
-and the parameters that caused it. It also reads STEP and mesh files (problems are then traced to
-CAD faces). For each part it gives a verdict, the processes that fit, achievable tolerance and finish,
-a rough cost, and an HTML report with a 3D view of each problem. It runs locally, in plain Python,
-with no AI model or network service. Research code, version 0.5.2.</p>
-<h2 id="install">Install</h2>
-<pre><code>pip install .               # core
-pip install ".[fast]"       # + Embree ray casting (much faster)
-pip install ".[data]"       # + reading Sand3D parquet datasets
-pip install -e ".[dev]"     # development: editable install and tests
-pip install ".[step]"       # + STEP files (OpenCascade)
-pytest -q                   # 77 tests, about a minute
-</code></pre>
-<p>Sand3D brings Blender's <code>bpy</code> as a dependency and needs Python 3.11 or newer. To check only STEP
-and mesh files, install with <code>pip install --no-deps .</code> and then numpy, scipy, trimesh, rtree,
-networkx and pyyaml.</p>
-<h2 id="use">Use</h2>
-<pre><code>processscout check part.py                     # a module-level Sand3D program
-processscout check parts.py bracket            # a program with an entry function
-processscout check part.py --material aluminium_6061 --qty 500 --json report.json
-processscout check part.py --tolerance 0.02 --roughness 0.8   # a requirement: +/- mm and Ra um
-processscout check bracket.step                # a STEP file (needs: pip install processscout[step])
-processscout check scan.stl --units in --split # a mesh in inches; each separate body is a part
-processscout check part.py --html report.html  # one HTML file: the report plus a 3D view of each problem
-processscout census sand3d-cad/validation.parquet --out results/   # a dataset, one subprocess per program
-processscout census abc_sample/ --out results/ # a folder of .py, .step/.stp, .stl, .obj, .ply files
-processscout materials                         # list the material grades
-processscout rules --out my_shop.yaml          # copy the default limits, edit, then --config my_shop.yaml
-</code></pre>
-<p><code>check</code> prints, for each part: size, verdict (makeable as-is, after edits, 3D printing only, no
-route, check units), the best processes, and each problem with the line of code, the call and the
-parameters it reads. For a STEP file there is no code, so each problem points to the CAD faces it
-covers (face number in the file, surface type, and radius for cylinders). For a mesh (STL/OBJ) there
-are no faces to name, so only the verdict, processes and problems are given. Meshes over 250,000
-triangles are simplified before measuring (noted in the report) so they fit on a 4 GB machine. The exact-detail checks
-(drill sizes, threads, hole depth, pocket corners) read the program's numbers, so they run on Sand3D
-programs only. <code>census</code> writes <code>parts.jsonl</code> (one line per program) and <code>summary.json</code>.</p>
-<h2 id="what-it-checks">What it checks</h2>
-<p>Processes: CNC milling, turning, wire EDM, injection molding, die casting, sand casting, sheet
-metal, laser cutting, FDM, SLA, LPBF.
-Measurements: wall thickness, draft, undercuts for a two-part tool, tool access along six axes,
-overhang and support area, enclosed voids, axisymmetry, through-profile prisms, constant-thickness
-sheets, size, and units that look like inches.</p>
-<p>Exact details read from the program's own numbers: hole diameters against stock drill sizes (and
-which are standard clearance or tap-drill holes), blind-hole depth against diameter, threads against
-ISO metric sizes and pitches, and the inside-corner radius of pockets against the cutter it implies
-and the pocket depth.</p>
-<p>Materials: 22 grades (<code>processscout/data/materials.yaml</code>) with density and the processes that use
-them. <code>--material</code> takes a grade, a Sand3D preset or a family. A part that declares no material is
-judged with every family allowed (the most permissive limit, so optimistic), and the report adds a
-table of the verdict for aluminium 6061, mild steel, stainless 304 and ABS.</p>
-<p>Capability: each process's typical and best tolerance (growing with part size) and surface
-roughness (<code>processscout/data/capability.yaml</code>). With <code>--tolerance</code> and <code>--roughness</code> a process that
-cannot meet the requirement is flagged (soft: needs care; hard: needs a finishing operation).</p>
-<p>Cost: a first-order estimate per process, as a one-time cost (tooling, pattern, set-ups) plus a cost
-per part (material and machine time), at the batch size given by <code>--qty</code>, with the quantity at which
-a tooled process (molding, die casting) becomes cheaper. All rates and prices are indicative
-placeholders in <code>processscout/data/cost.yaml</code> and <code>materials.yaml</code>: the estimate is for ranking
-processes and finding crossovers, not for quoting, until it is calibrated against real quotes.</p>
-<p>Limits are common design-guide rules of thumb, kept in <code>processscout/data/default_rules.yaml</code> and
-<code>processscout/data/standards.yaml</code>.</p>
-<h2 id="can-be-used-for">Can be used for</h2>
-<ul>
-<li>A first screen of many CAD programs or files: which process fits, what blocks the others, and
-  which line of code or CAD face to change.</li>
-<li>Comparing datasets or generators by how makeable their parts are.</li>
-<li>Ranking processes and seeing roughly where tooled processes become cheaper with volume.</li>
-</ul>
-<h2 id="cannot-be-used-for">Cannot be used for</h2>
-<ul>
-<li>Signing off a part for production, quoting, or replacing a manufacturing engineer's review.</li>
-<li>Tolerance stack-ups, GD&amp;T, structural or process simulation, or repairing the part.</li>
-<li>Trusting the verdicts as expert-level: the independent expert check is still open
-  (see <code>docs/VALIDATION.md</code>).</li>
-</ul>
-<h2 id="what-it-does-not-do-yet">What it does not do (yet)</h2>
-<p>Exact prices, tolerance stack-ups or GD&amp;T, simulation of any process, or automatic repair. Inside corners
-made by <code>cut</code> with a box tool (rather than <code>pocket</code> with a profile) are not yet checked. Hole, thread
-and corner checks are not yet done for STEP or mesh files. See <code>docs/VALIDATION.md</code> for what has and has not been
-validated.</p>
-<h2 id="layout">Layout</h2>
-<pre><code>processscout/      runner (build + call record), measure, rules, trace, scout, config, census, cli
-tests/             verification on primitives, config, regression suite, CLI, determinism
-validation/        hand-written parts with known processes and planted defects
-experiments/       census, ablations, repair study, figures, blind-check packs and pre-registration
-paper/             manuscript draft
-</code></pre>
-<h2 id="ai-use">AI use</h2>
-<p>The code, tests and documentation were written with the help of Claude (Anthropic). The package
-itself uses no AI model.</p>
-<p>Licence: to be chosen with the lab before the repository is made public.</p>
-<h2 id="validation">Validation</h2>
-<p>What has been checked, how, and what has not. Each line says whether the rules could have been
-tuned on the cases they are scored on.</p>
-<ul>
-<li><strong>Blind</strong>: rules frozen (git commit) before the cases were scored.</li>
-<li><strong>Calibrated</strong>: the rules were developed on these cases, so a good score is expected.</li>
-<li><strong>Partial</strong>: some of the result is blind and some is not, or the check covers only part of the claim.</li>
-<li><strong>Not validated</strong>: no independent check yet.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>What</th>
-<th>Cases</th>
-<th>Result</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Process ranking, development suite</td>
-<td>22 hand-written Sand3D parts with an author label</td>
-<td>22/22 best process acceptable</td>
-<td>Calibrated</td>
-</tr>
-<tr>
-<td>Process ranking, held-out suite</td>
-<td>14 parts written after the freeze (commit 53264db)</td>
-<td>12/14 at the freeze; 13/14 after one later fix (threaded stud). The remaining miss is an author labelling error (ribbed housing).</td>
-<td>Partial</td>
-</tr>
-<tr>
-<td>Planted defects found, development</td>
-<td>8 parts with one known defect each</td>
-<td>8/8 found; the right code line ranked first 7/8</td>
-<td>Calibrated</td>
-</tr>
-<tr>
-<td>Planted defects found, held-out</td>
-<td>5 parts with one known defect each</td>
-<td>5/5 found; right line ranked first 5/5</td>
-<td>Blind</td>
-</tr>
-<tr>
-<td>Traced parameter order</td>
-<td>Repair study, 13 defects, 2 hash seeds</td>
-<td>Order of the listed parameters depended on the Python hash seed (found while re-running the repair study); fixed in 0.5.2, test added</td>
-<td>Pass after fix</td>
-</tr>
-<tr>
-<td>Same answer every run</td>
-<td>4 suite parts under 3 Python hash seeds (automated test); a census re-run found and fixed 42/1,142 parts that changed before this</td>
-<td>Identical results</td>
-<td>Pass</td>
-</tr>
-<tr>
-<td>Runs on a real dataset</td>
-<td>Sand3D-CAD validation split, 1,132 programs</td>
-<td>1,130 built; 1,142 parts checked; 89% of problems (7,144/8,055) traced to a code line</td>
-<td>Coverage only (says nothing about correctness)</td>
-</tr>
-<tr>
-<td>Runs on CAD meshes</td>
-<td>300 random ABC meshes</td>
-<td>300/300 checked on a 4 GB laptop</td>
-<td>Coverage only</td>
-</tr>
-<tr>
-<td>STEP and mesh reading</td>
-<td>Generated test files</td>
-<td>Sizes, volumes and wall thickness match hand calculation</td>
-<td>Unit tests only</td>
-</tr>
-<tr>
-<td>Agreement with a manufacturing engineer</td>
-<td>50 random Sand3D parts, blind sheet and frozen key ready (<code>experiments/validation/</code>)</td>
-<td>Not done yet. One sheet was filled by a general-purpose AI model; it is kept as an AI rater only and is not counted as validation.</td>
-<td><strong>Not validated (open)</strong></td>
-</tr>
-<tr>
-<td>Tolerance and surface finish values</td>
-<td>Handbook-style ranges per process</td>
-<td>Not compared with shop data</td>
-<td>Not validated</td>
-</tr>
-<tr>
-<td>Cost estimates</td>
-<td>Placeholder rates</td>
-<td>Not compared with real quotes</td>
-<td>Not validated</td>
-</tr>
-</tbody>
-</table>
-<h3 id="what-the-numbers-mean">What the numbers mean</h3>
-<p>The development and held-out suites were written and labelled by the same author who wrote the
-rules. They show the rules do what they were designed to do and catch planted mistakes, not that
-their verdicts match an expert. The dataset runs show the tool works at scale and how the verdicts
-are spread; they are not an accuracy measure.</p>
-<h3 id="open-item-independent-check">Open item: independent check</h3>
-<p>The main missing piece is a blind comparison with a practising manufacturing engineer. The
-50-part sheet and the frozen answer key (<code>blind_key_v011.json</code>, SHA-256 starts <code>0f9a270bd352de47</code>)
-are ready, with the plan written down beforehand in <code>PREREGISTRATION.md</code>. Until that is done, the
-verdicts should be read as a first screen.</p>
-<h3 id="abc-compared-with-sand3d">ABC compared with Sand3D</h3>
-<p>Same rules on both sets (Sand3D: 1,142 parts; ABC: 300 meshes). ABC parts come out harder to make:
-makeable as-is 50% vs 87%, undercut 72% vs 25%, faces a tool cannot reach 63% vs 11%, best process
-3D printing 27% vs 8%. ABC units are unknown (read as mm) and the detail checks do not run on
-meshes. Full table: <code>experiments/out_abc300/compare.md</code>.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProcessScout: manufacturability screening for programmatic CAD</title>
+<meta name="description" content="Open-source manufacturability screening for CAD written as code: verdicts, processes, tolerance, cost, and every problem traced to the line of code that caused it.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="top">
+  <a class="brand" href="index.html">Process<b>Scout</b></a>
+  <div class="links">
+    <a href="#checks">Checks</a><a href="#tracing">Tracing</a><a href="#datasets">Datasets</a>
+    <a href="#tutorials">Tutorials</a><a href="#install">Install</a><a href="#validation">What is checked</a>
+    <a href="guide.html">Documentation</a><a class="ext" href="https://github.com/aakashoza31/processscout">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Process<b>Scout</b></h1>
+  <p class="tag">Can this part be made, and how? Manufacturability screening for CAD written as code,
+  with every problem traced to the line that caused it.</p>
+  <div class="buttons">
+    <a class="btn primary" href="tutorials/1-first-check.html">Check your first part</a>
+    <a class="btn" href="#install">Install</a>
+    <a class="btn" href="https://github.com/aakashoza31/processscout">Source on GitHub</a>
+  </div>
+  <figure class="shot">
+    <img src="img/html_report.png" alt="ProcessScout HTML report: a flywheel with its thin web painted red">
+    <figcaption>The HTML report for a sand-cast flywheel with a 2&nbsp;mm web. Clicking the problem paints
+    the web; it is traced to the <code>revolve</code> call on line 189 and its parameter <code>web_t</code>.</figcaption>
+  </figure>
+  <p class="status">Research code, version 0.6.0. A first screen, not a sign-off: an independent
+  expert check is still open. <a href="#validation">What is checked</a></p>
+</header>
+
+<section class="stats">
+  <div><b>11</b><span>processes</span></div>
+  <div><b>22</b><span>material grades</span></div>
+  <div><b>27,664</b><span>Sand3D programs run</span></div>
+  <div><b>79</b><span>tests</span></div>
+  <div><b>0</b><span>AI models inside</span></div>
+  <div><b>3.13</b><span>Python (tested)</span></div>
+</section>
+
+<section class="chain">
+  <span>Sand3D program, STEP or mesh</span><i>→</i><span>build with a record of every call</span><i>→</i>
+  <span>measure</span><i>→</i><span>11 process rule packs</span><i>→</i><span>verdict, processes, cost</span><i>→</i>
+  <span>problems traced to code</span>
+</section>
+
+<section id="checks" class="two">
+  <div>
+    <h2>What it checks</h2>
+    <ul>
+      <li><b>Processes:</b> CNC milling, turning, wire EDM, injection molding, die casting, sand casting,
+        sheet metal, laser cutting, FDM, SLA and LPBF.</li>
+      <li><b>Geometry:</b> wall thickness, draft, undercuts for a two-part tool, tool access along six
+        axes, overhang, enclosed voids, turned shapes, plate profiles, sheets, and sizes that look like inches.</li>
+      <li><b>Exact details from the program's own numbers:</b> stock drill sizes, blind-hole depth, ISO
+        threads, and inside pocket corners against the cutter they need.</li>
+      <li><b>Materials, tolerance and finish:</b> 22 grades; the tolerance and roughness each process
+        holds at this size; flags a requirement a process cannot meet.</li>
+      <li><b>Cost:</b> one-time and per-part cost by process, and the volume where tooling pays off.
+        Rates are placeholders to compare processes, not quotes.</li>
+    </ul>
+    <p>Every limit lives in YAML files you can replace with your shop's numbers.</p>
+  </div>
+  <div>
+    <h3>Each part gets a verdict</h3>
+    <table class="verdicts">
+      <tr><td><span class="pill ok">Makeable as-is</span></td><td>a conventional process can make it now</td></tr>
+      <tr><td><span class="pill warn">After design edits</span></td><td>one can, once its fixable problems are removed</td></tr>
+      <tr><td><span class="pill warn">3D printing only</span></td><td>only an additive process fits</td></tr>
+      <tr><td><span class="pill warn">Check units</span></td><td>the size looks like inches read as mm</td></tr>
+      <tr><td><span class="pill bad">No route</span></td><td>nothing in the eleven packs fits</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="tracing" class="band">
+  <h2>Problems traced to the code</h2>
+  <p>DfM tools report faces. For a program, what a designer, or a model, can change is a line.
+  ProcessScout records every Sand3D call while the part is built, reads the provenance tags Sand3D
+  writes on each face, and maps every flagged face back to the call, the line and the parameters.</p>
+  <pre><code>[CNC milling] hard: sharp inside corners in a milled pocket: a round cutter cannot make them
+    -> line 13 (pocket, 100% of flagged area): s3d.pocket(b, s3d.at(s3d.rect(30, 20, r=pocket_r), x=10), ...
+       parameters: pocket_r=0.0, pocket_depth=20, w=80, d=60, h=30</code></pre>
+  <img src="img/diagnostics.png" alt="Four parts with traced problem faces in red">
+  <p class="cap">Traced findings, flagged faces in red: a side window in a molded enclosure; a hidden slot
+  under a pocket; the glass-seat groove in Sand3D's washing-machine door ring; die-cast fins tapered to a
+  knife edge. For STEP files, problems point to CAD face numbers instead.</p>
+</section>
+
+<section id="datasets">
+  <h2>Run on whole datasets</h2>
+  <p>We ran ProcessScout on the Sand3D CAD dataset (24,495 programs) and on Sand3D AutoMate (3,169
+  programs, 7,188 parts), about 32,000 parts in all; 10 programs fail to build inside Sand3D itself. For
+  comparison, 300 random meshes from the ABC dataset.</p>
+  <img src="img/datasets.png" alt="Verdict and best process for Sand3D CAD, AutoMate and ABC">
+  <div class="mini">
+    <div><b>86%</b><span>of Sand3D CAD parts makeable as-is</span></div>
+    <div><b>87%</b><span>of their problems traced to a line of code</span></div>
+    <div><b>1,730</b><span>parts with pocket corners a cutter cannot make</span></div>
+    <div><b>50%</b><span>of ABC meshes makeable as-is: real CAD is harder</span></div>
+  </div>
+</section>
+
+<section id="tutorials">
+  <h2>Tutorials</h2>
+  <div class="cards">
+    <a class="card" href="tutorials/1-first-check.html"><span class="t">1 min</span><b>Check your first part</b><p>Read a verdict, find the line behind each problem, fix two numbers.</p></a>
+    <a class="card" href="tutorials/2-html-report.html"><span class="t">1 min</span><b>The HTML report</b><p>One file with a 3D view; click a problem to see its faces.</p></a>
+    <a class="card" href="tutorials/3-materials-cost.html"><span class="t">2 min</span><b>Materials, tolerance and cost</b><p>Grades, a tolerance that rules molding out, and cost by volume.</p></a>
+    <a class="card" href="tutorials/4-step-and-meshes.html"><span class="t">1 min</span><b>STEP and mesh files</b><p>Problems traced to CAD faces; units and multi-body meshes.</p></a>
+    <a class="card" href="tutorials/5-datasets-and-rules.html"><span class="t">varies</span><b>Whole datasets and your own rules</b><p>A crash-safe census, and limits from your shop in YAML.</p></a>
+    <a class="card" href="examples/bracket_report.html"><span class="t">live</span><b>Example report</b><p>Open the HTML report for the tutorial bracket.</p></a>
+  </div>
+</section>
+
+<section id="install" class="band">
+  <h2>Install and run</h2>
+<pre><code>git clone https://github.com/aakashoza31/processscout.git
+cd processscout
+pip install ".[fast,data]"        # + Sand3D, Embree ray casting, parquet datasets
+pip install ".[step]"             # optional: STEP files (OpenCascade)
+pytest -q                         # 79 tests
+
+processscout check examples/bracket.py mounting_block
+processscout check examples/bracket.py mounting_block --html report.html
+processscout check part.step --material aluminium_6061 --qty 500 --tolerance 0.05
+processscout census sand3d-cad/train-00000-of-00005.parquet --out results/ --batch 25
+processscout rules --out shop.yaml   # edit, then --config shop.yaml</code></pre>
+<pre><code>from processscout.scout import scout
+r = scout("examples/bracket.py", "mounting_block", dict(pocket_r=3.0))
+part = r["parts"][0]
+print(part["route"], [x["process"] for x in part["ranking"][:3]])</code></pre>
+  <p>Runs locally on a laptop, with no network service and no AI model. Tested on Python 3.13 with Blender 5.2.4 (Sand3D needs 3.11 or newer).</p>
+</section>
+
+<section id="validation">
+  <h2>What is checked</h2>
+  <p>Every result is marked: <b>blind</b> (rules frozen in a git commit before the cases were scored),
+  <b>calibrated</b> (rules developed on these cases), <b>partial</b>, or <b>not validated</b>.</p>
+  <table class="val">
+    <tr><th>Check</th><th>Result</th><th>Status</th></tr>
+    <tr><td>Process ranking, 22 development parts</td><td>first-ranked process acceptable 22/22</td><td>calibrated</td></tr>
+    <tr><td>Process ranking, 14 held-out parts</td><td>12/14 at the freeze, 13/14 after one fix; the miss is an author labelling error</td><td>partial</td></tr>
+    <tr><td>Planted defects, held-out</td><td>5/5 found, responsible line ranked first 5/5</td><td>blind</td></tr>
+    <tr><td>Planted defects, development</td><td>8/8 found, line first 7/8</td><td>calibrated</td></tr>
+    <tr><td>One-parameter repair</td><td>traced parameter first: 7.5 rebuilds on average, against 14.5 blind</td><td>calibrated</td></tr>
+    <tr><td>Same answer every run</td><td>identical under three hash seeds</td><td>pass</td></tr>
+    <tr><td>Sand3D CAD and AutoMate</td><td>27,654 of 27,664 programs built and checked</td><td>coverage only</td></tr>
+    <tr><td>Agreement with a manufacturing engineer</td><td>50-part blind sheet and frozen key ready; not done</td><td><b>open</b></td></tr>
+    <tr><td>Tolerance, finish, cost</td><td>handbook ranges and placeholder rates</td><td>not validated</td></tr>
+  </table>
+  <div class="two">
+    <div><h3>Can be used for</h3><ul>
+      <li>A first screen of many CAD programs or files: which process fits, what blocks the others, which line or face to change.</li>
+      <li>Comparing datasets or generators by how makeable their parts are.</li>
+      <li>Feedback a code-writing model can act on.</li></ul></div>
+    <div><h3>Cannot (yet) be used for</h3><ul>
+      <li>Signing off a part for production, quoting, or replacing a manufacturing engineer.</li>
+      <li>Tolerance stack-ups, GD&amp;T, or simulating any process.</li>
+      <li>Trusting its verdicts as expert-level before the open check is done.</li></ul></div>
+  </div>
+  <p><a href="guide.html#validation">Full validation table</a></p>
+</section>
+
+<section class="band">
+  <h2>Cite</h2>
+<pre><code>@misc{oza2026processscout,
+  author = {Oza, Aakash Shailesh},
+  title  = {{ProcessScout}: Manufacturability Screening for Programmatic {CAD}, with Findings Traced to Code},
+  year   = {2026},
+  note   = {Software version 0.6.0},
+  url    = {https://github.com/aakashoza31/processscout}
+}</code></pre>
+</section>
+
+<footer>
+  ProcessScout 0.6.0 · MIT licence · Department of Mechanical Engineering, Carnegie Mellon University ·
+  Built on <a href="https://github.com/Sandflow-ai/sand3d">Sand3D</a> (Apache-2.0; datasets CC BY 4.0) ·
+  Written with the help of an AI coding assistant (Claude); the software itself uses no AI model ·
+  <a href="https://github.com/aakashoza31/processscout">GitHub</a>
+</footer>
+</body>
+</html>

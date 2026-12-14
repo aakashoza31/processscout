@@ -369,12 +369,12 @@ INPUT ./figs/repair.pdf
 INPUT ./figs/repair.pdf
 INPUT ./figs/repair.pdf
 INPUT ./figs/repair.pdf
-INPUT ./figs/datasets.pdf
-INPUT ./figs/datasets.pdf
-INPUT ./figs/datasets.pdf
-INPUT ./figs/datasets.pdf
-INPUT ./figs/datasets.pdf
 INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc
+INPUT ./figs/datasets.pdf
+INPUT ./figs/datasets.pdf
+INPUT ./figs/datasets.pdf
+INPUT ./figs/datasets.pdf
+INPUT ./figs/datasets.pdf
 INPUT ./main.bbl
 INPUT ./main.bbl
 INPUT main.bbl

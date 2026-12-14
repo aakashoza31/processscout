@@ -67,7 +67,7 @@ def report_text(r: dict, top: int = 3) -> str:
             for alt, est in costs.items():
                 q = crossover(costs[lead], est)
                 ok = p["assessments"][alt]["feasible"] or p["assessments"][alt]["after_edits"]
-                if q and ok and q < 1_000_000:
+                if q and ok and 1 < q < 1_000_000:
                     edit = "" if p["assessments"][alt]["feasible"] else " (after design edits)"
                     out.append(f"  Volume: {_label(alt)}{edit} becomes cheaper than {_label(lead)} above about {q:,} parts")
         edits = [x["process"] for x in p["ranking"] if not x["feasible"] and x["after_edits"]

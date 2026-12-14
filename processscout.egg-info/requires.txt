@@ -15,3 +15,7 @@ pytest
 
 [fast]
 embreex
+fast-simplification
+
+[step]
+cadquery-ocp
