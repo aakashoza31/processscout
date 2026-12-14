@@ -1,9 +1,0 @@
-import sand3d as s3d
-MODULE = 2.0
-TOOTH_COUNT = 28
-THICKNESS = 10.0
-HELIX_ANGLE_DEG = 15.0
-ROOT_FILLET = 0.3
-ROOT_DIAMETER = 2 * (MODULE * TOOTH_COUNT / 2 - 1.25 * MODULE)
-gear = s3d.cylinder("Gear", ROOT_DIAMETER, THICKNESS)
-s3d.soften(gear, ROOT_FILLET)

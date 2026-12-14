@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-PLATE_LENGTH = 73.0
-PLATE_HEIGHT = 30.0
-PLATE_THICKNESS = 4.0
-HOLE_DIAMETER = 5.0
-
-plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_HEIGHT), PLATE_THICKNESS)
-s3d.hole(plate, HOLE_DIAMETER)

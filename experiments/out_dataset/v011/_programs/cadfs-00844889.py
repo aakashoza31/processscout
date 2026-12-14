@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-OVERALL_LENGTH = 52.9844
-END_RADIUS = 9.525
-BODY_RADIUS = 8.73
-CHAMFER_LENGTH = 0.794
-
-part = s3d.revolve("RevolvedPart", [(0, 0), (END_RADIUS, 0), (BODY_RADIUS, CHAMFER_LENGTH), (BODY_RADIUS, OVERALL_LENGTH), (0, OVERALL_LENGTH)])
-s3d.transform(part, ry=90, x=-OVERALL_LENGTH / 2, z=END_RADIUS)

@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-BASE_WIDTH = 80
-BASE_DEPTH = 50
-BASE_HEIGHT = 30
-HOLE_DIAMETER = 5
-
-block = s3d.box("Block", BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT)
-s3d.hole(block, HOLE_DIAMETER)

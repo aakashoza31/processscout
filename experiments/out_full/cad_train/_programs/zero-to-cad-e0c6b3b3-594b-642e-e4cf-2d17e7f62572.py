@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-PLATE_WIDTH = 80.0
-PLATE_HEIGHT = 100.0
-PLATE_THICKNESS = 8.0
-CHAMFER_DISTANCE = 1.0
-
-plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, chamfer=CHAMFER_DISTANCE), PLATE_THICKNESS)

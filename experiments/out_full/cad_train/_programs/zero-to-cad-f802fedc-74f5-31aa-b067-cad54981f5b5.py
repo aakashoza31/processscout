@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-BASE_WIDTH = 80
-BASE_HEIGHT = 30
-BASE_DEPTH = 20
-NOTCH_WIDTH = 20
-NOTCH_DEPTH = 10
-
-prism = s3d.extrude("parametric_prism", s3d.poly([(-BASE_WIDTH / 2, -BASE_HEIGHT / 2), (BASE_WIDTH / 2, -BASE_HEIGHT / 2), (BASE_WIDTH / 2, BASE_HEIGHT / 2 - NOTCH_DEPTH), (BASE_WIDTH / 2 - NOTCH_WIDTH, BASE_HEIGHT / 2), (-BASE_WIDTH / 2, BASE_HEIGHT / 2)]), BASE_DEPTH)

@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-BOTTOM_WIDTH = 10.0
-TOP_WIDTH = 212.07
-PROFILE_HEIGHT = 350.0
-EXTRUSION_DEPTH = 600.0
-
-profile = s3d.poly([(TOP_WIDTH / 2, -PROFILE_HEIGHT / 2), (TOP_WIDTH / 2 - BOTTOM_WIDTH, -PROFILE_HEIGHT / 2), (-TOP_WIDTH / 2, PROFILE_HEIGHT / 2), (TOP_WIDTH / 2, PROFILE_HEIGHT / 2)])
-prism = s3d.extrude("Trapezoidal_prism", profile, EXTRUSION_DEPTH)
