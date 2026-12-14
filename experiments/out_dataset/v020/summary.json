@@ -3,19 +3,19 @@
  "failed": 2,
  "parts": 1142,
  "routes": {
-  "conventional_as_is": 1040,
-  "after_edits": 83,
+  "conventional_as_is": 1005,
+  "after_edits": 118,
   "check_units": 16,
   "no_route": 3
  },
  "top_process": {
-  "cnc_milling": 397,
+  "cnc_milling": 398,
   "sheet_metal": 281,
   "laser_cutting": 178,
   "turning": 140,
-  "fdm": 49,
-  "wire_edm": 48,
+  "fdm": 83,
   "injection_molding": 22,
+  "wire_edm": 13,
   "sand_casting": 9,
   "sla": 7,
   "none": 6,
@@ -54,6 +54,11 @@
    "parts": 6
   },
   {
+   "process": "cnc_milling",
+   "rule": "corner_radius",
+   "parts": 5
+  },
+  {
    "process": "injection_molding",
    "rule": "undercut",
    "parts": 3
@@ -65,15 +70,10 @@
   },
   {
    "process": "cnc_milling",
-   "rule": "corner_radius",
-   "parts": 2
-  },
-  {
-   "process": "cnc_milling",
    "rule": "tool_access",
    "parts": 2
   }
  ],
- "violations": 8122,
- "traced": 7175
+ "violations": 8237,
+ "traced": 7290
 }
