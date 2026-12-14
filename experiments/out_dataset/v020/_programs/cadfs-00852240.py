@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+ARM_LENGTH = 100
+UPRIGHT_LENGTH = 80
+ARM_WIDTH = 20
+ARM_THICKNESS = 10
+BODY_DEPTH = 60
+GROOVE_RADIUS = 11.5
+HOLE_RADIUS = 3.75
+
+body = s3d.extrude("Bracket", s3d.poly([
+    (0, 0),
+    (ARM_LENGTH, 0),
+    (ARM_LENGTH, ARM_THICKNESS),
+    (ARM_WIDTH, ARM_THICKNESS),
+    (ARM_WIDTH, ARM_THICKNESS + UPRIGHT_LENGTH),
+    (0, ARM_THICKNESS + UPRIGHT_LENGTH),
+]), BODY_DEPTH)
+s3d.at(body, x=-ARM_LENGTH / 2, y=-(ARM_THICKNESS + UPRIGHT_LENGTH) / 2)
+s3d.hole(body, GROOVE_RADIUS * 2, depth=ARM_LENGTH + 2, on=s3d.Frame((0, - (ARM_THICKNESS + UPRIGHT_LENGTH) / 2, BODY_DEPTH / 2), normal=(1, 0, 0)))
+s3d.hole(body, HOLE_RADIUS * 2, depth=ARM_WIDTH + 2, on=[s3d.Frame((p - ARM_LENGTH / 2, ARM_THICKNESS + UPRIGHT_LENGTH / 2 - (ARM_THICKNESS + UPRIGHT_LENGTH) / 2, BODY_DEPTH / 2), normal=(0, 1, 0)) for p in [20, 70]])

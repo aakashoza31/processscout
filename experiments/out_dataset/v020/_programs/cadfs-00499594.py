@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+X_LEFT = -123.63
+X_RIGHT = 131.89
+Y_FRONT = -23.68
+Y_BACK = 32.16
+BAR_HEIGHT = 25.4
+BAR_FILLET_RADIUS = 5.08
+DISK_RADIUS = 115.19
+DISK_DEPTH = 25.4
+
+BAR_LENGTH = X_RIGHT - X_LEFT
+BAR_WIDTH = Y_BACK - Y_FRONT
+BAR_CENTER_X = (X_LEFT + X_RIGHT) / 2
+BAR_CENTER_Y = (Y_FRONT + Y_BACK) / 2
+
+bar = s3d.at(s3d.box("Bar", BAR_LENGTH, BAR_WIDTH, BAR_HEIGHT), x=0, y=0, z=DISK_RADIUS)
+s3d.fillet(bar, BAR_FILLET_RADIUS, edges="all")
+disk = s3d.at(s3d.cylinder("Disk", DISK_RADIUS * 2, DISK_DEPTH), y=Y_FRONT - BAR_CENTER_Y, z=DISK_RADIUS, rx=-90)
+s3d.join(bar, disk)

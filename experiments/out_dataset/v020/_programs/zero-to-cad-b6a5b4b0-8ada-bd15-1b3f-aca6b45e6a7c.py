@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 50.0
+PANEL_THICKNESS = 8.0
+HOLE_DIAMETER = 6.0
+HOLE_SPACING = 6.5
+EDGE_MARGIN = 5.0
+POCKET_WIDTH = 30.0
+POCKET_LENGTH = 20.0
+POCKET_DEPTH = 4.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 5.0
+CHAMFER_SIZE = 1.0
+UNION_OVERLAP = CHAMFER_SIZE / 100.0
+
+plate = s3d.extrude("Panel", s3d.rect(PANEL_WIDTH, PANEL_HEIGHT, chamfer=CHAMFER_SIZE), PANEL_THICKNESS)
+s3d.pocket(plate, s3d.rect(POCKET_WIDTH, POCKET_LENGTH, chamfer=CHAMFER_SIZE), depth=POCKET_DEPTH, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(9, 1, HOLE_SPACING))
+rib = s3d.at(s3d.extrude("Back rib", s3d.rect(RIB_WIDTH, PANEL_HEIGHT, chamfer=CHAMFER_SIZE), RIB_HEIGHT), z=-RIB_HEIGHT + UNION_OVERLAP)
+s3d.join(plate, rib)

@@ -1,0 +1,15 @@
+import sand3d as s3d
+OUTER_RADIUS = 45.0
+INNER_RADIUS = 30.0
+RING_THICKNESS = 12.0
+CENTRAL_HOLE_DIAMETER = 10.0
+CENTRAL_HOLE_DEPTH = RING_THICKNESS - 2.0
+GROOVE_WIDTH = 3.0
+GROOVE_DEPTH = 4.0
+NUM_GROOVES = 8
+
+torus = s3d.extrude("ring", s3d.circle(OUTER_RADIUS * 2), RING_THICKNESS)
+s3d.hole(torus, INNER_RADIUS * 2)
+groove = s3d.box("groove", GROOVE_WIDTH, GROOVE_DEPTH, RING_THICKNESS / 2)
+grooves = s3d.at(groove, x=OUTER_RADIUS - GROOVE_DEPTH / 2, z=RING_THICKNESS / 2, on=s3d.ring(NUM_GROOVES, 0))
+s3d.cut(torus, grooves)

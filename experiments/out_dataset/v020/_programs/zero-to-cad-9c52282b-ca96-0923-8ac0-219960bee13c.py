@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+TUBE_LENGTH = 70.0
+COLLAR_LENGTH = 25.0
+TUBE_INNER_RADIUS = 12.0
+WALL_THICKNESS = 4.0
+OUTER_RADIUS_NARROW = TUBE_INNER_RADIUS + WALL_THICKNESS
+COLLAR_OUTER_RADIUS = 28.0
+OUTER_RADIUS_COLLARED = COLLAR_OUTER_RADIUS + WALL_THICKNESS
+SNAP_POST_RADIUS = 5.0
+SNAP_POST_HEIGHT = 8.0
+SNAP_NOTCH_WIDTH = 3.0
+SNAP_NOTCH_DEPTH = 2.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_ANGLE = 30.0
+NUM_HOLES = 12
+CHAMFER_SIZE = 1.0
+TOTAL_LENGTH = TUBE_LENGTH + COLLAR_LENGTH
+
+body = s3d.extrude("OuterBody", s3d.circle(OUTER_RADIUS_NARROW * 2), TOTAL_LENGTH, taper=-9.5)
+s3d.hole(body, TUBE_INNER_RADIUS * 2)
+s3d.chamfer(body, CHAMFER_SIZE, angle=30)
+post_center_offset = OUTER_RADIUS_COLLARED + WALL_THICKNESS / 2 - SNAP_POST_RADIUS
+post = s3d.at(s3d.cylinder("SnapPost", SNAP_POST_RADIUS * 2, SNAP_POST_HEIGHT * 2), x=post_center_offset, z=TOTAL_LENGTH - SNAP_POST_HEIGHT)
+notch = s3d.at(s3d.box("SnapNotch", SNAP_NOTCH_WIDTH, SNAP_POST_HEIGHT, SNAP_NOTCH_DEPTH), x=post_center_offset, z=TOTAL_LENGTH + SNAP_POST_HEIGHT / 2 - SNAP_NOTCH_DEPTH / 2)
+post = s3d.cut(post, notch)
+body = s3d.join(body, post)
+hole_radius = OUTER_RADIUS_NARROW - WALL_THICKNESS / 2
+radial_holes = s3d.ring(NUM_HOLES, hole_radius, start=0).move(z=TUBE_LENGTH / 2)
+body = s3d.hole(body, HOLE_DIAMETER, on=radial_holes, depth=TOTAL_LENGTH)

@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 40.0
+THICKNESS = 20.0
+GROOVE_WIDTH = 5.0
+GROOVE_DEPTH = 3.0
+GROOVE_COUNT = 8
+PIN_LENGTH = 30.0
+PIN_WIDTH = 8.0
+PIN_HEIGHT = 10.0
+SPLIT_GAP = 0.5
+
+base = s3d.cylinder("ring", OUTER_DIAMETER, THICKNESS)
+s3d.hole(base, INNER_DIAMETER)
+notch = s3d.at(s3d.box("notch", GROOVE_DEPTH, GROOVE_WIDTH, THICKNESS), x=GROOVE_DEPTH / 2)
+s3d.cut(base, s3d.at(notch, on=s3d.ring(GROOVE_COUNT, OUTER_DIAMETER / 2 - GROOVE_DEPTH / 2)))
+pin = s3d.at(s3d.box("pin", PIN_WIDTH, PIN_HEIGHT, PIN_LENGTH), x=OUTER_DIAMETER / 2 - PIN_LENGTH / 2, z=THICKNESS / 2)
+s3d.join(base, pin)

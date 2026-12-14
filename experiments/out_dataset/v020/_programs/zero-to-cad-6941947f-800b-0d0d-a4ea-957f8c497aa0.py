@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+LEVER_LENGTH = 80.0
+LEVER_WIDTH = 20.0
+LEVER_THICKNESS = 10.0
+KEY_WIDTH = 5.0
+KEY_DEPTH = 6.0
+KEY_LENGTH = 50.0
+KEY_CHAMFER = 0.5
+MOUNT_HOLE_DIAMETER = 8.0
+MOUNT_HOLE_OFFSET = 10.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 2.0
+RIB_SPACING = 15.0
+EDGE_CHAMFER = 0.3
+
+lever = s3d.box("Lever", LEVER_LENGTH, LEVER_WIDTH, LEVER_THICKNESS)
+s3d.pocket(lever, s3d.rect(KEY_WIDTH, KEY_DEPTH), depth=KEY_DEPTH, on=lever.face("top"))
+s3d.chamfer(lever, EDGE_CHAMFER, angle=30)

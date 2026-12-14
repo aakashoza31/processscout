@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BASE_HALF_WIDTH = 25.0
+BASE_HALF_LENGTH = 40.0
+BASE_THICKNESS = 5.0
+MOUNT_HOLE_RADIUS = 1.6
+WALL_HALF_WIDTH = 6.75
+WALL_HALF_LENGTH = 20.0
+WALL_HEIGHT = 30.0
+SLOT_START = 5.0
+SLOT_END = 20.0
+SLOT_BOTTOM = 15.0
+SLOT_RADIUS = 1.6
+
+part = s3d.extrude("Part", s3d.poly([(-BASE_HALF_WIDTH, 0), (0, BASE_HALF_LENGTH), (BASE_HALF_WIDTH, 0), (0, -BASE_HALF_LENGTH)]), BASE_THICKNESS)
+s3d.hole(part, 2 * MOUNT_HOLE_RADIUS, on=[(-15.0, 0.0), (15.0, 0.0), (0.0, -30.0), (0.0, 30.0)])
+wall = s3d.at(s3d.box("Wall", 2 * WALL_HALF_WIDTH, 2 * WALL_HALF_LENGTH, WALL_HEIGHT), z=BASE_THICKNESS)
+s3d.join(part, wall)
+slot_box = s3d.at(s3d.box("SlotBox", 2 * WALL_HALF_WIDTH + 2.0, SLOT_END - SLOT_START, BASE_THICKNESS + WALL_HEIGHT + 1.0 - SLOT_BOTTOM), y=(SLOT_START + SLOT_END) / 2, z=SLOT_BOTTOM)
+s3d.cut(part, slot_box)

@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_HALF_LENGTH = 101.6
+PLATE_HALF_WIDTH = 50.8
+PLATE_THICKNESS = 12.7
+HOLE_RADIUS = 7.112
+HOLE_X = 76.2
+HOLE_Y = 25.4
+WEB_HALF_THICKNESS = 6.35
+WEB_TOP_Y = PLATE_HALF_WIDTH
+WEB_BOTTOM_Y = -228.6
+WEB_DEPTH = 152.4
+WEB_TOP_CHAMFER = 25.4
+WEB_BOTTOM_CHAMFER = 101.6
+
+plate = s3d.at(s3d.box("Plate", 2 * PLATE_HALF_LENGTH, 2 * PLATE_HALF_WIDTH, PLATE_THICKNESS), y=88.9)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(2, 2, 2 * HOLE_X, 2 * HOLE_Y).move(y=88.9))
+web_profile = s3d.poly([
+    (WEB_TOP_Y + 88.9, 0),
+    (WEB_BOTTOM_Y + 88.9, 0),
+    (WEB_BOTTOM_Y + 88.9, WEB_DEPTH - WEB_TOP_CHAMFER),
+    (WEB_BOTTOM_Y + WEB_TOP_CHAMFER + 88.9, WEB_DEPTH),
+    (WEB_TOP_Y - WEB_BOTTOM_CHAMFER + 88.9, WEB_DEPTH),
+    (WEB_TOP_Y + 88.9, WEB_DEPTH - WEB_BOTTOM_CHAMFER),
+])
+web = s3d.extrude("Web", web_profile, 2 * WEB_HALF_THICKNESS, both=True, on=s3d.Frame((0, 0, 0), normal=(1, 0, 0), up=(0, 0, 1)))

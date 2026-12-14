@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 100.0
+PLATE_HEIGHT = 80.0
+PLATE_THICKNESS = 5.0
+CUTOUT_DIAMETER = 40.0
+CHAMFER_SIZE = 2.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_OFFSET = 30.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT), PLATE_THICKNESS)
+s3d.hole(plate, CUTOUT_DIAMETER)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, MOUNT_HOLE_OFFSET, angle=360))
+s3d.chamfer(plate, CHAMFER_SIZE, edges="top")

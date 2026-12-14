@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+WIDTH = 30.0
+THICKNESS = 10.0
+DOVETAIL_LENGTH = 40.0
+DOVETAIL_DEPTH = 6.0
+DOVETAIL_OFFSET = 15.0
+PIN_DIAMETER = 6.0
+COUNTERBORE_DIAMETER = 12.0
+COUNTERBORE_DEPTH = 5.0
+CHAMFER_SIZE = 0.8
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 12.0
+
+base = s3d.box("Base", LENGTH, WIDTH, THICKNESS)
+s3d.hole(base, PIN_DIAMETER, on=(-LENGTH / 2 + LENGTH * 0.2, 0), cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))
+slot_center_x = DOVETAIL_OFFSET + DOVETAIL_LENGTH / 2 - LENGTH / 2
+slot = s3d.at(s3d.box("Side slot cutter", DOVETAIL_LENGTH, DOVETAIL_DEPTH + CHAMFER_SIZE, DOVETAIL_DEPTH), x=slot_center_x, y=WIDTH / 2 - (DOVETAIL_DEPTH + CHAMFER_SIZE) / 2, z=THICKNESS / 2)
+s3d.cut(base, slot)
+num_ribs = int((LENGTH - 2 * RIB_SPACING) // RIB_SPACING)
+ribs = s3d.at(s3d.box("Rib pocket cutter", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS + CHAMFER_SIZE), on=s3d.grid(num_ribs, 1, RIB_SPACING).move(x=-RIB_SPACING / 3, z=THICKNESS - RIB_THICKNESS / 2))
+s3d.cut(base, ribs)
+s3d.chamfer(base, CHAMFER_SIZE, angle=20)

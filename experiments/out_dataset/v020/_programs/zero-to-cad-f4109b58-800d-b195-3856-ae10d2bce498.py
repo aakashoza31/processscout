@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+POST_HEIGHT = 60
+POST_RADIUS = 12
+BASE_THICKNESS = 8
+BASE_RADIUS = 20
+RIB_HEIGHT = 40
+RIB_WIDTH = 6
+RIB_DEPTH = 4
+CLEARANCE_HOLE_DIAMETER = 8
+CLEARANCE_HOLE_OFFSET = 2
+FILLET_RADIUS = 2
+CHAMFER_DISTANCE = 1
+RIB_COUNT = 4
+
+base = s3d.cylinder("base", BASE_RADIUS * 2, BASE_THICKNESS)
+post = s3d.cylinder("post", POST_RADIUS * 2, POST_HEIGHT)
+s3d.fillet(post, FILLET_RADIUS, edges="top")
+s3d.join(base, post)
+rib = s3d.box("rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT)
+ribs = s3d.at(rib, x=POST_RADIUS + RIB_DEPTH / 2, y=-RIB_DEPTH / 2, z=BASE_THICKNESS - RIB_HEIGHT / 2, on=s3d.ring(RIB_COUNT, 0))
+s3d.join(base, ribs)
+s3d.hole(base, CLEARANCE_HOLE_DIAMETER, depth=BASE_THICKNESS + CLEARANCE_HOLE_OFFSET + BASE_THICKNESS + RIB_HEIGHT + CLEARANCE_HOLE_OFFSET)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)

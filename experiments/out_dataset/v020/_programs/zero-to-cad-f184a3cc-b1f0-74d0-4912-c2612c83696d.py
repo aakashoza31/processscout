@@ -1,0 +1,18 @@
+import sand3d as s3d
+import math
+OUTER_DIAMETER = 60.0
+INNER_DIAMETER = 20.0
+GEAR_THICKNESS = 10.0
+SLOT_WIDTH = OUTER_DIAMETER * 0.12
+SLOT_HEIGHT = OUTER_DIAMETER * 0.05
+NUM_TEETH = 24
+TOOTH_WIDTH = OUTER_DIAMETER * 0.08
+TOOTH_HEIGHT = 4.0
+CHAMFER_SIZE = 0.5
+gear = s3d.cylinder("gear", OUTER_DIAMETER, GEAR_THICKNESS)
+s3d.hole(gear, INNER_DIAMETER)
+slot = s3d.at(s3d.box("slot cutter", SLOT_WIDTH, SLOT_HEIGHT, GEAR_THICKNESS + 2 * CHAMFER_SIZE), y=OUTER_DIAMETER / 2 - SLOT_HEIGHT / 2, z=-CHAMFER_SIZE)
+s3d.cut(gear, slot)
+tooth_cutters = s3d.at(s3d.box("tooth cutter", TOOTH_WIDTH, TOOTH_HEIGHT, GEAR_THICKNESS + 2 * CHAMFER_SIZE), on=s3d.ring(NUM_TEETH, OUTER_DIAMETER / 2 - TOOTH_HEIGHT / 2))
+s3d.cut(gear, tooth_cutters)
+s3d.chamfer(gear, CHAMFER_SIZE, angle=30)

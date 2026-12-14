@@ -1,0 +1,19 @@
+import sand3d as s3d
+import math
+
+KNOB_RADIUS = 30.0
+KNOB_HEIGHT = 12.0
+WALL_THICKNESS = 2.0
+PULL_WIDTH = 20.0
+PULL_HEIGHT = 8.0
+PULL_DEPTH = 6.0
+SENSOR_POCKET_WIDTH = 12.0
+SENSOR_POCKET_DEPTH = 5.0
+BASE_THICKNESS = 4.0
+HOLE_DIAMETER = 5.5
+HOLE_SPACING = 30.0
+CHAMFER_DISTANCE = 0.8
+
+knob = s3d.cylinder("Knob", 2 * KNOB_RADIUS, KNOB_HEIGHT)
+s3d.chamfer(knob, CHAMFER_DISTANCE, edges="top", angle=30.0)
+s3d.hole(knob, HOLE_DIAMETER, on=s3d.grid(1, 2, 0, HOLE_SPACING))

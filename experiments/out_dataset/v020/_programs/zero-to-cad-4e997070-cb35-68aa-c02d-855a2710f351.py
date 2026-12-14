@@ -1,0 +1,15 @@
+import sand3d as s3d
+OUTER_DIAMETER = 30.0
+INNER_DIAMETER = 20.0
+SLEEVE_LENGTH = 80.0
+RIB_HEIGHT = 5.0
+RIB_WIDTH = 8.0
+RIB_THICKNESS = 3.0
+SPLIT_GAP = 2.0
+PLANE_OFFSET = SPLIT_GAP / 2
+
+sleeve = s3d.cylinder("Sleeve", OUTER_DIAMETER, SLEEVE_LENGTH)
+s3d.hole(sleeve, INNER_DIAMETER)
+rib_z = SLEEVE_LENGTH / 2 - RIB_WIDTH / 2
+rib = s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_WIDTH, RIB_HEIGHT), x=OUTER_DIAMETER / 2, z=rib_z)
+s3d.join(sleeve, rib)

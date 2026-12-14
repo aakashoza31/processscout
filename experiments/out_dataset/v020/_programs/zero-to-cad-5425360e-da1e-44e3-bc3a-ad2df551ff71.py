@@ -1,0 +1,18 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 60.0
+HOUSING_LENGTH = 40.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 15.0
+TAB_THICKNESS = 5.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 12.0
+NUM_RIBS = 6
+CHAMFER_SIZE = 1.0
+shell = s3d.at(s3d.tube("Housing", OUTER_DIAMETER, INNER_DIAMETER, HOUSING_LENGTH), z=HOUSING_LENGTH / 2)
+tab = s3d.at(s3d.box("Tab", TAB_THICKNESS, TAB_WIDTH, TAB_HEIGHT), x=OUTER_DIAMETER / 2 - TAB_THICKNESS / 2, z=HOUSING_LENGTH - TAB_HEIGHT / 2)
+s3d.join(shell, tab)
+rib = s3d.box("Rib", RIB_THICKNESS, RIB_HEIGHT, HOUSING_LENGTH)
+ribs = s3d.at(rib, on=s3d.ring(NUM_RIBS, INNER_DIAMETER / 2 + RIB_THICKNESS / 4))
+s3d.join(shell, ribs)
+s3d.chamfer(shell, CHAMFER_SIZE, edges="top")

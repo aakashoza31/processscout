@@ -1,0 +1,24 @@
+import sand3d as s3d
+LEG_LENGTH = 80.0
+LEG_HEIGHT = 60.0
+LEG_WIDTH = 20.0
+THICKNESS = 8.0
+HOLE_DIAMETER = 7.0
+COUNTERSINK_DIAMETER = 12.0
+COUNTERSINK_ANGLE = 82.0
+FILLET_RADIUS = 3.0
+HOLE_SPACING = 30.0
+HOLE_ROW_COUNT = 2
+SMALL_HOLE_DIAMETER = HOLE_DIAMETER - 0.5
+profile = s3d.poly([
+    (FILLET_RADIUS, 0),
+    (LEG_LENGTH, 0),
+    (LEG_LENGTH, LEG_WIDTH),
+    (LEG_WIDTH, LEG_WIDTH),
+    (LEG_WIDTH, LEG_HEIGHT),
+    (0, LEG_HEIGHT),
+    s3d.arc(center=(FILLET_RADIUS, FILLET_RADIUS), r=FILLET_RADIUS, start=180, end=270),
+])
+bracket = s3d.extrude("LBracketMount", profile, THICKNESS)
+bracket = s3d.hole(bracket, SMALL_HOLE_DIAMETER, on=s3d.grid(HOLE_ROW_COUNT, 1, HOLE_SPACING).move(x=LEG_LENGTH / 2 + LEG_WIDTH / 2, y=LEG_WIDTH / 2))
+bracket = s3d.at(bracket, x=-LEG_LENGTH / 2, y=-LEG_HEIGHT / 2)

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_DIA = 80
+PULLEY_WIDTH = 20
+HUB_DIA = 30
+CENTRAL_BORE_DIA = 8
+KNURL_PITCH = 5
+KNURL_HEIGHT = 2
+KNURL_WIDTH = 2
+MOUNT_HOLE_DIA = 6
+MOUNT_HOLE_RADIUS = 40
+MOUNT_HOLE_COUNT = 8
+GROOVE_WIDTH = 12
+GROOVE_DEPTH = 4
+CHAMFER_SIZE = 0.5
+
+pulley = s3d.cylinder("pulley", OUTER_DIA, PULLEY_WIDTH)
+s3d.hole(pulley, CENTRAL_BORE_DIA)
+s3d.hole(pulley, MOUNT_HOLE_DIA, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))
+groove = s3d.at(s3d.box("groove", GROOVE_WIDTH, GROOVE_DEPTH, PULLEY_WIDTH + 2), x=OUTER_DIA / 2 - GROOVE_DEPTH / 2, z=-1)
+s3d.cut(pulley, groove)
+s3d.chamfer(pulley, CHAMFER_SIZE, angle=1)

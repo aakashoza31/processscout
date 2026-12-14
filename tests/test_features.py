@@ -54,3 +54,8 @@ def test_slot_open_at_both_ends_has_no_corner():
 
 def test_slot_open_at_one_end_has_corners():
     assert len(viol("u_slot_block", "cnc_milling", "corner_radius")) == 1
+
+
+def test_blind_pocket_rules_out_wire_edm():
+    v = viol("pocket_block", "wire_edm", "blind_pocket", r=0.0, depth=10)
+    assert len(v) == 1 and v[0]["severity"] == "hard"

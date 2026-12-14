@@ -145,6 +145,11 @@ def checks(b, part_name, measures, mesh=None, face_cids=None):
                         f"thread Ø{v['d']:g} x {v['pitch']:g} is not a standard metric thread ({hint}):"
                         " needs custom tooling", None, _trace(b, c))))
         elif c.verb == "pocket":
+            if v.get("depth") and thin and float(v["depth"]) < 0.999 * thin:
+                out.append(("wire_edm", Violation(
+                    "wire_edm", "blind_pocket", "hard", True, float(v["depth"]), thin,
+                    f"blind pocket {float(v['depth']):g} mm deep: a wire must pass right through"
+                    " (mill it, or use sinker EDM)", None, _trace(b, c))))
             r = profile_corner_radius(c.profile)
             if r is None or r == math.inf:
                 continue
@@ -157,7 +162,7 @@ def checks(b, part_name, measures, mesh=None, face_cids=None):
                 out.append(("cnc_milling", Violation(
                     "cnc_milling", "corner_radius", "hard", True, 0.0, None,
                     "sharp inside corners in a milled pocket: a round cutter cannot make them"
-                    " (give the profile a corner radius, or plan EDM)", None, _trace(b, c))))
+                    " (give the profile a corner radius, or plan sinker EDM)", None, _trace(b, c))))
                 continue
             cutter = 2 * r
             ld = float(depth) / cutter

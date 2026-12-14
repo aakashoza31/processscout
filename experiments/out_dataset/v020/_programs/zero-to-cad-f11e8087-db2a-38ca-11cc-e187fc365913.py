@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80
+BRACKET_WIDTH = 30
+BASE_THICKNESS = 8
+WALL_HEIGHT = 40
+WALL_THICKNESS = 6
+CHAMFER_DISTANCE = 2
+HOLE_DIAMETER = 5
+HOLE_SPACING = 30
+RIB_CUT_WIDTH = 8
+RIB_CUT_DEPTH = 4
+RIB_OFFSET_FROM_END = 12
+POCKET_WIDTH = 20
+POCKET_HEIGHT = 12
+POCKET_DEPTH = 10
+POCKET_CLEARANCE_FROM_TOP = 5
+
+base = s3d.at(s3d.box("bracket", BRACKET_LENGTH, BRACKET_WIDTH, BASE_THICKNESS), y=-3, z=WALL_HEIGHT / 2 - BASE_THICKNESS / 2)
+wall = s3d.at(s3d.box("wall", BRACKET_LENGTH, WALL_THICKNESS, WALL_HEIGHT), y=BRACKET_WIDTH / 2 + WALL_THICKNESS / 2 - 3)
+s3d.join(base, wall)
+pocket_z = WALL_HEIGHT / 2 - BASE_THICKNESS / 2 + (-WALL_HEIGHT / 2 + POCKET_HEIGHT / 2 + POCKET_CLEARANCE_FROM_TOP)
+pocket_tool = s3d.at(s3d.box("pocket tool", POCKET_WIDTH, POCKET_DEPTH, POCKET_HEIGHT), y=-BRACKET_WIDTH / 2 + POCKET_DEPTH / 2 - 3, z=pocket_z)
+s3d.cut(base, pocket_tool)
+hole_frames = [s3d.Frame((-HOLE_SPACING / 2, BRACKET_WIDTH / 2 + WALL_THICKNESS / 2 - 3, WALL_HEIGHT), normal=(0, 1, 0), up=(0, 0, 1)), s3d.Frame((HOLE_SPACING / 2, BRACKET_WIDTH / 2 + WALL_THICKNESS / 2 - 3, WALL_HEIGHT), normal=(0, 1, 0), up=(0, 0, 1))]
+s3d.hole(base, HOLE_DIAMETER, depth=WALL_THICKNESS + BASE_THICKNESS + WALL_HEIGHT, on=hole_frames)
+slot_z = WALL_HEIGHT - BASE_THICKNESS / 4
+slot_frames = [s3d.Frame((-BRACKET_LENGTH / 2 + RIB_OFFSET_FROM_END, BRACKET_WIDTH / 2 + WALL_THICKNESS / 2 - 3, slot_z)), s3d.Frame((BRACKET_LENGTH / 2 - RIB_OFFSET_FROM_END, BRACKET_WIDTH / 2 + WALL_THICKNESS / 2 - 3, slot_z))]
+slots = s3d.at(s3d.box("top slot", RIB_CUT_WIDTH, RIB_CUT_DEPTH, BASE_THICKNESS / 2), on=slot_frames)
+s3d.cut(base, slots)
