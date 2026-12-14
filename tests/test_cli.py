@@ -36,3 +36,21 @@ def test_html_report(tmp_path):
     assert cli_main(["check", str(stl), "--html", str(out)]) == 0
     h = out.read_text(encoding="utf-8")
     assert h.startswith("<!DOCTYPE html>") and "const DATA=" in h and "li class='hard click'" in h
+
+
+def test_census_batch_matches_single(tmp_path):
+    import json
+    from processscout.census import run
+    src = tmp_path / "progs"
+    src.mkdir()
+    good = "import sand3d as s3d\nb = s3d.box('blk', 40, 30, 10)\n"
+    (src / "a.py").write_text(good)
+    (src / "b.py").write_text("raise RuntimeError('broken program')\n")
+    (src / "c.py").write_text(good.replace("40, 30, 10", "60, 20, 2"))
+    items = [dict(id=f, file=str(src / f"{f}.py")) for f in "abc"]
+    run(items, str(tmp_path / "one"), workers=1)
+    run(items, str(tmp_path / "bat"), workers=1, batch=3)
+    load = lambda d: {r["id"]: (r["error"] is None, [p["top"] for p in r["parts"]])
+                      for r in map(json.loads, open(tmp_path / d / "parts.jsonl"))}
+    assert load("one") == load("bat")
+    assert load("bat")["b"][0] is False and load("bat")["a"][0] is True

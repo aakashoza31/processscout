@@ -139,7 +139,7 @@ def cmd_census(a):
     items = [dict(id=i, file=f) for i, f in _programs(a.source, os.path.join(a.out, "_programs"))]
     if a.limit:
         items = items[:a.limit]
-    run(items, a.out, workers=a.workers, timeout=a.timeout, config_path=a.config)
+    run(items, a.out, workers=a.workers, timeout=a.timeout, config_path=a.config, batch=a.batch)
     return 0
 
 
@@ -184,6 +184,8 @@ def main(argv=None):
     s.add_argument("--workers", type=int, default=2)
     s.add_argument("--timeout", type=int, default=90)
     s.add_argument("--limit", type=int, default=0)
+    s.add_argument("--batch", type=int, default=1,
+                   help="programs per worker process (e.g. 25: faster start-up; a crash only re-runs the rest)")
     s.add_argument("--config")
     s.set_defaults(fn=cmd_census)
     mt = sub.add_parser("materials", help="list the material grades")
