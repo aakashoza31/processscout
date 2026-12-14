@@ -1,4 +1,4 @@
-\begin{thebibliography}{13}
+\begin{thebibliography}{15}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -48,15 +48,6 @@ Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, Anis
   \url{https://huggingface.co/collections/Sandflow/sand3d}, CC BY 4.0, 2026.
 \newblock Accessed November 2026.
 
-\bibitem[Deitke et~al.(2023)Deitke, Schwenk, Salvador, Weihs, Michel,
-  VanderBilt, Schmidt, Ehsani, Kembhavi, and Farhadi]{deitke2023objaverse}
-Matt Deitke, Dustin Schwenk, Jordi Salvador, Luca Weihs, Oscar Michel, Eli
-  VanderBilt, Ludwig Schmidt, Kiana Ehsani, Aniruddha Kembhavi, and Ali
-  Farhadi.
-\newblock Objaverse: A universe of annotated {3D} objects.
-\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
-  and Pattern Recognition (CVPR)}, 2023.
-
 \bibitem[Gupta et~al.(1997)Gupta, Regli, Das, and Nau]{gupta1997survey}
 Satyandra~K. Gupta, William~C. Regli, Diganta Das, and Dana~S. Nau.
 \newblock Automated manufacturability analysis: A survey.
@@ -69,6 +60,11 @@ Geoffrey Boothroyd, Peter Dewhurst, and Winston~A. Knight.
 \newblock \emph{Product Design for Manufacture and Assembly}.
 \newblock CRC Press, 3rd edition, 2010.
 
+\bibitem[Chandrasekhar and Barati~Farimani(2026)]{openwaam}
+Aditya Chandrasekhar and Amir Barati~Farimani.
+\newblock {OpenWAAM}: an open-source framework linking melt-pool physics,
+  part-scale thermal history and robot motion for {WAAM}, 2026.
+
 \bibitem[Koch et~al.(2019)Koch, Matveev, Jiang, Williams, Artemov, Burnaev,
   Alexa, Zorin, and Panozzo]{koch2019abc}
 Sebastian Koch, Albert Matveev, Zhongshi Jiang, Francis Williams, Alexey
@@ -76,6 +72,12 @@ Sebastian Koch, Albert Matveev, Zhongshi Jiang, Francis Williams, Alexey
 \newblock {ABC}: A big {CAD} model dataset for geometric deep learning.
 \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
   and Pattern Recognition (CVPR)}, 2019.
+
+\bibitem[{Open Cascade}()]{occt}
+{Open Cascade}.
+\newblock Open {CASCADE} technology.
+\newblock \url{https://dev.opencascade.org}.
+\newblock Python bindings: OCP, \url{https://github.com/CadQuery/OCP}.
 
 \bibitem[Dawson-Haggerty et~al.(2019)]{trimesh}
 Michael Dawson-Haggerty et~al.
@@ -93,5 +95,10 @@ Lior Shapira, Ariel Shamir, and Daniel Cohen-Or.
 \newblock Consistent mesh partitioning and skeletonisation using the shape
   diameter function.
 \newblock \emph{The Visual Computer}, 24\penalty0 (4):\penalty0 249--259, 2008.
+
+\bibitem[Garland and Heckbert(1997)]{garland1997qem}
+Michael Garland and Paul~S. Heckbert.
+\newblock Surface simplification using quadric error metrics.
+\newblock In \emph{Proceedings of SIGGRAPH}, pages 209--216, 1997.
 
 \end{thebibliography}

@@ -147,7 +147,45 @@ def fig_repair():
     fig.savefig(os.path.join(OUT, "repair.png"), dpi=200)
 
 
+LABEL = {"cnc_milling": "CNC milling", "sheet_metal": "Sheet metal", "laser_cutting": "Laser cutting",
+         "turning": "Turning", "fdm": "FDM", "injection_molding": "Inj. molding", "sand_casting": "Sand casting",
+         "sla": "SLA", "lpbf": "LPBF", "wire_edm": "Wire EDM", "die_casting": "Die casting", "none": "none"}
+
+
+def fig_datasets():
+    """Sand3D-CAD validation split vs a random ABC sample: verdicts and best process."""
+    def load(path):
+        return [p for l in open(path) for p in json.loads(l).get("parts", [])]
+    sets = [("Sand3D-CAD (1,142 parts)", load(os.path.join(ROOT, "experiments/out_dataset/v030/parts.jsonl"))),
+            ("ABC sample (300 meshes)", load(os.path.join(ROOT, "experiments/out_abc300/parts.jsonl")))]
+    routes = [("conventional_as_is", "as-is"), ("after_edits", "after edits"), ("check_units", "check units"),
+              ("no_route", "no route")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.5), gridspec_kw=dict(width_ratios=[1, 1.9]))
+    col = [OK, BAD]
+    x = np.arange(len(routes))
+    for k, (name, parts) in enumerate(sets):
+        c = Counter(p["route"] for p in parts)
+        a1.bar(x + (k - 0.5) * 0.38, [100 * c[r] / len(parts) for r, _ in routes], 0.38, color=col[k], label=name)
+    a1.set_xticks(x)
+    a1.set_xticklabels([l for _, l in routes], rotation=35, ha="right", fontsize=7)
+    a1.set_ylabel("% of parts")
+    a1.set_title("Verdict", fontsize=9)
+    a1.legend(frameon=False, fontsize=6.5, loc="upper right")
+    procs = ["cnc_milling", "sheet_metal", "fdm", "turning", "laser_cutting", "injection_molding", "sand_casting",
+             "sla", "wire_edm", "lpbf", "die_casting", "none"]
+    x = np.arange(len(procs))
+    for k, (name, parts) in enumerate(sets):
+        c = Counter(p["top"] or "none" for p in parts)
+        a2.bar(x + (k - 0.5) * 0.38, [100 * c[q] / len(parts) for q in procs], 0.38, color=col[k])
+    a2.set_xticks(x)
+    a2.set_xticklabels([LABEL[q] for q in procs], rotation=35, ha="right", fontsize=7)
+    a2.set_title("Best process", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "datasets.pdf"))
+    fig.savefig(os.path.join(OUT, "datasets.png"), dpi=200)
+
+
 if __name__ == "__main__":
-    fig_diagnostics()
-    fig_census()
-    fig_repair()
+    which = sys.argv[1:] or ["diagnostics", "repair", "datasets"]
+    for w in which:
+        globals()["fig_" + w]()
