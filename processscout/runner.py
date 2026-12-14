@@ -38,6 +38,8 @@ class Call:
     name: str | None   # the name a maker was given
     target: str | None  # the object an edit acted on
     tools: tuple = ()   # names of the other objects an edit took
+    values: dict = field(default_factory=dict)   # numeric arguments as the call received them
+    profile: dict | None = None                  # for pocket: the profile's maker and its values
 
 
 @dataclass
@@ -113,6 +115,26 @@ def face_keys(ob):
     return [tuple(a) + tuple(b) for a, b in zip(kc, kn)]
 
 
+VALUE_VERBS = {"hole", "pocket", "thread", "knurl", "fillet", "chamfer", "shell", "wire", "gear"}
+PROFILE_KEEP = {"rect", "slot", "poly", "circle", "polygon", "ellipse", "superellipse"}
+
+
+def _numbers(fn, args, kwargs):
+    """The numeric (and None) arguments of a call, by parameter name."""
+    import inspect
+    try:
+        bound = inspect.signature(getattr(fn, "__wrapped__", fn)).bind_partial(*args, **kwargs)
+    except (TypeError, ValueError):
+        return {}
+    out = {}
+    for k, v in bound.arguments.items():
+        if v is None or (isinstance(v, (int, float)) and not isinstance(v, bool)):
+            out[k] = v
+        elif isinstance(v, (tuple, list)) and v and all(isinstance(x, (int, float)) for x in v) and len(v) <= 4:
+            out[k] = list(v)
+    return out
+
+
 class Recorder:
     def __init__(self, program_file):
         self.program_file = os.path.abspath(program_file)
@@ -120,6 +142,8 @@ class Recorder:
         self.attrib = {}
         self.depth = 0
         self._orig = {}
+        self.profiles = {}       # id(profile object) -> its maker, line and values
+        self._keep = []          # profiles stay alive while recorded, so ids are not reused
 
     def _caller(self):
         f = sys._getframe(2)
@@ -133,8 +157,15 @@ class Recorder:
         rec = self
 
         def wrapped(*args, **kwargs):
-            if rec.depth > 0 or name in PROFILE_VERBS:
+            if rec.depth > 0:
                 return fn(*args, **kwargs)
+            if name in PROFILE_VERBS:
+                result = fn(*args, **kwargs)
+                caller = rec._caller()
+                if caller is not None and name in PROFILE_KEEP:
+                    rec.profiles[id(result)] = dict(verb=name, line=caller.f_lineno, values=_numbers(fn, args, kwargs))
+                    rec._keep.append(result)
+                return result
             caller = rec._caller()
             if caller is None:
                 return fn(*args, **kwargs)
@@ -154,6 +185,12 @@ class Recorder:
                     pass
             rec.calls[cid] = Call(cid, name, caller.f_lineno, caller.f_code.co_name,
                                   caller.f_code.co_filename, label, tgt, tuple(tools))
+            if name in VALUE_VERBS:
+                rec.calls[cid].values = _numbers(fn, args, kwargs)
+            if name == "pocket" and len(args) > 1:
+                rec.calls[cid].profile = rec.profiles.get(id(args[1]))
+            if name == "pocket" and "profile" in kwargs:
+                rec.calls[cid].profile = rec.profiles.get(id(kwargs["profile"]))
             ins = [o for o in _mesh_objects(list(args) + list(kwargs.values())) if _alive(o)]
             before = {o.name: face_keys(o) for o in ins} if name in MOVE_VERBS else {}
             rec.depth += 1
@@ -161,6 +198,10 @@ class Recorder:
                 result = fn(*args, **kwargs)
             finally:
                 rec.depth -= 1
+            if args and id(args[0]) in rec.profiles and name in MOVE_VERBS | {"at"}:
+                for r_ in (result if isinstance(result, list) else [result]):
+                    rec.profiles[id(r_)] = rec.profiles[id(args[0])]
+                    rec._keep.append(r_)
             if name in NO_GEOMETRY:
                 return result
             outs = [o for o in _mesh_objects(result) + ins if _alive(o)]

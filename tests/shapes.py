@@ -30,3 +30,40 @@ def enclosed_void():
     b = s3d.box("solid", 40, 40, 40)
     s3d.shell(b, 5)
     return b
+
+
+def pocket_block(r=0.0, depth=10.0):
+    b = s3d.box("pblock", 80, 60, 30)
+    s3d.pocket(b, s3d.rect(30, 20, r=r), depth, on=b.face("top"))
+    return b
+
+
+def placed_pocket_block(r=1.0, depth=20.0):
+    b = s3d.box("pblock", 80, 60, 30)
+    prof = s3d.at(s3d.rect(30, 20, r=r), x=10)
+    s3d.pocket(b, prof, depth, on=b.face("top"))
+    return b
+
+
+def drilled_block(d=6.6, depth=None):
+    b = s3d.box("dblock", 80, 60, 50)
+    s3d.hole(b, d, on=b.face("top"), depth=depth)
+    return b
+
+
+def stud(d=12, pitch=1.75):
+    s = s3d.thread("stud", d, 40, pitch)
+    s3d.material(s, "steel")
+    return s
+
+
+def open_slot_block():
+    b = s3d.box("oblock", 40, 30, 50)
+    s3d.pocket(b, s3d.rect(14, 32), 30, on=b.face("top"))     # runs out of both sides: no inside corner
+    return b
+
+
+def u_slot_block():
+    b = s3d.box("ublock", 40, 30, 50)
+    s3d.pocket(b, s3d.rect(14, 20), 30, on=b.face("top").move(y=10))   # open at one end: two corners
+    return b

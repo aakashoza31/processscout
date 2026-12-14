@@ -54,12 +54,14 @@ class Tracer:
             if o in owners and k == "cut":
                 continue
             if k in CAPS and "cut" in tags:
-                if o == "hole":
+                if o in ("hole", "pocket"):        # these tools are named after their verb
                     for owner in sorted(owners):
-                        c = self._edit(owner, "hole")
+                        c = self._edit(owner, o)
                         if c is not None:
+                            if geo in self.edits.get((owner, o), []):
+                                return geo
                             return c
-                    return self._last("hole", geo)
+                    return self._last(o, geo)
                 for owner in sorted(owners):
                     for v in sorted(CUTTERS):
                         for cid in reversed(self.edits.get((owner, v), [])):

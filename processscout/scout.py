@@ -13,7 +13,7 @@ from collections import Counter
 
 import numpy as np
 
-from . import materials, rules
+from . import features, materials, rules
 from .measure import measure
 from .runner import build, call_parameters, source_line
 from .trace import Tracer
@@ -70,6 +70,7 @@ def program_features(part, tracer, b, m):
 
 
 USE_PROGRAM_FEATURES = True
+USE_FEATURES = True          # exact-detail checks from the program's numbers (v0.2)
 
 
 def scout_build(b, thresholds=None, material_override=None):
@@ -88,6 +89,12 @@ def scout_build(b, thresholds=None, material_override=None):
         for a in assess:
             for v in a.violations:
                 v.trace = trace_violation(v, part, tracer, b)
+        if USE_FEATURES:
+            by_proc = {a.process: a for a in assess}
+            cids = np.array([tracer.face(part.face_tags[i], int(part.face_call[i])) for i in range(len(part.faces))])
+            for proc, v in features.checks(b, part.name, m, m["_mesh"], cids):
+                if by_proc[proc].applicable:
+                    by_proc[proc].violations.append(v)
         ranked = rules.rank(assess)
         by_material = None
         if grade is None:
