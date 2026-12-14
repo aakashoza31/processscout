@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-OUTER_HALF_WIDTH = 275
-INNER_HALF_WIDTH = 256
-EXTRUDE_OFFSET = 25
-EXTRUDE_DEPTH = 63.5
-
-frame = s3d.extrude("Square frame", s3d.rect(2 * OUTER_HALF_WIDTH, 2 * OUTER_HALF_WIDTH), EXTRUDE_DEPTH)
-s3d.pocket(frame, s3d.rect(2 * INNER_HALF_WIDTH, 2 * INNER_HALF_WIDTH), depth=EXTRUDE_DEPTH)

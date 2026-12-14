@@ -1,9 +1,0 @@
-import sand3d as s3d
-OUTER_HALF_WIDTH = 265
-OUTER_HALF_LENGTH = 565
-WALL_THICKNESS = 20
-EXTRUSION_DEPTH = 205
-EXTRUSION_OFFSET = 25
-frame = s3d.extrude("RectangularFrame", s3d.rect(OUTER_HALF_WIDTH * 2, OUTER_HALF_LENGTH * 2), EXTRUSION_DEPTH)
-inner = s3d.extrude("opening", s3d.rect((OUTER_HALF_WIDTH - WALL_THICKNESS) * 2, (OUTER_HALF_LENGTH - WALL_THICKNESS) * 2), EXTRUSION_DEPTH)
-s3d.cut(frame, s3d.at(inner, z=0))

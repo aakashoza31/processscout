@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-HALF_WIDTH = 228.6
-HALF_DEPTH = 142.875
-EXTRUDE_DEPTH = 203.2
-EXTRUDE_OFFSET = 25.4
-
-solid = s3d.box("FeatureSolid", 2 * HALF_WIDTH, 2 * HALF_DEPTH, EXTRUDE_DEPTH)

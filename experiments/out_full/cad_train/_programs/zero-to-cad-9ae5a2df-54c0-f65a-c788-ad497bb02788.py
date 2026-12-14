@@ -1,9 +1,0 @@
-import sand3d as s3d
-INLET_DIAMETER = 30.0
-THROAT_DIAMETER = 12.0
-TIP_LENGTH = 20.0
-BODY_LENGTH = 50.0
-WALL_THICKNESS = 4.0
-
-part = s3d.revolve("RevolvedPart", [(19, 0), (19, BODY_LENGTH * 0.2), (10, BODY_LENGTH * 0.6), (10, BODY_LENGTH), (6, BODY_LENGTH + TIP_LENGTH), (2, BODY_LENGTH + TIP_LENGTH), (2, BODY_LENGTH), (11, BODY_LENGTH * 0.6), (11, BODY_LENGTH * 0.2), (11, 0)])
-s3d.join(part, s3d.copy(part))

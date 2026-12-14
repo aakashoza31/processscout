@@ -1,7 +1,0 @@
-import sand3d as s3d
-
-BASE_RADIUS = 26.19
-EXTRUSION_DEPTH = 25.4
-EXTRUSION_OFFSET = 25.4
-
-part = s3d.cylinder("Part", BASE_RADIUS * 2, EXTRUSION_DEPTH)

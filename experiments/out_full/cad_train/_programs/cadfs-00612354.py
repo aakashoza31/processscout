@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-INNER_RADIUS = 184.15
-OUTER_RADIUS = 190.5
-AXIAL_WIDTH = 3.175
-SEGMENT_COUNT = 256
-
-ring = s3d.tube("RevolvedRing", 2 * OUTER_RADIUS, 2 * INNER_RADIUS, AXIAL_WIDTH)

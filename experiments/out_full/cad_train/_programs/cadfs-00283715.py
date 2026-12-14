@@ -1,6 +1,0 @@
-import sand3d as s3d
-
-SIDE_LENGTH = 40
-EXTRUSION_DEPTH = 45
-
-part = s3d.box("Part", SIDE_LENGTH, SIDE_LENGTH, EXTRUSION_DEPTH)

@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-OUTER_WIDTH = 20.0
-OUTER_HEIGHT = 20.0
-CORNER_RADIUS = 1.0
-BAR_LENGTH = 650.0
-END_SLOPE = 20.0
-
-bar = s3d.extrude("parametric_bar", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT, r=CORNER_RADIUS), BAR_LENGTH + END_SLOPE / 2)

@@ -1,8 +1,0 @@
-import sand3d as s3d
-LENGTH = 4800
-WIDTH = 1200
-HEIGHT = 150
-WALL_THICKNESS = 2.5
-
-tray = s3d.box("Shell", WIDTH, LENGTH, HEIGHT)
-s3d.pocket(tray, s3d.rect(WIDTH - 2 * WALL_THICKNESS, LENGTH - 2 * WALL_THICKNESS), depth=WALL_THICKNESS)

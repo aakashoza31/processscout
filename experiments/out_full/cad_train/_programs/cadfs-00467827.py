@@ -1,8 +1,0 @@
-import sand3d as s3d
-SQUARE_SIDE = 500.0
-EXTRUSION_DEPTH = 213.0
-EXTRUSION_OFFSET = 25.0
-HOLE_DIAMETER = 220.0
-HOLE_DEPTH = 180.0
-body = s3d.box("Body", SQUARE_SIDE, SQUARE_SIDE, EXTRUSION_DEPTH)
-s3d.hole(body, HOLE_DIAMETER, depth=HOLE_DEPTH, on=body.face("top"))

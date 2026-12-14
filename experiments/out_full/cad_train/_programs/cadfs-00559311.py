@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-INNER_RADIUS = 1.65
-OUTER_RADIUS = 2.75
-EXTRUSION_OFFSET = 25
-EXTRUSION_DEPTH = 5
-SEGMENT_COUNT = 96
-
-annular_extrusion = s3d.at(s3d.tube("AnnularExtrusion", 2 * OUTER_RADIUS, 2 * INNER_RADIUS, EXTRUSION_DEPTH), z=EXTRUSION_OFFSET)

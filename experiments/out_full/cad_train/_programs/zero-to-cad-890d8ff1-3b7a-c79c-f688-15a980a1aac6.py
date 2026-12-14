@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-BRACKET_LENGTH = 80
-BRACKET_HEIGHT = 40
-BRACKET_THICKNESS = 8
-FILLET_RADIUS = 2
-
-bracket = s3d.box("Bracket", BRACKET_LENGTH, BRACKET_HEIGHT, BRACKET_THICKNESS)
-s3d.fillet(bracket, FILLET_RADIUS, edges="side")

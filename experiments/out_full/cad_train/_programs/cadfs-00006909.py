@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-OUTER_RADIUS = 13.45
-INNER_RADIUS = 9.525
-EXTRUSION_DEPTH = 1200
-SEGMENT_COUNT = 128
-
-annulus = s3d.tube("ExtrudedAnnulus", OUTER_RADIUS * 2, INNER_RADIUS * 2, EXTRUSION_DEPTH)

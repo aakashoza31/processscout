@@ -1,7 +1,0 @@
-import sand3d as s3d
-
-TRIANGLE_BASE = 23.14
-TRIANGLE_HEIGHT = 4.08
-EXTRUSION_DEPTH = 42.5
-
-prism = s3d.extrude("TriangularPrism", s3d.poly([(-TRIANGLE_BASE / 3, -TRIANGLE_HEIGHT / 3), (2 * TRIANGLE_BASE / 3, -TRIANGLE_HEIGHT / 3), (-TRIANGLE_BASE / 3, 2 * TRIANGLE_HEIGHT / 3)]), EXTRUSION_DEPTH)

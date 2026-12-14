@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-SIDE_LENGTH = 20
-EXTRUSION_DEPTH = 20
-EXTRUSION_OFFSET = 25
-CORNER_RADIUS = 2
-BEVEL_SEGMENTS = 8
-
-part = s3d.extrude("Rounded square prism", s3d.rect(SIDE_LENGTH, SIDE_LENGTH, chamfer=CORNER_RADIUS), EXTRUSION_DEPTH)

@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-OUTER_DIAMETER = 12.7
-HOLE_DIAMETER = 4.9784
-HOLE_OFFSET = 3.175
-DEPTH = 5.0038
-
-part = s3d.cylinder("part", OUTER_DIAMETER, DEPTH)
-s3d.hole(part, HOLE_DIAMETER, on=[(-HOLE_OFFSET, 0), (HOLE_OFFSET, 0)])

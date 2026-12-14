@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-BRACKET_LENGTH = 80.0
-BRACKET_WIDTH = 40.0
-BRACKET_THICKNESS = 10.0
-BORE_DIAMETER = 8.0
-
-bracket = s3d.loft("LoftedBracket", s3d.at(s3d.rect(BRACKET_WIDTH, BRACKET_THICKNESS), z=0), s3d.at(s3d.rect(BRACKET_WIDTH * 0.8, BRACKET_THICKNESS * 1.2), z=BRACKET_LENGTH))
-s3d.hole(bracket, BORE_DIAMETER)

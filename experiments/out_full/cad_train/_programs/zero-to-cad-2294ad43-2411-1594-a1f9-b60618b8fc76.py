@@ -1,7 +1,0 @@
-import sand3d as s3d
-
-SIDE_COUNT = 6
-POLYGON_DIAMETER = 30
-EXTRUSION_HEIGHT = 80
-
-pipe = s3d.extrude("Pipe", s3d.polygon(SIDE_COUNT, POLYGON_DIAMETER), EXTRUSION_HEIGHT)

@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-OUTER_WIDTH = 76.2
-OUTER_HEIGHT = 50.8
-PART_LENGTH = 193.04
-FILLET_RADIUS = 3.175
-
-body = s3d.box("tray", OUTER_WIDTH, PART_LENGTH, OUTER_HEIGHT)
-s3d.chamfer(body, FILLET_RADIUS, angle=25)

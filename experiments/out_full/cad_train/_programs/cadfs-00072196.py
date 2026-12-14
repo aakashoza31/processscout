@@ -1,7 +1,0 @@
-import sand3d as s3d
-OVERALL_WIDTH = 40.0
-OVERALL_HEIGHT = OVERALL_WIDTH
-LENGTH = 570.0
-CORNER_RADIUS = 4.0
-bar = s3d.extrude("RoundedSquareBar", s3d.rect(OVERALL_WIDTH, OVERALL_HEIGHT, r=CORNER_RADIUS), LENGTH)
-s3d.at(bar, rx=90)

@@ -1,7 +1,0 @@
-import sand3d as s3d
-FLANGE_LENGTH = 25.0
-FLANGE_THICKNESS = 8.0
-FLANGE_WIDTH = 30.0
-FILLET_RADIUS = 2.0
-flange = s3d.box("Flange", FLANGE_LENGTH / 2, FLANGE_THICKNESS / 2, FLANGE_WIDTH / 2)
-s3d.fillet(flange, FILLET_RADIUS)

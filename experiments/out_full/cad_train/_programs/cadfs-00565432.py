@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-BOTTOM_WIDTH = 8890
-TOP_WIDTH = 12700
-PROFILE_HEIGHT = 7620
-EXTRUDE_DEPTH = 508
-START_OFFSET = 25.4
-
-part = s3d.extrude("TrapezoidalExtrusion", s3d.poly([(-BOTTOM_WIDTH / 2, 0), (BOTTOM_WIDTH / 2, 0), (TOP_WIDTH / 2, PROFILE_HEIGHT), (-TOP_WIDTH / 2, PROFILE_HEIGHT)]), EXTRUDE_DEPTH)

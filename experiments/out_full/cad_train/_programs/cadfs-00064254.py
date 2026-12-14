@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-BASE_LENGTH = 5
-BASE_WIDTH = 5
-TOP_LENGTH = 200
-TOP_WIDTH = BASE_WIDTH
-LOFT_HEIGHT = 10
-
-loft = s3d.loft("Loft", s3d.rect(BASE_LENGTH, BASE_WIDTH), s3d.at(s3d.rect(TOP_LENGTH, TOP_WIDTH), z=LOFT_HEIGHT))

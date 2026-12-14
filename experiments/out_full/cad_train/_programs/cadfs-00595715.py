@@ -1,7 +1,0 @@
-import sand3d as s3d
-
-HALF_LENGTH = 48.51
-HALF_WIDTH = 29.99
-THICKNESS = 25.4
-
-body = s3d.box("Body", 2 * HALF_LENGTH, 2 * HALF_WIDTH, THICKNESS)

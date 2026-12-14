@@ -1,7 +1,0 @@
-import sand3d as s3d
-
-OUTER_DIAMETER = 203.2
-INNER_DIAMETER = 31.75
-THICKNESS = 25.4
-
-washer = s3d.tube("Washer", OUTER_DIAMETER, INNER_DIAMETER, THICKNESS)

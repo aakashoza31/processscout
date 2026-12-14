@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-PLATE_LENGTH = 40
-PLATE_WIDTH = 17
-PLATE_THICKNESS = 1
-HOLE_RADIUS = 2
-
-plate = s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
-s3d.hole(plate, HOLE_RADIUS * 2, on=[(17.21 - PLATE_LENGTH / 2, -3.05 + PLATE_WIDTH / 2), (36.42 - PLATE_LENGTH / 2, -3.1 + PLATE_WIDTH / 2)])

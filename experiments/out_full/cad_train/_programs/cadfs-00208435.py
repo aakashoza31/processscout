@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-STRAIGHT_HALF_LENGTH = 91.44
-END_RADIUS = 12.7
-THICKNESS = 6.35
-HOLE_RADIUS = THICKNESS
-
-plate = s3d.extrude("CapsulePlate", s3d.slot(2 * STRAIGHT_HALF_LENGTH + 2 * END_RADIUS, 2 * END_RADIUS), THICKNESS)
-s3d.hole(plate, 2 * HOLE_RADIUS, on=[(-STRAIGHT_HALF_LENGTH, 0), (0, 0), (STRAIGHT_HALF_LENGTH, 0)])

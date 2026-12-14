@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-BASE_WIDTH = 80.0
-BASE_DEPTH = 30.0
-BASE_THICKNESS = 4.0
-BASE_CORNER_RADIUS = 2.0
-
-base_plate = s3d.extrude("base_plate", s3d.rect(BASE_WIDTH, BASE_DEPTH, r=BASE_CORNER_RADIUS), BASE_THICKNESS)

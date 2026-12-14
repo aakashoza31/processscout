@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-INNER_RADIUS = 46.05
-OUTER_RADIUS = 51
-THICKNESS = 5
-SEGMENTS = 128
-
-ring = s3d.tube("Ring", 2 * OUTER_RADIUS, 2 * INNER_RADIUS, THICKNESS)

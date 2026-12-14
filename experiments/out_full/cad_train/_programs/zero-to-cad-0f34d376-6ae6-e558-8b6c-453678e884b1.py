@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-BLOCK_WIDTH = 60.0
-BLOCK_DEPTH = 40.0
-BLOCK_HEIGHT = 30.0
-CHAMFER_DISTANCE = 1.0
-
-base = s3d.box("base", BLOCK_WIDTH, BLOCK_DEPTH, BLOCK_HEIGHT)
-s3d.chamfer(base, CHAMFER_DISTANCE)

@@ -1,6 +1,0 @@
-import sand3d as s3d
-BASE_WIDTH = 10
-ARM_WIDTH = 4
-HEIGHT = 5
-
-cross = s3d.extrude("CrossPrism", s3d.poly([(-BASE_WIDTH / 2, -ARM_WIDTH / 2), (-ARM_WIDTH / 2, -ARM_WIDTH / 2), (-ARM_WIDTH / 2, -BASE_WIDTH / 2), (ARM_WIDTH / 2, -BASE_WIDTH / 2), (ARM_WIDTH / 2, -ARM_WIDTH / 2), (BASE_WIDTH / 2, -ARM_WIDTH / 2), (BASE_WIDTH / 2, ARM_WIDTH / 2), (ARM_WIDTH / 2, ARM_WIDTH / 2), (ARM_WIDTH / 2, BASE_WIDTH / 2), (-ARM_WIDTH / 2, BASE_WIDTH / 2), (-ARM_WIDTH / 2, ARM_WIDTH / 2), (-BASE_WIDTH / 2, ARM_WIDTH / 2)]), HEIGHT)

@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-WIDTH = 300
-HEIGHT = 313
-DEPTH = 6
-NOTCH_WIDTH = 50
-NOTCH_DEPTH = 6
-
-plate = s3d.extrude("ExtrudedProfile", s3d.poly([(-150, 0), (150, 0), (150, HEIGHT), (NOTCH_WIDTH / 2, HEIGHT), (NOTCH_WIDTH / 2, HEIGHT - NOTCH_DEPTH), (-NOTCH_WIDTH / 2, HEIGHT - NOTCH_DEPTH), (-NOTCH_WIDTH / 2, HEIGHT), (-150, HEIGHT)]), DEPTH)

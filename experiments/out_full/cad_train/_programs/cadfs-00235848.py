@@ -1,8 +1,0 @@
-import sand3d as s3d
-LENGTH = 145.0
-WIDTH = 12.7
-HEIGHT = 6.35
-HOLE_DIAMETER = 5.334
-HOLE_DEPTH = 12.7
-bar = s3d.box("bar", LENGTH, WIDTH, HEIGHT)
-s3d.hole(bar, HOLE_DIAMETER, depth=HOLE_DEPTH, on=[(12.7 - LENGTH / 2, 0, HEIGHT), (132.3 - LENGTH / 2, 0, HEIGHT)])

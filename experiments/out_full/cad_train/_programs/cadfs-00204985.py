@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-LARGE_RADIUS = 9.525
-SMALL_RADIUS = 1.524
-LOFT_HEIGHT = 50.8
-SEGMENT_COUNT = 128
-
-loft = s3d.cone("LoftedCircleSolid", LARGE_RADIUS * 2, LOFT_HEIGHT, d2=SMALL_RADIUS * 2)

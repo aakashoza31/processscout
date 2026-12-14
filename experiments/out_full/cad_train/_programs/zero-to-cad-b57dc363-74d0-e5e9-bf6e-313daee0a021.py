@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-PANEL_WIDTH = 80.0
-PANEL_HEIGHT = 50.0
-PANEL_THICKNESS = 5.0
-SIDE_RADIUS = 8.0
-
-panel = s3d.box("Panel", PANEL_WIDTH, PANEL_HEIGHT, PANEL_THICKNESS)
-s3d.hole(panel, SIDE_RADIUS * 2, on=(PANEL_WIDTH / 2, 0))

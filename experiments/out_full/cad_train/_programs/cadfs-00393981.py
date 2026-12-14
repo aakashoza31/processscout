@@ -1,7 +1,0 @@
-import sand3d as s3d
-
-PLATE_HALF_WIDTH = 9.8425
-PLATE_HALF_HEIGHT = 19.6215
-EXTRUSION_DEPTH = 4.7625
-
-part = s3d.extrude("ExtrudedSketch", s3d.rect(2 * PLATE_HALF_WIDTH, 2 * PLATE_HALF_HEIGHT), EXTRUSION_DEPTH)

@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-OUTER_RADIUS = 41.275
-INNER_RADIUS = 1.79
-THICKNESS = 3.175
-SEGMENT_COUNT = 128
-
-plate = s3d.tube("AnnularPlate", 2 * OUTER_RADIUS, 2 * INNER_RADIUS, THICKNESS)

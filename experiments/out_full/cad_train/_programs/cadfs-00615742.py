@@ -1,9 +1,0 @@
-import sand3d as s3d
-BAR_LENGTH = 210
-BAR_WIDTH = 20
-BAR_HEIGHT = 20
-GROOVE_LENGTH = 192
-GROOVE_WIDTH = 16
-GROOVE_DEPTH = 10
-bar = s3d.box("Bar", BAR_LENGTH, BAR_WIDTH, BAR_HEIGHT)
-s3d.pocket(bar, s3d.rect(GROOVE_LENGTH, GROOVE_WIDTH), depth=GROOVE_DEPTH, on=bar.face("top"))

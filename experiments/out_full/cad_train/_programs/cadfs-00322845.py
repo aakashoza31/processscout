@@ -1,9 +1,0 @@
-import sand3d as s3d
-OUTER_RADIUS = 3.5
-INNER_RADIUS = 2.3114
-EXTRUSION_DEPTH = 50.8
-OUTER_DIAMETER = OUTER_RADIUS * 2
-INNER_DIAMETER = INNER_RADIUS * 2
-plate = s3d.extrude("HexagonalTube", s3d.polygon(6, OUTER_DIAMETER), EXTRUSION_DEPTH)
-s3d.hole(plate, INNER_DIAMETER)
-s3d.at(plate, z=-EXTRUSION_DEPTH / 2)

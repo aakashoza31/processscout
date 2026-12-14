@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-PART_WIDTH = 50.0
-PART_HEIGHT = 50.0
-PART_DEPTH = 60.0
-CORNER_RADIUS = 5.0
-EXTRUSION_OFFSET = 25.4
-
-part = s3d.extrude("RoundedPrism", s3d.rect(PART_WIDTH, PART_HEIGHT, r=CORNER_RADIUS), PART_DEPTH)

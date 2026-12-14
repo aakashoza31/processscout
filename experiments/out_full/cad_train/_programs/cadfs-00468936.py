@@ -1,7 +1,0 @@
-import sand3d as s3d
-
-BODY_WIDTH = 35
-BODY_DEPTH = BODY_WIDTH
-BODY_HEIGHT = 30
-
-solid = s3d.box("Solid", BODY_WIDTH, BODY_DEPTH, BODY_HEIGHT)

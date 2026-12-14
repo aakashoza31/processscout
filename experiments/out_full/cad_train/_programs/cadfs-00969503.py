@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-PLATE_WIDTH = 87
-PLATE_HEIGHT = 37.57
-NOTCH_RADIUS = 5
-EXTRUSION_DEPTH = 2
-plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT), EXTRUSION_DEPTH)
-s3d.hole(plate, NOTCH_RADIUS * 2, on=(0, PLATE_HEIGHT / 2))

@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-OUTER_WIDTH = 2 * 354.33
-OUTER_HEIGHT = 2 * 613.41
-OUTER_DEPTH = 30.48
-INNER_DEPTH = 25.4
-
-plate = s3d.box("RectangularPlate", OUTER_WIDTH, OUTER_HEIGHT, OUTER_DEPTH)

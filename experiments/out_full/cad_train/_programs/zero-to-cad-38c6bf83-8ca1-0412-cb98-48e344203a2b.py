@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-LENGTH1 = 2.0
-LENGTH2 = LENGTH1 * 0.577
-BOX_LENGTH = 20
-BOX_WIDTH = 10
-BOX_HEIGHT = 10
-
-shape = s3d.box("ChamferedBox", BOX_LENGTH, BOX_WIDTH, BOX_HEIGHT)

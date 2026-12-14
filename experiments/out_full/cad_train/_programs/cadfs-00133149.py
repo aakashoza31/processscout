@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-HALF_WIDTH = 35
-CORNER_TANGENT = 22.3
-CORNER_RADIUS = HALF_WIDTH - CORNER_TANGENT
-THICKNESS = 10
-ARC_SEGMENTS = 24
-
-plate = s3d.extrude("Rounded square plate", s3d.rect(2 * HALF_WIDTH, 2 * HALF_WIDTH, r=CORNER_RADIUS), THICKNESS)

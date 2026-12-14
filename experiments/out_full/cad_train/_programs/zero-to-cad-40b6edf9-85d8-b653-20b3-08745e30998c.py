@@ -1,9 +1,0 @@
-import sand3d as s3d
-KNOB_DIAMETER = 50.0
-KNOB_HEIGHT = 20.0
-HOLE_DIAMETER = 5.0
-HOLE_RADIAL_OFFSET = 18.0
-CHAMFER_DISTANCE = 1.0
-knob = s3d.cylinder("Knob", KNOB_DIAMETER, KNOB_HEIGHT)
-s3d.hole(knob, HOLE_DIAMETER, on=s3d.ring(4, HOLE_RADIAL_OFFSET))
-s3d.chamfer(knob, CHAMFER_DISTANCE, edges="top")

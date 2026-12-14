@@ -1,8 +1,0 @@
-import sand3d as s3d
-HALF_WIDTH = 8.0
-HALF_LENGTH = 20.2
-THICKNESS = 7.5
-FILLET_RADIUS = 5.0
-WIDTH = 2 * HALF_WIDTH
-LENGTH = 2 * HALF_LENGTH
-plate = s3d.extrude("RoundedExtrusion", s3d.rect(WIDTH, LENGTH, r=FILLET_RADIUS), THICKNESS)

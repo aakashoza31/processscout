@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-RADIUS = 40
-LAYER_SPACING = 5.6
-LAYER_COUNT = 9
-END_ALLOWANCE = 2
-DEPTH = (LAYER_SPACING * LAYER_COUNT) + END_ALLOWANCE
-
-part = s3d.cylinder("Part", RADIUS * 2, DEPTH)

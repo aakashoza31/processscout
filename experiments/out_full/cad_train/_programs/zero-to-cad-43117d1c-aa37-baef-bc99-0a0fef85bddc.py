@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-RECTANGLE_WIDTH = 20
-RECTANGLE_HEIGHT = 10
-EXTRUSION = 5
-CHAMFER_SIZE = 0.5
-
-block = s3d.extrude("ChamferedBlock", s3d.rect(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, chamfer=CHAMFER_SIZE), EXTRUSION)

@@ -1,9 +1,0 @@
-import sand3d as s3d
-PLATE_SIZE = 80.0
-PLATE_THICKNESS = 5.0
-CHAMFER_DIST = 0.5
-CORNER_HOLE_DIA = 5.0
-CORNER_HOLE_OFFSET = 5.0
-plate = s3d.extrude("Plate", s3d.rect(PLATE_SIZE, PLATE_SIZE), PLATE_THICKNESS)
-s3d.chamfer(plate, CHAMFER_DIST, edges="bottom")
-s3d.hole(plate, CORNER_HOLE_DIA, on=s3d.grid(2, 2, PLATE_SIZE - 2 * CORNER_HOLE_OFFSET, PLATE_SIZE - 2 * CORNER_HOLE_OFFSET))

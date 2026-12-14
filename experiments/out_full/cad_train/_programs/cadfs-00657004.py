@@ -1,6 +1,0 @@
-import sand3d as s3d
-SECTION_WIDTH = 30.0
-SECTION_HEIGHT = 30.0
-EXTRUSION_DEPTH = 80.0
-FILLET_RADIUS = 5.0
-solid = s3d.extrude("Rounded rectangular solid", s3d.rect(SECTION_WIDTH, SECTION_HEIGHT, r=FILLET_RADIUS), EXTRUSION_DEPTH)

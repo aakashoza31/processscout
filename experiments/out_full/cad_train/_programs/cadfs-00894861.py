@@ -1,7 +1,0 @@
-import sand3d as s3d
-WIDTH = 60.0
-HEIGHT = 15.0
-CORNER_RADIUS = 5.0
-EXTRUSION_DEPTH = 30.0
-EXTRUSION_OFFSET = 25.0
-part = s3d.extrude("RoundedRectangle", s3d.rect(WIDTH, HEIGHT, r=CORNER_RADIUS), EXTRUSION_DEPTH)

@@ -1,8 +1,0 @@
-import sand3d as s3d
-import math
-
-OUTER_RADIUS = 1.524
-EXTRUSION_DEPTH = 1.27
-FILLET_RADIUS = 0.307
-
-body = s3d.revolve("FilletedCylinder", [(0, 0), (OUTER_RADIUS, 0), (OUTER_RADIUS, EXTRUSION_DEPTH - FILLET_RADIUS), s3d.arc(center=(OUTER_RADIUS - FILLET_RADIUS, EXTRUSION_DEPTH - FILLET_RADIUS), r=FILLET_RADIUS, start=0, end=90), (0, EXTRUSION_DEPTH)])

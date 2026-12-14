@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-HALF_WIDTH = 44.45
-HALF_THICKNESS = 9.525
-EXTRUSION_DEPTH = 1524
-EXTRUSION_OFFSET = 25.4
-
-shape = s3d.extrude("ExtrudedRectangle", s3d.rect(2 * HALF_WIDTH, 2 * HALF_THICKNESS), EXTRUSION_DEPTH)

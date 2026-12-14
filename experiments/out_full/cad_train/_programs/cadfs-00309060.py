@@ -1,8 +1,0 @@
-import sand3d as s3d
-OUTER_WIDTH = 120.65
-OUTER_DEPTH = 78.74
-BASE_THICKNESS = 3.175
-WALL_HEIGHT = 22.225
-WALL_THICKNESS = 3.175
-tray = s3d.extrude("tray", s3d.rect(OUTER_WIDTH, OUTER_DEPTH), BASE_THICKNESS + WALL_HEIGHT)
-s3d.pocket(tray, s3d.rect(OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_DEPTH - 2 * WALL_THICKNESS), depth=WALL_HEIGHT, on=tray.face("top"))

@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-BASE_LENGTH = 50
-SLOPED_START = 18
-PROFILE_HEIGHT = 18
-EXTRUSION_DEPTH = 1200
-
-profile = s3d.poly([(-BASE_LENGTH / 2, 0), (SLOPED_START - BASE_LENGTH / 2, PROFILE_HEIGHT), (BASE_LENGTH / 2, PROFILE_HEIGHT), (BASE_LENGTH / 2, 0)])
-shape = s3d.extrude("ExtrudedProfile", profile, EXTRUSION_DEPTH)

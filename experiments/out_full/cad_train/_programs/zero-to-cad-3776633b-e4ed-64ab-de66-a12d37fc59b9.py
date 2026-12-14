@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-SPACER_WIDTH = 50.0
-SPACER_DEPTH = 30.0
-BASE_THICKNESS = 5.0
-CHAMFER_DISTANCE = 0.8
-
-spacer = s3d.extrude("Spacer", s3d.rect(SPACER_WIDTH, SPACER_DEPTH, chamfer=CHAMFER_DISTANCE), BASE_THICKNESS)

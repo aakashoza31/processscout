@@ -1,8 +1,0 @@
-import sand3d as s3d
-HALF_WIDTH = 489
-HALF_LENGTH = 1000
-DEPTH = 1000
-FILLET_RADIUS = 254
-WIDTH = 2 * HALF_WIDTH
-LENGTH = 2 * HALF_LENGTH
-prism = s3d.extrude("RoundedRectangularPrism", s3d.rect(WIDTH, LENGTH, r=FILLET_RADIUS), DEPTH)

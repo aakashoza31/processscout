@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-OUTER_RADIUS = 47.55
-THICKNESS = 25.4
-FILLET_RADIUS = 16.26
-INNER_RADIUS = OUTER_RADIUS - FILLET_RADIUS
-
-profile = s3d.poly([(INNER_RADIUS, 0), (OUTER_RADIUS, 0), (OUTER_RADIUS, THICKNESS - FILLET_RADIUS), s3d.arc(center=(INNER_RADIUS, THICKNESS - FILLET_RADIUS), r=FILLET_RADIUS, start=0, end=90), (INNER_RADIUS, 0)])
-ring = s3d.revolve("FilletedRing", profile)

@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-HALF_WIDTH = 76.2
-HALF_HEIGHT = 50.8
-EXTRUSION_DEPTH = 1219.2
-EXTRUSION_OFFSET = 25.4
-
-extrusion = s3d.box("ExtrudedRectangle", 2 * HALF_WIDTH, 2 * HALF_HEIGHT, EXTRUSION_DEPTH)

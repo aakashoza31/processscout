@@ -1,8 +1,0 @@
-import sand3d as s3d
-OUTER_RADIUS = 80
-HEIGHT = 50
-FILLET_RADIUS = 25
-BORE_RADIUS = 55
-MAJOR_RADIUS = OUTER_RADIUS - FILLET_RADIUS
-ARC_CENTER_Z = HEIGHT / 2
-ring = s3d.revolve("FilletedRing", s3d.poly([(BORE_RADIUS, 0), (BORE_RADIUS, HEIGHT), s3d.arc(center=(MAJOR_RADIUS, ARC_CENTER_Z), r=FILLET_RADIUS, start=90, end=-90)]))

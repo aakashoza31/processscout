@@ -1,6 +1,0 @@
-import sand3d as s3d
-BOTTOM_RADIUS = 22.5
-TOP_RADIUS = 10.0
-HEIGHT = 20.0
-HOLE_RADIUS = 4.5
-body = s3d.revolve("LoftedConicalBody", [(HOLE_RADIUS, 0), (BOTTOM_RADIUS, 0), (TOP_RADIUS, HEIGHT), (HOLE_RADIUS, HEIGHT)])

@@ -1,9 +1,0 @@
-import sand3d as s3d
-
-HALF_WIDTH = 38.1
-HALF_HEIGHT = 25.4
-EXTRUSION_DEPTH = 76.2
-FILLET_RADIUS = 12.7
-BEVEL_SEGMENTS = 16
-
-part = s3d.extrude("FilletedExtrusion", s3d.rect(2 * HALF_WIDTH, 2 * HALF_HEIGHT), EXTRUSION_DEPTH)

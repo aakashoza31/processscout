@@ -1,8 +1,0 @@
-import sand3d as s3d
-
-CORNER_RADIUS = 6.35
-HALF_EXTENT = 2.0 * CORNER_RADIUS
-EXTRUSION_DEPTH = 1047.75
-EXTRUSION_OFFSET = 25.4
-
-part = s3d.extrude("RoundedSquareExtrusion", s3d.rect(2.0 * HALF_EXTENT, 2.0 * HALF_EXTENT, r=CORNER_RADIUS), EXTRUSION_DEPTH)
