@@ -3,6 +3,7 @@
  "entry": "flywheel_thin_web_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -197,9 +198,9 @@
          "func": "flywheel_thin_web_defect",
          "code": "f = s3d.revolve(\"flywheel\", prof)  # DEFECT: min_wall",
          "params": {
+          "h": 80,
           "bore": 50,
-          "web_t": 2.0,
-          "h": 80
+          "web_t": 2.0
          },
          "literals": []
         }
@@ -248,9 +249,9 @@
          "func": "flywheel_thin_web_defect",
          "code": "f = s3d.revolve(\"flywheel\", prof)  # DEFECT: min_wall",
          "params": {
+          "h": 80,
           "bore": 50,
-          "web_t": 2.0,
-          "h": 80
+          "web_t": 2.0
          },
          "literals": []
         }
@@ -272,9 +273,9 @@
          "func": "flywheel_thin_web_defect",
          "code": "f = s3d.revolve(\"flywheel\", prof)  # DEFECT: min_wall",
          "params": {
+          "h": 80,
           "bore": 50,
-          "web_t": 2.0,
-          "h": 80
+          "web_t": 2.0
          },
          "literals": []
         }
@@ -305,9 +306,9 @@
          "func": "flywheel_thin_web_defect",
          "code": "f = s3d.revolve(\"flywheel\", prof)  # DEFECT: min_wall",
          "params": {
+          "h": 80,
           "bore": 50,
-          "web_t": 2.0,
-          "h": 80
+          "web_t": 2.0
          },
          "literals": []
         }
@@ -329,9 +330,9 @@
          "func": "flywheel_thin_web_defect",
          "code": "f = s3d.revolve(\"flywheel\", prof)  # DEFECT: min_wall",
          "params": {
+          "h": 80,
           "bore": 50,
-          "web_t": 2.0,
-          "h": 80
+          "web_t": 2.0
          },
          "literals": []
         }
@@ -362,9 +363,9 @@
          "func": "flywheel_thin_web_defect",
          "code": "f = s3d.revolve(\"flywheel\", prof)  # DEFECT: min_wall",
          "params": {
+          "h": 80,
           "bore": 50,
-          "web_t": 2.0,
-          "h": 80
+          "web_t": 2.0
          },
          "literals": []
         }
@@ -386,9 +387,9 @@
          "func": "flywheel_thin_web_defect",
          "code": "f = s3d.revolve(\"flywheel\", prof)  # DEFECT: min_wall",
          "params": {
+          "h": 80,
           "bore": 50,
-          "web_t": 2.0,
-          "h": 80
+          "web_t": 2.0
          },
          "literals": []
         }
@@ -435,9 +436,9 @@
          "func": "flywheel_thin_web_defect",
          "code": "f = s3d.revolve(\"flywheel\", prof)  # DEFECT: min_wall",
          "params": {
+          "h": 80,
           "bore": 50,
-          "web_t": 2.0,
-          "h": 80
+          "web_t": 2.0
          },
          "literals": []
         }
@@ -500,9 +501,9 @@
      ]
     }
    },
-   "seconds": 0.46
+   "seconds": 0.44
   }
  ],
  "calls": 2,
- "seconds": 0.51
+ "seconds": 0.5
 }

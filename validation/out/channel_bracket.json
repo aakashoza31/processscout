@@ -3,6 +3,7 @@
  "entry": "channel_bracket",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,8 +145,8 @@
     "removal": 0.02219638156538606,
     "lathe": 0.0,
     "verb_share": {
-     "cut": 0.102,
-     "box": 0.898
+     "box": 0.898,
+     "cut": 0.102
     }
    },
    "ranking": [
@@ -198,10 +199,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
-          "ch": 6,
           "w": 60,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -241,8 +242,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         },
@@ -254,10 +255,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
-          "ch": 6,
           "w": 60,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -280,8 +281,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         }
@@ -303,10 +304,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
-          "ch": 6,
           "w": 60,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -338,8 +339,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         },
@@ -351,10 +352,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
-          "ch": 6,
           "w": 60,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -377,8 +378,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         }
@@ -400,10 +401,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
-          "ch": 6,
           "w": 60,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -434,10 +435,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
-          "ch": 6,
           "w": 60,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         },
@@ -450,8 +451,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         }
@@ -473,10 +474,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
-          "ch": 6,
           "w": 60,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -523,10 +524,10 @@
          "func": "channel_bracket",
          "code": "s3d.cut(b, tool)",
          "params": {
-          "ch": 6,
           "w": 60,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -559,9 +560,9 @@
      "violations": []
     }
    },
-   "seconds": 0.65
+   "seconds": 0.62
   }
  ],
  "calls": 4,
- "seconds": 0.76
+ "seconds": 0.74
 }

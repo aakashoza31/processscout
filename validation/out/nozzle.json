@@ -3,6 +3,7 @@
  "entry": "nozzle",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -223,8 +224,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -264,8 +265,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -288,8 +289,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -312,8 +313,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -345,8 +346,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -369,8 +370,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -393,8 +394,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -426,8 +427,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -450,8 +451,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -499,8 +500,8 @@
          "code": "n = s3d.revolve(\"nozzle\", prof)",
          "params": {
           "d_in": 8,
-          "d_out": 30,
-          "l": 60
+          "l": 60,
+          "d_out": 30
          },
          "literals": []
         }
@@ -533,9 +534,9 @@
      "violations": []
     }
    },
-   "seconds": 0.23
+   "seconds": 0.24
   }
  ],
  "calls": 2,
- "seconds": 0.27
+ "seconds": 0.3
 }

@@ -3,6 +3,7 @@
  "entry": "pillow_block",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,9 +145,9 @@
     "removal": 0.5298038676249783,
     "lathe": 0.0,
     "verb_share": {
+     "cylinder": 0.272,
      "box": 0.581,
-     "hole": 0.147,
-     "cylinder": 0.272
+     "hole": 0.147
     }
    },
    "ranking": [
@@ -215,11 +216,11 @@
          "func": "pillow_block",
          "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
-          "base_d": 40,
           "h": 50,
-          "shaft_d": 25,
+          "base_d": 40,
+          "base_t": 15,
           "base_w": 120,
-          "base_t": 15
+          "shaft_d": 25
          },
          "literals": [
           0,
@@ -238,9 +239,9 @@
          "func": "pillow_block",
          "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
          "params": {
-          "base_w": 120,
+          "base_d": 40,
           "base_t": 15,
-          "base_d": 40
+          "base_w": 120
          },
          "literals": []
         },
@@ -286,9 +287,9 @@
          "func": "pillow_block",
          "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
          "params": {
-          "base_w": 120,
+          "base_d": 40,
           "base_t": 15,
-          "base_d": 40
+          "base_w": 120
          },
          "literals": []
         },
@@ -300,8 +301,8 @@
          "func": "pillow_block",
          "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
          "params": {
-          "h": 50,
-          "base_d": 40
+          "base_d": 40,
+          "h": 50
          },
          "literals": [
           60,
@@ -318,11 +319,11 @@
          "func": "pillow_block",
          "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
-          "base_d": 40,
           "h": 50,
-          "shaft_d": 25,
+          "base_d": 40,
+          "base_t": 15,
           "base_w": 120,
-          "base_t": 15
+          "shaft_d": 25
          },
          "literals": [
           0,
@@ -351,9 +352,9 @@
          "func": "pillow_block",
          "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
          "params": {
-          "base_w": 120,
+          "base_d": 40,
           "base_t": 15,
-          "base_d": 40
+          "base_w": 120
          },
          "literals": [
           11,
@@ -391,11 +392,11 @@
          "func": "pillow_block",
          "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
-          "base_d": 40,
           "h": 50,
-          "shaft_d": 25,
+          "base_d": 40,
+          "base_t": 15,
           "base_w": 120,
-          "base_t": 15
+          "shaft_d": 25
          },
          "literals": [
           0,
@@ -414,9 +415,9 @@
          "func": "pillow_block",
          "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
          "params": {
-          "base_w": 120,
+          "base_d": 40,
           "base_t": 15,
-          "base_d": 40
+          "base_w": 120
          },
          "literals": []
         },
@@ -453,9 +454,9 @@
          "func": "pillow_block",
          "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
          "params": {
-          "base_w": 120,
+          "base_d": 40,
           "base_t": 15,
-          "base_d": 40
+          "base_w": 120
          },
          "literals": []
         },
@@ -467,8 +468,8 @@
          "func": "pillow_block",
          "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
          "params": {
-          "h": 50,
-          "base_d": 40
+          "base_d": 40,
+          "h": 50
          },
          "literals": [
           60,
@@ -485,11 +486,11 @@
          "func": "pillow_block",
          "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
-          "base_d": 40,
           "h": 50,
-          "shaft_d": 25,
+          "base_d": 40,
+          "base_t": 15,
           "base_w": 120,
-          "base_t": 15
+          "shaft_d": 25
          },
          "literals": [
           0,
@@ -518,9 +519,9 @@
          "func": "pillow_block",
          "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
          "params": {
-          "base_w": 120,
+          "base_d": 40,
           "base_t": 15,
-          "base_d": 40
+          "base_w": 120
          },
          "literals": [
           11,
@@ -558,9 +559,9 @@
          "func": "pillow_block",
          "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
          "params": {
-          "base_w": 120,
+          "base_d": 40,
           "base_t": 15,
-          "base_d": 40
+          "base_w": 120
          },
          "literals": []
         },
@@ -572,8 +573,8 @@
          "func": "pillow_block",
          "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
          "params": {
-          "h": 50,
-          "base_d": 40
+          "base_d": 40,
+          "h": 50
          },
          "literals": [
           60,
@@ -590,11 +591,11 @@
          "func": "pillow_block",
          "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
          "params": {
-          "base_d": 40,
           "h": 50,
-          "shaft_d": 25,
+          "base_d": 40,
+          "base_t": 15,
           "base_w": 120,
-          "base_t": 15
+          "shaft_d": 25
          },
          "literals": [
           0,
@@ -623,9 +624,9 @@
          "func": "pillow_block",
          "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
          "params": {
-          "base_w": 120,
+          "base_d": 40,
           "base_t": 15,
-          "base_d": 40
+          "base_w": 120
          },
          "literals": [
           11,
@@ -689,9 +690,9 @@
      "violations": []
     }
    },
-   "seconds": 0.26
+   "seconds": 0.25
   }
  ],
  "calls": 9,
- "seconds": 0.6
+ "seconds": 0.55
 }

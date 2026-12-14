@@ -3,6 +3,7 @@
  "entry": "stepped_shaft",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -213,12 +214,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d3": 25,
-          "d1": 20,
           "d2": 30,
           "l1": 40,
-          "l3": 30,
-          "l2": 50
+          "d3": 25,
+          "d1": 20,
+          "l2": 50,
+          "l3": 30
          },
          "literals": []
         }
@@ -240,12 +241,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d3": 25,
-          "d1": 20,
           "d2": 30,
           "l1": 40,
-          "l3": 30,
-          "l2": 50
+          "d3": 25,
+          "d1": 20,
+          "l2": 50,
+          "l3": 30
          },
          "literals": []
         }
@@ -276,12 +277,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d3": 25,
-          "d1": 20,
           "d2": 30,
           "l1": 40,
-          "l3": 30,
-          "l2": 50
+          "d3": 25,
+          "d1": 20,
+          "l2": 50,
+          "l3": 30
          },
          "literals": []
         }
@@ -303,12 +304,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d3": 25,
-          "d1": 20,
           "d2": 30,
           "l1": 40,
-          "l3": 30,
-          "l2": 50
+          "d3": 25,
+          "d1": 20,
+          "l2": 50,
+          "l3": 30
          },
          "literals": []
         }
@@ -339,12 +340,12 @@
          "func": "stepped_shaft",
          "code": "shaft = s3d.revolve(\"shaft\", prof)",
          "params": {
-          "d3": 25,
-          "d1": 20,
           "d2": 30,
           "l1": 40,
-          "l3": 30,
-          "l2": 50
+          "d3": 25,
+          "d1": 20,
+          "l2": 50,
+          "l3": 30
          },
          "literals": []
         }
@@ -401,9 +402,9 @@
      "violations": []
     }
    },
-   "seconds": 0.26
+   "seconds": 0.23
   }
  ],
  "calls": 2,
- "seconds": 0.31
+ "seconds": 0.28
 }

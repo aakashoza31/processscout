@@ -3,6 +3,7 @@
  "entry": "molded_enclosure_window_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,9 +145,9 @@
     "removal": 0.8292007511097759,
     "lathe": 0.0,
     "verb_share": {
+     "shell": 0.412,
      "pocket": 0.049,
-     "extrude": 0.539,
-     "shell": 0.412
+     "extrude": 0.539
     }
    },
    "ranking": [
@@ -199,12 +200,12 @@
          "func": "molded_enclosure_window_defect",
          "code": "s3d.pocket(e, s3d.rect(win, 10), wall + 1, on=s3d.bbox(e, \"+X\"))  # DEFECT: undercut",
          "params": {
-          "win": 20,
-          "wall": 2.0,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "win": 20,
+          "wall": 2.0
          },
          "literals": [
           10,
@@ -247,12 +248,12 @@
          "func": "molded_enclosure_window_defect",
          "code": "s3d.pocket(e, s3d.rect(win, 10), wall + 1, on=s3d.bbox(e, \"+X\"))  # DEFECT: undercut",
          "params": {
-          "win": 20,
-          "wall": 2.0,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "win": 20,
+          "wall": 2.0
          },
          "literals": [
           10,
@@ -287,12 +288,12 @@
          "func": "molded_enclosure_window_defect",
          "code": "s3d.pocket(e, s3d.rect(win, 10), wall + 1, on=s3d.bbox(e, \"+X\"))  # DEFECT: undercut",
          "params": {
-          "win": 20,
-          "wall": 2.0,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "win": 20,
+          "wall": 2.0
          },
          "literals": [
           10,
@@ -327,11 +328,11 @@
          "func": "molded_enclosure_window_defect",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
-          "wall": 2.0,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "wall": 2.0
          },
          "literals": []
         },
@@ -343,12 +344,12 @@
          "func": "molded_enclosure_window_defect",
          "code": "s3d.pocket(e, s3d.rect(win, 10), wall + 1, on=s3d.bbox(e, \"+X\"))  # DEFECT: undercut",
          "params": {
-          "win": 20,
-          "wall": 2.0,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "win": 20,
+          "wall": 2.0
          },
          "literals": [
           10,
@@ -374,12 +375,12 @@
          "func": "molded_enclosure_window_defect",
          "code": "s3d.pocket(e, s3d.rect(win, 10), wall + 1, on=s3d.bbox(e, \"+X\"))  # DEFECT: undercut",
          "params": {
-          "win": 20,
-          "wall": 2.0,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "win": 20,
+          "wall": 2.0
          },
          "literals": [
           10,
@@ -440,9 +441,9 @@
      "violations": []
     }
    },
-   "seconds": 0.18
+   "seconds": 0.19
   }
  ],
  "calls": 5,
- "seconds": 0.29
+ "seconds": 0.32
 }

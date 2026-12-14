@@ -3,6 +3,7 @@
  "entry": "molded_cup",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -163,8 +164,8 @@
     "removal": 0.9250293938050023,
     "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.521,
-     "shell": 0.479
+     "shell": 0.479,
+     "extrude": 0.521
     }
    },
    "ranking": [
@@ -256,9 +257,9 @@
          "code": "s3d.shell(c, wall, open=\"top\")",
          "params": {
           "wall": 1.6,
-          "d": 70,
+          "draft": 2.0,
           "h": 80,
-          "draft": 2.0
+          "d": 70
          },
          "literals": []
         }
@@ -315,9 +316,9 @@
      "violations": []
     }
    },
-   "seconds": 0.24
+   "seconds": 0.18
   }
  ],
  "calls": 3,
- "seconds": 0.41
+ "seconds": 0.33
 }

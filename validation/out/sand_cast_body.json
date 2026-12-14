@@ -3,6 +3,7 @@
  "entry": "sand_cast_body",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -125,8 +126,8 @@
     "removal": 0.8574104790771299,
     "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.533,
-     "shell": 0.467
+     "shell": 0.467,
+     "extrude": 0.533
     }
    },
    "ranking": [
@@ -199,11 +200,11 @@
          "func": "sand_cast_body",
          "code": "s3d.shell(b, wall, open=\"bottom\")",
          "params": {
-          "wall": 10,
           "w": 420,
-          "d": 300,
           "h": 220,
-          "draft": 2.0
+          "draft": 2.0,
+          "d": 300,
+          "wall": 10
          },
          "literals": []
         },
@@ -216,8 +217,8 @@
          "code": "b = s3d.extrude(\"pump_body\", s3d.rect(w, d, r=30), h, taper=draft)",
          "params": {
           "h": 220,
-          "draft": 2.0,
           "w": 420,
+          "draft": 2.0,
           "d": 300
          },
          "literals": [
@@ -252,11 +253,11 @@
          "func": "sand_cast_body",
          "code": "s3d.shell(b, wall, open=\"bottom\")",
          "params": {
-          "wall": 10,
           "w": 420,
-          "d": 300,
           "h": 220,
-          "draft": 2.0
+          "draft": 2.0,
+          "d": 300,
+          "wall": 10
          },
          "literals": []
         },
@@ -269,8 +270,8 @@
          "code": "b = s3d.extrude(\"pump_body\", s3d.rect(w, d, r=30), h, taper=draft)",
          "params": {
           "h": 220,
-          "draft": 2.0,
           "w": 420,
+          "draft": 2.0,
           "d": 300
          },
          "literals": [
@@ -369,9 +370,9 @@
      ]
     }
    },
-   "seconds": 0.23
+   "seconds": 0.26
   }
  ],
  "calls": 3,
- "seconds": 0.4
+ "seconds": 0.41
 }

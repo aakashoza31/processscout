@@ -3,6 +3,7 @@
  "entry": "lattice_knot",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -366,9 +367,9 @@
      "violations": []
     }
    },
-   "seconds": 1.52
+   "seconds": 1.65
   }
  ],
  "calls": 2,
- "seconds": 1.69
+ "seconds": 1.87
 }

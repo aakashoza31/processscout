@@ -3,6 +3,7 @@
  "entry": "nameplate",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -164,8 +165,8 @@
     "lathe": 0.0,
     "verb_share": {
      "extrude": 0.923,
-     "pocket": 0.072,
-     "hole": 0.006
+     "hole": 0.006,
+     "pocket": 0.072
     }
    },
    "ranking": [
@@ -258,8 +259,8 @@
          "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           30,
@@ -275,8 +276,8 @@
          "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           4,
@@ -306,8 +307,8 @@
          "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           30,
@@ -323,8 +324,8 @@
          "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           4,
@@ -397,8 +398,8 @@
          "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           30,
@@ -414,8 +415,8 @@
          "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           4,
@@ -445,8 +446,8 @@
          "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           30,
@@ -462,8 +463,8 @@
          "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           4,
@@ -519,8 +520,8 @@
          "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           30,
@@ -536,8 +537,8 @@
          "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
          "params": {
           "d": 50,
-          "t": 4,
-          "w": 160
+          "w": 160,
+          "t": 4
          },
          "literals": [
           4,
@@ -618,9 +619,9 @@
      "violations": []
     }
    },
-   "seconds": 0.38
+   "seconds": 0.36
   }
  ],
  "calls": 5,
- "seconds": 0.7
+ "seconds": 0.74
 }

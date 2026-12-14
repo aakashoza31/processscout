@@ -3,6 +3,7 @@
  "entry": "helical_nozzle",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -125,9 +126,9 @@
     "removal": 0.31303890224083686,
     "lathe": 0.0,
     "verb_share": {
-     "cut": 0.25,
      "hole": 0.124,
-     "cylinder": 0.626
+     "cylinder": 0.626,
+     "cut": 0.25
     }
    },
    "ranking": [
@@ -174,9 +175,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -242,9 +243,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -310,9 +311,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -337,9 +338,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -388,9 +389,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -456,9 +457,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -483,9 +484,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -532,9 +533,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -574,9 +575,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -626,9 +627,9 @@
          "func": "helical_nozzle",
          "code": "s3d.cut(b, s3d.at(coil, z=5))",
          "params": {
-          "d": 30,
           "h": 40,
-          "ch": 3
+          "ch": 3,
+          "d": 30
          },
          "literals": [
           5,
@@ -693,9 +694,9 @@
      ]
     }
    },
-   "seconds": 0.52
+   "seconds": 0.54
   }
  ],
  "calls": 6,
- "seconds": 0.75
+ "seconds": 0.72
 }

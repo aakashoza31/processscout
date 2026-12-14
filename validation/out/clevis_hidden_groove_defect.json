@@ -3,6 +3,7 @@
  "entry": "clevis_hidden_groove_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -125,10 +126,10 @@
     "removal": 0.2449914347004999,
     "lathe": 0.0,
     "verb_share": {
-     "cut": 0.015,
-     "box": 0.727,
      "pocket": 0.188,
-     "hole": 0.07
+     "box": 0.727,
+     "hole": 0.07,
+     "cut": 0.015
     }
    },
    "ranking": [
@@ -730,9 +731,9 @@
      "violations": []
     }
    },
-   "seconds": 0.21
+   "seconds": 0.2
   }
  ],
  "calls": 7,
- "seconds": 0.33
+ "seconds": 0.35
 }

@@ -3,6 +3,7 @@
  "entry": "stepped_cover",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,9 +145,9 @@
     "removal": 0.543128235592854,
     "lathe": 0.0,
     "verb_share": {
+     "cylinder": 0.061,
      "extrude": 0.86,
-     "hole": 0.079,
-     "cylinder": 0.061
+     "hole": 0.079
     }
    },
    "ranking": [
@@ -232,9 +233,9 @@
          "func": "stepped_cover",
          "code": "s3d.hole(p, 10, cbore=(16, 4))",
          "params": {
-          "w": 90,
+          "t": 8,
           "d": 70,
-          "t": 8
+          "w": 90
          },
          "literals": [
           10,
@@ -250,9 +251,9 @@
          "func": "stepped_cover",
          "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
          "params": {
-          "w": 90,
+          "t": 8,
           "d": 70,
-          "t": 8
+          "w": 90
          },
          "literals": [
           5.5,
@@ -281,9 +282,9 @@
          "func": "stepped_cover",
          "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
          "params": {
-          "w": 90,
+          "t": 8,
           "d": 70,
-          "t": 8
+          "w": 90
          },
          "literals": [
           5.5,
@@ -302,9 +303,9 @@
          "func": "stepped_cover",
          "code": "s3d.hole(p, 10, cbore=(16, 4))",
          "params": {
-          "w": 90,
+          "t": 8,
           "d": 70,
-          "t": 8
+          "w": 90
          },
          "literals": [
           10,
@@ -373,9 +374,9 @@
          "func": "stepped_cover",
          "code": "s3d.hole(p, 10, cbore=(16, 4))",
          "params": {
-          "w": 90,
+          "t": 8,
           "d": 70,
-          "t": 8
+          "w": 90
          },
          "literals": [
           10,
@@ -391,8 +392,8 @@
          "func": "stepped_cover",
          "code": "boss = s3d.at(s3d.cylinder(\"boss\", boss_d, boss_h), z=t)",
          "params": {
-          "boss_h": 10,
           "boss_d": 24,
+          "boss_h": 10,
           "t": 8
          },
          "literals": []
@@ -415,9 +416,9 @@
          "func": "stepped_cover",
          "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
          "params": {
-          "w": 90,
+          "t": 8,
           "d": 70,
-          "t": 8
+          "w": 90
          },
          "literals": [
           5.5,
@@ -436,9 +437,9 @@
          "func": "stepped_cover",
          "code": "s3d.hole(p, 10, cbore=(16, 4))",
          "params": {
-          "w": 90,
+          "t": 8,
           "d": 70,
-          "t": 8
+          "w": 90
          },
          "literals": [
           10,
@@ -490,9 +491,9 @@
          "func": "stepped_cover",
          "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 14, d - 14))",
          "params": {
-          "w": 90,
+          "t": 8,
           "d": 70,
-          "t": 8
+          "w": 90
          },
          "literals": [
           5.5,
@@ -511,9 +512,9 @@
          "func": "stepped_cover",
          "code": "s3d.hole(p, 10, cbore=(16, 4))",
          "params": {
-          "w": 90,
+          "t": 8,
           "d": 70,
-          "t": 8
+          "w": 90
          },
          "literals": [
           10,
@@ -591,9 +592,9 @@
      "violations": []
     }
    },
-   "seconds": 0.44
+   "seconds": 0.41
   }
  ],
  "calls": 8,
- "seconds": 0.84
+ "seconds": 0.82
 }

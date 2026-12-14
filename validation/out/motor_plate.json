@@ -3,6 +3,7 @@
  "entry": "motor_plate",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -145,8 +146,8 @@
     "lathe": 0.0,
     "verb_share": {
      "extrude": 0.814,
-     "pocket": 0.116,
-     "hole": 0.07
+     "hole": 0.07,
+     "pocket": 0.116
     }
    },
    "ranking": [
@@ -233,8 +234,8 @@
          "code": "s3d.pocket(p, s3d.rect(60, 40, r=5), 4, on=p.face(\"top\").move(x=-15))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           60,
@@ -254,8 +255,8 @@
          "code": "s3d.hole(p, 22, on=s3d.Frame((35, 0, t)))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           22,
@@ -284,8 +285,8 @@
          "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 16, d - 16), cbore=(10, 5.5))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           5.5,
@@ -305,8 +306,8 @@
          "code": "s3d.hole(p, 22, on=s3d.Frame((35, 0, t)))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           22,
@@ -378,8 +379,8 @@
          "code": "s3d.pocket(p, s3d.rect(60, 40, r=5), 4, on=p.face(\"top\").move(x=-15))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           60,
@@ -399,8 +400,8 @@
          "code": "s3d.hole(p, 22, on=s3d.Frame((35, 0, t)))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           22,
@@ -429,8 +430,8 @@
          "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 16, d - 16), cbore=(10, 5.5))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           5.5,
@@ -450,8 +451,8 @@
          "code": "s3d.hole(p, 22, on=s3d.Frame((35, 0, t)))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           22,
@@ -506,8 +507,8 @@
          "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 16, d - 16), cbore=(10, 5.5))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           5.5,
@@ -527,8 +528,8 @@
          "code": "s3d.hole(p, 22, on=s3d.Frame((35, 0, t)))",
          "params": {
           "d": 90,
-          "t": 10,
-          "w": 120
+          "w": 120,
+          "t": 10
          },
          "literals": [
           22,
@@ -612,5 +613,5 @@
   }
  ],
  "calls": 6,
- "seconds": 0.91
+ "seconds": 0.92
 }

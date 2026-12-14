@@ -3,6 +3,7 @@
  "entry": "heat_sink",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -227,13 +228,13 @@
          "func": "heat_sink",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft), x=-w / 2 + fin_t / 2 + i * pitch,",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 2.5,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 2.5
          },
          "literals": [
           2,
@@ -281,13 +282,13 @@
          "func": "heat_sink",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft), x=-w / 2 + fin_t / 2 + i * pitch,",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 2.5,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 2.5
          },
          "literals": [
           2,
@@ -321,13 +322,13 @@
          "func": "heat_sink",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft), x=-w / 2 + fin_t / 2 + i * pitch,",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 2.5,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 2.5
          },
          "literals": [
           2,
@@ -352,13 +353,13 @@
          "func": "heat_sink",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft), x=-w / 2 + fin_t / 2 + i * pitch,",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 2.5,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 2.5
          },
          "literals": [
           2,
@@ -432,9 +433,9 @@
      "violations": []
     }
    },
-   "seconds": 0.11
+   "seconds": 0.12
   }
  ],
  "calls": 23,
- "seconds": 0.21
+ "seconds": 0.22
 }

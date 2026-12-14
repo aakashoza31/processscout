@@ -3,6 +3,7 @@
  "entry": "manifold_block",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -209,9 +210,9 @@
          "code": "s3d.hole(b, port, on=b.face(\"+X\").move(y=h / 2), depth=w * 0.75)",
          "params": {
           "w": 60,
-          "port": 8,
           "h": 40,
-          "d": 40
+          "d": 40,
+          "port": 8
          },
          "literals": [
           2,
@@ -274,8 +275,8 @@
          "code": "b = s3d.box(\"manifold\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         },
@@ -287,10 +288,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
          "params": {
-          "port": 8,
-          "d": 40,
+          "w": 60,
           "h": 40,
-          "w": 60
+          "d": 40,
+          "port": 8
          },
          "literals": [
           10,
@@ -308,10 +309,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
          "params": {
-          "port": 8,
-          "h": 40,
           "w": 60,
-          "d": 40
+          "h": 40,
+          "d": 40,
+          "port": 8
          },
          "literals": [
           0.6
@@ -336,8 +337,8 @@
          "code": "s3d.hole(b, 5, on=s3d.grid(2, 2, w - 12, d - 12, on=b.face(\"top\")), depth=10)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": [
           5,
@@ -356,10 +357,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
          "params": {
-          "port": 8,
-          "h": 40,
           "w": 60,
-          "d": 40
+          "h": 40,
+          "d": 40,
+          "port": 8
          },
          "literals": [
           0.6
@@ -374,8 +375,8 @@
          "code": "b = s3d.box(\"manifold\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         }
@@ -397,10 +398,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
          "params": {
-          "port": 8,
-          "d": 40,
+          "w": 60,
           "h": 40,
-          "w": 60
+          "d": 40,
+          "port": 8
          },
          "literals": [
           10,
@@ -418,10 +419,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
          "params": {
-          "port": 8,
-          "h": 40,
           "w": 60,
-          "d": 40
+          "h": 40,
+          "d": 40,
+          "port": 8
          },
          "literals": [
           0.6
@@ -436,9 +437,9 @@
          "code": "s3d.hole(b, port, on=b.face(\"+X\").move(y=h / 2), depth=w * 0.75)",
          "params": {
           "w": 60,
-          "port": 8,
           "h": 40,
-          "d": 40
+          "d": 40,
+          "port": 8
          },
          "literals": [
           2,
@@ -483,8 +484,8 @@
          "code": "b = s3d.box(\"manifold\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         },
@@ -496,10 +497,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
          "params": {
-          "port": 8,
-          "d": 40,
+          "w": 60,
           "h": 40,
-          "w": 60
+          "d": 40,
+          "port": 8
          },
          "literals": [
           10,
@@ -517,10 +518,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
          "params": {
-          "port": 8,
-          "h": 40,
           "w": 60,
-          "d": 40
+          "h": 40,
+          "d": 40,
+          "port": 8
          },
          "literals": [
           0.6
@@ -545,8 +546,8 @@
          "code": "s3d.hole(b, 5, on=s3d.grid(2, 2, w - 12, d - 12, on=b.face(\"top\")), depth=10)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": [
           5,
@@ -565,10 +566,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
          "params": {
-          "port": 8,
-          "h": 40,
           "w": 60,
-          "d": 40
+          "h": 40,
+          "d": 40,
+          "port": 8
          },
          "literals": [
           0.6
@@ -583,8 +584,8 @@
          "code": "b = s3d.box(\"manifold\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         }
@@ -606,10 +607,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
          "params": {
-          "port": 8,
-          "d": 40,
+          "w": 60,
           "h": 40,
-          "w": 60
+          "d": 40,
+          "port": 8
          },
          "literals": [
           10,
@@ -627,10 +628,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
          "params": {
-          "port": 8,
-          "h": 40,
           "w": 60,
-          "d": 40
+          "h": 40,
+          "d": 40,
+          "port": 8
          },
          "literals": [
           0.6
@@ -645,9 +646,9 @@
          "code": "s3d.hole(b, port, on=b.face(\"+X\").move(y=h / 2), depth=w * 0.75)",
          "params": {
           "w": 60,
-          "port": 8,
           "h": 40,
-          "d": 40
+          "d": 40,
+          "port": 8
          },
          "literals": [
           2,
@@ -692,8 +693,8 @@
          "code": "s3d.hole(b, 5, on=s3d.grid(2, 2, w - 12, d - 12, on=b.face(\"top\")), depth=10)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": [
           5,
@@ -712,10 +713,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
          "params": {
-          "port": 8,
-          "h": 40,
           "w": 60,
-          "d": 40
+          "h": 40,
+          "d": 40,
+          "port": 8
          },
          "literals": [
           0.6
@@ -730,8 +731,8 @@
          "code": "b = s3d.box(\"manifold\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         }
@@ -753,10 +754,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
          "params": {
-          "port": 8,
-          "d": 40,
+          "w": 60,
           "h": 40,
-          "w": 60
+          "d": 40,
+          "port": 8
          },
          "literals": [
           10,
@@ -774,10 +775,10 @@
          "func": "manifold_block",
          "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
          "params": {
-          "port": 8,
-          "h": 40,
           "w": 60,
-          "d": 40
+          "h": 40,
+          "d": 40,
+          "port": 8
          },
          "literals": [
           0.6
@@ -792,9 +793,9 @@
          "code": "s3d.hole(b, port, on=b.face(\"+X\").move(y=h / 2), depth=w * 0.75)",
          "params": {
           "w": 60,
-          "port": 8,
           "h": 40,
-          "d": 40
+          "d": 40,
+          "port": 8
          },
          "literals": [
           2,
@@ -915,9 +916,9 @@
      ]
     }
    },
-   "seconds": 0.35
+   "seconds": 0.33
   }
  ],
  "calls": 7,
- "seconds": 0.79
+ "seconds": 0.74
 }

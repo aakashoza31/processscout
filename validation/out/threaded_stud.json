@@ -3,6 +3,7 @@
  "entry": "threaded_stud",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -361,9 +362,9 @@
      "violations": []
     }
    },
-   "seconds": 1.03
+   "seconds": 1.15
   }
  ],
  "calls": 2,
- "seconds": 1.32
+ "seconds": 1.45
 }

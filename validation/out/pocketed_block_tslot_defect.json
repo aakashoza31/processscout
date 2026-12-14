@@ -3,6 +3,7 @@
  "entry": "pocketed_block_tslot_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,9 +145,9 @@
     "removal": 0.1378150550608077,
     "lathe": 0.0,
     "verb_share": {
-     "cut": 0.061,
      "box": 0.815,
-     "pocket": 0.124
+     "pocket": 0.124,
+     "cut": 0.061
     }
    },
    "ranking": [
@@ -200,8 +201,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -241,8 +242,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         },
@@ -255,8 +256,8 @@
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": [
           30,
@@ -276,8 +277,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -309,8 +310,8 @@
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": [
           30,
@@ -330,8 +331,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         },
@@ -344,8 +345,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -368,8 +369,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -401,8 +402,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         },
@@ -415,8 +416,8 @@
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": [
           30,
@@ -436,8 +437,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -460,8 +461,8 @@
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": [
           30,
@@ -481,8 +482,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         },
@@ -495,8 +496,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -519,8 +520,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -552,8 +553,8 @@
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=6), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": [
           30,
@@ -573,8 +574,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         },
@@ -587,8 +588,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -611,8 +612,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -660,8 +661,8 @@
          "code": "s3d.cut(b, slot)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         }
@@ -694,9 +695,9 @@
      "violations": []
     }
    },
-   "seconds": 0.18
+   "seconds": 0.16
   }
  ],
  "calls": 6,
- "seconds": 0.26
+ "seconds": 0.25
 }

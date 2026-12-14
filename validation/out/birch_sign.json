@@ -3,6 +3,7 @@
  "entry": "birch_sign",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -182,9 +183,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           120,
@@ -203,9 +204,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, 20, t)))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           120,
@@ -234,9 +235,9 @@
          "func": "birch_sign",
          "code": "s3d.hole(p, 5, on=s3d.grid(2, 1, w - 30, 0))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           5,
@@ -272,9 +273,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           120,
@@ -329,9 +330,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           120,
@@ -350,9 +351,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, 20, t)))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           120,
@@ -381,9 +382,9 @@
          "func": "birch_sign",
          "code": "s3d.hole(p, 5, on=s3d.grid(2, 1, w - 30, 0))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           5,
@@ -419,9 +420,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           120,
@@ -459,9 +460,9 @@
          "func": "birch_sign",
          "code": "s3d.hole(p, 5, on=s3d.grid(2, 1, w - 30, 0))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           5,
@@ -497,9 +498,9 @@
          "func": "birch_sign",
          "code": "s3d.pocket(p, s3d.slot(120, 12), on=s3d.Frame((0, -20, t)))",
          "params": {
-          "w": 300,
+          "t": 6,
           "d": 120,
-          "t": 6
+          "w": 300
          },
          "literals": [
           120,
@@ -577,5 +578,5 @@
   }
  ],
  "calls": 6,
- "seconds": 0.59
+ "seconds": 0.6
 }

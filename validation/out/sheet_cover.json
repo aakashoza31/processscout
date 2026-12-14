@@ -3,6 +3,7 @@
  "entry": "sheet_cover",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -145,8 +146,8 @@
     "removal": 0.9527482164644372,
     "lathe": 0.0,
     "verb_share": {
-     "box": 0.511,
-     "shell": 0.489
+     "shell": 0.489,
+     "box": 0.511
     }
    },
    "ranking": [
@@ -216,8 +217,8 @@
          "code": "c = s3d.box(\"cover\", w, d, h)",
          "params": {
           "w": 200,
-          "d": 150,
-          "h": 60
+          "h": 60,
+          "d": 150
          },
          "literals": []
         },
@@ -231,8 +232,8 @@
          "params": {
           "t": 1.2,
           "w": 200,
-          "d": 150,
-          "h": 60
+          "h": 60,
+          "d": 150
          },
          "literals": []
         }
@@ -264,8 +265,8 @@
          "code": "c = s3d.box(\"cover\", w, d, h)",
          "params": {
           "w": 200,
-          "d": 150,
-          "h": 60
+          "h": 60,
+          "d": 150
          },
          "literals": []
         },
@@ -279,8 +280,8 @@
          "params": {
           "t": 1.2,
           "w": 200,
-          "d": 150,
-          "h": 60
+          "h": 60,
+          "d": 150
          },
          "literals": []
         }
@@ -313,8 +314,8 @@
          "params": {
           "t": 1.2,
           "w": 200,
-          "d": 150,
-          "h": 60
+          "h": 60,
+          "d": 150
          },
          "literals": []
         }
@@ -337,8 +338,8 @@
          "code": "c = s3d.box(\"cover\", w, d, h)",
          "params": {
           "w": 200,
-          "d": 150,
-          "h": 60
+          "h": 60,
+          "d": 150
          },
          "literals": []
         },
@@ -352,8 +353,8 @@
          "params": {
           "t": 1.2,
           "w": 200,
-          "d": 150,
-          "h": 60
+          "h": 60,
+          "d": 150
          },
          "literals": []
         }
@@ -410,9 +411,9 @@
      "violations": []
     }
    },
-   "seconds": 0.08
+   "seconds": 0.09
   }
  ],
  "calls": 3,
- "seconds": 0.13
+ "seconds": 0.14
 }

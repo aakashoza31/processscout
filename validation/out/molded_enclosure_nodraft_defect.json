@@ -3,6 +3,7 @@
  "entry": "molded_enclosure_nodraft_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,8 +145,8 @@
     "removal": 0.8184235394126306,
     "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.541,
-     "shell": 0.459
+     "shell": 0.459,
+     "extrude": 0.541
     }
    },
    "ranking": [
@@ -258,10 +259,10 @@
          "func": "molded_enclosure_nodraft_defect",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
-          "wall": 2.0,
           "w": 80,
+          "h": 30,
           "d": 50,
-          "h": 30
+          "wall": 2.0
          },
          "literals": []
         }
@@ -336,10 +337,10 @@
          "func": "molded_enclosure_nodraft_defect",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
-          "wall": 2.0,
           "w": 80,
+          "h": 30,
           "d": 50,
-          "h": 30
+          "wall": 2.0
          },
          "literals": []
         }
@@ -370,10 +371,10 @@
          "func": "molded_enclosure_nodraft_defect",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
-          "wall": 2.0,
           "w": 80,
+          "h": 30,
           "d": 50,
-          "h": 30
+          "wall": 2.0
          },
          "literals": []
         }
@@ -412,10 +413,10 @@
          "func": "molded_enclosure_nodraft_defect",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
-          "wall": 2.0,
           "w": 80,
+          "h": 30,
           "d": 50,
-          "h": 30
+          "wall": 2.0
          },
          "literals": []
         }
@@ -472,9 +473,9 @@
      "violations": []
     }
    },
-   "seconds": 0.18
+   "seconds": 0.2
   }
  ],
  "calls": 3,
- "seconds": 0.3
+ "seconds": 0.31
 }

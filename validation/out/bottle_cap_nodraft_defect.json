@@ -3,6 +3,7 @@
  "entry": "bottle_cap_nodraft_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -289,8 +290,8 @@
          "func": "bottle_cap_nodraft_defect",
          "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
          "params": {
-          "d": 32,
-          "h": 16
+          "h": 16,
+          "d": 32
          },
          "literals": []
         }
@@ -312,8 +313,8 @@
          "func": "bottle_cap_nodraft_defect",
          "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
          "params": {
-          "d": 32,
-          "h": 16
+          "h": 16,
+          "d": 32
          },
          "literals": []
         },
@@ -358,8 +359,8 @@
          "func": "bottle_cap_nodraft_defect",
          "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
          "params": {
-          "d": 32,
-          "h": 16
+          "h": 16,
+          "d": 32
          },
          "literals": []
         }
@@ -381,8 +382,8 @@
          "func": "bottle_cap_nodraft_defect",
          "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
          "params": {
-          "d": 32,
-          "h": 16
+          "h": 16,
+          "d": 32
          },
          "literals": []
         },
@@ -451,8 +452,8 @@
          "func": "bottle_cap_nodraft_defect",
          "code": "c = s3d.extrude(\"cap\", s3d.circle(d), h)  # DEFECT: draft",
          "params": {
-          "d": 32,
-          "h": 16
+          "h": 16,
+          "d": 32
          },
          "literals": []
         },
@@ -527,5 +528,5 @@
   }
  ],
  "calls": 3,
- "seconds": 0.3
+ "seconds": 0.31
 }

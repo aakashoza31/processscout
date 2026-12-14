@@ -3,6 +3,7 @@
  "entry": "diecast_housing_thick_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -145,8 +146,8 @@
     "removal": 0.4095232571169969,
     "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.632,
-     "shell": 0.368
+     "shell": 0.368,
+     "extrude": 0.632
     }
    },
    "ranking": [
@@ -209,9 +210,9 @@
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
           "w": 120,
-          "d": 80,
           "h": 40,
           "draft": 1.5,
+          "d": 80,
           "wall": 12.0
          },
          "literals": []
@@ -271,9 +272,9 @@
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
           "w": 120,
-          "d": 80,
           "h": 40,
           "draft": 1.5,
+          "d": 80,
           "wall": 12.0
          },
          "literals": []
@@ -287,8 +288,8 @@
          "code": "hsg = s3d.extrude(\"housing\", s3d.rect(w, d, r=8), h, taper=draft)",
          "params": {
           "h": 40,
-          "draft": 1.5,
           "w": 120,
+          "draft": 1.5,
           "d": 80
          },
          "literals": [
@@ -315,9 +316,9 @@
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
           "w": 120,
-          "d": 80,
           "h": 40,
           "draft": 1.5,
+          "d": 80,
           "wall": 12.0
          },
          "literals": []
@@ -359,9 +360,9 @@
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
           "w": 120,
-          "d": 80,
           "h": 40,
           "draft": 1.5,
+          "d": 80,
           "wall": 12.0
          },
          "literals": []
@@ -375,8 +376,8 @@
          "code": "hsg = s3d.extrude(\"housing\", s3d.rect(w, d, r=8), h, taper=draft)",
          "params": {
           "h": 40,
-          "draft": 1.5,
           "w": 120,
+          "draft": 1.5,
           "d": 80
          },
          "literals": [
@@ -403,9 +404,9 @@
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
           "w": 120,
-          "d": 80,
           "h": 40,
           "draft": 1.5,
+          "d": 80,
           "wall": 12.0
          },
          "literals": []
@@ -447,9 +448,9 @@
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
           "w": 120,
-          "d": 80,
           "h": 40,
           "draft": 1.5,
+          "d": 80,
           "wall": 12.0
          },
          "literals": []
@@ -527,9 +528,9 @@
          "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
          "params": {
           "w": 120,
-          "d": 80,
           "h": 40,
           "draft": 1.5,
+          "d": 80,
           "wall": 12.0
          },
          "literals": []
@@ -593,9 +594,9 @@
      ]
     }
    },
-   "seconds": 0.28
+   "seconds": 0.35
   }
  ],
  "calls": 3,
- "seconds": 0.41
+ "seconds": 0.49
 }

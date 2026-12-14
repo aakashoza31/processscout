@@ -3,6 +3,7 @@
  "entry": "molded_enclosure",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,8 +145,8 @@
     "removal": 0.8260301308576663,
     "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.541,
-     "shell": 0.459
+     "shell": 0.459,
+     "extrude": 0.541
     }
    },
    "ranking": [
@@ -230,11 +231,11 @@
          "func": "molded_enclosure",
          "code": "s3d.shell(e, wall, open=\"top\")",
          "params": {
-          "wall": 2.0,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "wall": 2.0
          },
          "literals": []
         }

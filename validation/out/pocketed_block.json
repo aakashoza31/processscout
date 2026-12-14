@@ -3,6 +3,7 @@
  "entry": "pocketed_block",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -216,8 +217,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         },
@@ -229,10 +230,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           30,
@@ -251,10 +252,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           20,
@@ -293,8 +294,8 @@
          "code": "s3d.hole(b, 6.6, on=s3d.grid(2, 1, w - 12, 0, on=b.face(\"bottom\").move(y=d / 2 - 8)))",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": [
           6.6,
@@ -313,10 +314,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           30,
@@ -335,10 +336,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           20,
@@ -377,8 +378,8 @@
          "code": "b = s3d.box(\"block\", w, d, h)",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": []
         },
@@ -390,10 +391,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           30,
@@ -412,10 +413,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           20,
@@ -445,8 +446,8 @@
          "code": "s3d.hole(b, 6.6, on=s3d.grid(2, 1, w - 12, 0, on=b.face(\"bottom\").move(y=d / 2 - 8)))",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": [
           6.6,
@@ -465,10 +466,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           30,
@@ -487,10 +488,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           20,
@@ -529,8 +530,8 @@
          "code": "s3d.hole(b, 6.6, on=s3d.grid(2, 1, w - 12, 0, on=b.face(\"bottom\").move(y=d / 2 - 8)))",
          "params": {
           "w": 80,
-          "d": 60,
-          "h": 25
+          "h": 25,
+          "d": 60
          },
          "literals": [
           6.6,
@@ -549,10 +550,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(30, 40, r=pocket_r), 12, on=b.face(\"top\").move(x=-18))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           30,
@@ -571,10 +572,10 @@
          "func": "pocketed_block",
          "code": "s3d.pocket(b, s3d.rect(20, 40, r=pocket_r), 8, on=b.face(\"top\").move(x=22))",
          "params": {
-          "pocket_r": 6,
           "w": 80,
+          "h": 25,
           "d": 60,
-          "h": 25
+          "pocket_r": 6
          },
          "literals": [
           20,
@@ -638,9 +639,9 @@
      "violations": []
     }
    },
-   "seconds": 0.22
+   "seconds": 0.27
   }
  ],
  "calls": 6,
- "seconds": 0.49
+ "seconds": 0.5
 }

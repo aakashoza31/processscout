@@ -3,6 +3,7 @@
  "entry": "molded_lid",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,8 +145,8 @@
     "removal": 0.7602608176891003,
     "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.555,
-     "shell": 0.445
+     "shell": 0.445,
+     "extrude": 0.555
     }
    },
    "ranking": [
@@ -230,11 +231,11 @@
          "func": "molded_lid",
          "code": "s3d.shell(lid, wall, open=\"bottom\")",
          "params": {
+          "wall": 1.8,
           "w": 60,
-          "d": 60,
           "h": 12,
           "draft": 2.0,
-          "wall": 1.8
+          "d": 60
          },
          "literals": []
         }
@@ -291,9 +292,9 @@
      "violations": []
     }
    },
-   "seconds": 0.18
+   "seconds": 0.17
   }
  ],
  "calls": 3,
- "seconds": 0.31
+ "seconds": 0.27
 }

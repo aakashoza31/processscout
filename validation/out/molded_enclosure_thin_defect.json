@@ -3,6 +3,7 @@
  "entry": "molded_enclosure_thin_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,8 +145,8 @@
     "removal": 0.9545052557732694,
     "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.51,
-     "shell": 0.49
+     "shell": 0.49,
+     "extrude": 0.51
     }
    },
    "ranking": [
@@ -198,11 +199,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "wall": 0.5,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "wall": 0.5
          },
          "literals": []
         }
@@ -233,11 +234,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "wall": 0.5,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "wall": 0.5
          },
          "literals": []
         }
@@ -268,11 +269,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "wall": 0.5,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "wall": 0.5
          },
          "literals": []
         }
@@ -303,11 +304,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "wall": 0.5,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "wall": 0.5
          },
          "literals": []
         }
@@ -338,11 +339,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "wall": 0.5,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "wall": 0.5
          },
          "literals": []
         }
@@ -397,11 +398,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "wall": 0.5,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "wall": 0.5
          },
          "literals": []
         }
@@ -432,11 +433,11 @@
          "func": "molded_enclosure_thin_defect",
          "code": "s3d.shell(e, wall, open=\"top\")  # DEFECT: min_wall",
          "params": {
-          "wall": 0.5,
           "w": 80,
-          "d": 50,
           "h": 30,
-          "draft": 1.5
+          "draft": 1.5,
+          "d": 50,
+          "wall": 0.5
          },
          "literals": []
         }
@@ -453,9 +454,9 @@
      "violations": []
     }
    },
-   "seconds": 0.2
+   "seconds": 0.18
   }
  ],
  "calls": 3,
- "seconds": 0.31
+ "seconds": 0.28
 }

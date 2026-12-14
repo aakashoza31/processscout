@@ -3,6 +3,7 @@
  "entry": "diecast_housing",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -164,8 +165,8 @@
     "removal": 0.8204030832031394,
     "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.543,
-     "shell": 0.457
+     "shell": 0.457,
+     "extrude": 0.543
     }
    },
    "ranking": [
@@ -257,9 +258,9 @@
          "code": "s3d.shell(hsg, wall, open=\"bottom\")",
          "params": {
           "w": 120,
-          "d": 80,
           "h": 40,
           "draft": 1.5,
+          "d": 80,
           "wall": 3.0
          },
          "literals": []
@@ -317,9 +318,9 @@
      "violations": []
     }
    },
-   "seconds": 0.14
+   "seconds": 0.18
   }
  ],
  "calls": 3,
- "seconds": 0.27
+ "seconds": 0.29
 }

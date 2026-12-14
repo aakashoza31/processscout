@@ -3,6 +3,7 @@
  "entry": "sealed_float",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -223,8 +224,8 @@
          "func": "sealed_float",
          "code": "s3d.shell(f, wall)",
          "params": {
-          "wall": 2,
-          "d": 60
+          "d": 60,
+          "wall": 2
          },
          "literals": []
         }
@@ -272,8 +273,8 @@
          "func": "sealed_float",
          "code": "s3d.shell(f, wall)",
          "params": {
-          "wall": 2,
-          "d": 60
+          "d": 60,
+          "wall": 2
          },
          "literals": []
         }
@@ -304,8 +305,8 @@
          "func": "sealed_float",
          "code": "s3d.shell(f, wall)",
          "params": {
-          "wall": 2,
-          "d": 60
+          "d": 60,
+          "wall": 2
          },
          "literals": []
         }
@@ -336,8 +337,8 @@
          "func": "sealed_float",
          "code": "s3d.shell(f, wall)",
          "params": {
-          "wall": 2,
-          "d": 60
+          "d": 60,
+          "wall": 2
          },
          "literals": []
         }
@@ -359,8 +360,8 @@
          "func": "sealed_float",
          "code": "s3d.shell(f, wall)",
          "params": {
-          "wall": 2,
-          "d": 60
+          "d": 60,
+          "wall": 2
          },
          "literals": []
         }
@@ -407,8 +408,8 @@
          "func": "sealed_float",
          "code": "s3d.shell(f, wall)",
          "params": {
-          "wall": 2,
-          "d": 60
+          "d": 60,
+          "wall": 2
          },
          "literals": []
         }
@@ -470,9 +471,9 @@
      ]
     }
    },
-   "seconds": 0.29
+   "seconds": 0.25
   }
  ],
  "calls": 3,
- "seconds": 1.9
+ "seconds": 1.72
 }

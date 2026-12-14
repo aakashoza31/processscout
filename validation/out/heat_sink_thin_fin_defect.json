@@ -3,6 +3,7 @@
  "entry": "heat_sink_thin_fin_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -197,13 +198,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -228,13 +229,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -268,13 +269,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -308,13 +309,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -339,13 +340,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -393,13 +394,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -438,13 +439,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -478,13 +479,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -509,13 +510,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -554,13 +555,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -599,13 +600,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -639,13 +640,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -670,13 +671,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -715,13 +716,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -771,13 +772,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -802,13 +803,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -842,13 +843,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -882,13 +883,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -922,13 +923,13 @@
          "func": "heat_sink_thin_fin_defect",
          "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
          "params": {
-          "base": 6,
+          "draft": 1.0,
           "d": 60,
           "w": 80,
-          "fin_t": 0.6,
-          "draft": 1.0,
+          "fin_h": 30,
+          "base": 6,
           "n": 7,
-          "fin_h": 30
+          "fin_t": 0.6
          },
          "literals": [
           1.25,
@@ -940,9 +941,9 @@
      ]
     }
    },
-   "seconds": 0.17
+   "seconds": 0.19
   }
  ],
  "calls": 23,
- "seconds": 0.28
+ "seconds": 0.31
 }

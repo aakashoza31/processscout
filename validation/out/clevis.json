@@ -3,6 +3,7 @@
  "entry": "clevis",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -125,8 +126,8 @@
     "removal": 0.2602108926219172,
     "lathe": 0.0,
     "verb_share": {
-     "box": 0.704,
      "pocket": 0.179,
+     "box": 0.704,
      "hole": 0.117
     }
    },
@@ -629,9 +630,9 @@
      "violations": []
     }
    },
-   "seconds": 0.17
+   "seconds": 0.2
   }
  ],
  "calls": 5,
- "seconds": 0.29
+ "seconds": 0.37
 }

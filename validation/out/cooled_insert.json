@@ -3,6 +3,7 @@
  "entry": "cooled_insert",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,8 +145,8 @@
     "removal": 0.01617308175478671,
     "lathe": 0.0,
     "verb_share": {
-     "cut": 0.091,
-     "box": 0.909
+     "box": 0.909,
+     "cut": 0.091
     }
    },
    "ranking": [
@@ -199,9 +200,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         }
@@ -241,8 +242,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "d": 50,
-          "h": 40
+          "h": 40,
+          "d": 50
          },
          "literals": []
         },
@@ -255,9 +256,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         }
@@ -280,9 +281,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         },
@@ -295,8 +296,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "d": 50,
-          "h": 40
+          "h": 40,
+          "d": 50
          },
          "literals": []
         }
@@ -319,9 +320,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         }
@@ -353,8 +354,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "d": 50,
-          "h": 40
+          "h": 40,
+          "d": 50
          },
          "literals": []
         },
@@ -367,9 +368,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         }
@@ -392,9 +393,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         },
@@ -407,8 +408,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "d": 50,
-          "h": 40
+          "h": 40,
+          "d": 50
          },
          "literals": []
         }
@@ -431,9 +432,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         }
@@ -465,9 +466,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         },
@@ -480,8 +481,8 @@
          "code": "b = s3d.box(\"insert\", w, d, h)",
          "params": {
           "w": 50,
-          "d": 50,
-          "h": 40
+          "h": 40,
+          "d": 50
          },
          "literals": []
         }
@@ -504,9 +505,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         }
@@ -554,9 +555,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
          "params": {
           "w": 50,
-          "ch": 5,
+          "h": 40,
           "d": 50,
-          "h": 40
+          "ch": 5
          },
          "literals": []
         }
@@ -589,9 +590,9 @@
      "violations": []
     }
    },
-   "seconds": 0.55
+   "seconds": 0.64
   }
  ],
  "calls": 4,
- "seconds": 0.66
+ "seconds": 0.75
 }

@@ -3,6 +3,7 @@
  "entry": "ribbed_housing",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -395,10 +396,10 @@
          "code": "s3d.shell(hs, wall, open=\"bottom\")",
          "params": {
           "wall": 2.0,
-          "d": 60,
           "draft": 1.5,
-          "w": 90,
-          "h": 25
+          "d": 60,
+          "h": 25,
+          "w": 90
          },
          "literals": []
         },
@@ -542,7 +543,7 @@
      "violations": []
     }
    },
-   "seconds": 0.17
+   "seconds": 0.16
   }
  ],
  "calls": 9,

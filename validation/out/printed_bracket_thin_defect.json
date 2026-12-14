@@ -3,6 +3,7 @@
  "entry": "printed_bracket_thin_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,8 +145,8 @@
     "removal": 0.28741554468072117,
     "lathe": 0.0,
     "verb_share": {
-     "cut": 0.095,
-     "box": 0.905
+     "box": 0.905,
+     "cut": 0.095
     }
    },
    "ranking": [
@@ -198,8 +199,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -231,9 +232,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
          "params": {
           "w": 60,
-          "ch": 6,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -264,8 +265,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -305,8 +306,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -338,8 +339,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         },
@@ -352,9 +353,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
          "params": {
           "w": 60,
-          "ch": 6,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         },
@@ -366,8 +367,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -399,8 +400,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         },
@@ -412,8 +413,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -445,9 +446,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
          "params": {
           "w": 60,
-          "ch": 6,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -478,8 +479,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -511,8 +512,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         },
@@ -525,9 +526,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
          "params": {
           "w": 60,
-          "ch": 6,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         },
@@ -539,8 +540,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -572,8 +573,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         },
@@ -585,8 +586,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -618,9 +619,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
          "params": {
           "w": 60,
-          "ch": 6,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -651,8 +652,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -684,9 +685,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
          "params": {
           "w": 60,
-          "ch": 6,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         },
@@ -699,8 +700,8 @@
          "code": "b = s3d.box(\"chbracket\", w, d, h)",
          "params": {
           "w": 60,
-          "d": 40,
-          "h": 40
+          "h": 40,
+          "d": 40
          },
          "literals": []
         },
@@ -712,8 +713,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -745,9 +746,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
          "params": {
           "w": 60,
-          "ch": 6,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -795,9 +796,9 @@
          "code": "s3d.cut(b, s3d.sweep(\"channel\", s3d.circle(ch), path))",
          "params": {
           "w": 60,
-          "ch": 6,
+          "h": 40,
           "d": 40,
-          "h": 40
+          "ch": 6
          },
          "literals": []
         }
@@ -828,8 +829,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -869,8 +870,8 @@
          "func": "printed_bracket_thin_defect",
          "code": "fin = s3d.at(s3d.box(\"fin\", rib, d * 0.8, 15), x=w / 2 - 10, z=h)  # DEFECT: min_wall",
          "params": {
-          "rib": 0.4,
           "h": 40,
+          "rib": 0.4,
           "w": 60,
           "d": 40
          },
@@ -896,9 +897,9 @@
      "violations": []
     }
    },
-   "seconds": 0.61
+   "seconds": 0.57
   }
  ],
  "calls": 7,
- "seconds": 0.76
+ "seconds": 0.74
 }

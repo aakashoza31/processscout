@@ -3,6 +3,7 @@
  "entry": "l_bracket",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -256,11 +257,11 @@
          "func": "l_bracket",
          "code": "br = s3d.extrude(\"lbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "leg_b": 35,
-          "r": 3,
-          "leg_a": 50,
+          "t": 2,
           "w": 40,
-          "t": 2
+          "r": 3,
+          "leg_b": 35,
+          "leg_a": 50
          },
          "literals": []
         }
@@ -291,11 +292,11 @@
          "func": "l_bracket",
          "code": "br = s3d.extrude(\"lbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "leg_b": 35,
-          "r": 3,
-          "leg_a": 50,
+          "t": 2,
           "w": 40,
-          "t": 2
+          "r": 3,
+          "leg_b": 35,
+          "leg_a": 50
          },
          "literals": []
         }
@@ -326,11 +327,11 @@
          "func": "l_bracket",
          "code": "br = s3d.extrude(\"lbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "leg_b": 35,
-          "r": 3,
-          "leg_a": 50,
+          "t": 2,
           "w": 40,
-          "t": 2
+          "r": 3,
+          "leg_b": 35,
+          "leg_a": 50
          },
          "literals": []
         }
@@ -352,11 +353,11 @@
          "func": "l_bracket",
          "code": "br = s3d.extrude(\"lbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "leg_b": 35,
-          "r": 3,
-          "leg_a": 50,
+          "t": 2,
           "w": 40,
-          "t": 2
+          "r": 3,
+          "leg_b": 35,
+          "leg_a": 50
          },
          "literals": []
         }
@@ -423,9 +424,9 @@
      "violations": []
     }
    },
-   "seconds": 0.08
+   "seconds": 0.1
   }
  ],
  "calls": 2,
- "seconds": 0.12
+ "seconds": 0.15
 }

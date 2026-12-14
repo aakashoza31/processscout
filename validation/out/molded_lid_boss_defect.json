@@ -3,6 +3,7 @@
  "entry": "molded_lid_boss_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -144,9 +145,9 @@
     "removal": 0.726753052638428,
     "lathe": 0.0,
     "verb_share": {
-     "cone": 0.046,
+     "shell": 0.418,
      "extrude": 0.537,
-     "shell": 0.418
+     "cone": 0.046
     }
    },
    "ranking": [
@@ -215,9 +216,9 @@
          "func": "molded_lid_boss_defect",
          "code": "boss = s3d.at(s3d.cone(\"boss\", boss_d - 1, h - wall, d2=boss_d), z=0)  # DEFECT: max_wall",
          "params": {
-          "h": 12,
+          "wall": 1.8,
           "boss_d": 14,
-          "wall": 1.8
+          "h": 12
          },
          "literals": [
           1,
@@ -234,8 +235,8 @@
          "code": "lid = s3d.extrude(\"lid\", s3d.rect(w, d, r=6), h, taper=draft)",
          "params": {
           "h": 12,
-          "draft": 2.0,
           "w": 60,
+          "draft": 2.0,
           "d": 60
          },
          "literals": [
@@ -270,9 +271,9 @@
          "func": "molded_lid_boss_defect",
          "code": "boss = s3d.at(s3d.cone(\"boss\", boss_d - 1, h - wall, d2=boss_d), z=0)  # DEFECT: max_wall",
          "params": {
-          "h": 12,
+          "wall": 1.8,
           "boss_d": 14,
-          "wall": 1.8
+          "h": 12
          },
          "literals": [
           1,
@@ -289,8 +290,8 @@
          "code": "lid = s3d.extrude(\"lid\", s3d.rect(w, d, r=6), h, taper=draft)",
          "params": {
           "h": 12,
-          "draft": 2.0,
           "w": 60,
+          "draft": 2.0,
           "d": 60
          },
          "literals": [
@@ -325,11 +326,11 @@
          "func": "molded_lid_boss_defect",
          "code": "s3d.shell(lid, wall, open=\"bottom\")",
          "params": {
+          "wall": 1.8,
           "w": 60,
-          "d": 60,
           "h": 12,
           "draft": 2.0,
-          "wall": 1.8
+          "d": 60
          },
          "literals": []
         }
@@ -386,9 +387,9 @@
      "violations": []
     }
    },
-   "seconds": 0.22
+   "seconds": 0.21
   }
  ],
  "calls": 6,
- "seconds": 0.37
+ "seconds": 0.35
 }

@@ -168,10 +168,20 @@ def overhang(mesh, angle=45.0):
     return dict(support_frac=best[0], build_dir=best[1], overhang_faces=best[2])
 
 
+AXI_MAX_TRIS = 50_000
+
+
 def axisymmetry(mesh, n=300, seed=3):
     """Fraction of surface samples that stay on the surface when the part turns about its
     best axis: 1 for a turned part, lower for one with flats or cross holes."""
     pts, _ = _sample(mesh, n, seed)
+    if len(mesh.faces) > AXI_MAX_TRIS:
+        # closest-point queries on a very large mesh can exhaust memory; a coarser copy is
+        # enough for this 1%-tolerance score (Sand3D parts are far below this size)
+        try:
+            mesh = mesh.simplify_quadric_decimation(face_count=AXI_MAX_TRIS)
+        except Exception:
+            pass
     try:
         obb = mesh.bounding_box_oriented
         rot = obb.primitive.transform[:3, :3]

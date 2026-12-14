@@ -3,6 +3,7 @@
  "entry": "z_bracket",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -256,12 +257,12 @@
          "func": "z_bracket",
          "code": "z = s3d.extrude(\"zbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "t": 2.5,
-          "c": 40,
           "r": 4,
-          "b": 30,
           "a": 40,
-          "w": 50
+          "c": 40,
+          "b": 30,
+          "w": 50,
+          "t": 2.5
          },
          "literals": []
         }
@@ -292,12 +293,12 @@
          "func": "z_bracket",
          "code": "z = s3d.extrude(\"zbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "t": 2.5,
-          "c": 40,
           "r": 4,
-          "b": 30,
           "a": 40,
-          "w": 50
+          "c": 40,
+          "b": 30,
+          "w": 50,
+          "t": 2.5
          },
          "literals": []
         }
@@ -328,12 +329,12 @@
          "func": "z_bracket",
          "code": "z = s3d.extrude(\"zbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "t": 2.5,
-          "c": 40,
           "r": 4,
-          "b": 30,
           "a": 40,
-          "w": 50
+          "c": 40,
+          "b": 30,
+          "w": 50,
+          "t": 2.5
          },
          "literals": []
         }
@@ -355,12 +356,12 @@
          "func": "z_bracket",
          "code": "z = s3d.extrude(\"zbracket\", s3d.stroke(path, t), w)",
          "params": {
-          "t": 2.5,
-          "c": 40,
           "r": 4,
-          "b": 30,
           "a": 40,
-          "w": 50
+          "c": 40,
+          "b": 30,
+          "w": 50,
+          "t": 2.5
          },
          "literals": []
         }
@@ -427,9 +428,9 @@
      "violations": []
     }
    },
-   "seconds": 0.17
+   "seconds": 0.14
   }
  ],
  "calls": 2,
- "seconds": 0.22
+ "seconds": 0.18
 }

@@ -3,6 +3,7 @@
  "entry": "sand_cast_thin_defect",
  "error": null,
  "n_parts": 1,
+ "notes": null,
  "n_unique": 1,
  "parts": [
   {
@@ -145,8 +146,8 @@
     "removal": 0.9703428596806255,
     "lathe": 0.0,
     "verb_share": {
-     "extrude": 0.507,
-     "shell": 0.493
+     "shell": 0.493,
+     "extrude": 0.507
     }
    },
    "ranking": [
@@ -241,11 +242,11 @@
          "func": "sand_cast_thin_defect",
          "code": "s3d.shell(b, wall, open=\"bottom\")  # DEFECT: min_wall",
          "params": {
-          "wall": 2.0,
           "w": 420,
-          "d": 300,
           "h": 220,
-          "draft": 2.0
+          "draft": 2.0,
+          "d": 300,
+          "wall": 2.0
          },
          "literals": []
         }
@@ -332,9 +333,9 @@
      ]
     }
    },
-   "seconds": 0.21
+   "seconds": 0.26
   }
  ],
  "calls": 3,
- "seconds": 0.38
+ "seconds": 0.44
 }
