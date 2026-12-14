@@ -22,8 +22,18 @@ DETAIL = {"corner_radius": "sharp or deep pocket corner", "drill_size": "non-sto
           "hole_depth": "deep blind hole", "thread_standard": "non-ISO thread", "blind_pocket": "blind pocket (wire EDM)"}
 
 
+def _lines(path):
+    """A run's parts.jsonl, or its compressed copy in out_full/results/ (what the repository keeps)."""
+    full = os.path.join(HERE, path)
+    if os.path.exists(full):
+        return open(full)
+    import gzip
+    name = path.split("/")[-2]
+    return gzip.open(os.path.join(HERE, "out_full", "results", f"{name}.parts.jsonl.gz"), "rt")
+
+
 def load(path):
-    rows = [json.loads(l) for l in open(os.path.join(HERE, path))]
+    rows = [json.loads(l) for l in _lines(path)]
     return rows, [p for r in rows for p in r.get("parts", [])]
 
 
@@ -47,7 +57,11 @@ def stats(rows, parts):
 def main():
     res = {}
     for name, path in SETS:
-        if os.path.exists(os.path.join(HERE, path)):
+        try:
+            _lines(path).close()
+        except FileNotFoundError:
+            continue
+        if True:
             res[name] = stats(*load(path))
     names = list(res)
     head = "| | " + " | ".join(names) + " |\n|---|" + "---:|" * len(names)

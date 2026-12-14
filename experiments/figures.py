@@ -155,6 +155,11 @@ LABEL = {"cnc_milling": "CNC milling", "sheet_metal": "Sheet metal", "laser_cutt
 def fig_datasets():
     """Sand3D-CAD validation split vs a random ABC sample: verdicts and best process."""
     def load(path):
+        if not os.path.exists(path):   # the repository keeps the full run compressed
+            import gzip
+            name = path.split("/")[-2]
+            path = os.path.join(ROOT, "experiments/out_full/results", f"{name}.parts.jsonl.gz")
+            return [p for l in gzip.open(path, "rt") for p in json.loads(l).get("parts", [])]
         return [p for l in open(path) for p in json.loads(l).get("parts", [])]
     cad = load(os.path.join(ROOT, "experiments/out_dataset/v030/parts.jsonl")) + \
         load(os.path.join(ROOT, "experiments/out_full/cad_train/parts.jsonl"))
