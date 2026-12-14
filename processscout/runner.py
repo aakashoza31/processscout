@@ -18,8 +18,11 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-import bpy
-import sand3d as s3d
+try:  # Sand3D (and Blender's bpy) are needed for .py programs only; CAD/mesh files work without them
+    import bpy
+    import sand3d as s3d
+except ImportError:  # pragma: no cover
+    bpy = s3d = None
 
 MOVE_VERBS = {"at", "transform", "copy", "scale"}
 NO_GEOMETRY = {"group", "assembly", "attach", "material", "joint", "pose", "units", "empty_scene",
@@ -271,6 +274,8 @@ def _material_of(ob):
 
 def build(program, entry, kwargs=None):
     """Run `entry(**kwargs)` from `program` in a fresh scene; return the parts with provenance."""
+    if s3d is None:
+        return Build(program, entry, [], {}, "", "Sand3D is not installed: pip install sand3d (needed for .py programs)")
     s3d.empty_scene()
     rec = Recorder(program)
     rec.install()
