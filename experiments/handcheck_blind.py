@@ -39,7 +39,7 @@ def main(out_user, out_key):
             im = Image.open(io.BytesIO(renders.loc[r["id"], "render"]["bytes"])).convert("RGB").resize((340, 340))
             x, y = (k % cols) * W + 20, (k // cols) * H + 40
             page.paste(im, (x, y))
-            bb = " x ".join(f"{b:.0f}" for b in p["bbox"])
+            bb = " x ".join(f"{b:.0f}" if b >= 10 else f"{b:.1f}" for b in p["bbox"])
             d.text((x, y + 344), f"#{i}   size {bb} mm", fill="black", font=font)
             rows.append([i, r["id"], bb])
             key.append(dict(n=i, id=r["id"], name=p["name"], top=p["top"], route=p["route"],
