@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80
+PANEL_HEIGHT = 60
+PANEL_THICKNESS = 5
+CONNECTOR_HOLE_DIA = 4
+CONNECTOR_ROWS = 2
+CONNECTOR_COLS = 4
+CONNECTOR_SPACING_X = 20
+CONNECTOR_SPACING_Y = 15
+RADIAL_HOLE_DIA = 5
+RADIAL_HOLE_COUNT = 10
+RADIAL_RADIUS = 20
+
+panel = s3d.extrude("panel", s3d.poly([
+    (-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    s3d.arc(center=(PANEL_WIDTH / 2, -PANEL_HEIGHT / 2 + 5), r=5, start=-90, end=90),
+    (PANEL_WIDTH / 2, PANEL_HEIGHT / 2 - 10),
+    s3d.arc(center=(PANEL_WIDTH / 2, PANEL_HEIGHT / 2 - 5), r=5, start=-90, end=90),
+    (-PANEL_WIDTH / 2, PANEL_HEIGHT / 2),
+    s3d.arc(center=(-PANEL_WIDTH / 2, PANEL_HEIGHT / 2 - 5), r=5, start=90, end=270),
+    (-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2 + 10),
+    s3d.arc(center=(-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2 + 5), r=5, start=90, end=270),
+]), PANEL_THICKNESS)
+s3d.hole(panel, CONNECTOR_HOLE_DIA, on=s3d.grid(CONNECTOR_COLS, CONNECTOR_ROWS, CONNECTOR_SPACING_X, CONNECTOR_SPACING_Y).move(x=-PANEL_WIDTH / 2 + 12 + 1.5 * CONNECTOR_SPACING_X, y=-PANEL_HEIGHT / 2 + 12 + CONNECTOR_SPACING_Y / 2))
+s3d.hole(panel, RADIAL_HOLE_DIA, on=s3d.ring(RADIAL_HOLE_COUNT, RADIAL_RADIUS))

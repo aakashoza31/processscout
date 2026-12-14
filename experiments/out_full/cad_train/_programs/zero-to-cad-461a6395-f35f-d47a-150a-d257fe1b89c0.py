@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80
+PANEL_HEIGHT = 30
+PANEL_THICKNESS = 5
+HOLE_DIAMETER = 2.5
+HOLE_DEPTH = 3.5
+SPACING = 12
+FILLET_RADIUS = 0.3
+
+panel = s3d.extrude("Panel", s3d.rect(PANEL_WIDTH, PANEL_HEIGHT, r=FILLET_RADIUS), PANEL_THICKNESS)
+s3d.hole(panel, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(5, 1, SPACING, 0))

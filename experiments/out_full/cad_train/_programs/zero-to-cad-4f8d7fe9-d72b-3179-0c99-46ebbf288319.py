@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 45.0
+HUB_RADIUS = 15.0
+HUB_THICKNESS = 6.0
+DISK_THICKNESS = 10.0
+POCKET_DIAMETER = 6.0
+POCKET_DEPTH = 3.0
+POCKET_RING_RADII = [22.0, 30.0]
+POINTS_PER_RING = 12
+SHAFT_DIAMETER = 8.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_COUNT = 6
+MOUNT_HOLE_RADIUS = OUTER_RADIUS - 5.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = OUTER_RADIUS - HUB_RADIUS
+SLOT_COUNT = 4
+CHAMFER_DISTANCE = 1.0
+
+hub = s3d.cylinder("hub", HUB_RADIUS * 2, HUB_THICKNESS)
+disk = s3d.at(s3d.cylinder("disk", OUTER_RADIUS * 2, DISK_THICKNESS - HUB_THICKNESS), z=HUB_THICKNESS)
+s3d.join(hub, disk)
+s3d.hole(hub, SHAFT_DIAMETER)
+for radius in POCKET_RING_RADII:
+    s3d.hole(hub, POCKET_DIAMETER, depth=POCKET_DEPTH, on=s3d.ring(POINTS_PER_RING, radius).move(z=DISK_THICKNESS))
+s3d.hole(hub, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))
+slot_tool = s3d.extrude("slot cutter", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), DISK_THICKNESS)
+slot_tools = s3d.at(slot_tool, on=s3d.ring(SLOT_COUNT, HUB_RADIUS + SLOT_LENGTH / 2))
+s3d.cut(hub, slot_tools)
+s3d.chamfer(hub, CHAMFER_DISTANCE, edges="top")
+s3d

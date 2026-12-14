@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+THICKNESS = 2.0
+ARM_LENGTH = 30.0
+ARM_WIDTH = 12.0
+CENTRAL_RIB_HEIGHT = 50.0
+CENTRAL_RIB_WIDTH = 18.0
+RIB_HEIGHT = 5.0
+CHAMFER_DIST = 0.5
+
+part = s3d.extrude("Part", s3d.poly([
+    (-ARM_LENGTH - ARM_WIDTH / 2, -ARM_WIDTH / 2),
+    ( ARM_LENGTH + ARM_WIDTH / 2, -ARM_WIDTH / 2),
+    ( ARM_LENGTH + ARM_WIDTH / 2,  ARM_WIDTH / 2),
+    ( ARM_WIDTH / 2,  ARM_WIDTH / 2),
+    ( ARM_WIDTH / 2, CENTRAL_RIB_HEIGHT / 2),
+    (-ARM_WIDTH / 2, CENTRAL_RIB_HEIGHT / 2),
+    (-ARM_WIDTH / 2, ARM_WIDTH / 2),
+    (-ARM_LENGTH - ARM_WIDTH / 2, ARM_WIDTH / 2),
+]), THICKNESS)
+s3d.chamfer(part, CHAMFER_DIST)

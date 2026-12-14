@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+OUTER_HALF = 8.382
+OUTER_FLAT_HALF = 4.3815
+INNER_HALF = 5.842
+INNER_FLAT_HALF = 4.572
+COLLAR_HALF = 9.652
+COLLAR_FLAT_HALF = 4.3942
+TUBE_LENGTH = 101.6
+COLLAR_LENGTH = 1.905
+OUTER_CORNER_RADIUS = OUTER_HALF - OUTER_FLAT_HALF
+INNER_CORNER_RADIUS = INNER_HALF - INNER_FLAT_HALF
+COLLAR_CORNER_RADIUS = COLLAR_HALF - COLLAR_FLAT_HALF
+
+axis = s3d.Frame((-TUBE_LENGTH / 2, 0, COLLAR_HALF), normal=(1, 0, 0), up=(0, 0, 1))
+body = s3d.extrude("RoundedTube", s3d.rect(2 * OUTER_HALF, 2 * OUTER_HALF, r=OUTER_CORNER_RADIUS), TUBE_LENGTH - COLLAR_LENGTH, on=axis.offset(COLLAR_LENGTH))
+collar = s3d.extrude("Collar", s3d.rect(2 * COLLAR_HALF, 2 * COLLAR_HALF, r=COLLAR_CORNER_RADIUS), COLLAR_LENGTH, on=axis)
+body = s3d.join(body, collar)
+inner = s3d.extrude("BoreTool", s3d.rect(2 * INNER_HALF, 2 * INNER_HALF, r=INNER_CORNER_RADIUS), TUBE_LENGTH, on=axis)
+s3d.cut(body, inner)

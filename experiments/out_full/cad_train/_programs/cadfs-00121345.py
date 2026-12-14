@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BASE_WIDTH = 44.45
+BASE_DEPTH = 44.45
+BASE_HEIGHT = 12.7
+POST_RADIUS = 2.54
+POST_HEIGHT = 12.7
+POST_SPACING = 25.4
+BASE_X_MIN = -22.9
+BASE_Y_MIN = -27.39
+POST_X_MIN = -14.17
+POST_Y_MAX = 7.62
+
+base = s3d.box("Plate", BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT)
+post_frames = [
+    s3d.Frame((POST_X_MIN - (BASE_X_MIN + BASE_WIDTH / 2), POST_Y_MAX - (BASE_Y_MIN + BASE_DEPTH / 2), 0)),
+    s3d.Frame((POST_X_MIN - (BASE_X_MIN + BASE_WIDTH / 2), POST_Y_MAX - POST_SPACING - (BASE_Y_MIN + BASE_DEPTH / 2), 0)),
+    s3d.Frame((POST_X_MIN + POST_SPACING - (BASE_X_MIN + BASE_WIDTH / 2), POST_Y_MAX - (BASE_Y_MIN + BASE_DEPTH / 2), 0)),
+    s3d.Frame((POST_X_MIN + POST_SPACING - (BASE_X_MIN + BASE_WIDTH / 2), POST_Y_MAX - POST_SPACING - (BASE_Y_MIN + BASE_DEPTH / 2), 0)),
+]
+posts = s3d.at(s3d.cylinder("Post", POST_RADIUS * 2, POST_HEIGHT), on=post_frames, z=BASE_HEIGHT)
+s3d.join(base, posts)

@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+BASE_LENGTH = 60
+BASE_WIDTH = 40
+BASE_THICKNESS = 6
+MOUNT_LENGTH = 30
+MOUNT_WIDTH = 20
+MOUNT_HEIGHT = 12
+SADDLE_DEPTH = 5
+RIB_WIDTH = 2
+RIB_HEIGHT = 4
+RIB_SPACING = 4
+SCREW_DIAMETER = 4
+COUNTERSINK_DIAMETER = 7
+COUNTERSINK_ANGLE = 82
+CHAMFER_SIZE = 0.5
+
+base = s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+mount = s3d.at(s3d.box("mount", MOUNT_WIDTH, MOUNT_LENGTH, MOUNT_HEIGHT), z=BASE_THICKNESS)
+base = s3d.join(base, mount)
+cavity = s3d.at(s3d.extrude("cavity", s3d.rect(MOUNT_WIDTH - 2 * RIB_WIDTH, MOUNT_LENGTH), SADDLE_DEPTH + CHAMFER_SIZE), z=BASE_THICKNESS + MOUNT_HEIGHT - SADDLE_DEPTH)
+base = s3d.cut(base, cavity)
+base = s3d.hole(base, SCREW_DIAMETER, on=s3d.Frame((0, 0, BASE_THICKNESS + MOUNT_HEIGHT - SADDLE_DEPTH)))
+base = s3d.chamfer(base, CHAMFER_SIZE, angle=20)

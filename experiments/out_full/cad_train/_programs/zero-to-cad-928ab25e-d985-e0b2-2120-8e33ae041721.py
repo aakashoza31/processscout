@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 50.0
+HEIGHT = 12.0
+RIB_WIDTH = 20.0
+RIB_THICKNESS = 5.0
+RIB_HEIGHT = 8.0
+FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 8.0
+HOLE1_OFFSET = 25.0
+HOLE2_OFFSET = 55.0
+HOLE_Y = 0.0
+
+plate = s3d.extrude("Plate", s3d.rect(WIDTH, DEPTH, r=FILLET_RADIUS), HEIGHT)
+rib = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_WIDTH, RIB_THICKNESS, r=FILLET_RADIUS), RIB_HEIGHT), z=HEIGHT)
+s3d.join(plate, rib)

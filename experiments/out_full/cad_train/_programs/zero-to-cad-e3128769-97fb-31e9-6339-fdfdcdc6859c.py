@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_THICKNESS = 10.0
+ARM_WIDTH_MIN = 15.0
+ARM_WIDTH_MAX = 30.0
+FLANGE_WIDTH = 20.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 4.0
+HOLE_SPACING = 20.0
+CHAMFER = 0.8
+
+arm = s3d.extrude("Arm", s3d.poly([(0, 0), (ARM_WIDTH_MIN, 0), (ARM_WIDTH_MIN, ARM_THICKNESS / 3), (ARM_WIDTH_MIN + FLANGE_WIDTH, ARM_THICKNESS / 3), (ARM_WIDTH_MIN + FLANGE_WIDTH, 2 * ARM_THICKNESS / 3), (ARM_WIDTH_MIN, 2 * ARM_THICKNESS / 3), (ARM_WIDTH_MAX, ARM_THICKNESS), (0, ARM_THICKNESS)]), ARM_LENGTH)
+arm = s3d.at(arm, rx=90, x=-ARM_WIDTH_MAX - FLANGE_WIDTH / 2, y=ARM_LENGTH / 2)
+hole_margin = (ARM_LENGTH - 2 * HOLE_SPACING) / 2
+frames = [s3d.Frame((ARM_WIDTH_MIN + FLANGE_WIDTH - (ARM_WIDTH_MAX + FLANGE_WIDTH / 2), ARM_LENGTH / 2 - p, ARM_THICKNESS / 2), normal=(1, 0, 0)) for p in (hole_margin, hole_margin + HOLE_SPACING, hole_margin + 2 * HOLE_SPACING)]
+s3d.hole(arm, HOLE_DIAMETER, depth=HOLE_DEPTH, on=frames)
+s3d.chamfer(arm, CHAMFER, edges="side")

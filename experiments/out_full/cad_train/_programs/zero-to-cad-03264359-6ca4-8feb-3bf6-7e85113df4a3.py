@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+BASE_WIDTH = 60.0
+BASE_HEIGHT = 40.0
+BASE_THICKNESS = 10.0
+BASE_CHAMFER = 0.8
+POCKET_WIDTH = 40.0
+POCKET_HEIGHT = 20.0
+POCKET_DEPTH = 6.0
+POCKET_WALL_THICKNESS = 1.0
+HOLES_DIAMETER = 4.0
+HOLES_DEPTH = 5.0
+HOLES_SPACING = 30.0
+
+body = s3d.extrude("CompactWallMount", s3d.rect(BASE_WIDTH, BASE_HEIGHT, chamfer=BASE_CHAMFER), BASE_THICKNESS)
+s3d.chamfer(body, BASE_CHAMFER, edges="top bottom")
+s3d.hole(body, HOLES_DIAMETER, depth=HOLES_DEPTH, on=s3d.grid(2, 1, HOLES_SPACING))

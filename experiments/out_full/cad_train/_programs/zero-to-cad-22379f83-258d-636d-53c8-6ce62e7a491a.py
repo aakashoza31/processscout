@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+HEX_VERTEX_RADIUS = 40.0
+CIRCLE_RADIUS = 20.0
+PART_HEIGHT = 60.0
+WALL_THICKNESS = 5.0
+CHAMFER_DISTANCE = 2.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 8.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 50.0
+BOSS_RADIUS = 10.0
+BOSS_HEIGHT = 12.0
+THROUGH_HOLE_DIAMETER = 3.0
+
+body = s3d.loft("Part", s3d.polygon(6, 2 * HEX_VERTEX_RADIUS), s3d.at(s3d.circle(2 * CIRCLE_RADIUS), z=PART_HEIGHT))
+s3d.chamfer(body, CHAMFER_DISTANCE)
+s3d.pocket(body, s3d.rect(SLOT_LENGTH, SLOT_WIDTH), depth=WALL_THICKNESS, on=body.face("start"))
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, MOUNT_HOLE_SPACING, MOUNT_HOLE_SPACING))
+boss = s3d.at(s3d.cylinder("Boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=PART_HEIGHT)
+s3d.join(body, boss)
+s3d.hole(body, THROUGH_HOLE_DIAMETER)

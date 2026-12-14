@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 27.5
+FRONT_DEPTH = 6.35
+BACK_DEPTH = 5.0
+TOTAL_DEPTH = FRONT_DEPTH + BACK_DEPTH
+CENTER_Z = (FRONT_DEPTH - BACK_DEPTH) / 2
+
+body = s3d.at(s3d.cylinder("body", 2 * OUTER_RADIUS, TOTAL_DEPTH), z=CENTER_Z)

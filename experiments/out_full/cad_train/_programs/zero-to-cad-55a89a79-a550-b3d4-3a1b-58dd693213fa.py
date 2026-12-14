@@ -1,0 +1,36 @@
+import sand3d as s3d
+import math
+
+CAP_OUTER_RADIUS = 40.0
+CAP_HEIGHT = 30.0
+WALL_THICKNESS = 3.0
+RIDGE_HEIGHT = 5.0
+RIDGE_WIDTH = 2.0
+COUNTERBORE_DIAMETER = 8.0
+COUNTERBORE_DEPTH = 4.0
+SET_SCREW_HOLE_DIAMETER = 3.0
+SEAL_GROOVE_WIDTH = 2.0
+SEAL_GROOVE_DEPTH = 2.0
+CHAMFER_SIZE = 0.8
+
+INNER_RADIUS = CAP_OUTER_RADIUS - WALL_THICKNESS
+RIDGE_OUTER_RADIUS = CAP_OUTER_RADIUS + RIDGE_WIDTH
+BASE_BODY_HEIGHT = CAP_HEIGHT - RIDGE_HEIGHT / 2.0
+SEAL_RADIUS = INNER_RADIUS - SEAL_GROOVE_WIDTH / 2.0
+SEAL_Z = BASE_BODY_HEIGHT - SEAL_GROOVE_DEPTH / 2.0
+
+body = s3d.cylinder("cap", 2 * CAP_OUTER_RADIUS, BASE_BODY_HEIGHT)
+ridge = s3d.tube("ridge", 2 * RIDGE_OUTER_RADIUS, 2 * CAP_OUTER_RADIUS, RIDGE_HEIGHT)
+ridge = s3d.at(ridge, z=CAP_HEIGHT - RIDGE_HEIGHT)
+s3d.join(body, ridge)
+
+cavity_height = BASE_BODY_HEIGHT - 2 * WALL_THICKNESS
+cavity = s3d.cylinder("cavity", 2 * INNER_RADIUS, cavity_height)
+cavity = s3d.at(cavity, z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+s3d.hole(body, SET_SCREW_HOLE_DIAMETER, on=body.face("top"), cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))
+
+groove = s3d.cylinder("seal groove cutter", 2 * SEAL_RADIUS, SEAL_GROOVE_DEPTH)
+groove = s3d.at(groove, z=SEAL_Z - SEAL_GROOVE_DEPTH)
+s3d.cut(body, groove)
+s3d.chamfer(body, CHAMFER_SIZE, angle=30)

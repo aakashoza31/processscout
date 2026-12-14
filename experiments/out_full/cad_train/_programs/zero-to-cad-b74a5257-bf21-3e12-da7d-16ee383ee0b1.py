@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+BODY_LENGTH = 100.0
+WALL_THICKNESS = 5.0
+REAR_FILLET_RADIUS = 3.0
+GROOVE_WIDTH = 6.0
+GROOVE_DEPTH = 3.0
+GROOVE_FRACTION = 0.5
+SLOT_WIDTH_BOTTOM = 20.0
+SLOT_WIDTH_TOP = 12.0
+SLOT_DEPTH = 8.0
+SLOT_LENGTH = 80.0
+SLOT_ANGLE = 30.0
+PORT_RADIUS = 8.0
+PORT_OFFSET = 20.0
+PORT_LENGTH = 30.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 30.0
+
+body = s3d.cylinder("Body", OUTER_DIAMETER, BODY_LENGTH)
+s3d.fillet(body, REAR_FILLET_RADIUS, edges="bottom")
+s3d.cut(body, s3d.at(s3d.cylinder("Cavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, BODY_LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS))
+groove = s3d.tube("Groove", OUTER_DIAMETER - 2 * GROOVE_DEPTH, OUTER_DIAMETER - 2 * GROOVE_DEPTH - 2 * GROOVE_WIDTH, 8.0)
+groove = s3d.at(groove, z=-4.0)
+s3d.cut(body, groove)
+port = s3d.at(s3d.cylinder("Port", 2 * PORT_RADIUS, PORT_LENGTH), z=PORT_OFFSET - PORT_LENGTH)
+s3d.cut(body, port)
+s3d.hole(body, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING), depth=BODY_LENGTH + 2 * WALL_THICKNESS)

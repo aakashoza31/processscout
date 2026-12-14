@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BASE_WIDTH = 23.8125
+BASE_DEPTH = 12.5
+BASE_HEIGHT = 10.0
+NOTCH_WIDTH = 23.8125
+NOTCH_DEPTH = 9.5
+NOTCH_HEIGHT = 8.5
+WALL_WIDTH = 11.5
+WALL_HEIGHT = 20.0
+POCKET_RADIUS = 2.0
+POCKET_DEPTH = 3.44
+POCKET_X = 0.406
+POCKET_Z = 20.0
+
+part = s3d.box("Part", BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT)
+notch = s3d.box("Notch", BASE_WIDTH + 2.0, NOTCH_DEPTH, NOTCH_HEIGHT)
+s3d.cut(part, notch)
+wall = s3d.at(s3d.box("Wall", WALL_WIDTH, BASE_DEPTH, WALL_HEIGHT), x=6.16, z=BASE_HEIGHT)
+s3d.join(part, wall)
+s3d.hole(part, POCKET_RADIUS * 2, on=s3d.Frame((POCKET_X, 0, POCKET_Z + POCKET_DEPTH / 2)), depth=POCKET_DEPTH)

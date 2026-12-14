@@ -1,0 +1,16 @@
+import sand3d as s3d
+import math
+
+ARM_LENGTH = 80.0
+INNER_RADIUS = 10.0
+OUTER_RADIUS = 30.0
+CUTOUT_RADIUS = 5.0
+CUTOUT_CENTER_OFFSET = 20.0
+TAP_DIAMETER = 4.0
+TAP_DEPTH = 40.0
+TAP_CENTER_OFFSET = 22.0
+FILLET_RADIUS = 2.0
+
+arm = s3d.extrude("Arm", s3d.circle(OUTER_RADIUS * 2), ARM_LENGTH)
+s3d.hole(arm, INNER_RADIUS * 2)
+s3d.soften(arm, FILLET_RADIUS, angle=30)

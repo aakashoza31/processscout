@@ -1,0 +1,5 @@
+import sand3d as s3d
+OUTER_RADIUS = 5.08
+INNER_RADIUS = 1.4224
+EXTRUSION_DEPTH = 76.2
+part = s3d.tube("HollowCylinder", OUTER_RADIUS * 2, INNER_RADIUS * 2, EXTRUSION_DEPTH)

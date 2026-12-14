@@ -1,0 +1,22 @@
+import sand3d as s3d
+OUTER_DIAMETER = 60.0
+THICKNESS = 20.0
+BORE_DIAMETER = 20.0
+BORE_DEPTH = THICKNESS - 5.0
+SLOT_WIDTH = 8.0
+SLOT_LENGTH = OUTER_DIAMETER / 2.0 - 5.0
+CHAMFER_DISTANCE = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 15.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 12.0
+
+part = s3d.cylinder("Part", OUTER_DIAMETER, THICKNESS)
+s3d.hole(part, BORE_DIAMETER, depth=BORE_DEPTH, on=s3d.Frame((0, 0, THICKNESS)))
+slot = s3d.chamfer(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_LENGTH, 3 * THICKNESS), CHAMFER_DISTANCE)
+slot = s3d.at(slot, x=OUTER_DIAMETER / 2.0, y=SLOT_LENGTH / 2.0, z=-THICKNESS)
+s3d.cut(part, slot)
+s3d.hole(part, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET, 2 * MOUNT_HOLE_OFFSET))
+rib = s3d.cylinder("Internal rib", BORE_DIAMETER + 2 * RIB_THICKNESS, RIB_HEIGHT)
+rib = s3d.at(rib, z=(THICKNESS - RIB_HEIGHT) / 2.0)
+s3d.join(part, rib)

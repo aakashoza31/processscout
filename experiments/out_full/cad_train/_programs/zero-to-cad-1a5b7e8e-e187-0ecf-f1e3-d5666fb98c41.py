@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+WIDTH = 50.0
+HEIGHT = 20.0
+WALL_THICKNESS = 2.0
+RIB_THICKNESS = 1.0
+RIB_WIDTH = 5.0
+FILLET_RADIUS = 1.5
+
+CAVITY_LENGTH = LENGTH - 2 * WALL_THICKNESS
+CAVITY_WIDTH = WIDTH - 2 * WALL_THICKNESS
+CAVITY_HEIGHT = HEIGHT - WALL_THICKNESS
+RIB_HEIGHT = HEIGHT - 2 * WALL_THICKNESS
+
+tray = s3d.box("Outer shell", LENGTH, WIDTH, HEIGHT)
+s3d.fillet(tray, FILLET_RADIUS, edges="side")
+cavity = s3d.at(s3d.box("Shell cavity", CAVITY_LENGTH, CAVITY_WIDTH, CAVITY_HEIGHT + WALL_THICKNESS), z=WALL_THICKNESS + CAVITY_HEIGHT / 2 - (CAVITY_HEIGHT + WALL_THICKNESS) / 2)
+s3d.cut(tray, cavity)
+rib_long = s3d.at(s3d.box("Longitudinal rib", CAVITY_LENGTH, RIB_WIDTH, RIB_HEIGHT), z=WALL_THICKNESS)
+rib_trans = s3d.at(s3d.box("Transverse rib", RIB_WIDTH, CAVITY_WIDTH, RIB_HEIGHT), z=WALL_THICKNESS)
+s3d.join(tray, rib_long, rib_trans)

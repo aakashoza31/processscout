@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BASE_DIAMETER = 80.0
+BASE_THICKNESS = 8.0
+SLOT_WIDTH = 12.0
+SLOT_LENGTH = BASE_DIAMETER
+SLOT_DEPTH = 2.0
+CENTRAL_HOLE_DIAMETER = 10.0
+STUD_DIAMETER = 6.0
+STUD_HEIGHT = 12.0
+STUD_OVERLAP = 1.0
+
+base = s3d.cylinder("Base", BASE_DIAMETER, BASE_THICKNESS)
+s3d.hole(base, CENTRAL_HOLE_DIAMETER)
+slot = s3d.box("slot", SLOT_WIDTH, SLOT_LENGTH, SLOT_DEPTH + BASE_THICKNESS / 10)
+slot = s3d.at(slot, z=BASE_THICKNESS - SLOT_DEPTH / 2 + BASE_THICKNESS / 20 - (SLOT_DEPTH + BASE_THICKNESS / 10) / 2)
+s3d.cut(base, slot)
+studs = s3d.at(s3d.cylinder("stud", STUD_DIAMETER, STUD_HEIGHT + STUD_OVERLAP), on=s3d.grid(2, 2, 60, 60).move(y=0, z=BASE_THICKNESS - STUD_OVERLAP))
+s3d.join(base, studs)

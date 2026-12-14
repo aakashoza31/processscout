@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+STEM_WIDTH = 20.0
+STEM_HEIGHT = 20.0
+CROSS_LENGTH = 60.0
+CROSS_THICKNESS = 10.0
+HOLE_DIAMETER = 6.0
+HOLE_DEPTH = 4.0
+CHAMFER_SIZE = 0.5
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 30.0
+
+base = s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+stem = s3d.at(s3d.box("stem", STEM_WIDTH, STEM_WIDTH, STEM_HEIGHT), z=BASE_THICKNESS)
+cross = s3d.at(s3d.box("cross", CROSS_LENGTH, CROSS_THICKNESS, STEM_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, stem, cross)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(2, 1, CROSS_LENGTH / 2).move(z=BASE_THICKNESS + STEM_HEIGHT))
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, BASE_WIDTH - 4.0, RIB_HEIGHT), z=RIB_HEIGHT / 2)
+s3d.join(base, s3d.at(rib, on=s3d.grid(2, 1, RIB_SPACING)))

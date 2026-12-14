@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+LEG1_LENGTH = 80.0
+LEG2_LENGTH = 60.0
+SHEET_THICKNESS = 5.0
+WIDTH = 20.0
+INNER_FILLET_RADIUS = 8.0
+COUNTERBORE_DIAMETER = 12.0
+COUNTERBORE_DEPTH = 4.0
+HOLE_CLEARANCE_DIAMETER = 6.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 30.0
+MOUNT_HOLE_OFFSET = 15.0
+NOTCH_WIDTH = 10.0
+NOTCH_DEPTH = 3.0
+
+bracket = s3d.at(s3d.box("bracket", LEG1_LENGTH, SHEET_THICKNESS, WIDTH), y=-SHEET_THICKNESS)
+leg = s3d.box("vertical leg", SHEET_THICKNESS, LEG2_LENGTH, WIDTH)
+s3d.join(bracket, leg)
+hole_x = SHEET_THICKNESS / 2
+hole_y = LEG2_LENGTH / 2 - SHEET_THICKNESS
+s3d.hole(bracket, HOLE_CLEARANCE_DIAMETER, on=(hole_x, hole_y))
+cbore = s3d.at(s3d.cylinder("counterbore cutter", COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH), x=hole_x, y=hole_y, z=WIDTH - COUNTERBORE_DEPTH)
+s3d.cut(bracket, cbore)

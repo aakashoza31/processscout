@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+LAYER_THICKNESS = 2.0
+GAP = 1.0
+SEAM_FILLET = 1.5
+CHAMFER_DIST = 0.5
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+HOLE_ROWS = 2
+HOLE_COLS = 2
+SLOT_WIDTH = 30.0
+SLOT_HEIGHT = 10.0
+RIB_WIDTH = 8.0
+RIB_THICKNESS = 2.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), LAYER_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.pocket(plate, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=LAYER_THICKNESS)
+top = s3d.at(s3d.extrude("top_plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), LAYER_THICKNESS), z=LAYER_THICKNESS + GAP)
+s3d.hole(top, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.pocket(top, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=LAYER_THICKNESS)
+rib = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, PLATE_WIDTH), RIB_THICKNESS), z=0)
+s3d.join(plate, rib, top)
+s3d.chamfer(plate, CHAMFER_DIST, angle=30)

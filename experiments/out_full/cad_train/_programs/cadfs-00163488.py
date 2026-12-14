@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+INNER_WIDTH = 39.7
+INNER_HEIGHT = 14.7
+OUTER_WIDTH = 42.0
+OUTER_HEIGHT = 17.0
+CORNER_RADIUS = 1.0
+BASE_DEPTH = 1.0
+RAISED_DEPTH = 1.0
+PANEL_EXTRA = 0.001
+
+outer = s3d.extrude("RoundedOuter", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT, r=CORNER_RADIUS), BASE_DEPTH)
+panel = s3d.at(s3d.box("InnerRaisedPanel", INNER_WIDTH, INNER_HEIGHT, RAISED_DEPTH + PANEL_EXTRA), x=0.312, y=0.274, z=-RAISED_DEPTH/2)
+s3d.join(outer, panel)

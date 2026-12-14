@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 50.0
+THICKNESS = 10.0
+RIB_HEIGHT = 12.0
+RIB_WIDTH = 30.0
+RIB_DEPTH = 25.0
+COUNTERBORE_DIAMETER = 8.0
+COUNTERBORE_CSK_DIAMETER = 14.0
+COUNTERBORE_DEPTH = 6.0
+TOP_FILLET_RADIUS = 3.0
+EDGE_CHAMFER = 1.0
+
+part = s3d.box("Part", WIDTH, DEPTH, THICKNESS)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), z=THICKNESS)
+s3d.join(part, rib)
+s3d.hole(part, COUNTERBORE_DIAMETER, on=part.face("bottom"), depth=THICKNESS + RIB_HEIGHT, cbore=(COUNTERBORE_CSK_DIAMETER, COUNTERBORE_DEPTH))
+s3d.fillet(part, TOP_FILLET_RADIUS, edges="top")
+s3d.chamfer(part, EDGE_CHAMFER, edges="bottom")

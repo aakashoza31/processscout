@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+MAIN_RADIUS = 52.08
+MAIN_DEPTH = 61.214
+BRANCH_CENTER_X = -40.76
+BRANCH_CENTER_Y = -5.82
+BRANCH_INNER_RADIUS = 7.94
+BRANCH_OUTER_RADIUS = 10.12
+BRANCH_DEPTH = 34.544
+
+main_body = s3d.cylinder("Main body", 2 * MAIN_RADIUS, MAIN_DEPTH)
+branch = s3d.tube("Branch", 2 * BRANCH_OUTER_RADIUS, 2 * BRANCH_INNER_RADIUS, BRANCH_DEPTH)
+branch = s3d.at(branch, x=BRANCH_CENTER_X, y=BRANCH_CENTER_Y, z=-BRANCH_DEPTH)
+s3d.join(main_body, branch)

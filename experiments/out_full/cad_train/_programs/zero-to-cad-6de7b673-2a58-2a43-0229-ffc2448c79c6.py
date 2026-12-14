@@ -1,0 +1,21 @@
+import sand3d as s3d
+HANDLE_LENGTH = 80
+HANDLE_WIDTH = 20
+HANDLE_THICKNESS = 10
+GROOVE_LENGTH = 60
+GROOVE_WIDTH = 8
+GROOVE_DEPTH = 2
+RIB_HEIGHT = 6
+RIB_THICKNESS = 3
+RIB_DEPTH = 3
+RIB_SPACING = 12
+HOLE_DIAMETER = 3
+CHAMFER_DIST = 1
+BOSS_DIAMETER = 12
+BOSS_HEIGHT = 4
+
+body = s3d.box("Handle", HANDLE_LENGTH, HANDLE_WIDTH, HANDLE_THICKNESS)
+s3d.pocket(body, s3d.rect(GROOVE_LENGTH, GROOVE_WIDTH), depth=GROOVE_DEPTH, on=body.face("top"))
+ribs = s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_DEPTH, RIB_HEIGHT), on=s3d.grid(5, 1, RIB_SPACING).move(x=-4, y=HANDLE_WIDTH / 2))
+s3d.join(body, ribs)
+s3d.hole(body, HOLE_DIAMETER, on=s3d.Frame((0, HANDLE_WIDTH / 2, HANDLE_THICKNESS / 2), normal=(0, 1, 0), up=(0, 0, 1)))

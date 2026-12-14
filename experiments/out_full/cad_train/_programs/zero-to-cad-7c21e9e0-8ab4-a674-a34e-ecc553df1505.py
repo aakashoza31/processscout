@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 50.0
+BASE_THICKNESS = 10.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 15.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 6.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 15.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 10.0
+RIB_THICKNESS = 2.0
+
+base = s3d.extrude("base", s3d.rect(BASE_LENGTH, BASE_WIDTH, r=FILLET_RADIUS), BASE_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=BASE_THICKNESS)
+s3d.chamfer(boss, CHAMFER_DISTANCE, edges="top")
+s3d.join(base, boss)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))
+rib_count = int((BASE_LENGTH - 2 * RIB_SPACING) / RIB_SPACING)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), on=s3d.grid(rib_count, 1, RIB_SPACING).move(y=BASE_WIDTH / 2 + RIB_THICKNESS / 2, z=(BASE_THICKNESS - RIB_HEIGHT) / 2))
+s3d.join(base, ribs)

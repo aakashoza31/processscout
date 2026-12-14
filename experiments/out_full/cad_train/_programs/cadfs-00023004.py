@@ -1,0 +1,9 @@
+import sand3d as s3d
+INNER_RADIUS = 50.8
+OUTER_RADIUS = 53.975
+LAYER_HEIGHT = 3.175
+BASE_HEIGHT = LAYER_HEIGHT
+RIM_HEIGHT = LAYER_HEIGHT
+TOTAL_HEIGHT = BASE_HEIGHT + RIM_HEIGHT
+tray = s3d.cylinder("tray", 2 * OUTER_RADIUS, TOTAL_HEIGHT)
+s3d.pocket(tray, s3d.circle(2 * INNER_RADIUS), depth=RIM_HEIGHT, on=tray.face("top"))

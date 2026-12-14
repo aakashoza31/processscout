@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+PAD_RADIUS = 40.0
+PAD_THICKNESS = 8.0
+THROUGH_HOLE_DIAMETER = 10.0
+FILLET_RADIUS = 1.5
+RIB_COUNT = 8
+RIB_WIDTH = 6.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 4.0
+RIB_PENETRATION = 1.5
+POCKET_DEPTH = 3.0
+POCKET_WIDTH = 30.0
+POCKET_HEIGHT = 20.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 30.0
+SLOT_OFFSET = 22.0
+
+pad = s3d.cylinder("Pad", 2 * PAD_RADIUS, PAD_THICKNESS)
+s3d.hole(pad, THROUGH_HOLE_DIAMETER)
+s3d.fillet(pad, FILLET_RADIUS, edges="all")
+s3d.pocket(pad, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=pad.face("bottom"))
+s3d.pocket(pad, s3d.rect(SLOT_WIDTH, SLOT_LENGTH), depth=PAD_THICKNESS + 2 * FILLET_RADIUS, on=pad.face("bottom").move(y=SLOT_OFFSET))
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT + RIB_PENETRATION), on=s3d.ring(RIB_COUNT, PAD_RADIUS - RIB_WIDTH / 2), z=PAD_THICKNESS - RIB_PENETRATION)
+s3d.join(pad, ribs)

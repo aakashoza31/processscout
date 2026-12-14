@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 40.0
+BASE_THICKNESS = 8.0
+BACK_HEIGHT = 30.0
+SLOT_WIDTH = 20.0
+SLOT_LENGTH = 6.0
+SLOT_DEPTH = 4.0
+
+base = s3d.at(s3d.box("base", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS), y=-BASE_THICKNESS / 4, z=15)
+back = s3d.at(s3d.box("back", BASE_THICKNESS, BASE_THICKNESS, BACK_HEIGHT), y=BASE_DEPTH / 2 - BASE_THICKNESS / 4, z=0)
+s3d.join(base, back)

@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+WIDTH = 10
+DEPTH = 10
+HEIGHT = 10
+HOLE_DIAMETER = 2
+COUNTERSINK_DIAMETER = 4
+COUNTERSINK_ANGLE = 90
+HOLE_DEPTH = 5
+
+block = s3d.box("Block", WIDTH, DEPTH, HEIGHT)
+s3d.hole(block, HOLE_DIAMETER, depth=HOLE_DEPTH, csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE), on=block.face("top"))

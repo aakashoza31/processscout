@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+LEAF_LENGTH = 50.0
+LEAF_WIDTH = 30.0
+LEAF_THICKNESS = 2.0
+RIB_WIDTH = 5.0
+RIB_THICKNESS = 1.0
+RIB_LENGTH = LEAF_LENGTH - 10.0
+
+leaf = s3d.box("Leaf", LEAF_LENGTH, LEAF_WIDTH, LEAF_THICKNESS)
+rib = s3d.at(s3d.box("Rib", RIB_LENGTH, RIB_WIDTH, RIB_THICKNESS), z=-RIB_THICKNESS)
+s3d.join(leaf, rib)

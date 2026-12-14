@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 5.0
+SLOT_LENGTH = 25.0
+SLOT_WIDTH = 5.0
+SLOT_ANGLE = 0.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+s3d.pocket(plate, s3d.slot(SLOT_LENGTH, SLOT_WIDTH), depth=PLATE_THICKNESS / 2 + PLATE_THICKNESS / 100, on=plate.face("top"))

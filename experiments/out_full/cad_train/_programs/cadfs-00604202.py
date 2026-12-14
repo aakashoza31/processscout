@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+SIDE_LENGTH = 25.0
+WALL_THICKNESS = 5.0
+INNER_OPENING = SIDE_LENGTH - 2.0 * WALL_THICKNESS
+CUTTER_LENGTH = SIDE_LENGTH + 2.0 * WALL_THICKNESS
+
+body = s3d.box("HollowFrame", SIDE_LENGTH, SIDE_LENGTH, SIDE_LENGTH)
+x_opening = s3d.at(s3d.box("XOpening", CUTTER_LENGTH, INNER_OPENING, INNER_OPENING), z=WALL_THICKNESS)
+y_opening = s3d.at(s3d.box("YOpening", INNER_OPENING, CUTTER_LENGTH, INNER_OPENING), z=WALL_THICKNESS)
+s3d.cut(body, x_opening, y_opening)

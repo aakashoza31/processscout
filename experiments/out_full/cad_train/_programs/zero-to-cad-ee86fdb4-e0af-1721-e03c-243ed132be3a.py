@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+BRACKET_WIDTH = 80.0
+BRACKET_DEPTH = 40.0
+BRACKET_THICKNESS = 8.0
+COUNTERBORE_DIA = 12.0
+COUNTERBORE_DEPTH = 4.0
+CORNER_CHAMFER = 2.0
+
+bracket = s3d.extrude("Bracket", s3d.rect(BRACKET_WIDTH, BRACKET_DEPTH, chamfer=CORNER_CHAMFER), BRACKET_THICKNESS)
+s3d.pocket(bracket, s3d.circle(COUNTERBORE_DIA), depth=COUNTERBORE_DEPTH, on=bracket.face("top"))

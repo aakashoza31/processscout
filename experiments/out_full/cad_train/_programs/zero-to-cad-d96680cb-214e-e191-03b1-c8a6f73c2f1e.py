@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+COVER_LENGTH = 80.0
+COVER_WIDTH = 60.0
+COVER_THICKNESS = 8.0
+TOP_FILLET_RADIUS = 3.0
+HOLE_DIAMETER = 5.0
+HOLE_MARGIN = 8.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 4.0
+RIB_SPACING = 12.0
+CHAMFER_DISTANCE = 1.0
+RIB_OVERLAP = 0.2
+
+cover = s3d.box("Cover", COVER_LENGTH, COVER_WIDTH, COVER_THICKNESS)
+s3d.chamfer(cover, CHAMFER_DISTANCE, edges="bottom")
+s3d.fillet(cover, TOP_FILLET_RADIUS, edges="top")
+s3d.hole(cover, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, (COVER_LENGTH - 2 * HOLE_MARGIN) / (HOLE_COLS - 1), (COVER_WIDTH - 2 * HOLE_MARGIN) / (HOLE_ROWS - 1)))
+num_ribs = int((COVER_LENGTH - 2 * HOLE_MARGIN - RIB_WIDTH) / RIB_SPACING) + 1
+rib = s3d.box("rib", RIB_WIDTH, COVER_WIDTH - 2 * HOLE_MARGIN, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.grid(num_ribs, 1, RIB_SPACING), z=COVER_THICKNESS / 2 - RIB_OVERLAP + RIB_HEIGHT / 2 + 0.8)
+s3d.join(cover, ribs)

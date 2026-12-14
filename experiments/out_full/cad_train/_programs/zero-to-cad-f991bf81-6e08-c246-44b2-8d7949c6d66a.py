@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 80.0
+BLOCK_DEPTH = 50.0
+BLOCK_HEIGHT = 30.0
+CORNER_FILLET = 3.0
+RIB_THICKNESS = 10.0
+RIB_HEIGHT = 5.0
+RIB_LENGTH = BLOCK_DEPTH
+HOLE_DIAMETER = 6.0
+HOLE_DEPTH = 20.0
+CHAMFER_DIST = 2.0
+BASE_VOID_RADIUS = 12.0
+
+block = s3d.extrude("block", s3d.rect(BLOCK_WIDTH, BLOCK_DEPTH, r=CORNER_FILLET), BLOCK_HEIGHT)
+s3d.hole(block, BASE_VOID_RADIUS * 2)
+rib = s3d.extrude("rib", s3d.rect(RIB_THICKNESS, RIB_LENGTH, chamfer=CHAMFER_DIST), RIB_HEIGHT)
+rib = s3d.at(rib, z=BLOCK_HEIGHT)
+s3d.join(block, rib)
+s3d.hole(block, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.Frame((0, 0, BLOCK_HEIGHT + RIB_HEIGHT)))

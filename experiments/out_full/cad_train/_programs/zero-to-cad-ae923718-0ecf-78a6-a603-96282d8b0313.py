@@ -1,0 +1,18 @@
+import sand3d as s3d
+SQUARE_SIDE = 20.0
+SWEEP_LENGTH = 80.0
+FILLET_RADIUS = 0.5
+CHAMFER_SIZE = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 30.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 12.0
+POCKET_DEPTH = 8.0
+POCKET_WIDTH = 12.0
+POCKET_LENGTH = 40.0
+base = s3d.box("result", SQUARE_SIDE, SQUARE_SIDE, SWEEP_LENGTH)
+s3d.chamfer(base, CHAMFER_SIZE, angle=30)
+side = s3d.Frame((0, -SQUARE_SIDE / 2, SWEEP_LENGTH / 2), normal=(0, -1, 0), up=(0, 0, 1))
+s3d.pocket(base, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=POCKET_DEPTH, on=side)
+rib = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_HEIGHT + FILLET_RADIUS / 100.0, SWEEP_LENGTH), y=SQUARE_SIDE / 2 + RIB_HEIGHT / 2 - FILLET_RADIUS / 200)
+s3d.join(base, rib)

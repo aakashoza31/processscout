@@ -1,0 +1,18 @@
+import sand3d as s3d
+import math
+OUTER_RADIUS = 30.0
+WALL_THICKNESS = 5.0
+HEIGHT = OUTER_RADIUS + 5.0
+BLIND_HOLE_RADIUS = 10.0
+BLIND_HOLE_DEPTH = HEIGHT * 0.6
+TOP_FILLET_RADIUS = 2.0
+KNURL_COUNT = 20
+KNURL_BUMP_RADIUS = 2.0
+KNURL_BUMP_HEIGHT = 4.0
+KNURL_CENTER_Z = HEIGHT * 0.5
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+body = s3d.tube("Tube", OUTER_RADIUS * 2, INNER_RADIUS * 2, HEIGHT)
+s3d.fillet(body, TOP_FILLET_RADIUS, edges="top")
+bumps = s3d.at(s3d.cylinder("knurl bump", KNURL_BUMP_RADIUS * 2, KNURL_BUMP_HEIGHT), on=s3d.ring(KNURL_COUNT, OUTER_RADIUS))
+bumps = s3d.at(bumps, z=KNURL_CENTER_Z)
+s3d.join(body, bumps)

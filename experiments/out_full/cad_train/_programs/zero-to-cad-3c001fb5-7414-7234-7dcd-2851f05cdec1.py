@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+MODULE = 5.0
+NUM_TEETH = 20
+THICKNESS = 10.0
+BORE_DIAMETER = 8.0
+OIL_GROOVE_WIDTH = 2.0
+OIL_GROOVE_DEPTH = 2.0
+OUTER_GROOVE_WIDTH = 1.5
+OUTER_GROOVE_DEPTH = 1.0
+CHAMFER_SIZE = 0.5
+PITCH_RADIUS = MODULE * NUM_TEETH / 2.0
+OUTER_RADIUS = PITCH_RADIUS + MODULE
+ROOT_RADIUS = PITCH_RADIUS - 1.25 * MODULE
+TOOTH_ANGLE = 2 * math.pi / NUM_TEETH
+TOOTH_OVERLAP = 1.0
+TOOTH_WIDTH = 2 * OUTER_RADIUS * math.sin(TOOTH_ANGLE * 0.4)
+TOOTH_RADIAL = OUTER_RADIUS - ROOT_RADIUS + TOOTH_OVERLAP
+gear = s3d.extrude("Gear", s3d.circle(2 * ROOT_RADIUS), THICKNESS)
+tooth = s3d.extrude("tooth", s3d.rect(TOOTH_RADIAL, TOOTH_WIDTH), THICKNESS)
+tooth = s3d.at(tooth, x=(ROOT_RADIUS + OUTER_RADIUS - TOOTH_OVERLAP) / 2)
+teeth = s3d.at(tooth, on=s3d.ring(NUM_TEETH, 0))
+s3d.join(gear, teeth)
+s3d.hole(gear, BORE_DIAMETER)
+s3d.chamfer(gear, CHAMFER_SIZE, edges="top", angle=30)

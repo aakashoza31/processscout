@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 4.0
+BOSS_RADIUS = 10.0
+BOSS_HEIGHT = 6.0
+VENT_HOLE_DIAMETER = 4.0
+VENT_ROWS = 3
+VENT_COLUMNS = 4
+VENT_SPACING_X = 12.0
+VENT_SPACING_Y = 15.0
+EDGE_CHAMFER = 0.5
+ETCH_DEPTH = 0.5
+ETCH_MARGIN = 5.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=EDGE_CHAMFER), PLATE_THICKNESS)
+s3d.hole(plate, VENT_HOLE_DIAMETER, on=s3d.grid(VENT_COLUMNS, VENT_ROWS, VENT_SPACING_X, VENT_SPACING_Y))
+boss_top_height = BOSS_HEIGHT - ETCH_DEPTH
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, boss_top_height), z=PLATE_THICKNESS)
+s3d.join(plate, boss)

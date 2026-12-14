@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+SIDE = 36.0
+WINDOW_OFFSET = 7.5
+WINDOW_SIZE = SIDE - 2.0 * WINDOW_OFFSET
+WINDOW_DEPTH = 60.0
+HOLE_RADIUS = 2.5
+COUNTERBORE_RADIUS = 4.25
+TOP_HOLE_DEPTH = 20.0
+COUNTERBORE_DEPTH = 5.5
+SIDE_HOLE_DEPTH = 25.0
+
+body = s3d.box("Body", SIDE, SIDE, SIDE)
+window = s3d.at(s3d.box("Window", WINDOW_DEPTH, WINDOW_SIZE, WINDOW_SIZE), z=WINDOW_OFFSET)
+s3d.cut(body, window)
+s3d.hole(body, 2.0 * HOLE_RADIUS, depth=SIDE_HOLE_DEPTH, on=s3d.Frame((0, SIDE / 2.0, SIDE / 2.0), normal=(0, -1, 0)))
+s3d.hole(body, 2.0 * HOLE_RADIUS, depth=TOP_HOLE_DEPTH, cbore=(2.0 * COUNTERBORE_RADIUS, COUNTERBORE_DEPTH), on=(0, 0, SIDE))

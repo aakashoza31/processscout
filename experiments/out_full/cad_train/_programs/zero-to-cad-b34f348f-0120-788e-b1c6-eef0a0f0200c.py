@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 20.0
+ARM_THICKNESS = 10.0
+TIP_LENGTH = 15.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET = 20.0
+POCKET_WIDTH = 10.0
+POCKET_DEPTH = 6.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 4.0
+FILLET_RADIUS = 1.0
+CHAMFER_DISTANCE = 0.8
+
+arm = s3d.extrude("arm", s3d.poly([(-ARM_LENGTH / 2, -ARM_WIDTH / 2), (ARM_LENGTH / 2 - TIP_LENGTH, -ARM_WIDTH / 2), (ARM_LENGTH / 2 - CHAMFER_DISTANCE, -CHAMFER_DISTANCE * math.tan(math.atan2(ARM_WIDTH / 2, TIP_LENGTH))), (ARM_LENGTH / 2 - CHAMFER_DISTANCE, CHAMFER_DISTANCE * math.tan(math.atan2(ARM_WIDTH / 2, TIP_LENGTH))), (ARM_LENGTH / 2 - TIP_LENGTH, ARM_WIDTH / 2), (-ARM_LENGTH / 2, ARM_WIDTH / 2)]), ARM_THICKNESS)
+s3d.hole(arm, HOLE_DIAMETER, on=(-ARM_LENGTH / 2 + HOLE_OFFSET, 0))
+s3d.pocket(arm, s3d.rect(POCKET_WIDTH, ARM_WIDTH - 4), depth=POCKET_DEPTH, on=arm.face("top").move(x=-ARM_LENGTH / 4))
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_WIDTH, RIB_HEIGHT), x=ARM_LENGTH / 4, z=ARM_THICKNESS)
+s3d.join(arm, rib)
+s3d.soften(arm, FILLET_RADIUS, angle=30)

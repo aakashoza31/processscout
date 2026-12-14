@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100
+PLATE_WIDTH = 80
+PLATE_THICKNESS = 5
+BEVEL_DISTANCE = 1.5
+POCKET_LENGTH = 50
+POCKET_WIDTH = 30
+POCKET_DEPTH = 3
+MOUNT_HOLE_DIAMETER = 5
+MOUNT_HOLE_OFFSET = 10
+RIB_LENGTH = 30
+RIB_WIDTH = 6
+RIB_HEIGHT = 2
+BOSS_DIAMETER = 12
+BOSS_HEIGHT = 4
+CHAMFER_SIZE = 0.8
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_SIZE), PLATE_THICKNESS)
+rib = s3d.at(s3d.extrude("underside_rib", s3d.rect(RIB_LENGTH, RIB_WIDTH, chamfer=CHAMFER_SIZE), RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(plate, rib)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+s3d.pocket(plate, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=plate.face("top"))
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET))

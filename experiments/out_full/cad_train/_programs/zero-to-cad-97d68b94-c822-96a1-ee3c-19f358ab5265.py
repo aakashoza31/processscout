@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+COVER_HEIGHT = 60
+LOWER_RADIUS = 25
+UPPER_RADIUS = 35
+WALL_THICKNESS = 4
+TAB_WIDTH = 20
+TAB_LENGTH = 12
+TAB_THICKNESS = 5
+THREAD_DIA = 6
+THREAD_LENGTH = 30
+HEAD_DIA = 10
+HEAD_DEPTH = 4
+CHAMFER = 2
+SLOT_WIDTH = 6
+SLOT_HEIGHT = 12
+SLOT_DEPTH = WALL_THICKNESS
+SLOT_CENTER_Z = COVER_HEIGHT * 0.3
+RIB_WIDTH = 8
+RIB_HEIGHT = COVER_HEIGHT * 0.5
+RIB_Z_OFFSET = COVER_HEIGHT * 0.25
+
+cover = s3d.cone("cover", LOWER_RADIUS * 2, COVER_HEIGHT, d2=UPPER_RADIUS * 2)
+cavity = s3d.cone("cavity", (LOWER_RADIUS - WALL_THICKNESS) * 2, COVER_HEIGHT, d2=(UPPER_RADIUS - WALL_THICKNESS) * 2)
+s3d.cut(cover, cavity)
+tab = s3d.box("mounting tab", TAB_LENGTH, TAB_THICKNESS, TAB_WIDTH)
+tab = s3d.at(tab, x=LOWER_RADIUS + TAB_LENGTH / 2 - 1, z=TAB_WIDTH)
+s3d.chamfer(tab, CHAMFER, edges="side")
+s3d.join(cover, tab)
+slot = s3d.box("slot tool", UPPER_RADIUS + WALL_THICKNESS - SLOT_DEPTH, SLOT_WIDTH, SLOT_HEIGHT)
+slot = s3d.at(slot, x=(LOWER_RADIUS - SLOT_DEPTH + UPPER_RADIUS + WALL_THICKNESS - 1) / 2, z=SLOT_CENTER_Z)
+s3d.cut(cover, slot)
+rib = s3d.box("internal rib", WALL_THICKNESS, RIB_WIDTH, RIB_HEIGHT)
+rib = s3d.at(rib, x=LOWER_RADIUS - WALL_THICKNESS / 2 - 1, z=RIB_Z_OFFSET + RIB_HEIGHT / 2)
+s3d.join(cover, rib)

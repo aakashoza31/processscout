@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60.0
+WALL_THICKNESS = 4.0
+CAP_HEIGHT = 30.0
+LIP_HEIGHT = 5.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 10.0
+SLOT_WIDTH = 2.0
+SLOT_DEPTH = WALL_THICKNESS
+SLOT_HEIGHT = 8.0
+CHAMFER_SIZE = 0.8
+
+cap = s3d.cylinder("cap", OUTER_DIAMETER, CAP_HEIGHT)
+s3d.hole(cap, OUTER_DIAMETER - 2 * WALL_THICKNESS, on=cap.face("bottom"), depth=CAP_HEIGHT - LIP_HEIGHT)
+rib = s3d.tube("rib", OUTER_DIAMETER - 2 * WALL_THICKNESS, OUTER_DIAMETER - 2 * WALL_THICKNESS - 2 * RIB_THICKNESS, RIB_HEIGHT)
+rib = s3d.at(rib, z=LIP_HEIGHT + RIB_HEIGHT / 2)
+s3d.join(cap, rib)
+slot = s3d.box("slot", SLOT_HEIGHT, SLOT_WIDTH, SLOT_DEPTH)
+slot = s3d.at(slot, x=OUTER_DIAMETER / 2 - SLOT_DEPTH / 2 + SLOT_HEIGHT / 2, z=CAP_HEIGHT - LIP_HEIGHT - SLOT_HEIGHT / 2)
+s3d.cut(cap, slot)
+s3d.chamfer(cap, CHAMFER_SIZE)

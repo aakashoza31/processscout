@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 20.0
+BOSS_RADIUS = 12.0
+BOSS_HEIGHT = 10.0
+FILLET_RADIUS_TOP = 3.0
+CHAMFER_SIZE = 0.8
+COUNTERSINK_DIAMETER = 6.0
+COUNTERSINK_HEAD_DIAMETER = 12.0
+COUNTERSINK_DEPTH = 3.0
+CORNER_PADDING = 10.0
+RIB_WIDTH = 8.0
+RIB_LENGTH = 40.0
+RIB_DEPTH = 5.0
+
+base = s3d.extrude("Base", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_SIZE), BASE_THICKNESS)
+boss_section = s3d.poly([(0, 0), (BOSS_RADIUS, 0), (BOSS_RADIUS, BOSS_HEIGHT - FILLET_RADIUS_TOP), s3d.arc(center=(BOSS_RADIUS - FILLET_RADIUS_TOP, BOSS_HEIGHT - FILLET_RADIUS_TOP), r=FILLET_RADIUS_TOP, start=0, end=90), (0, BOSS_HEIGHT)])
+boss = s3d.revolve("Boss", boss_section)
+boss = s3d.at(boss, z=BASE_THICKNESS)
+s3d.join(base, boss)
+s3d.hole(base, COUNTERSINK_DIAMETER, on=s3d.grid(2, 2, BASE_LENGTH - 2 * CORNER_PADDING, BASE_WIDTH - 2 * CORNER_PADDING), cbore=(COUNTERSINK_HEAD_DIAMETER, COUNTERSINK_DEPTH))
+pockets = s3d.at(s3d.box("BottomPocket", RIB_LENGTH, RIB_WIDTH, RIB_DEPTH), on=s3d.grid(2, 1, BASE_LENGTH / 2))
+pockets = s3d.at(pockets, z=RIB_DEPTH, rx=180)
+s3d.cut(base, pockets)

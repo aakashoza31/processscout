@@ -1,0 +1,23 @@
+import sand3d as s3d
+SOCKET_WIDTH = 60.0
+SOCKET_DEPTH = 40.0
+SOCKET_THICKNESS = 12.0
+WALL_THICKNESS = 4.0
+RIB_WIDTH = 30.0
+RIB_THICKNESS = 8.0
+RIB_HEIGHT = 6.0
+FILLET_RADIUS = 2.0
+CHAMFER_DEPTH = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 20.0
+INNER_WIDTH = SOCKET_WIDTH - 2 * WALL_THICKNESS
+INNER_DEPTH = SOCKET_DEPTH - 2 * WALL_THICKNESS
+base = s3d.extrude("socket", s3d.rect(SOCKET_WIDTH, SOCKET_DEPTH), SOCKET_THICKNESS)
+cavity = s3d.extrude("cavity cutter", s3d.rect(INNER_WIDTH, INNER_DEPTH), SOCKET_THICKNESS + 2 * CHAMFER_DEPTH)
+s3d.at(cavity, z=-CHAMFER_DEPTH)
+s3d.cut(base, cavity)
+rib = s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT)
+s3d.at(rib, y=SOCKET_DEPTH / 2 + RIB_THICKNESS / 2, z=0)
+s3d.join(base, rib)
+s3d.fillet(base, FILLET_RADIUS, edges="side")
+s3d.chamfer(base, CHAMFER_DEPTH, edges="top")

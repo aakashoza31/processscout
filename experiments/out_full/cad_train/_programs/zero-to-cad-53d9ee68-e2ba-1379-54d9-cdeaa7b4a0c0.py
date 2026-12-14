@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+FLANGE_LENGTH = 80.0
+FLANGE_WIDTH = 80.0
+FLANGE_THICKNESS = 8.0
+BOSS_DIAMETER = 14.0
+BOSS_HEIGHT = 6.0
+CLEARANCE = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 22.0
+CHAMFER_DISTANCE = 1.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 4.0
+RIB_LENGTH = 40.0
+RIB_SPACING = 30.0
+
+def rib(x):
+    part = s3d.extrude("Rib", s3d.rect(RIB_LENGTH, RIB_THICKNESS), RIB_HEIGHT)
+    s3d.chamfer(part, CHAMFER_DISTANCE, edges="side")
+    return s3d.at(part, x=x, z=FLANGE_THICKNESS)
+
+result = s3d.extrude("Base", s3d.rect(FLANGE_LENGTH, FLANGE_WIDTH), FLANGE_THICKNESS)
+s3d.chamfer(result, CHAMFER_DISTANCE, edges="side")
+s3d.join(result, rib(-RIB_SPACING / 2), rib(RIB_SPACING / 2))
+s3d.join(result, s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=FLANGE_THICKNESS))
+holes = [(-1.5 * HOLE_SPACING_X, HOLE_SPACING_Y / 2), (-0.5 * HOLE_SPACING_X, HOLE_SPACING_Y / 2), (0.5 * HOLE_SPACING_X, HOLE_SPACING_Y / 2), (1.5 * HOLE_SPACING_X, HOLE_SPACING_Y / 2), (-HOLE_SPACING_X, -HOLE_SPACING_Y / 2), (0, -HOLE_SPACING_Y / 2), (HOLE_SPACING_X, -HOLE_SPACING_Y / 2)]
+s3d.hole(result, HOLE_DIAMETER, depth=FLANGE_THICKNESS + BOSS_HEIGHT + 2 * CLEARANCE, on=holes)

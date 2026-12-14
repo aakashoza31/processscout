@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+BLOCK_WIDTH = 40.0
+BLOCK_LENGTH = 60.0
+BLOCK_HEIGHT = 20.0
+HOLE_DIAMETER = 6.0
+CS_DIAMETER = 12.0
+CS_ANGLE = 82.0
+CHAMFER = 1.0
+GROOVE_LENGTH = 40.0
+GROOVE_WIDTH = 8.0
+GROOVE_DEPTH = 4.0
+RIB_WIDTH = 20.0
+RIB_LENGTH = 30.0
+RIB_HEIGHT = 5.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_OFFSET = 10.0
+base = s3d.box("Base", BLOCK_WIDTH, BLOCK_LENGTH, BLOCK_HEIGHT)
+s3d.hole(base, HOLE_DIAMETER, csk=(CS_DIAMETER, CS_ANGLE))
+s3d.chamfer(base, CHAMFER, angle=45)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), z=BLOCK_HEIGHT)
+side_frame = s3d.Frame((BLOCK_WIDTH / 2, 0, BLOCK_HEIGHT), normal=(-1, 0, 0), up=(0, 0, 1))
+slot = s3d.extrude("Side slot cutter", s3d.slot(GROOVE_LENGTH, GROOVE_WIDTH), GROOVE_DEPTH + 2 * CHAMFER, on=side_frame)
+s3d.cut(base, slot)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, depth=BLOCK_HEIGHT + RIB_HEIGHT, on=s3d.grid(2, 2, BLOCK_WIDTH - 2 * MOUNT_HOLE_OFFSET, BLOCK_LENGTH - 2 * MOUNT_HOLE_OFFSET))

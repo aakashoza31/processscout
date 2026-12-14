@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+VERTICAL_LEG_LENGTH = 70
+BRACKET_THICKNESS = 10
+OUTER_CHAMFER = 1
+
+body = s3d.at(s3d.box("LBracketMount", BRACKET_THICKNESS, VERTICAL_LEG_LENGTH, BRACKET_THICKNESS), z=0)
+s3d.chamfer(body, OUTER_CHAMFER, angle=1)

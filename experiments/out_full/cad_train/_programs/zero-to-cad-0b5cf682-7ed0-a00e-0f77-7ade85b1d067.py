@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40.0
+WALL_THICKNESS = 5.0
+HEIGHT = 30.0
+CAVITY_DEPTH = 2.0
+FILLET_RADIUS = 1.0
+SLOT_WIDTH = 6.0
+SLOT_HEIGHT = 8.0
+SLOT_DISTANCE_FROM_CENTER = (OUTER_RADIUS + (OUTER_RADIUS - WALL_THICKNESS)) / 2.0
+CUTTER_EXTRA_DEPTH = 0.2
+CUTTER_DEPTH = WALL_THICKNESS + CUTTER_EXTRA_DEPTH
+
+part = s3d.cylinder("VentGrilleMount", OUTER_RADIUS * 2, HEIGHT)
+cavity_width = (OUTER_RADIUS - WALL_THICKNESS) * 2 - 2 * FILLET_RADIUS
+cavity = s3d.at(s3d.box("CavityCut", cavity_width, CAVITY_DEPTH, CUTTER_DEPTH), y=HEIGHT - CAVITY_DEPTH / 2, z=CUTTER_DEPTH / 2)
+s3d.cut(part, cavity)
+slot = s3d.at(s3d.box("VentSlot", SLOT_WIDTH, SLOT_HEIGHT, CUTTER_DEPTH), z=CUTTER_DEPTH / 2)
+s3d.cut(part, s3d.at(slot, on=s3d.ring(4, SLOT_DISTANCE_FROM_CENTER)))
+s3d.fillet(part, FILLET_RADIUS, edges="top")

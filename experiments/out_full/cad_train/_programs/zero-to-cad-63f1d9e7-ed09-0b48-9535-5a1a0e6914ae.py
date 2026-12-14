@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+KNOB_DIAMETER = 80.0
+KNOB_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+WAVE_DEPTH = 1.0
+WAVE_PITCH_ANGLE = 15.0
+WAVE_WIDTH = 4.0
+CHAMFER_EDGE = 0.8
+MOUNT_HOLE_DIA = 3.0
+MOUNT_HOLE_OFFSET = 15.0
+
+INNER_RADIUS = KNOB_DIAMETER / 2 - WALL_THICKNESS - WAVE_DEPTH
+NUM_CUTS = int(360 / WAVE_PITCH_ANGLE)
+CUTTER_EXTRA = 2.0
+
+body = s3d.cylinder("Knob", KNOB_DIAMETER, KNOB_HEIGHT)
+s3d.chamfer(body, CHAMFER_EDGE, angle=45, edges="top")
+cutters = s3d.at(s3d.box("wave cut", WAVE_DEPTH, KNOB_HEIGHT + CUTTER_EXTRA, WAVE_WIDTH), z=-WAVE_WIDTH / 2, on=s3d.ring(NUM_CUTS, INNER_RADIUS + WAVE_DEPTH / 2).move(y=-(KNOB_HEIGHT + CUTTER_EXTRA) / 2))
+s3d.cut(body, cutters)
+s3d.hole(body, MOUNT_HOLE_DIA, on=[s3d.Frame((14.0, MOUNT_HOLE_OFFSET, 0), normal=(1, 0, 0)), s3d.Frame((-14.0, -MOUNT_HOLE_OFFSET, 0), normal=(1, 0, 0))])

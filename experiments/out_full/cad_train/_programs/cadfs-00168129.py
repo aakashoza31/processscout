@@ -1,0 +1,7 @@
+import sand3d as s3d
+OUTER_DIAMETER = 99.06
+THICKNESS = 25.4
+HOLE_DIAMETER = 3.81
+HOLE_CIRCLE_RADIUS = 46.4566
+body = s3d.cylinder("Body", OUTER_DIAMETER, THICKNESS)
+s3d.hole(body, HOLE_DIAMETER, on=s3d.ring(4, HOLE_CIRCLE_RADIUS, start=90))

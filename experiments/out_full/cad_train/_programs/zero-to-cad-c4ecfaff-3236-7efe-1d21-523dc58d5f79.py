@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+RECT_WIDTH = 8
+RECT_HEIGHT = 12
+ELLIPSE_WIDTH = 30
+ELLIPSE_HEIGHT = 20
+HANDLE_LENGTH = 70
+
+loft = s3d.loft("Loft", s3d.rect(RECT_WIDTH, RECT_HEIGHT), s3d.at(s3d.ellipse(ELLIPSE_WIDTH, ELLIPSE_HEIGHT), z=HANDLE_LENGTH))

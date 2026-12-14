@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+FLANGE_LENGTH = 80.0
+FLANGE_WIDTH = 50.0
+FLANGE_THICKNESS = 8.0
+POCKET_LENGTH = 40.0
+POCKET_WIDTH = 30.0
+POCKET_DEPTH = 4.0
+HOLE_DIAMETER = 6.0
+COUNTERSINK_DIAMETER = 8.0
+COUNTERSINK_ANGLE = 82.0
+HOLE_SPACING = 40.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_MARGIN = 5.0
+CHAMFER_SIZE = 0.8
+
+part = s3d.box("Flange", FLANGE_LENGTH, FLANGE_WIDTH, FLANGE_THICKNESS)
+s3d.pocket(part, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=part.face("bottom"))
+s3d.hole(part, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING), csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))
+rib = s3d.extrude("Rib", s3d.rect(FLANGE_LENGTH - 2 * RIB_MARGIN, RIB_WIDTH), RIB_HEIGHT)
+ribs = s3d.at(rib, on=[s3d.Frame((0, FLANGE_WIDTH / 4, FLANGE_THICKNESS)), s3d.Frame((0, -FLANGE_WIDTH / 4, FLANGE_THICKNESS))])
+s3d.join(part, ribs)
+s3d.chamfer(part, CHAMFER_SIZE, edges="top")

@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 50.0
+BASE_THICKNESS = 8.0
+FIN_DEPTH = 5.0
+FIN_COUNT = 5
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 10.0
+CHAMFER_LEN = 0.5
+HOLE_DIAMETER = 3.0
+FIN_SLOT_WIDTH = (BASE_WIDTH - 2 * 10) / FIN_COUNT - 2
+BOSS_CENTER_Y = -BASE_WIDTH / 2 + BOSS_DIAMETER / 2 + 5
+BOSS_CENTER_X = -BASE_LENGTH / 2 + BOSS_DIAMETER / 2 + 5
+POCKET_DIAMETER = BOSS_DIAMETER * 0.6
+POCKET_DEPTH = BOSS_HEIGHT * 0.6
+
+base = s3d.extrude("BasePlate", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_THICKNESS, taper=math.degrees(math.atan(5 / BASE_THICKNESS)))
+slots = s3d.at(s3d.box("FinSlot", FIN_SLOT_WIDTH, FIN_DEPTH, BASE_THICKNESS + 2), on=s3d.grid(FIN_COUNT, 1, FIN_SLOT_WIDTH + 2).move(y=4), z=-1)
+s3d.cut(base, slots)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), x=BOSS_CENTER_X, y=BOSS_CENTER_Y, z=BASE_THICKNESS)
+s3d.join(base, boss)
+s3d.hole(base, POCKET_DIAMETER, depth=POCKET_DEPTH, on=s3d.Frame((BOSS_CENTER_X, BOSS_CENTER_Y, BASE_THICKNESS + BOSS_HEIGHT)))
+s3d.hole(base, HOLE_DIAMETER, on=[(-30, -20), (30, -20), (-30, 20), (30, 20)])

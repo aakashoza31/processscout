@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_WALL_THICKNESS = 4.0
+FRAME_DEPTH = 8.0
+U_GAP = 30.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING_X = 40.0
+HOLE_SPACING_Y = 30.0
+CHAMFER_DIST = 1.0
+
+tray = s3d.extrude("parametric_tray", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_DIST), BASE_THICKNESS + FRAME_DEPTH)
+s3d.chamfer(tray, CHAMFER_DIST, edges="bottom")
+s3d.pocket(tray, s3d.rect(BASE_LENGTH - 2 * FRAME_WALL_THICKNESS, BASE_WIDTH - U_GAP), depth=FRAME_DEPTH)
+s3d.hole(tray, HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y))

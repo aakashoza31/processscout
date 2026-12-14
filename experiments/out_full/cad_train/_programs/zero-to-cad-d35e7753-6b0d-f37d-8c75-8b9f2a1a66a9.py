@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 30.0
+PLATE_THICKNESS = 5.0
+KEYWAY_WIDTH = 6.0
+KEYWAY_DEPTH = 2.0
+KEYWAY_OFFSET = 10.0
+HOLE_DIAMETER = 8.0
+HOLE_OFFSET_FROM_EDGE = 12.0
+CHAMFER_SIZE = 2.0
+RIB_WIDTH = 3.0
+RIB_LENGTH = 8.0
+RIB_THICKNESS = 2.0
+RIB_SPACING_TARGET = 20.0
+TAB_WIDTH = 15.0
+TAB_LENGTH = 20.0
+
+plate = s3d.at(s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS), x=PLATE_LENGTH / 10)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="side")
+s3d.pocket(plate, s3d.rect(KEYWAY_WIDTH, PLATE_WIDTH - 2 * KEYWAY_OFFSET), depth=KEYWAY_DEPTH, on=plate.face("top").move(x=PLATE_LENGTH / 2 - KEYWAY_OFFSET - KEYWAY_WIDTH / 2))
+s3d.hole(plate, HOLE_DIAMETER, on=[(-PLATE_LENGTH / 2 + HOLE_OFFSET_FROM_EDGE + PLATE_LENGTH / 10, 0), (PLATE_LENGTH / 2 - HOLE_OFFSET_FROM_EDGE + PLATE_LENGTH / 10, 0)])
+rib_count = int((PLATE_LENGTH - 2 * RIB_SPACING_TARGET) / RIB_SPACING_TARGET) + 1
+rib_spacing = (PLATE_LENGTH - RIB_WIDTH) / (rib_count - 1)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_LENGTH, RIB_THICKNESS), on=s3d.grid(rib_count, 1, rib_spacing), z=PLATE_THICKNESS)
+s3d.join(plate, ribs)
+tab = s3d.at(s3d.box("tab", TAB_LENGTH, TAB_WIDTH, PLATE_THICKNESS), x=-PLATE_LENGTH / 2 - TAB_LENGTH / 2 + PLATE_LENGTH / 10)
+s3d.join(plate, tab)

@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 101.6
+PLATE_HEIGHT = 63.5
+PLATE_THICKNESS = 12.7
+PLATE_BOTTOM = 25.4
+HOLE_CENTER_X = 0.0
+HOLE_CENTER_Y = 16.51
+HOLE_RADIUS = 8.21
+TEXT_SIZE = 10.0
+TEXT_DEPTH = 12.7
+plate = s3d.at(s3d.box("Plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS), z=PLATE_BOTTOM)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=(HOLE_CENTER_X, HOLE_CENTER_Y))
+lettering = s3d.at(s3d.extrude("RaisedText", s3d.text("LAREE MAGIK", TEXT_SIZE), TEXT_DEPTH), x=0.0, y=0.0, z=PLATE_BOTTOM + PLATE_THICKNESS - 0.01)
+s3d.join(plate, lettering)

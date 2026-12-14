@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+SIDE_LENGTH = 25
+DEPTH = SIDE_LENGTH
+HEIGHT = SIDE_LENGTH
+
+cube = s3d.box("Mesh", SIDE_LENGTH, DEPTH, HEIGHT)

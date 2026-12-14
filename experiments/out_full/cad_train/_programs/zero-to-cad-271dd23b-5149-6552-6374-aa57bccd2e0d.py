@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_HEIGHT = 30.0
+ARM_WIDTH = 20.0
+WALL_THICKNESS = 3.0
+RIB_HEIGHT = 12.0
+RIB_WIDTH = 6.0
+RIB_OFFSET_FROM_END = 15.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 30.0
+CHAMFER_SIZE = 1.0
+
+arm = s3d.box("Arm", ARM_LENGTH, ARM_HEIGHT, ARM_WIDTH)
+inner_cut = s3d.at(s3d.box("Inner cut", ARM_LENGTH, ARM_HEIGHT - 2 * WALL_THICKNESS, ARM_WIDTH - WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(arm, inner_cut)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, ARM_HEIGHT - 2 * WALL_THICKNESS, RIB_HEIGHT), x=ARM_LENGTH / 2 - RIB_OFFSET_FROM_END - RIB_WIDTH / 2)
+s3d.join(arm, rib)
+s3d.hole(arm, HOLE_DIAMETER, on=[(-HOLE_SPACING / 2, 0), (HOLE_SPACING / 2, 0)])
+s3d.chamfer(arm, CHAMFER_SIZE, edges="side")

@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+HEX_FLAT_HALF = 9.525
+HEX_SIDE_HALF = HEX_FLAT_HALF / 3**0.5
+HEX_POINT_X = 2 * HEX_SIDE_HALF
+HEAD_THICKNESS = 9.525
+SHAFT_RADIUS = 7.14
+SHAFT_LENGTH = 25.4
+BOOLEAN_OVERLAP = HEAD_THICKNESS / 1000
+
+head = s3d.extrude("HexHead", s3d.polygon(6, 2 * HEX_POINT_X), HEAD_THICKNESS)
+shaft = s3d.at(s3d.cylinder("Shaft", 2 * SHAFT_RADIUS, SHAFT_LENGTH + BOOLEAN_OVERLAP), z=HEAD_THICKNESS - BOOLEAN_OVERLAP)
+fastener = s3d.join(head, shaft)

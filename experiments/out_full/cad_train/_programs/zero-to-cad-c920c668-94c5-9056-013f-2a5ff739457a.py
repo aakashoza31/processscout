@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 60.0
+BRACKET_WIDTH = 40.0
+THICKNESS = 5.0
+CHAMFER_SIZE = 1.0
+
+plate = s3d.extrude("Bracket", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH, chamfer=CHAMFER_SIZE), THICKNESS)

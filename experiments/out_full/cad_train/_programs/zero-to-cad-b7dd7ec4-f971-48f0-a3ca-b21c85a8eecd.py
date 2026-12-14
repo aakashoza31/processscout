@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BASE_WIDTH = 50.0
+BASE_HEIGHT = 30.0
+HEIGHT = 20.0
+CENTRAL_HOLE_DIAMETER = 12.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+MARKER_WIDTH = 20.0
+MARKER_HEIGHT = 5.0
+MARKER_DEPTH = 2.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 8.0
+RIB_DEPTH = 2.0
+RIB_COUNT = 6
+
+body = s3d.extrude("Body", s3d.rect(BASE_WIDTH, BASE_HEIGHT, r=FILLET_RADIUS), HEIGHT)
+s3d.hole(body, CENTRAL_HOLE_DIAMETER)
+s3d.pocket(body, s3d.rect(MARKER_WIDTH, MARKER_HEIGHT), depth=MARKER_DEPTH, on=body.face("top"))
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="bottom")

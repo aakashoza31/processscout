@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 60.0
+OUTER_HEIGHT = 40.0
+OUTER_RADIUS = 20.0
+INNER_WIDTH = 40.0
+INNER_HEIGHT = 25.0
+INNER_RADIUS = 12.5
+BODY_DEPTH = 60.0
+SIDE_HOLE_DIAMETER = 6.0
+SIDE_HOLE_HEIGHT = 32.0
+SIDE_HOLE_DEPTH = 25.0
+
+body = s3d.extrude("Body", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT, r=OUTER_RADIUS), BODY_DEPTH)
+opening = s3d.extrude("Opening", s3d.rect(INNER_WIDTH, INNER_HEIGHT, r=INNER_RADIUS), BODY_DEPTH)
+s3d.cut(body, opening)
+s3d.hole(body, SIDE_HOLE_DIAMETER, depth=SIDE_HOLE_DEPTH, on=s3d.Frame((0, OUTER_HEIGHT / 2, SIDE_HOLE_HEIGHT), normal=(0, -1, 0)))

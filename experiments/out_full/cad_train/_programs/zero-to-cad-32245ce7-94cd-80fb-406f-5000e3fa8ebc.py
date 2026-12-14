@@ -1,0 +1,24 @@
+import sand3d as s3d
+BODY_WIDTH = 80.0
+BODY_HEIGHT = 30.0
+BODY_LENGTH = 60.0
+WALL_THICKNESS = 2.0
+DOVETAIL_DEPTH = 8.0
+DOVETAIL_WIDTH_TOP = 20.0
+DOVETAIL_WIDTH_BOTTOM = 16.0
+TOP_CHAMFER = 1.0
+PIN_HOLE_DIA = 3.0
+PIN_HOLE_SPACING = 12.0
+PIN_HOLE_COUNT = 4
+PIN_HOLE_DEPTH = 5.0
+
+body = s3d.extrude("Body", s3d.rect(BODY_WIDTH, BODY_HEIGHT), BODY_LENGTH)
+s3d.chamfer(body, TOP_CHAMFER, edges="top", angle=45)
+cavity = s3d.box("InteriorCavity", BODY_WIDTH - 2 * WALL_THICKNESS, BODY_HEIGHT - 2 * WALL_THICKNESS, BODY_LENGTH - WALL_THICKNESS)
+s3d.at(cavity, z=0)
+s3d.cut(body, cavity)
+side_profile = s3d.poly([(-DOVETAIL_WIDTH_BOTTOM / 2, 0), (-DOVETAIL_WIDTH_TOP / 2, DOVETAIL_DEPTH), (DOVETAIL_WIDTH_TOP / 2, DOVETAIL_DEPTH), (DOVETAIL_WIDTH_BOTTOM / 2, 0)])
+groove = s3d.extrude("DovetailCutter", side_profile, DOVETAIL_DEPTH + WALL_THICKNESS)
+s3d.at(groove, x=-BODY_WIDTH / 2 - WALL_THICKNESS, y=0, z=BODY_LENGTH / 2)
+s3d.cut(body, groove)
+s3d.hole(body, PIN_HOLE_DIA, depth=PIN_HOLE_DEPTH, on=s3d.grid(PIN_HOLE_COUNT, 1, PIN_HOLE_SPACING, 0).move(z=BODY_LENGTH))

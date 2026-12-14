@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+RIB_WIDTH = 12.0
+RIB_HEIGHT = 10.0
+RIB_LENGTH = PLATE_LENGTH - 20.0
+FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 5.3
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 20.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+
+plate = s3d.extrude("BasePlate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+rib = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_LENGTH, RIB_WIDTH), RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, rib)
+s3d.pocket(plate, s3d.rect(RIB_LENGTH - 8.0, RIB_WIDTH - 4.0), depth=1.0, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, depth=PLATE_THICKNESS + RIB_HEIGHT + 1.0, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))

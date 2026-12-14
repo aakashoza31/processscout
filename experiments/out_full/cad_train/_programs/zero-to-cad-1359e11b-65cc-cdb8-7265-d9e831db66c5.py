@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 20.0
+CENTRAL_BORE_DIAMETER = 30.0
+POCKET_WIDTH = 20.0
+POCKET_HEIGHT = 15.0
+POCKET_DEPTH = 10.0
+POCKET_SEAT_DIA = 12.0
+MOUNTING_HOLE_DIAMETER = 5.0
+MOUNTING_HOLE_SPACING = 60.0
+MOUNTING_HOLE_OFFSET = 25.0
+CHAMFER_SIZE = 2.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = BLOCK_HEIGHT / 2
+RIB_LENGTH = BLOCK_LENGTH - 4.0
+CLEARANCE = 1.0
+
+part = s3d.box("Part", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+part = s3d.at(part, z=BLOCK_HEIGHT / 2)
+s3d.hole(part, CENTRAL_BORE_DIAMETER)
+s3d.hole(part, MOUNTING_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNTING_HOLE_SPACING).move(y=MOUNTING_HOLE_OFFSET))
+s3d.chamfer(part, CHAMFER_SIZE, edges="top")
+pocket_tool = s3d.box("Pocket cutter", POCKET_DEPTH + 2 * CLEARANCE, POCKET_WIDTH, POCKET_HEIGHT)
+pocket_tool = s3d.at(pocket_tool, x=BLOCK_LENGTH / 2 - POCKET_DEPTH / 2 + CLEARANCE / 2, z=(BLOCK_HEIGHT - POCKET_HEIGHT) / 2)
+s3d.cut(part, pocket_tool)
+seat = s3d.cylinder("Pocket seat", POCKET_SEAT_DIA, POCKET_DEPTH)
+seat = s3d.at(seat, x=BLOCK_LENGTH / 2 - POCKET_DEPTH, y=0, z=(BLOCK_HEIGHT - POCKET_SEAT_DIA) / 2, ry=90)
+s3d.join(part, seat)
+rib = s3d.box("Bottom rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT)
+rib = s3d.at(rib, z=0)
+s3d.join(part, rib)

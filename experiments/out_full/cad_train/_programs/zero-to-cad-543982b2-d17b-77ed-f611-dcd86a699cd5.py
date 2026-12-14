@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+FRAME_OUTER_RADIUS = 30.0
+FRAME_INNER_RADIUS = 25.0
+FRAME_HEIGHT = 12.0
+
+base = s3d.box("Base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+frame = s3d.tube("Frame", FRAME_OUTER_RADIUS * 2, FRAME_INNER_RADIUS * 2, FRAME_HEIGHT)
+frame = s3d.at(frame, z=BASE_THICKNESS)
+s3d.join(base, frame)

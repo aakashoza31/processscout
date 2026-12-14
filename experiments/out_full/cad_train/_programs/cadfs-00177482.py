@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80
+BASE_DEPTH = BASE_WIDTH
+BASE_THICKNESS = 10
+POST_DIAMETER = 20
+POST_HEIGHT = 25
+POST_SPACING = 40
+POST_COUNT = 2
+
+part = s3d.box("Part", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS)
+posts = s3d.at(s3d.cylinder("post", POST_DIAMETER, POST_HEIGHT), on=s3d.grid(POST_COUNT, 1, POST_SPACING), z=BASE_THICKNESS)
+s3d.join(part, posts)

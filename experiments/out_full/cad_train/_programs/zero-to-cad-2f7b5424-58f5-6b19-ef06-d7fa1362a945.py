@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+WIDTH = 90.0
+DEPTH = 80.0
+THICKNESS = 4.0
+ROLL_RADIUS = 1.5
+CHAMFER_DIST = 0.5
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 12.0
+HOLE_SPACING_Y = 12.0
+EDGE_CLEARANCE = 5.0
+PATTERN_ROWS = 5
+PATTERN_COLS = 6
+TAB_WIDTH = 10.0
+TAB_HEIGHT = 20.0
+TAB_THICKNESS = 3.0
+TAB_OFFSET = 15.0
+
+plate = s3d.box("Plate", WIDTH, DEPTH, THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(PATTERN_COLS, PATTERN_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=-WIDTH / 2 + EDGE_CLEARANCE + HOLE_DIAMETER / 2, y=-DEPTH / 2 + EDGE_CLEARANCE + HOLE_DIAMETER / 2))
+s3d.fillet(plate, ROLL_RADIUS, edges="top")
+tabs = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_HEIGHT, TAB_THICKNESS), x=-WIDTH / 2 + TAB_OFFSET + TAB_WIDTH / 2, y=DEPTH / 2 + TAB_HEIGHT / 2, z=THICKNESS / 2)
+tab_image = s3d.at(s3d.copy(tabs), x=WIDTH / 2 - TAB_OFFSET - TAB_WIDTH / 2)
+s3d.join(plate, tabs, tab_image)
+s3d.chamfer(plate, CHAMFER_DIST, edges="bottom")

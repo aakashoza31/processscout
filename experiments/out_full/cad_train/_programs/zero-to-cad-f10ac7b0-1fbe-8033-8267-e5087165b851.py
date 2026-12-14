@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+
+KNOB_PATH_RADIUS = 30.0
+HEX_PROFILE_DIAMETER = 10.0
+CLEARANCE_RADIUS = 4.0
+BASE_FILLET_RADIUS = 1.0
+BASE_THICKNESS = 5.0
+BOSS_RADIUS = 4.0
+BOSS_HEIGHT = 5.0
+BOSS_OVERLAP = -0.5
+TAB_WIDTH = 6.0
+TAB_HEIGHT = 4.0
+TAB_DEPTH = 3.0
+
+BASE_RADIUS = KNOB_PATH_RADIUS + HEX_PROFILE_DIAMETER / 2
+CUTTER_DEPTH = HEX_PROFILE_DIAMETER * 2 + BASE_THICKNESS * 2
+
+base = s3d.cylinder("Knob", BASE_RADIUS * 2, BASE_THICKNESS * 2)
+s3d.at(base, z=-BASE_THICKNESS)
+s3d.chamfer(base, BASE_FILLET_RADIUS, edges="top", angle=30)
+s3d.hole(base, CLEARANCE_RADIUS * 2, depth=CUTTER_DEPTH)
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=BOSS_OVERLAP)
+s3d.join(base, boss)
+tab = s3d.at(s3d.box("tab", TAB_WIDTH, TAB_HEIGHT, TAB_DEPTH), z=BOSS_OVERLAP + BOSS_HEIGHT)
+s3d.join(base, tab)

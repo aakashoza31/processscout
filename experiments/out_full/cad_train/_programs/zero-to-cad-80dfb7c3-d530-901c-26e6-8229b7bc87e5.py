@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BASE_RADIUS = 15.0
+BASE_HEIGHT = 20.0
+TAB_WIDTH = 30.0
+TAB_HEIGHT = 10.0
+CENTRAL_BORE_DIAMETER = 6.0
+HOLE_DIAMETER = 3.0
+HOLE_CHAMFER = 0.7
+INNER_HOLE_RADIUS = 7.0
+OUTER_HOLE_RADIUS = 12.0
+HOLES_PER_CIRCLE = 6
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 6.0
+RIB_DEPTH = 8.0
+
+part = s3d.cylinder("Part", BASE_RADIUS * 2, BASE_HEIGHT)
+tab = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_HEIGHT, BASE_HEIGHT), z=0)
+s3d.join(part, tab)
+rib = s3d.at(s3d.box("Rib", RIB_DEPTH, RIB_WIDTH, RIB_HEIGHT), x=BASE_RADIUS + RIB_DEPTH / 2, z=(BASE_HEIGHT - RIB_HEIGHT) / 2)
+s3d.join(part, rib)
+s3d.hole(part, CENTRAL_BORE_DIAMETER)
+s3d.hole(part, HOLE_DIAMETER, on=s3d.ring(HOLES_PER_CIRCLE, INNER_HOLE_RADIUS))
+s3d.hole(part, HOLE_DIAMETER, on=s3d.ring(HOLES_PER_CIRCLE, OUTER_HOLE_RADIUS))
+s3d.chamfer(part, HOLE_CHAMFER, edges="top")

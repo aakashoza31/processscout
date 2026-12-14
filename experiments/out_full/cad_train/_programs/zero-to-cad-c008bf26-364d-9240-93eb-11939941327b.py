@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BRACKET_WIDTH = 70.0
+BRACKET_HEIGHT = 40.0
+BRACKET_THICKNESS = 8.0
+SLOT_WIDTH = 12.0
+SLOT_HEIGHT = 5.0
+HOLE_DIAMETER = 10.0
+RIB_WIDTH = 15.0
+RIB_HEIGHT = 6.0
+RIB_OFFSET_Y = 12.0
+RIB_EXTRUDE = 4.0
+CHAMFER_SIZE = 1.0
+
+plate = s3d.at(s3d.box("Bracket", BRACKET_WIDTH, BRACKET_THICKNESS, BRACKET_HEIGHT), x=0, y=0, z=0)
+rib = s3d.at(s3d.box("rib", RIB_EXTRUDE, RIB_WIDTH, RIB_HEIGHT), x=BRACKET_WIDTH / 2 + RIB_EXTRUDE / 2, y=0, z=RIB_OFFSET_Y)
+s3d.join(plate, rib)
+s3d.hole(plate, HOLE_DIAMETER)
+s3d.chamfer(plate, CHAMFER_SIZE)

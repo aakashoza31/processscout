@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 60.0
+BLOCK_HEIGHT = 15.0
+BEARING_DIAMETER = 30.0
+BEARING_SEAT_DEPTH = 5.0
+OUTER_FILLET_RADIUS = 2.0
+EDGE_CHAMFER = 0.5
+HOLE_DIAMETER = 6.0
+HOLE_PATTERN_RADIUS = 20.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_OFFSET = 12.0
+RIB_HEIGHT = 2.0
+RIB_LENGTH = 30.0
+RIB_WIDTH = 10.0
+
+base = s3d.extrude("Base", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, r=OUTER_FILLET_RADIUS), BLOCK_HEIGHT)
+s3d.hole(base, BEARING_DIAMETER)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(4, HOLE_PATTERN_RADIUS, angle=360))
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.ring(2, MOUNT_HOLE_OFFSET, angle=0).turn(ry=90))
+rib = s3d.extrude("Rib", s3d.rect(RIB_LENGTH, RIB_WIDTH), RIB_HEIGHT)
+rib = s3d.chamfer(rib, EDGE_CHAMFER, edges="top")
+rib = s3d.at(rib, z=BLOCK_HEIGHT)
+s3d.join(base, rib)

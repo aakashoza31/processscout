@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 80.0
+BASE_THICKNESS = 5.0
+FRAME_OUTER_RADIUS = 35.0
+FRAME_INNER_RADIUS = 30.0
+FRAME_HEIGHT = 8.0
+RIB_WIDTH = 6.0
+RIB_LENGTH = FRAME_INNER_RADIUS * 2
+RIB_HEIGHT = 4.0
+HOLE_DIAMETER = 4.0
+HOLE_CIRCLE_RADIUS = (FRAME_INNER_RADIUS + FRAME_OUTER_RADIUS) / 2
+HOLE_COUNT = 12
+CHAMFER_DISTANCE = 0.5
+VERTICAL_CHAMFER = 0.2
+
+base = s3d.box("Parametric part", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="bottom")
+s3d.chamfer(base, VERTICAL_CHAMFER, edges="side")
+frame = s3d.tube("frame", FRAME_OUTER_RADIUS * 2, FRAME_INNER_RADIUS * 2, FRAME_HEIGHT)
+s3d.join(base, frame)
+rib = s3d.box("rib", RIB_LENGTH, RIB_WIDTH, RIB_HEIGHT)
+s3d.at(rib, z=FRAME_HEIGHT)
+s3d.chamfer(rib, CHAMFER_DISTANCE, edges="top")
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_CIRCLE_RADIUS).move(z=FRAME_HEIGHT))

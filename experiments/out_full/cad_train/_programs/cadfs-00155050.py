@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 14.8
+BASE_INNER_RADIUS = 5.125
+WALL_INNER_RADIUS = 12.7
+BASE_DEPTH = 1.5
+WALL_DEPTH = 25.0
+TOTAL_HEIGHT = BASE_DEPTH + WALL_DEPTH
+
+base = s3d.tube("base", OUTER_RADIUS * 2, BASE_INNER_RADIUS * 2, BASE_DEPTH)
+outer = s3d.tube("outer wall", OUTER_RADIUS * 2, WALL_INNER_RADIUS * 2, TOTAL_HEIGHT)
+s3d.join(base, outer)

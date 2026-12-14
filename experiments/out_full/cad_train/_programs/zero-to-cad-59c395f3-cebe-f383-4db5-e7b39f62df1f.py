@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 50.0
+LENGTH = 60.0
+WALL_THICKNESS = 6.0
+FLANGE_LENGTH = 10.0
+FLANGE_DIAMETER = 70.0
+BOLT_HOLE_DIAMETER = 5.0
+BOLT_CIRCLE_DIAMETER = 40.0
+BOLT_HOLE_COUNT = 4
+KEYWAY_WIDTH = 8.0
+KEYWAY_DEPTH = 4.0
+VENT_HOLE_DIAMETER = 4.0
+VENT_HOLE_COUNT = 6
+
+INNER_DIAMETER = OUTER_DIAMETER - 2 * WALL_THICKNESS
+INNER_RADIUS = INNER_DIAMETER / 2
+OUTER_RADIUS = OUTER_DIAMETER / 2
+KEYWAY_LENGTH = LENGTH - FLANGE_LENGTH
+HOLE_DEPTH = FLANGE_LENGTH + WALL_THICKNESS + 1.0
+
+housing = s3d.tube("housing", OUTER_DIAMETER, INNER_DIAMETER, LENGTH)
+flange = s3d.at(s3d.cylinder("flange", FLANGE_DIAMETER, FLANGE_LENGTH), z=LENGTH / 2)
+housing = s3d.join(housing, flange)
+keyway = s3d.at(s3d.box("keyway cutter", KEYWAY_DEPTH, KEYWAY_WIDTH, KEYWAY_LENGTH), x=OUTER_RADIUS - KEYWAY_DEPTH / 2)
+housing = s3d.cut(housing, keyway)
+vent_frames = s3d.ring(VENT_HOLE_COUNT, INNER_RADIUS + WALL_THICKNESS / 2).turn(ry=90).move(z=0)
+vents = s3d.at(s3d.cylinder("vent cutter", VENT_HOLE_DIAMETER, WALL_THICKNESS + 0.2), on=vent_frames)
+housing = s3d.cut(housing, vents)
+s3d.hole(housing, BOLT_HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.ring(BOLT_HOLE_COUNT, BOLT_CIRCLE_DIAMETER / 2).move(z=LENGTH / 2 + FLANGE_LENGTH))

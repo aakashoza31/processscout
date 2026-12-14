@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_HEIGHT = 60.0
+BASE_THICKNESS = 10.0
+PERIMETER_CHAMFER = 1.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 10.0
+RIB_WIDTH = 12.0
+RIB_THICKNESS = 5.0
+RIB_FILLET = 0.8
+
+base = s3d.extrude("Base", s3d.rect(BASE_WIDTH, BASE_HEIGHT, chamfer=PERIMETER_CHAMFER), BASE_THICKNESS)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, BASE_WIDTH - 2 * MOUNT_HOLE_OFFSET, BASE_HEIGHT - 2 * MOUNT_HOLE_OFFSET).move(y=0))
+rib = s3d.extrude("Rib", s3d.rect(RIB_WIDTH, BASE_HEIGHT), RIB_THICKNESS)
+rib = s3d.at(rib, z=BASE_THICKNESS)
+rib = s3d.fillet(rib, RIB_FILLET, edges="top")
+s3d.join(base, rib)

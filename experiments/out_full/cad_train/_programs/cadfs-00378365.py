@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 666
+PLATE_HEIGHT = 870
+PLATE_DEPTH = 18
+NOTCH_DEPTH = 18
+NOTCH_HEIGHT = 60
+
+plate = s3d.extrude("NotchedPlate", s3d.poly([
+    (-PLATE_WIDTH / 2, -PLATE_HEIGHT / 2),
+    (PLATE_WIDTH / 2, -PLATE_HEIGHT / 2),
+    (PLATE_WIDTH / 2, PLATE_HEIGHT / 2),
+    (-PLATE_WIDTH / 2, PLATE_HEIGHT / 2),
+    (-PLATE_WIDTH / 2, 435),
+    (-PLATE_WIDTH / 2 + NOTCH_DEPTH, 435),
+    (-PLATE_WIDTH / 2 + NOTCH_DEPTH, 375),
+    (-PLATE_WIDTH / 2, 375),
+    (-PLATE_WIDTH / 2, 225),
+    (-PLATE_WIDTH / 2 + NOTCH_DEPTH, 225),
+    (-PLATE_WIDTH / 2 + NOTCH_DEPTH, 165),
+    (-PLATE_WIDTH / 2, 165),
+    (-PLATE_WIDTH / 2, -102.5),
+    (-PLATE_WIDTH / 2 + NOTCH_DEPTH, -102.5),
+    (-PLATE_WIDTH / 2 + NOTCH_DEPTH, -162.5),
+    (-PLATE_WIDTH / 2, -162.5),
+]), PLATE_DEPTH)

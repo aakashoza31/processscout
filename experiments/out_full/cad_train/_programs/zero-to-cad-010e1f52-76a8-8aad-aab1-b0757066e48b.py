@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+ARM_HEIGHT = 60
+ARM_THICKNESS = 8
+FLANGE_LENGTH = 30
+WEB_THICKNESS = 6
+DEPTH = 10
+CHAMFER_SIZE = 1
+HOLE_DIAMETER = 5
+HOLE_SPACING = 20
+SLOT_LENGTH = 12
+SLOT_WIDTH = 4
+
+TOTAL_WIDTH = ARM_THICKNESS + FLANGE_LENGTH
+plate = s3d.extrude("ParametricPart", s3d.poly([(-TOTAL_WIDTH / 2, 0), (-TOTAL_WIDTH / 2, ARM_HEIGHT), (TOTAL_WIDTH / 2, ARM_HEIGHT), (TOTAL_WIDTH / 2, ARM_THICKNESS), (ARM_THICKNESS - TOTAL_WIDTH / 2, 0)], chamfer=CHAMFER_SIZE), DEPTH, both=True)
+plate = s3d.transform(plate, rx=90)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.Frame((-5, 0, ARM_HEIGHT * 0.25), normal=(0, 1, 0)))

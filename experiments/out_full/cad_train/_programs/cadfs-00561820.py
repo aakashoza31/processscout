@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+HALF_WIDTH = 38.1
+HALF_HEIGHT = 19.05
+BODY_DEPTH = 38.1
+CUT_LEFT = 21.18
+CUT_RIGHT = 33.88
+CUT_BOTTOM = 8.07
+CUT_TOP = 14.42
+CUT_DEPTH = 25.4
+
+body = s3d.box("Body", 2 * HALF_WIDTH, 2 * HALF_HEIGHT, BODY_DEPTH)
+recess = s3d.at(s3d.box("Recess", CUT_RIGHT - CUT_LEFT, CUT_TOP - CUT_BOTTOM, CUT_DEPTH), x=(CUT_LEFT + CUT_RIGHT) / 2, y=(CUT_BOTTOM + CUT_TOP) / 2, z=BODY_DEPTH - CUT_DEPTH)
+s3d.cut(body, recess)

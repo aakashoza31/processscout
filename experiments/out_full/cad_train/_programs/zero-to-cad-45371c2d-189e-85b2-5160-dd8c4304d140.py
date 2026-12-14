@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+FLANGE_LENGTH = 100.0
+FLANGE_WIDTH = 80.0
+FLANGE_THICKNESS = 6.0
+RIB_HEIGHT = 8.0
+RIB_WIDTH = 30.0
+CHAMFER_SIZE = 2.0
+HOLE_DIAMETER = 6.0
+HOLE_ROWS = 2
+HOLE_COLUMNS = 4
+HOLE_MARGIN_EDGE = 12.0
+HOLE_MARGIN_Y = 15.0
+BOTTOM_RIB_THICKNESS = 2.0
+BOTTOM_RIB_LENGTH = 30.0
+BOTTOM_RIB_WIDTH = 10.0
+
+base = s3d.at(s3d.extrude("flange", s3d.rect(FLANGE_LENGTH, FLANGE_WIDTH, chamfer=CHAMFER_SIZE), FLANGE_THICKNESS), z=2.0)
+rib = s3d.at(s3d.extrude("upper rib", s3d.rect(FLANGE_LENGTH, RIB_WIDTH, chamfer=CHAMFER_SIZE), RIB_HEIGHT), z=FLANGE_THICKNESS + 2.0)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(HOLE_COLUMNS, HOLE_ROWS, (FLANGE_WIDTH - 2 * HOLE_MARGIN_EDGE) / (HOLE_COLUMNS - 1), (FLANGE_LENGTH - 2 * HOLE_MARGIN_Y) / (HOLE_ROWS - 1)))
+bottom_ribs = s3d.at(s3d.box("bottom ribs", BOTTOM_RIB_WIDTH, BOTTOM_RIB_LENGTH, BOTTOM_RIB_THICKNESS), on=s3d.grid(2, 1, FLANGE_WIDTH / 2), z=0)
+s3d.join(base, bottom_ribs)
+s3d

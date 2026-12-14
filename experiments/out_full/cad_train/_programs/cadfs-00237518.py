@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 69.85
+BORE_RADIUS = 40.005
+BOLT_CIRCLE_RADIUS = 46.4947
+BOLT_HOLE_RADIUS = 1.3335
+PLATE_THICKNESS = 6.096
+PLATE_OFFSET = 25.4
+LUG_COUNT = 8
+LUG_OUTER_RADIUS = 76.2
+LUG_INNER_RADIUS = 66.675
+LUG_WIDTH = 5.969
+BOOLEAN_OVERLAP = 0.05
+
+lug_length = LUG_OUTER_RADIUS - LUG_INNER_RADIUS
+lug_center_radius = (LUG_OUTER_RADIUS + LUG_INNER_RADIUS) / 2
+plate = s3d.cylinder("Plate", 2 * OUTER_RADIUS, PLATE_THICKNESS)
+s3d.hole(plate, 2 * BORE_RADIUS)
+lug = s3d.box("Lug", lug_length + BOOLEAN_OVERLAP, LUG_WIDTH, PLATE_THICKNESS)
+lugs = s3d.at(lug, on=s3d.ring(LUG_COUNT, lug_center_radius))
+s3d.join(plate, lugs)
+s3d.hole(plate, 2 * BOLT_HOLE_RADIUS, on=s3d.ring(4, BOLT_CIRCLE_RADIUS))

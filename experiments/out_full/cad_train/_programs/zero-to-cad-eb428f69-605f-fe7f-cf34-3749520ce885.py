@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_LENGTH = 100.0
+PLATE_THICKNESS = 5.0
+RIB_WIDTH = 5.0
+RIB_THICK = 2.0
+RIB_SPACING = 20.0
+RIB_EDGE_OFFSET = 10.0
+DRAIN_HOLE_DIA = 20.0
+DRAIN_CHAMFER = 1.0
+MOUNT_HOLE_DIA = 6.0
+MOUNT_HOLE_SPACING_X = 60.0
+MOUNT_HOLE_SPACING_Y = 30.0
+EDGE_CHAMFER = 0.5
+BOSS_WIDTH = 20.0
+BOSS_THICK = 2.0
+
+base = s3d.at(s3d.extrude("base", s3d.rect(PLATE_WIDTH, PLATE_LENGTH, chamfer=EDGE_CHAMFER), PLATE_THICKNESS), z=RIB_THICK)
+s3d.hole(base, DRAIN_HOLE_DIA, csk=(DRAIN_HOLE_DIA + 2 * DRAIN_CHAMFER, 90))
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, MOUNT_HOLE_SPACING_X, MOUNT_HOLE_SPACING_Y))
+rib_count = int((PLATE_WIDTH - 2 * RIB_EDGE_OFFSET) // RIB_SPACING) + 1
+rib_length = PLATE_LENGTH - 2 * RIB_EDGE_OFFSET
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, rib_length, RIB_THICK), on=s3d.grid(rib_count, 1, RIB_SPACING).move(x=RIB_WIDTH / 2 + RIB_EDGE_OFFSET - PLATE_WIDTH / 2 + (rib_count - 1) * RIB_SPACING / 2))
+s3d.join(base, ribs)
+boss = s3d.at(s3d.box("boss", BOSS_WIDTH, BOSS_WIDTH, BOSS_THICK), z=PLATE_THICKNESS + RIB_THICK)
+s3d.join(base, boss)

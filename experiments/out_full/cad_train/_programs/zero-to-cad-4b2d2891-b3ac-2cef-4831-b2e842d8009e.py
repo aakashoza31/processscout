@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 50.0
+BASE_THICKNESS = 12.0
+CAVITY_MARGIN = 5.0
+CAVITY_DEPTH = 8.0
+CAVITY_CORNER_WIDTH = 12.0
+CAVITY_CORNER_DEPTH = 6.0
+RIB_WIDTH = 4.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 6.0
+RIB_SPACING = 12.0
+VENT_DIAMETER = 6.0
+VENT_DEPTH = 4.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_EDGE = 8.0
+CHAMFER_DISTANCE = 0.5
+
+base = s3d.at(s3d.box("Base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS), z=RIB_HEIGHT)
+ribs = s3d.at(s3d.box("Ribs", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), on=s3d.grid(6, 4, RIB_SPACING, RIB_SPACING).move(x=-3, y=-0.5))
+s3d.join(base, ribs)
+cavity = s3d.poly([(-35, -20), (-23, -20), (-23, -14), (35, -14), (35, 20), (-35, 20)])
+s3d.pocket(base, cavity, depth=CAVITY_DEPTH, on=base.face("top"))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, depth=BASE_THICKNESS + RIB_HEIGHT + CAVITY_DEPTH + CHAMFER_DISTANCE, on=s3d.grid(2, 2, BASE_LENGTH - 2 * MOUNT_HOLE_EDGE, BASE_WIDTH - 2 * MOUNT_HOLE_EDGE))
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top", angle=30)

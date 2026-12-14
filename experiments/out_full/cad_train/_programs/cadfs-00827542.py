@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+SIDE = 304.8
+WALL_THICKNESS = 19.05
+INNER_SIDE = SIDE - 2 * WALL_THICKNESS
+BOTTOM_THICKNESS = WALL_THICKNESS
+CAVITY_HEIGHT = SIDE - BOTTOM_THICKNESS
+
+box = s3d.box("Hollow box", SIDE, SIDE, SIDE)
+s3d.pocket(box, s3d.rect(INNER_SIDE, INNER_SIDE), depth=CAVITY_HEIGHT, on=box.face("top"))

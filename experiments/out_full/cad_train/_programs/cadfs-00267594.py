@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 279.4
+OUTER_HEIGHT = 127.0
+DEPTH = 25.4
+
+slab = s3d.box("Slab", OUTER_WIDTH, DEPTH, OUTER_HEIGHT)

@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+HALF_WIDTH = 38.1
+HALF_HEIGHT = 25.4
+HOLE_RADIUS = 9.09
+DEPTH = 25.4
+
+part = s3d.extrude("Part", s3d.poly([(-HALF_WIDTH, HALF_HEIGHT), (-HALF_WIDTH, -HALF_HEIGHT), (HALF_WIDTH, -HALF_HEIGHT), (HALF_WIDTH, 0), (0, HALF_HEIGHT)]), DEPTH)
+s3d.hole(part, 2 * HOLE_RADIUS)

@@ -1,0 +1,14 @@
+import sand3d as s3d
+BASE_LENGTH = 70
+BASE_WIDTH = 45
+BASE_HEIGHT = 6
+RIB_DIAMETER = 30
+RIB_SIDES = 3
+RIB_HEIGHT = 8.5
+WORKPLANE_OFFSET = -0.5
+RIB_CENTER_X = 15 - BASE_LENGTH / 2
+RIB_CENTER_Y = 0
+base = s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_HEIGHT)
+rib = s3d.extrude("rib", s3d.polygon(RIB_SIDES, RIB_DIAMETER), RIB_HEIGHT)
+rib = s3d.at(rib, x=RIB_CENTER_X, y=RIB_CENTER_Y, z=BASE_HEIGHT + WORKPLANE_OFFSET)
+s3d.join(base, rib)

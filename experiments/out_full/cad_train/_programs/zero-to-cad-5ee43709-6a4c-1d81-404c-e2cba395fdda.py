@@ -1,0 +1,26 @@
+import sand3d as s3d
+COVER_DIAMETER = 80
+COVER_HEIGHT = 30
+WALL_THICKNESS = 3
+LIP_HEIGHT = 5
+LIP_THICKNESS = 2
+ENTRY_DIAMETER = 12
+ENTRY_CHAMFER = 1
+ENTRY_OFFSET = 10
+ENTRY_Z = COVER_HEIGHT / 2
+MOUNT_HOLE_DIA = 4
+MOUNT_SPACING = 30
+RIB_HEIGHT = 8
+RIB_WIDTH = 6
+RIB_THICKNESS = 2
+INNER_RADIUS = COVER_DIAMETER / 2 - WALL_THICKNESS
+LIP_RADIUS = INNER_RADIUS - LIP_THICKNESS
+outer = s3d.cylinder("Cover", COVER_DIAMETER, COVER_HEIGHT)
+cavity = s3d.at(s3d.cylinder("Cavity", INNER_RADIUS * 2, COVER_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(outer, cavity)
+lip = s3d.at(s3d.cylinder("Lip", LIP_RADIUS * 2, LIP_HEIGHT), y=COVER_HEIGHT)
+s3d.join(outer, lip)
+s3d.hole(outer, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_SPACING))
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(outer, rib)
+outer = s3d.at(outer, y=-12.5, z=RIB_HEIGHT)

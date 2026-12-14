@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+CORNER_RADIUS = 3.0
+RIB_HEIGHT = 1.0
+RIB_WIDTH = 2.0
+RIB_FILLET = 0.6
+MOUNT_HOLE_DIAMETER = 5.5
+MOUNT_HOLE_OFFSET = 10.0
+CENTRAL_BOSS_DIAMETER = 15.0
+CENTRAL_BOSS_HEIGHT = 3.0
+CENTRAL_HOLE_DIAMETER = 4.0
+STIFF_RIB_WIDTH = 4.0
+CABLE_SLOT_WIDTH = 10.0
+CABLE_SLOT_HEIGHT = 5.0
+CABLE_SLOT_OFFSET = 20.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=CORNER_RADIUS), PLATE_THICKNESS)
+boss = s3d.at(s3d.cylinder("Central boss", CENTRAL_BOSS_DIAMETER, CENTRAL_BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET, 2 * MOUNT_HOLE_OFFSET))
+s3d.hole(plate, CENTRAL_HOLE_DIAMETER, depth=PLATE_THICKNESS + CENTRAL_BOSS_HEIGHT)
+s3d.cut(plate, s3d.at(s3d.box("Cable slot", CABLE_SLOT_WIDTH, CABLE_SLOT_HEIGHT, PLATE_THICKNESS + CENTRAL_BOSS_HEIGHT + 2.0), y=-(PLATE_WIDTH / 2 - CABLE_SLOT_OFFSET), z=-1.0))
+rib1 = s3d.at(s3d.box("Stiffening rib 1", STIFF_RIB_WIDTH, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, RIB_HEIGHT), z=PLATE_THICKNESS)
+rib2 = s3d.at(s3d.box("Stiffening rib 2", STIFF_RIB_WIDTH, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET, RIB_HEIGHT), rz=90, z=PLATE_THICKNESS)
+s3d.join(plate, rib1, rib2)
+outer = s3d.extrude("Edge rib outer", s3d.rect(PLATE_LENGTH + 2 * RIB_WIDTH, PLATE_WIDTH + 2 * RIB_WIDTH, r=RIB_FILLET), RIB_HEIGHT)
+inner = s3d.extrude("Edge rib inner", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=RIB_FILLET), RIB_HEIGHT + 0.02, both=True)
+s3d.at(inner, z=RIB_HEIGHT / 2)
+s3d.cut(outer, inner)
+s3d.join(plate, outer)

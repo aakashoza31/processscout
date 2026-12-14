@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 60.0
+PANEL_THICKNESS = 5.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 6.0
+HOLE_COUNT = 9
+CHAMFER_SIZE = 1.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 2.0
+
+panel = s3d.box("panel", PANEL_WIDTH, PANEL_HEIGHT, PANEL_THICKNESS)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, PANEL_WIDTH, RIB_HEIGHT), z=PANEL_THICKNESS)
+s3d.join(panel, rib)
+s3d.hole(panel, HOLE_DIAMETER, depth=PANEL_THICKNESS + RIB_HEIGHT, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING))
+s3d.chamfer(panel, CHAMFER_SIZE, edges="side")

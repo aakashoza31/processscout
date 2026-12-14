@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 45.0
+PLATE_HEIGHT = 42.4
+PLATE_THICKNESS = 1.0
+LARGE_HOLE_RADIUS = 1.5
+SMALL_HOLE_RADIUS = 1.0
+COUNTERSINK_WIDTH = 1.0
+CENTER_OPENING_WIDTH = 5.5
+CENTER_OPENING_HEIGHT = 3.7
+RIB_WIDTH = 20.0
+RIB_THICKNESS = 1.0
+RIB_DEPTH = 12.0
+
+part = s3d.at(s3d.box("Plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS), z=RIB_DEPTH)
+rib = s3d.at(s3d.box("Underside rib", RIB_WIDTH, RIB_THICKNESS, RIB_DEPTH), x=7.5, y=-20.7, z=0)
+s3d.join(part, rib)
+s3d.pocket(part, s3d.rect(CENTER_OPENING_WIDTH, CENTER_OPENING_HEIGHT), depth=PLATE_THICKNESS, on=part.face("top").move(x=-1.95, y=0.55))
+s3d.hole(part, 2 * LARGE_HOLE_RADIUS, csk=(2 * (LARGE_HOLE_RADIUS + COUNTERSINK_WIDTH), 90), on=[(17.5, 16.2), (-16.2, -16.2)])
+s3d.hole(part, 2 * SMALL_HOLE_RADIUS, on=[(12.3, 15.1), (-12.2, -16.0)])

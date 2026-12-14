@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+OUTER_RADIUS_BASE = 40.0
+OUTER_RADIUS_STEP = 45.0
+BORE_RADIUS = 10.0
+RING_THICKNESS_BASE = 8.0
+STEP_HEIGHT = 4.0
+CHAMFER_DISTANCE = 0.5
+MOUNT_HOLE_RADIUS = 2.5
+MOUNT_HOLE_COUNT = 4
+MOUNT_RADIUS = 30.0
+SLOT_WIDTH = 3.0
+SLOT_LENGTH = 20.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 3.0
+RIB_OFFSET = 12.0
+TOTAL_HEIGHT = RING_THICKNESS_BASE + STEP_HEIGHT
+
+base = s3d.cylinder("ring", OUTER_RADIUS_BASE * 2, RING_THICKNESS_BASE)
+upper = s3d.at(s3d.cylinder("upper step", OUTER_RADIUS_STEP * 2, STEP_HEIGHT), z=RING_THICKNESS_BASE)
+s3d.join(base, upper)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, TOTAL_HEIGHT), x=RIB_OFFSET, z=0)
+s3d.join(base, rib)
+s3d.hole(base, BORE_RADIUS * 2)
+s3d.hole(base, MOUNT_HOLE_RADIUS * 2, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_RADIUS))
+slot = s3d.at(s3d.box("slot", SLOT_WIDTH + 0.1, SLOT_LENGTH, TOTAL_HEIGHT), x=OUTER_RADIUS_STEP - SLOT_WIDTH + (SLOT_WIDTH + 0.1) / 2)
+s3d.cut(base, slot)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")

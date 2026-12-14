@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+HOUSING_LENGTH = 100.0
+WALL_THICKNESS = 4.0
+VENT_SLOT_WIDTH = 12.0
+VENT_SLOT_HEIGHT = 30.0
+VENT_SLOT_SPACING = 25.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 40.0
+CHAMFER_DISTANCE = 1.0
+
+body = s3d.cylinder("Housing", OUTER_DIAMETER, HOUSING_LENGTH)
+cavity = s3d.at(s3d.cylinder("cavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, HOUSING_LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+body = s3d.cut(body, cavity)
+slot = s3d.box("vent slot", WALL_THICKNESS * 1.5, VENT_SLOT_WIDTH, VENT_SLOT_HEIGHT)
+slots = s3d.at(slot, z=VENT_SLOT_SPACING - VENT_SLOT_HEIGHT / 2, on=s3d.ring(2, OUTER_DIAMETER / 2 - WALL_THICKNESS / 2))
+upper_slots = s3d.at(s3d.box("upper vent slot", WALL_THICKNESS * 1.5, VENT_SLOT_WIDTH, VENT_SLOT_HEIGHT), z=HOUSING_LENGTH - VENT_SLOT_SPACING - VENT_SLOT_HEIGHT / 2, on=s3d.ring(2, OUTER_DIAMETER / 2 - WALL_THICKNESS / 2))
+body = s3d.cut(body, slots, upper_slots)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, depth=WALL_THICKNESS + 0.5, on=s3d.grid(2, 2, MOUNT_HOLE_SPACING, MOUNT_HOLE_SPACING).move(z=HOUSING_LENGTH))
+s3d.chamfer(body, CHAMFER_DISTANCE, angle=1.0)

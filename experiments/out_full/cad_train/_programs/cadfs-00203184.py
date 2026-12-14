@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+PROFILE_HEIGHT = 27.0
+PROFILE_WIDTH = 30.0
+LOWER_STEP_HEIGHT = 5.0
+LOWER_STEP_X = 25.0
+EXTRUSION_DEPTH = 41.3
+WALL_THICKNESS = 0.8
+CHAMFER_WIDTH = 0.5
+
+profile = s3d.poly([(-PROFILE_WIDTH / 2, 0), (-PROFILE_WIDTH / 2, PROFILE_HEIGHT), (PROFILE_WIDTH / 2, PROFILE_HEIGHT), (PROFILE_WIDTH / 2, LOWER_STEP_HEIGHT), (LOWER_STEP_X - PROFILE_WIDTH / 2, 0)])
+part = s3d.extrude("ParametricShell", profile, EXTRUSION_DEPTH)
+part = s3d.transform(part, y=EXTRUSION_DEPTH / 2, rx=90)
+s3d.chamfer(part, CHAMFER_WIDTH, angle=1.0)

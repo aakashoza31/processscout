@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BODY_HEIGHT = 25.0
+TOP_FLANGE_HEIGHT = 4.0
+BODY_OUTER_RADIUS = 20.0
+TOP_FLANGE_RADIUS = 22.0
+SNAP_PROTRUSION_RADIUS = 3.0
+SNAP_PROTRUSION_HEIGHT = 5.0
+SNAP_OFFSET = 0.0
+PILOT_HOLE_DIAMETER = 4.0
+FILLET = 1.0
+
+body = s3d.cylinder("Body", BODY_OUTER_RADIUS * 2, BODY_HEIGHT)
+flange = s3d.at(s3d.cylinder("TopFlange", TOP_FLANGE_RADIUS * 2, TOP_FLANGE_HEIGHT), z=BODY_HEIGHT)
+s3d.join(body, flange)
+snap_x = BODY_OUTER_RADIUS - SNAP_PROTRUSION_RADIUS / 2 + SNAP_OFFSET
+snap = s3d.at(s3d.cylinder("Snap", SNAP_PROTRUSION_RADIUS * 2, SNAP_PROTRUSION_HEIGHT), x=snap_x, z=BODY_HEIGHT - SNAP_PROTRUSION_HEIGHT)
+s3d.join(body, snap)
+s3d.hole(body, PILOT_HOLE_DIAMETER)
+s3d.fillet(body, FILLET, edges="top")

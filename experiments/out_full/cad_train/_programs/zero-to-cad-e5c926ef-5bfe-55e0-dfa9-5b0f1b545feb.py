@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 6.0
+CORNER_RADIUS = 5.0
+REINFORCEMENT_BASE = 40.0
+REINFORCEMENT_THICKNESS = 4.0
+SHELL_THICKNESS = 0.8
+CHAMFER_DISTANCE = 0.5
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 12.0
+CENTRAL_HOLE_DIAMETER = 12.0
+
+plate = s3d.at(s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=CORNER_RADIUS), PLATE_THICKNESS), y=-2.5)
+reinforcement = s3d.at(s3d.extrude("Reinforcement", s3d.polygon(3, REINFORCEMENT_BASE), REINFORCEMENT_THICKNESS), y=PLATE_WIDTH / 4 - 2.5, z=PLATE_THICKNESS, rz=90)
+s3d.join(plate, reinforcement)
+cavity = s3d.at(s3d.extrude("Shell cavity", s3d.rect(PLATE_LENGTH - 2 * SHELL_THICKNESS, PLATE_WIDTH - 2 * SHELL_THICKNESS, r=CORNER_RADIUS - SHELL_THICKNESS), PLATE_THICKNESS - 2 * SHELL_THICKNESS), y=-2.5, z=SHELL_THICKNESS)
+s3d.cut(plate, cavity)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET, 2 * MOUNT_HOLE_OFFSET).move(y=-2.5))
+s3d.hole(plate, CENTRAL_HOLE_DIAMETER, on=(0, -2.5))
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="bottom", angle=30)

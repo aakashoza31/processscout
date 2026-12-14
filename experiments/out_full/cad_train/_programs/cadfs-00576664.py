@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 22
+HOLE_DIAMETER = 41
+THICKNESS = 2
+OFFSET_DISTANCE = 25
+SEGMENT_COUNT = 128
+
+part = s3d.tube("AnnularExtrusion", OUTER_RADIUS * 2, HOLE_DIAMETER, THICKNESS)
+s3d.at(part, z=OFFSET_DISTANCE)

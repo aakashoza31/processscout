@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 105.6
+OUTER_HEIGHT = 59.66
+OUTER_RADIUS = 10.0
+OUTER_DEPTH = 25.0
+POCKET_WIDTH = 78.75
+POCKET_HEIGHT = 38.78
+POCKET_RADIUS = 10.0
+POCKET_DEPTH = 13.5
+
+body = s3d.extrude("RoundedPocketedSolid", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT, r=OUTER_RADIUS), OUTER_DEPTH)
+s3d.pocket(body, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT, r=POCKET_RADIUS), depth=POCKET_DEPTH, on=body.face("top"))

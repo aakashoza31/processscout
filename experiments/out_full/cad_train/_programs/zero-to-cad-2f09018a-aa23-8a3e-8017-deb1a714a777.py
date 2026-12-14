@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+JAW_WIDTH = 80.0
+JAW_HEIGHT = 30.0
+JAW_THICKNESS = 10.0
+GROOVE_WIDTH = 60.0
+GROOVE_DEPTH = 6.0
+GROOVE_RADIUS = 1.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 15.0
+NUM_HOLES = 3
+EDGE_CHAMFER = 0.5
+RIB_HEIGHT = 3.0
+RIB_MARGIN = 5.0
+WALL_THICKNESS = 2.0
+
+jaw = s3d.box("Jaw", JAW_WIDTH, JAW_THICKNESS, JAW_HEIGHT)
+s3d.pocket(jaw, s3d.rect(GROOVE_WIDTH, GROOVE_DEPTH), depth=GROOVE_DEPTH, on=jaw.face("top"))
+hole_start = -JAW_WIDTH / 2 + WALL_THICKNESS + HOLE_DIAMETER / 2
+s3d.hole(jaw, HOLE_DIAMETER, on=[(-36.0, 0.0), (-21.0, 0.0), (-6.0, 0.0)])
+s3d.chamfer(jaw, EDGE_CHAMFER, edges="side")

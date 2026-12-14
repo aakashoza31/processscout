@@ -1,0 +1,19 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 60.0
+LENGTH = 70.0
+SPLINE_TAPER_RATIO = 0.9
+SET_SCREW_HEAD_DIAMETER = 15.0
+SET_SCREW_HEAD_HEIGHT = 5.0
+SET_SCREW_OFFSET_ALONG = 30.0
+KEY_GROOVE_WIDTH = 10.0
+KEY_GROOVE_DEPTH = 5.0
+
+outer = s3d.spline([(OUTER_DIAMETER / 2, LENGTH * 0.5), (OUTER_DIAMETER / 2 * SPLINE_TAPER_RATIO, LENGTH * 0.8), (INNER_DIAMETER / 2, LENGTH)], tangents=((0, 1), (-1, 0)))
+profile = s3d.poly([(OUTER_DIAMETER / 2, 0), (OUTER_DIAMETER / 2, LENGTH * 0.5), outer, (INNER_DIAMETER / 2, LENGTH), (INNER_DIAMETER / 2, 0)])
+sleeve = s3d.revolve("sleeve", profile)
+keyway = s3d.at(s3d.box("keyway", KEY_GROOVE_DEPTH, KEY_GROOVE_WIDTH, LENGTH), x=OUTER_DIAMETER / 2 - KEY_GROOVE_DEPTH / 2, z=LENGTH / 2)
+s3d.cut(sleeve, keyway)
+screw = s3d.at(s3d.cylinder("set_screw_head", SET_SCREW_HEAD_DIAMETER, SET_SCREW_HEAD_HEIGHT), x=OUTER_DIAMETER / 2 - SET_SCREW_HEAD_DIAMETER / 4 + SET_SCREW_HEAD_HEIGHT / 2 - 2.45, z=SET_SCREW_OFFSET_ALONG, ry=90)
+s3d.join(sleeve, screw)
+s3d.at(sleeve, x=-0.625)

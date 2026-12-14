@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+COVER_LENGTH = 80.0
+COVER_WIDTH = 60.0
+COVER_THICKNESS = 8.0
+WALL_THICKNESS = 2.0
+CHAMFER_DISTANCE = 1.5
+VENT_SLOT_WIDTH = 8.0
+VENT_SLOT_HEIGHT = 30.0
+VENT_SLOT_SPACING = 12.0
+NUM_VENT_ROWS = 2
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_OFFSET = 10.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 4.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 10.0
+
+cover = s3d.extrude("Cover", s3d.rect(COVER_LENGTH, COVER_WIDTH, chamfer=CHAMFER_DISTANCE), COVER_THICKNESS)
+cavity = s3d.at(s3d.extrude("Interior cavity", s3d.rect(COVER_LENGTH - 2 * WALL_THICKNESS, COVER_WIDTH - 2 * WALL_THICKNESS, chamfer=CHAMFER_DISTANCE), COVER_THICKNESS - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+cover = s3d.cut(cover, cavity)
+s3d.hole(cover, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, COVER_LENGTH - 2 * MOUNT_HOLE_OFFSET, COVER_WIDTH - 2 * MOUNT_HOLE_OFFSET))
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=COVER_THICKNESS / 2)
+cover = s3d.join(cover, boss)
+ribs = []
+for i in range(5):
+    y = -COVER_WIDTH / 2 + WALL_THICKNESS + i * RIB_SPACING
+    ribs.append(s3d.at(s3d.box("Rib", COVER_LENGTH - 2 * WALL_THICKNESS, RIB_THICKNESS, RIB_HEIGHT), y=y, z=COVER_THICKNESS / 2))
+cover = s3d.join(cover, ribs)

@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+CHANNEL_LENGTH = 80.0
+CHANNEL_WIDTH = 40.0
+CHANNEL_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+SLOT_WIDTH = 8.0
+SLOT_HEIGHT = 12.0
+SLOT_DEPTH = WALL_THICKNESS * 0.6
+SLOT_TOP_GAP = 5.0
+LIP_CHAMFER = 0.5
+
+CLEARANCE = WALL_THICKNESS
+outer = s3d.box("Channel", CHANNEL_WIDTH, CHANNEL_HEIGHT, CHANNEL_LENGTH)
+cavity_height = CHANNEL_LENGTH / 2 + WALL_THICKNESS / 4
+cavity = s3d.at(s3d.box("Cavity", CHANNEL_WIDTH + CLEARANCE * 2, CHANNEL_HEIGHT - WALL_THICKNESS * 2, cavity_height), z=0)
+s3d.cut(outer, cavity)
+s3d.chamfer(outer, LIP_CHAMFER, edges="top")

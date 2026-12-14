@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 90.0
+BASE_THICKNESS = 8.0
+WALL_THICKNESS = 2.0
+HOLE_DIAMETER = 8.0
+HOLE_PATTERN_RADIUS = 25.0
+HOLE_COUNT = 5
+
+plate = s3d.cylinder("ShelledCore", OUTER_DIAMETER, BASE_THICKNESS)
+s3d.fillet(plate, WALL_THICKNESS, edges=["top", "bottom"])
+s3d.hole(plate, HOLE_DIAMETER, depth=BASE_THICKNESS, on=s3d.ring(HOLE_COUNT, HOLE_PATTERN_RADIUS))

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+RAIL_CENTER_X = 20.955
+RAIL_RADIUS = 1.397
+RAIL_LENGTH_HALF = 31.75
+RAIL_HOLE_END_OFFSET = 25.4
+HOLE_SPACING = 6.35
+RAIL_INNER_X = 17.78
+RAIL_OUTER_X = 24.13
+FRAME_HALF_WIDTH = 24.13
+FRAME_HALF_LENGTH = 31.75
+END_BAR_INNER_Y = 25.4
+FRAME_THICKNESS = 6.35
+END_BAR_RECESS_DEPTH = 3.81
+
+frame = s3d.box("Frame", 2 * FRAME_HALF_WIDTH, 2 * FRAME_HALF_LENGTH, FRAME_THICKNESS)
+opening = s3d.box("Center opening", 2 * RAIL_INNER_X, 2 * END_BAR_INNER_Y, FRAME_THICKNESS + 2)
+s3d.cut(frame, opening)
+recess = s3d.at(s3d.box("End bar recess", 2 * RAIL_INNER_X, 2 * FRAME_HALF_LENGTH, END_BAR_RECESS_DEPTH), z=FRAME_THICKNESS - END_BAR_RECESS_DEPTH)
+s3d.cut(frame, recess)
+s3d.hole(frame, 2 * RAIL_RADIUS, on=s3d.grid(1, 9, 0, HOLE_SPACING).move(x=RAIL_CENTER_X))
+s3d.hole(frame, 2 * RAIL_RADIUS, on=s3d.grid(1, 9, 0, HOLE_SPACING).move(x=-RAIL_CENTER_X))

@@ -1,0 +1,27 @@
+import sand3d as s3d
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 10.0
+EDGE_CHAMFER = 2.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 6.0
+CBORE_HOLE_DIA = 6.0
+CBORE_OUTER_DIAMETER = 16.0
+CBORE_DEPTH = 4.0
+HOLE_SPACING = 50.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 20.0
+RIB_OVERLAP = 0.5
+RIB_LENGTH = PLATE_LENGTH - 2*RIB_SPACING
+RIB_EXTRUSION = RIB_HEIGHT + RIB_OVERLAP
+plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=EDGE_CHAMFER), PLATE_THICKNESS)
+s3d.hole(plate, CBORE_HOLE_DIA, on=s3d.grid(2, 2, HOLE_SPACING, HOLE_SPACING), cbore=(CBORE_OUTER_DIAMETER, CBORE_DEPTH))
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS/2+BOSS_HEIGHT/2)
+s3d.join(plate, boss)
+def rib(angle):
+    return s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_EXTRUSION), z=PLATE_THICKNESS/2-RIB_OVERLAP, rz=angle)
+s3d.join(plate, rib(0))
+s3d.join(plate, rib(90))
+s3d.join(plate, rib(180))
+s3d.join(plate, rib(270))

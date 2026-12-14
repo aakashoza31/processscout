@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80.0
+JAW_WIDTH = 30.0
+JAW_THICKNESS = 10.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 8.0
+SLOT_LENGTH = 12.0
+SLOT_WIDTH = 4.0
+SLOT_SPACING_X = 20.0
+SLOT_SPACING_Y = 6.0
+NUM_SLOTS_X = 3
+NUM_SLOTS_Y = 2
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET_X = 15.0
+HOLE_OFFSET_Y = 12.0
+CHAMFER_DISTANCE = 0.3
+RIB_HEIGHT = 3.0
+RIB_THICKNESS = 4.0
+RIB_LENGTH = JAW_WIDTH * 0.6
+
+jaw = s3d.at(s3d.box("Jaw", JAW_LENGTH, JAW_WIDTH, JAW_THICKNESS), x=-8.0)
+boss = s3d.at(s3d.extrude("Boss", s3d.circle(BOSS_DIAMETER), BOSS_HEIGHT), x=-8.0, z=JAW_THICKNESS)
+s3d.chamfer(boss, CHAMFER_DISTANCE, edges="top")
+s3d.join(jaw, boss)
+s3d.hole(jaw, HOLE_DIAMETER, on=s3d.grid(2, 2, JAW_LENGTH - 2 * HOLE_OFFSET_X, JAW_WIDTH - 2 * HOLE_OFFSET_Y).move(x=-8.0))
+slots = s3d.at(s3d.box("Slot cutter", SLOT_LENGTH, SLOT_WIDTH, JAW_THICKNESS + 1.0), z=JAW_THICKNESS + BOSS_HEIGHT - (JAW_THICKNESS + 1.0) / 2)
+s3d.cut(jaw, s3d.at(slots, on=s3d.grid(NUM_SLOTS_X, NUM_SLOTS_Y, SLOT_SPACING_X, SLOT_SPACING_Y).move(x=-8.0 - (NUM_SLOTS_X - 1) * SLOT_SPACING_X / 2, y=-SLOT_SPACING_Y / 2)))
+rib = s3d.at(s3d.box("Rib", RIB_LENGTH, RIB_THICKNESS, RIB_HEIGHT), x=JAW_LENGTH / 2 - RIB_THICKNESS / 2 + RIB_LENGTH / 2 - 8.0, z=(JAW_THICKNESS - RIB_HEIGHT) / 2)
+s3d.join(jaw, rib)

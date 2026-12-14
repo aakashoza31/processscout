@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80.0
+JAW_WIDTH = 30.0
+JAW_THICKNESS = 8.0
+POCKET_LENGTH = 40.0
+POCKET_WIDTH = 12.0
+POCKET_DEPTH = 2.0
+SCREW_HEAD_DIAMETER = 6.0
+SCREW_HEAD_ANGLE = 90.0
+SCREW_SHANK_DIAMETER = 3.0
+COUNTERSINK_DEPTH = 4.0
+CHAMFER_SIZE = 0.5
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 5.0
+RIB_SPACING = 10.0
+MOUNT_HOLE_DIAMETER = 3.0
+MOUNT_HOLE_OFFSET = 10.0
+
+jaw = s3d.box("jaw", JAW_LENGTH, JAW_WIDTH, JAW_THICKNESS)
+s3d.pocket(jaw, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH)
+shank_tool = s3d.at(s3d.cylinder("central_shank", SCREW_SHANK_DIAMETER, JAW_THICKNESS * 2), z=-JAW_THICKNESS)
+s3d.cut(jaw, shank_tool)
+countersink = s3d.at(s3d.cone("countersink", SCREW_HEAD_DIAMETER, COUNTERSINK_DEPTH, d2=SCREW_SHANK_DIAMETER), z=JAW_THICKNESS - POCKET_DEPTH - COUNTERSINK_DEPTH)
+s3d.cut(jaw, countersink)
+rib = s3d.extrude("rib", s3d.rect(RIB_WIDTH, RIB_HEIGHT, chamfer=CHAMFER_SIZE), RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.grid(9, 1, RIB_SPACING), z=-RIB_HEIGHT)
+s3d.join(jaw, ribs)

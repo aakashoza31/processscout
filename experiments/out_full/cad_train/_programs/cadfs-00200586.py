@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+CENTER_SPACING = 55.0
+OUTER_RADIUS = 22.5
+INNER_RADIUS = OUTER_RADIUS / 2.0
+PLATE_THICKNESS = 6.0
+BOSS_THICKNESS = PLATE_THICKNESS / 2.0
+PLATE_LENGTH = CENTER_SPACING
+PLATE_WIDTH = 2.0 * OUTER_RADIUS
+
+plate = s3d.extrude("plate", s3d.slot(PLATE_LENGTH + 2.0 * OUTER_RADIUS, PLATE_WIDTH), PLATE_THICKNESS)
+plate = s3d.at(plate, z=BOSS_THICKNESS)
+left_boss = s3d.at(s3d.tube("left boss", 2.0 * OUTER_RADIUS, 2.0 * INNER_RADIUS, BOSS_THICKNESS), x=-CENTER_SPACING / 2.0, z=2.0 * PLATE_THICKNESS - BOSS_THICKNESS)
+right_boss = s3d.at(s3d.tube("right boss", 2.0 * OUTER_RADIUS, 2.0 * INNER_RADIUS, BOSS_THICKNESS), x=CENTER_SPACING / 2.0)
+s3d.join(plate, left_boss, right_boss)
+s3d.hole(plate, 2.0 * INNER_RADIUS, on=s3d.grid(2, 1, CENTER_SPACING))

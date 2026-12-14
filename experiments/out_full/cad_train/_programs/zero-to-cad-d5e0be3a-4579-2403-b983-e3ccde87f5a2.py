@@ -1,0 +1,21 @@
+import sand3d as s3d
+import math
+
+MODULE = 2.0
+NUM_TEETH = 20
+GEAR_THICKNESS = 10.0
+ROOT_FILLET = 0.5
+BORE_FILLET = 0.2
+MOUNT_HOLE_COUNT = 6
+
+PITCH_RADIUS = MODULE * NUM_TEETH / 2
+ROOT_RADIUS = PITCH_RADIUS - MODULE * 1.25
+BORE_DIAMETER = MODULE * 2.0
+MOUNT_HOLE_DIAMETER = MODULE * 1.0
+HUB_RADIUS = ROOT_RADIUS * 0.3
+
+g = s3d.cylinder("Gear", ROOT_RADIUS * 2, GEAR_THICKNESS)
+s3d.fillet(g, ROOT_FILLET, edges="top bottom")
+s3d.hole(g, BORE_DIAMETER)
+s3d.hole(g, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, HUB_RADIUS))
+s3d.fillet(g, BORE_FILLET, edges="top bottom")

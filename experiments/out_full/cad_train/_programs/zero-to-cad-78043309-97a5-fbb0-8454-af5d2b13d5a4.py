@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 60.0
+BASE_HEIGHT = 8.0
+CORNER_FILLET_RADIUS = 5.0
+NOTCH_WIDTH = 15.0
+NOTCH_HEIGHT = 12.0
+HOLE_DIA = 4.0
+HOLE_OFFSET = 10.0
+SOCKET_WIDTH = 40.0
+SOCKET_DEPTH = 30.0
+SOCKET_HEIGHT = 6.0
+SOCKET_FILLET = 3.0
+EDGE_CHAMFER = 1.0
+
+base = s3d.extrude("base", s3d.poly([
+    s3d.arc(center=(CORNER_FILLET_RADIUS, CORNER_FILLET_RADIUS), r=CORNER_FILLET_RADIUS, start=180, end=270),
+    (BASE_WIDTH, 0),
+    (BASE_WIDTH, BASE_DEPTH - NOTCH_HEIGHT),
+    (BASE_WIDTH - NOTCH_WIDTH, BASE_DEPTH - NOTCH_HEIGHT),
+    (BASE_WIDTH - NOTCH_WIDTH, BASE_DEPTH),
+    (0, BASE_DEPTH),
+    (0, CORNER_FILLET_RADIUS),
+]), BASE_HEIGHT)
+base = s3d.at(base, x=-BASE_WIDTH/2, y=-BASE_DEPTH/2)
+base = s3d.hole(base, HOLE_DIA, on=s3d.grid(2, 2, BASE_WIDTH - 2*HOLE_OFFSET, BASE_DEPTH - 2*HOLE_OFFSET))
+socket = s3d.extrude("socket_tool", s3d.rect(SOCKET_WIDTH, SOCKET_DEPTH, r=SOCKET_FILLET), SOCKET_HEIGHT + EDGE_CHAMFER + 1)
+socket = s3d.at(socket, x=0, y=0, z=BASE_HEIGHT - SOCKET_HEIGHT)
+base = s3d.cut(base, socket)
+base = s3d.chamfer(base, EDGE_CHAMFER, edges="bottom", angle=45)

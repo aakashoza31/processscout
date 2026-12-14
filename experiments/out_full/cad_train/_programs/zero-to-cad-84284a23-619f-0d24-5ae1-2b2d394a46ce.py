@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 15.0
+WALL_THICKNESS = 3.0
+GROOVE_WIDTH = 30.0
+GROOVE_DEPTH = 2.5
+CLEARANCE_HOLE_DIAMETER = 5.0
+MOUNTING_HOLE_DIAMETER = 4.0
+MOUNTING_HOLE_SPACING = 40.0
+FILLET_RADIUS = 1.5
+CHAMFER_DISTANCE = 0.8
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 20.0
+POCKET_DIAMETER = 10.0
+
+base = s3d.extrude("Base", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, r=FILLET_RADIUS), BLOCK_HEIGHT)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")
+s3d.pocket(base, s3d.rect(GROOVE_WIDTH, GROOVE_DEPTH), depth=GROOVE_DEPTH, on=base.face("top"))
+s3d.hole(base, POCKET_DIAMETER, on=base.face("top"))
+side_frames = s3d.grid(1, 2, 0, MOUNTING_HOLE_SPACING, on=s3d.Frame((0, 0, BLOCK_HEIGHT / 2), normal=(1, 0, 0), up=(0, 1, 0)))
+s3d.hole(base, MOUNTING_HOLE_DIAMETER, depth=BLOCK_LENGTH + 2 * WALL_THICKNESS, on=side_frames)

@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 60.0
+PLATE_THICKNESS = 5.0
+HOLE_DIAMETER = 20.0
+RIB_OUTER_DIAMETER = 40.0
+RIB_HEIGHT = 2.0
+
+plate = s3d.box("Result", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER)
+rib = s3d.tube("rib", RIB_OUTER_DIAMETER, HOLE_DIAMETER, RIB_HEIGHT)
+rib = s3d.at(rib, z=PLATE_THICKNESS)
+s3d.join(plate, rib)

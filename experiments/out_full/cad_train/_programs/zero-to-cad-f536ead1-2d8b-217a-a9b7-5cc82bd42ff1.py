@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 5.0
+OUTER_FILLET = 4.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 20.0
+SLOT_LENGTH = 45.0
+SLOT_WIDTH = 4.0
+SLOT_SPACING = 30.0
+HOLE_DIAMETER = 5.0
+HOLE_PITCH = 20.0
+HOLE_ROWS = 3
+HOLE_COLS = 3
+CHAMFER_SIZE = 0.8
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, r=OUTER_FILLET), PLATE_THICKNESS, on=s3d.Frame((0, 0, RIB_HEIGHT)))
+s3d.pocket(plate, s3d.slot(SLOT_LENGTH, SLOT_WIDTH), depth=PLATE_THICKNESS, on=[s3d.Frame((-SLOT_SPACING / 2, 0, RIB_HEIGHT + PLATE_THICKNESS)), s3d.Frame((SLOT_SPACING / 2, 0, RIB_HEIGHT + PLATE_THICKNESS))])
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_PITCH, HOLE_PITCH))
+s3d.chamfer(plate, CHAMFER_SIZE, angle=30)
+ribs = s3d.at(s3d.box("underside ribs", RIB_WIDTH, PLATE_DEPTH, RIB_HEIGHT), on=s3d.grid(3, 2, RIB_SPACING, RIB_SPACING), z=0)
+s3d.join(plate, ribs)

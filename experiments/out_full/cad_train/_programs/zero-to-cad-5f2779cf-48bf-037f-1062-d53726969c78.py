@@ -1,0 +1,22 @@
+import sand3d as s3d
+LEAF_LENGTH = 80.0
+LEAF_WIDTH = 30.0
+LEAF_THICKNESS = 8.0
+RIM_CHAMFER = 1.5
+KNUCKLE_SLOT_WIDTH = 6.0
+KNUCKLE_SLOT_LENGTH = 70.0
+BLIND_HOLE_DIAMETER = 4.0
+BLIND_HOLE_DEPTH = LEAF_THICKNESS - 1.0
+HOLE_SPACING_X = 25.0
+HOLE_SPACING_Y = 12.0
+POCKET_WIDTH = 5.0
+POCKET_DEPTH = LEAF_THICKNESS - 2.0
+POCKET_OFFSET_X = 20.0
+
+plate = s3d.box("base_plate", LEAF_LENGTH, LEAF_WIDTH, LEAF_THICKNESS)
+s3d.chamfer(plate, RIM_CHAMFER)
+slot = s3d.at(s3d.extrude("knuckle_slot", s3d.rect(KNUCKLE_SLOT_LENGTH, KNUCKLE_SLOT_WIDTH), LEAF_THICKNESS + 2 * RIM_CHAMFER), z=-RIM_CHAMFER)
+s3d.cut(plate, slot)
+s3d.hole(plate, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y).move(z=LEAF_THICKNESS))
+pockets = s3d.at(s3d.extrude("underside_pocket", s3d.rect(POCKET_WIDTH, LEAF_WIDTH - 2 * RIM_CHAMFER), POCKET_DEPTH), on=s3d.grid(2, 1, 2 * POCKET_OFFSET_X))
+s3d.cut(plate, pockets)

@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BODY_WIDTH = 50.0
+BODY_DEPTH = 30.0
+BODY_THICKNESS = 15.0
+FILLET_RADIUS_BOTTOM = 2.0
+COUNTERBORE_DIAMETER = 12.0
+THROUGH_HOLE_DIAMETER = 6.0
+COUNTERBORE_DEPTH = 5.0
+GROOVE_LENGTH = 25.0
+GROOVE_WIDTH = 8.0
+GROOVE_DEPTH = 4.0
+
+body = s3d.extrude("Body", s3d.rect(BODY_WIDTH, BODY_DEPTH), BODY_THICKNESS)
+s3d.fillet(body, FILLET_RADIUS_BOTTOM, edges="bottom")
+s3d.hole(body, THROUGH_HOLE_DIAMETER, on=(0, BODY_DEPTH / 2), cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))
+groove = s3d.extrude("Groove cutter", s3d.rect(GROOVE_LENGTH, GROOVE_WIDTH), GROOVE_DEPTH)
+groove = s3d.at(groove, x=-GROOVE_LENGTH / 2, y=BODY_DEPTH / 2, z=BODY_THICKNESS / 2, rx=90)
+s3d.cut(body, groove)

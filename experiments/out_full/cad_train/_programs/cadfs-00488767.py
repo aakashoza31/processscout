@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_MAJOR_RADIUS = 13.5
+OUTER_MINOR_RADIUS = 7.5
+INNER_MAJOR_RADIUS = 12.5
+INNER_MINOR_RADIUS = 6.5
+TUBE_HEIGHT = 70.0
+BASE_THICKNESS = 2.0
+
+body = s3d.extrude("Elliptical_tube", s3d.ellipse(2 * OUTER_MINOR_RADIUS, 2 * OUTER_MAJOR_RADIUS), TUBE_HEIGHT)
+inner = s3d.at(s3d.extrude("inner_cut", s3d.ellipse(2 * INNER_MINOR_RADIUS, 2 * INNER_MAJOR_RADIUS), TUBE_HEIGHT - BASE_THICKNESS), z=BASE_THICKNESS)
+s3d.cut(body, inner)

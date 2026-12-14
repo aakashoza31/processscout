@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+X_LEFT = -39.03
+X_RIGHT = 36.86
+Y_BOTTOM = -35.73
+Y_TOP = 29.96
+BASE_OFFSET = 25.4
+BASE_DEPTH = 127.0
+NOTCH_WIDTH = 29.96
+NOTCH_BOTTOM = 42.36
+NOTCH_TOP = 86.92
+NOTCH_OFFSET = 25.4
+NOTCH_DEPTH = 76.2
+
+WIDTH = X_RIGHT - X_LEFT
+DEPTH = Y_TOP - Y_BOTTOM
+body = s3d.box("Body", WIDTH, DEPTH, BASE_DEPTH)
+cutter = s3d.at(
+    s3d.box("Notch cutter", NOTCH_DEPTH, NOTCH_WIDTH, NOTCH_TOP - NOTCH_BOTTOM),
+    x=X_LEFT + NOTCH_OFFSET + NOTCH_DEPTH / 2 - (X_LEFT + X_RIGHT) / 2,
+    y=Y_TOP - NOTCH_WIDTH / 2 - (Y_BOTTOM + Y_TOP) / 2,
+    z=NOTCH_BOTTOM,
+)
+s3d.cut(body, cutter)

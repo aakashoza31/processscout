@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_HEIGHT = 20.0
+RAIL_WIDTH = 15.0
+CHAMFER_DISTANCE = 2.0
+
+rail = s3d.box("Rail", RAIL_LENGTH / 2, RAIL_HEIGHT / 2, RAIL_WIDTH / 2)

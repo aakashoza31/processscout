@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+STEM_HALF_WIDTH = 3.0
+STEM_TOP_Y = 34.67
+INNER_END_X = 58.4
+INNER_END_Y = -5.33
+INNER_ARC_MID_X = 30.7
+INNER_ARC_MID_Y = -23.81
+OUTER_END_X = 63.94
+OUTER_END_Y = -7.64
+OUTER_ARC_MID_X = 35.26
+OUTER_ARC_MID_Y = -29.52
+OUTER_BOTTOM_HALF_WIDTH = 2.0
+OUTER_BOTTOM_Y = -15.55
+DEPTH = 6.0
+
+profile = s3d.poly([
+    (-STEM_HALF_WIDTH, STEM_TOP_Y),
+    (-STEM_HALF_WIDTH, INNER_END_Y),
+    s3d.arc(through=(-INNER_ARC_MID_X, INNER_ARC_MID_Y), to=(-INNER_END_X, INNER_END_Y)),
+    (-OUTER_END_X, OUTER_END_Y),
+    s3d.arc(through=(-OUTER_ARC_MID_X, OUTER_ARC_MID_Y), to=(-OUTER_BOTTOM_HALF_WIDTH, OUTER_BOTTOM_Y)),
+    (OUTER_BOTTOM_HALF_WIDTH, OUTER_BOTTOM_Y),
+    s3d.arc(through=(OUTER_ARC_MID_X, OUTER_ARC_MID_Y), to=(OUTER_END_X, OUTER_END_Y)),
+    (INNER_END_X, INNER_END_Y),
+    s3d.arc(through=(INNER_ARC_MID_X, INNER_ARC_MID_Y), to=(STEM_HALF_WIDTH, INNER_END_Y)),
+    (STEM_HALF_WIDTH, STEM_TOP_Y),
+])
+profile_solid = s3d.extrude("ProfileExtrusion", profile, DEPTH)
+s3d.at(profile_solid, z=0)

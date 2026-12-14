@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+LEG_LENGTH = 80.0
+LEG_THICKNESS = 6.0
+LEG_WIDTH = 30.0
+BRACKET_DEPTH = 20.0
+FILLET_RADIUS = 0.8
+CHAMFER_DIST = 0.5
+SET_SCREW_DIAMETER = 3.0
+SET_SCREW_DEPTH = 5.0
+GUSSET_SIZE = 12.0
+
+bracket = s3d.extrude("Bracket", s3d.poly([(0, 0), (LEG_THICKNESS, 0), (LEG_THICKNESS, LEG_LENGTH), (LEG_THICKNESS + LEG_WIDTH, LEG_LENGTH), (LEG_THICKNESS + LEG_WIDTH, LEG_LENGTH + LEG_THICKNESS), (0, LEG_LENGTH + LEG_THICKNESS)]), BRACKET_DEPTH)
+s3d.fillet(bracket, FILLET_RADIUS, edges="side")
+s3d.chamfer(bracket, CHAMFER_DIST, edges="all", angle=1)
+gusset = s3d.at(s3d.box("Gusset", GUSSET_SIZE, GUSSET_SIZE, BRACKET_DEPTH), y=LEG_THICKNESS / 2)
+s3d.join(bracket, gusset)

@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 40.0
+LID_THICKNESS = 8.0
+SPLIT_GAP = 0.5
+TAB_WIDTH = 12.0
+TAB_HEIGHT = 20.0
+GASKET_GROOVE_WIDTH = 4.0
+GASKET_GROOVE_DEPTH = 1.5
+SCREW_HOLE_DIAMETER = 3.0
+SCREW_HOLE_RADIUS = 30.0
+SCREW_HOLE_COUNT = 4
+CHAMFER_SIZE = 0.8
+
+lid = s3d.extrude("lid", s3d.circle(OUTER_DIAMETER), LID_THICKNESS)
+s3d.hole(lid, INNER_DIAMETER)
+tab = s3d.at(s3d.extrude("tab", s3d.rect(TAB_WIDTH, TAB_HEIGHT), LID_THICKNESS), x=OUTER_DIAMETER / 2 - TAB_WIDTH / 2, z=0)
+s3d.join(lid, tab)
+groove = s3d.extrude("gasket groove cutter", s3d.circle(OUTER_DIAMETER - GASKET_GROOVE_WIDTH), GASKET_GROOVE_DEPTH)
+s3d.cut(lid, s3d.at(groove, z=LID_THICKNESS - GASKET_GROOVE_DEPTH))
+s3d.hole(lid, SCREW_HOLE_DIAMETER, on=s3d.ring(SCREW_HOLE_COUNT, SCREW_HOLE_RADIUS))
+s3d.chamfer(lid, CHAMFER_SIZE, angle=30)

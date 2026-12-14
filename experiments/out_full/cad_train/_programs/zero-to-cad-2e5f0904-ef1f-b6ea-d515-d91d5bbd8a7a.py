@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+THICK_BASE = 12.0
+THICK_STEP = 6.0
+STEP_LENGTH = 30.0
+EXTRUDE_DEPTH = 10.0
+
+profile = s3d.poly([(-LENGTH / 2, -THICK_BASE / 2), (LENGTH / 2, -THICK_BASE / 2), (LENGTH / 2, THICK_BASE / 2), (STEP_LENGTH - LENGTH / 2, THICK_BASE / 2), (STEP_LENGTH - LENGTH / 2, THICK_BASE / 2 - THICK_STEP), (-LENGTH / 2, THICK_BASE / 2 - THICK_STEP)])
+result = s3d.extrude("SteppedProfile", profile, EXTRUDE_DEPTH)

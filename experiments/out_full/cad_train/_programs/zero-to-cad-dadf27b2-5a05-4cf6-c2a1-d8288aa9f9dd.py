@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 40.0
+BLOCK_HEIGHT = 20.0
+SLOT_WIDTH = 10.0
+HOLE_DIAMETER = 8.0
+HOLE_DEPTH = 12.0
+RECESS_DIAMETER = 30.0
+RECESS_DEPTH = 5.0
+SLOT_CHAMFER = 1.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 12.0
+
+base = s3d.box("base", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+slot = s3d.at(s3d.extrude("slot", s3d.rect(BLOCK_LENGTH, SLOT_WIDTH), BLOCK_HEIGHT + 2 * SLOT_CHAMFER, both=True), z=BLOCK_HEIGHT / 2)
+s3d.chamfer(slot, SLOT_CHAMFER, edges="all")
+s3d.cut(base, slot)

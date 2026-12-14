@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_WIDTH = 30.0
+RAIL_HEIGHT = 15.0
+KEYWAY_WIDTH = 5.0
+KEYWAY_DEPTH = 4.0
+KEYWAY_OFFSET = 8.0
+CHAMFER_RADIUS = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET = 6.0
+BOSS_WIDTH = 4.0
+BOSS_DEPTH = 6.0
+BOSS_HEIGHT = 3.0
+BOSS_SPACING = 20.0
+
+rail = s3d.box("Rail", RAIL_WIDTH, RAIL_LENGTH, RAIL_HEIGHT)
+s3d.chamfer(rail, CHAMFER_RADIUS, edges="top bottom")
+keyway_x = -RAIL_WIDTH / 2 + KEYWAY_OFFSET + KEYWAY_WIDTH / 2
+keyway = s3d.at(s3d.box("keyway tool", KEYWAY_WIDTH, RAIL_LENGTH + 2 * CHAMFER_RADIUS, KEYWAY_DEPTH + 2 * CHAMFER_RADIUS), x=keyway_x, z=RAIL_HEIGHT - KEYWAY_DEPTH)
+s3d.cut(rail, keyway)
+s3d.hole(rail, HOLE_DIAMETER, on=[s3d.Frame((-RAIL_WIDTH / 2, -RAIL_LENGTH / 2 + HOLE_OFFSET, RAIL_HEIGHT / 2), normal=(1, 0, 0)), s3d.Frame((-RAIL_WIDTH / 2, RAIL_LENGTH / 2 - HOLE_OFFSET, RAIL_HEIGHT / 2), normal=(1, 0, 0))])
+s3d.fillet(rail, CHAMFER_RADIUS, edges="top")

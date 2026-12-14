@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+SIDE_LENGTH = 80
+EXTRUSION_DEPTH = 80
+SKETCH_OFFSET = 25
+
+solid = s3d.box("ParametricSolid", SIDE_LENGTH, SIDE_LENGTH, EXTRUSION_DEPTH)

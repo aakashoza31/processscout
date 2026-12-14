@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 70
+BLOCK_WIDTH = 40
+BLOCK_HEIGHT = 12
+WALL_THICKNESS = 3
+CHAMFER_SIZE = 0.8
+
+frame = s3d.extrude("Frame", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH), BLOCK_HEIGHT)
+s3d.pocket(frame, s3d.rect(BLOCK_LENGTH - 2 * WALL_THICKNESS, BLOCK_WIDTH - 2 * WALL_THICKNESS), depth=BLOCK_HEIGHT + 2 * WALL_THICKNESS)
+s3d.chamfer(frame, CHAMFER_SIZE, angle=1)

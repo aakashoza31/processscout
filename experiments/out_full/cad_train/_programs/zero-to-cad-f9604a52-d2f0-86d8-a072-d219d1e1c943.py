@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 10.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 12.0
+TAP_HOLE_DIAMETER = 10.0
+CORNER_HOLE_DIAMETER = 6.5
+CORNER_OFFSET = 25.0
+CHAMFER_SIZE = 0.8
+FILLET_RADIUS = 2.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), PLATE_THICKNESS)
+s3d.fillet(plate, FILLET_RADIUS, edges="side")
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT - CHAMFER_SIZE), z=PLATE_THICKNESS)
+boss_cap = s3d.at(s3d.cone("boss chamfer", BOSS_DIAMETER, CHAMFER_SIZE, d2=BOSS_DIAMETER - 2 * CHAMFER_SIZE), z=PLATE_THICKNESS + BOSS_HEIGHT - CHAMFER_SIZE)
+s3d.join(boss, boss_cap)
+s3d.hole(plate, TAP_HOLE_DIAMETER)
+s3d.hole(boss, TAP_HOLE_DIAMETER)
+s3d.hole(boss, TAP_HOLE_DIAMETER, on=boss.face("top"), csk=(TAP_HOLE_DIAMETER + 2 * CHAMFER_SIZE, 90))
+s3d.hole(plate, CORNER_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * CORNER_OFFSET, PLATE_WIDTH - 2 * CORNER_OFFSET))

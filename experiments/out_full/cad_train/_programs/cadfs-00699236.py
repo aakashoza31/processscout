@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+BODY_WIDTH = 279.4
+BODY_HEIGHT = 482.6
+BODY_DEPTH = 431.8
+WALL_THICKNESS = 12.7
+PANEL_WIDTH = 254.19
+PANEL_HEIGHT = 481.78
+PANEL_DEPTH = 25.4
+PANEL_OFFSET = 25.4
+
+body = s3d.at(s3d.box("ShelledBody", BODY_WIDTH, BODY_DEPTH, BODY_HEIGHT), x=120.75, y=-25.4)
+cavity = s3d.at(s3d.box("Cavity", BODY_WIDTH - 2 * WALL_THICKNESS, BODY_DEPTH + 2 * WALL_THICKNESS, BODY_HEIGHT - 2 * WALL_THICKNESS), x=120.75, y=-12.7, z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+panel = s3d.at(s3d.box("EndPanel", PANEL_WIDTH, PANEL_DEPTH, PANEL_HEIGHT), x=-133.35, y=228.6)
+s3d.join(body, panel)

@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+CAP_HEIGHT = 20.0
+RIB_HEIGHT = 5.0
+RIB_WIDTH = 4.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = CAP_HEIGHT + RIB_HEIGHT
+HOLE_PITCH_ANGLE = 60.0
+CHAMFER_DISTANCE = 1.0
+INNER_CAVITY_DIA = 30.0
+INNER_CAVITY_DEPTH = CAP_HEIGHT - 5.0
+
+cap = s3d.cylinder("Cap", OUTER_DIAMETER, CAP_HEIGHT)
+rim = s3d.at(s3d.tube("Raised rim", OUTER_DIAMETER, OUTER_DIAMETER - 2 * RIB_WIDTH, RIB_HEIGHT), z=CAP_HEIGHT)
+s3d.join(cap, rim)
+cavity = s3d.at(s3d.cylinder("Cavity cutter", INNER_CAVITY_DIA, INNER_CAVITY_DEPTH), z=5.0)
+s3d.cut(cap, cavity)
+s3d.hole(cap, HOLE_DIAMETER, on=s3d.ring(6, OUTER_DIAMETER / 2 - RIB_WIDTH / 2))
+s3d.chamfer(cap, CHAMFER_DISTANCE)

@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+LINEAR_WIDTH = 60.0
+BLOCK_DEPTH = 25.0
+BLOCK_HEIGHT = 15.0
+ARC_RADIUS = 20.0
+TOP_FILLET = 0.4
+EDGE_CHAMFER = 0.5
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 8.0
+HOLE_SPACING = 20.0
+HOLE_ROWS = 2
+HOLE_COLUMNS = 3
+
+body = s3d.extrude("ParametricBlock", s3d.poly([(-LINEAR_WIDTH / 2, -BLOCK_DEPTH / 2), (LINEAR_WIDTH / 2 - ARC_RADIUS, -BLOCK_DEPTH / 2), s3d.arc(center=(LINEAR_WIDTH / 2 - ARC_RADIUS, 0), r=ARC_RADIUS, start=-90, end=90), (-LINEAR_WIDTH / 2, BLOCK_DEPTH / 2)]), BLOCK_HEIGHT)
+s3d.fillet(body, TOP_FILLET, edges="top")
+s3d.chamfer(body, EDGE_CHAMFER, edges="bottom")
+s3d.hole(body, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(HOLE_COLUMNS, HOLE_ROWS, HOLE_SPACING, HOLE_SPACING))

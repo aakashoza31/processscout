@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 8.0
+EDGE_FILLET_RADIUS = 3.0
+RIB_WIDTH = 20.0
+RIB_HEIGHT = 6.0
+HOLE_DIAMETER = 8.0
+HOLE_OFFSET = 12.0
+STIFFENER_THICKNESS = 4.0
+STIFFENER_HEIGHT = 4.0
+GUSSET_WIDTH = 20.0
+GUSSET_THICKNESS = 4.0
+CHAMFER_DIST = 1.5
+FLANK_OFFSET = 30.0
+STIFFENER_OFFSET = 25.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=EDGE_FILLET_RADIUS), PLATE_THICKNESS)
+ribs = s3d.at(s3d.box("top rib", RIB_WIDTH, PLATE_LENGTH, RIB_HEIGHT), on=[s3d.Frame((0, 0, 0)), s3d.Frame((-FLANK_OFFSET, 0, 0)), s3d.Frame((FLANK_OFFSET, 0, 0))])
+s3d.join(plate, ribs)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_OFFSET, PLATE_WIDTH - 2 * HOLE_OFFSET))
+stiffeners = s3d.at(s3d.box("bottom stiffener", STIFFENER_THICKNESS, PLATE_WIDTH, STIFFENER_HEIGHT), on=[s3d.Frame((0, 0, -STIFFENER_HEIGHT)), s3d.Frame((-STIFFENER_OFFSET, 0, -STIFFENER_HEIGHT)), s3d.Frame((STIFFENER_OFFSET, 0, -STIFFENER_HEIGHT))])
+s3d.join(plate, stiffeners)
+gusset = s3d.at(s3d.box("corner gusset", GUSSET_WIDTH, GUSSET_WIDTH, GUSSET_THICKNESS), x=PLATE_LENGTH / 2 - GUSSET_WIDTH / 2, y=PLATE_WIDTH / 2 - GUSSET_WIDTH / 2)
+s3d.join(plate, gusset)
+s3d.chamfer(plate, CHAMFER_DIST, angle=30)

@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+FLAP_WIDTH = 70.0
+FLAP_DEPTH = 30.0
+FLAP_THICKNESS = 5.0
+SOCKET_WIDTH = 20.0
+SOCKET_DEPTH = 15.0
+SOCKET_HEIGHT = 4.0
+RIB_HEIGHT = 8.0
+RIB_THICKNESS = 3.0
+FILLET_RADIUS = 2.0
+CHAMFER_DIST = 1.0
+
+plate = s3d.box("Flap", FLAP_WIDTH, FLAP_DEPTH, FLAP_THICKNESS)
+rib = s3d.extrude("Rib", s3d.poly([(-FLAP_WIDTH / 2, -FLAP_DEPTH / 2), (-FLAP_WIDTH / 2 + RIB_THICKNESS, -FLAP_DEPTH / 2), (-FLAP_WIDTH / 2, -FLAP_DEPTH / 2 + RIB_HEIGHT)]), FLAP_DEPTH)
+s3d.join(plate, rib)
+s3d.fillet(plate, FILLET_RADIUS, edges="bottom")

@@ -1,0 +1,43 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 50.0
+BASE_THICKNESS = 4.0
+VENT_LENGTH = 40.0
+VENT_WIDTH = 20.0
+INNER_WALL_HEIGHT = 8.0
+WALL_THICKNESS = 2.0
+FILLET_RADIUS = 0.3
+RIB_THICKNESS = 5.0
+RIB_HEIGHT = 6.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 2.0
+SLOT_SPACING = 10.0
+CHAMFER_DISTANCE = 0.5
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_OFFSET_X = 20.0
+MOUNT_OFFSET_Y = 15.0
+INTERSECT_DEPTH = 0.2
+
+OUTER_X = VENT_LENGTH + 2 * WALL_THICKNESS
+OUTER_Y = VENT_WIDTH + 2 * WALL_THICKNESS
+CUTTER_DEPTH = BASE_THICKNESS + 2 * INTERSECT_DEPTH
+
+base = s3d.box("Base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * MOUNT_OFFSET_X, 2 * MOUNT_OFFSET_Y))
+base = s3d.cut(base, s3d.at(s3d.box("Vent cutter", VENT_LENGTH, VENT_WIDTH, CUTTER_DEPTH), z=-INTERSECT_DEPTH))
+frame = s3d.extrude("Inner frame", s3d.rect(OUTER_X, OUTER_Y), INNER_WALL_HEIGHT)
+frame = s3d.cut(frame, s3d.box("Frame opening", VENT_LENGTH, VENT_WIDTH, INNER_WALL_HEIGHT + 2 * INTERSECT_DEPTH))
+frame = s3d.at(frame, z=BASE_THICKNESS)
+
+def y_rib(y):
+    rib = s3d.box("Y rib", BASE_LENGTH, RIB_THICKNESS, RIB_HEIGHT)
+    slot = s3d.at(s3d.box("Y rib slot", SLOT_LENGTH, SLOT_WIDTH, RIB_HEIGHT + 2 * INTERSECT_DEPTH), x=-BASE_LENGTH / 2 + SLOT_SPACING + SLOT_LENGTH / 2, z=-INTERSECT_DEPTH)
+    rib = s3d.cut(rib, slot)
+    return s3d.at(rib, y=y, z=BASE_THICKNESS - INTERSECT_DEPTH)
+
+def x_rib(x):
+    rib = s3d.box("X rib", BASE_WIDTH, RIB_THICKNESS, RIB_HEIGHT)
+    return s3d.at(rib, x=x, z=BASE_THICKNESS - INTERSECT_DEPTH)
+
+base = s3d.join(base, frame, y_rib(BASE_WIDTH / 2 + RIB_THICKNESS / 2), y_rib(-BASE_WIDTH / 2 - RIB_THICKNESS / 2), x_rib(-BASE_LENGTH / 2 - RIB_THICKNESS / 2), x_rib(BASE_LENGTH / 2 + RIB_THICKNESS / 2))

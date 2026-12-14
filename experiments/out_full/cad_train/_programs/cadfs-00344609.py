@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+BAR_LENGTH = 90.0
+BAR_WIDTH = 20.0
+BAR_HEIGHT = 20.0
+HOLE_RADIUS = 2.0
+HOLE_FROM_LENGTH_END = 13.75
+HOLE_FROM_WIDTH_EDGE = 9.5
+CUT_DEPTH = 25.0
+
+bar = s3d.box("Bar", BAR_LENGTH, BAR_WIDTH, BAR_HEIGHT)
+hole_x = -BAR_LENGTH / 2 + HOLE_FROM_LENGTH_END
+hole_y = -BAR_WIDTH / 2 + HOLE_FROM_WIDTH_EDGE
+s3d.hole(bar, 2 * HOLE_RADIUS, on=(hole_x, hole_y))

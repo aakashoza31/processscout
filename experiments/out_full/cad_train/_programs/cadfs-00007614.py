@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 40.0
+OUTER_TOP = 100.0
+OUTER_BOTTOM = -20.0
+OUTER_RADIUS = 20.0
+SLOT_HALF_WIDTH = 5.0
+SLOT_TOP = 20.0
+SLOT_BOTTOM = 0.0
+SLOT_RADIUS = 5.0
+EXTRUSION_DEPTH = 10.0
+
+plate = s3d.extrude("plate", s3d.poly([
+    (-OUTER_HALF_WIDTH, OUTER_TOP),
+    (OUTER_HALF_WIDTH, OUTER_TOP),
+    (OUTER_HALF_WIDTH, SLOT_BOTTOM),
+    s3d.arc(center=(OUTER_RADIUS, -OUTER_RADIUS), r=OUTER_RADIUS, start=0, end=90),
+    (-OUTER_RADIUS, OUTER_BOTTOM),
+    s3d.arc(center=(-OUTER_RADIUS, -OUTER_RADIUS), r=OUTER_RADIUS, start=90, end=180),
+]), EXTRUSION_DEPTH)
+s3d.at(plate, y=-40.0)

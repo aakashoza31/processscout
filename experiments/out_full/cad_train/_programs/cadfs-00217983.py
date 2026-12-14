@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+WIDTH = 120
+LENGTH = 160
+EXTRUSION_DEPTH = 3
+SHELL_THICKNESS = 2.5
+CAVITY_DEPTH = EXTRUSION_DEPTH - SHELL_THICKNESS
+
+shell = s3d.box("ShelledRectangle", WIDTH, LENGTH, EXTRUSION_DEPTH)
+s3d.pocket(shell, s3d.rect(WIDTH - 2 * SHELL_THICKNESS, LENGTH - 2 * SHELL_THICKNESS), depth=CAVITY_DEPTH, on=shell.face("top"))

@@ -1,0 +1,25 @@
+import sand3d as s3d
+OVERALL_WIDTH = 60.0
+OVERALL_HEIGHT = 40.0
+LENGTH = 80.0
+WALL_THICKNESS = 4.0
+FILLET_RADIUS = 0.8
+TAPPED_HOLE_DIA = 5.0
+TAPPED_HOLE_DEPTH = 20.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 12.0
+RIB_THICKNESS = 5.0
+RIB_SPACING = 20.0
+CAV_WIDTH = OVERALL_WIDTH - WALL_THICKNESS
+CAV_HEIGHT = OVERALL_HEIGHT - WALL_THICKNESS
+NUM_RIBS = int((LENGTH - 2 * WALL_THICKNESS) / RIB_SPACING)
+channel = s3d.box("Channel", OVERALL_WIDTH, LENGTH, OVERALL_HEIGHT)
+cavity = s3d.at(s3d.box("Cavity", CAV_WIDTH, LENGTH, CAV_HEIGHT), x=WALL_THICKNESS / 2, z=WALL_THICKNESS / 2)
+s3d.cut(channel, cavity)
+s3d.hole(channel, TAPPED_HOLE_DIA, depth=TAPPED_HOLE_DEPTH, on=(-OVERALL_WIDTH / 2 + WALL_THICKNESS / 2, 0))
+notch = s3d.at(s3d.box("Notch", RIB_THICKNESS, RIB_WIDTH, WALL_THICKNESS / 2), x=OVERALL_WIDTH / 2 - RIB_THICKNESS / 2, z=WALL_THICKNESS / 4)
+frames = s3d.grid(1, NUM_RIBS, 0, RIB_SPACING).move(y=-LENGTH / 2 + WALL_THICKNESS + (NUM_RIBS - 1) * RIB_SPACING / 2)
+lower = s3d.at(notch, on=frames)
+upper_tool = s3d.at(s3d.box("Upper notch", RIB_THICKNESS, RIB_WIDTH, WALL_THICKNESS / 2), x=OVERALL_WIDTH / 2 - RIB_THICKNESS / 2, z=OVERALL_HEIGHT - WALL_THICKNESS / 4)
+upper = s3d.at(upper_tool, on=frames)
+s3d.cut(channel, lower, upper)

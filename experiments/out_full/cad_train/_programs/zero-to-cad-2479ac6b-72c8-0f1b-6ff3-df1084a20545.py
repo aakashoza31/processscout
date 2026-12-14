@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80.0
+JAW_WIDTH = 30.0
+JAW_THICKNESS = 8.0
+SLOT_LENGTH = 60.0
+SLOT_WIDTH = 10.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+PILOT_HOLE_DIA = 4.0
+PILOT_HOLE_OFFSET = 10.0
+CHAMFER_SIZE = 0.8
+
+jaw = s3d.extrude("Jaw", s3d.rect(JAW_LENGTH, JAW_WIDTH, chamfer=CHAMFER_SIZE), JAW_THICKNESS)
+s3d.pocket(jaw, s3d.rect(SLOT_LENGTH, SLOT_WIDTH, chamfer=CHAMFER_SIZE), depth=JAW_THICKNESS)
+rib = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_WIDTH, JAW_LENGTH, chamfer=CHAMFER_SIZE), RIB_HEIGHT), z=JAW_THICKNESS)
+s3d.join(jaw, rib)

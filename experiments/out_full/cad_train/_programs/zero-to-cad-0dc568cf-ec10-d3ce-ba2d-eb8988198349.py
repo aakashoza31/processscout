@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+TROUGH_LENGTH = 80.0
+TROUGH_WIDTH = 60.0
+TROUGH_HEIGHT = 20.0
+WALL_THICKNESS = 4.0
+BOTTOM_FILLET = 2.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 30.0
+HOLE_Z = TROUGH_HEIGHT / 2
+DRAIN_HOLE_DIAMETER = 3.0
+
+trough = s3d.box("trough", TROUGH_LENGTH, TROUGH_WIDTH, TROUGH_HEIGHT)
+cavity = s3d.extrude("cavity", s3d.poly([(-TROUGH_WIDTH / 2 + WALL_THICKNESS, TROUGH_HEIGHT), (0, WALL_THICKNESS), (TROUGH_WIDTH / 2 - WALL_THICKNESS, TROUGH_HEIGHT)]), TROUGH_LENGTH + 2 * WALL_THICKNESS)
+cavity = s3d.at(cavity, rx=90, rz=90, x=-TROUGH_LENGTH / 2 - WALL_THICKNESS, z=0)
+s3d.cut(trough, cavity)
+s3d.hole(trough, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING).move(y=-TROUGH_WIDTH / 2, z=HOLE_Z).turn(rx=90), depth=TROUGH_WIDTH + 2 * WALL_THICKNESS)
+s3d.hole(trough, DRAIN_HOLE_DIAMETER, on=s3d.Frame((0, 0, 0)))

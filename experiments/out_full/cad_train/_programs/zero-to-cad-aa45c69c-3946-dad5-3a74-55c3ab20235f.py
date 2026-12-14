@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 30.0
+BASE_HEIGHT = 5.0
+SOCKET_DIAMETER = 8.0
+SOCKET_FILLET = 0.5
+SOCKET_SPACING = 12.0
+SOCKET_COUNT = 5
+NOTCH_WIDTH = 4.0
+NOTCH_DEPTH = 5.0
+SIDE_THICKNESS = 6.0
+
+plate_width = BASE_WIDTH - 2 * SIDE_THICKNESS
+plate_depth = BASE_DEPTH - NOTCH_DEPTH
+base = s3d.extrude("XMountSocketArray", s3d.rect(plate_width, plate_depth, r=SOCKET_FILLET), BASE_HEIGHT)
+s3d.hole(base, SOCKET_DIAMETER, on=s3d.grid(SOCKET_COUNT, 1, SOCKET_SPACING).move(y=-NOTCH_DEPTH / 2))

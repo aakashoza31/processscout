@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+PLATE_HALF_X = 135
+PLATE_HALF_Y = 83.5
+PLATE_THICKNESS = 6
+PLATE_OFFSET = 25
+HOLE_RADIUS = 2
+HOLE_X_LEFT = -75.7
+HOLE_X_RIGHT = 84
+HOLE_Y = 44.5
+CENTER_HOLE_X = -27
+CENTER_HOLE_Y = 5.5
+
+plate = s3d.box("Plate", 2 * PLATE_HALF_X, 2 * PLATE_HALF_Y, PLATE_THICKNESS)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=[(-75.7, -44.5), (-75.7, 44.5), (84, 44.5), (84, -44.5), (-27, 5.5)])

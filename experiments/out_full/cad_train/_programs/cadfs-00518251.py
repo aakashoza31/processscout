@@ -1,0 +1,19 @@
+import sand3d as s3d
+WIDTH = 80.0
+STRAIGHT_HEIGHT = 179.0
+TIP_HEIGHT = 198.16
+THICKNESS = 10.0
+EXTRUDE_OFFSET = 25.0
+HOLE_RADIUS = 5.0
+HOLE_X_OFFSET = 8.0
+RIGHT_START_DERIVATIVE_Y = 26.44
+RIGHT_END_DERIVATIVE_X = -75.53
+RIGHT_END_DERIVATIVE_Y = -1.44
+
+cx = WIDTH / 2
+cy = TIP_HEIGHT / 2
+right = s3d.spline([(WIDTH-cx, STRAIGHT_HEIGHT-cy), (WIDTH/2-cx, TIP_HEIGHT-cy)], tangents=((0, RIGHT_START_DERIVATIVE_Y), (RIGHT_END_DERIVATIVE_X, RIGHT_END_DERIVATIVE_Y)))
+left = s3d.spline([(-WIDTH/2, STRAIGHT_HEIGHT-cy), (0, TIP_HEIGHT-cy)], tangents=((0, RIGHT_START_DERIVATIVE_Y), (-RIGHT_END_DERIVATIVE_X, RIGHT_END_DERIVATIVE_Y)))
+profile = s3d.poly([(-WIDTH/2, -cy), (WIDTH/2, -cy), (WIDTH/2, STRAIGHT_HEIGHT-cy), right, left, (-WIDTH/2, STRAIGHT_HEIGHT-cy)])
+plate = s3d.extrude("ParametricPlate", profile, THICKNESS)
+s3d.hole(plate, HOLE_RADIUS * 2, on=[(WIDTH-HOLE_X_OFFSET-cx, y-cy) for y in (155.0, 179.0, 189.0)] + [(HOLE_X_OFFSET-cx, y-cy) for y in (189.0, 179.0, 155.0)])

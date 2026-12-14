@@ -1,0 +1,10 @@
+import sand3d as s3d
+OVERALL_LENGTH = 80
+OVERALL_WIDTH = 60
+BLOCK_THICKNESS = 15
+INNER_LENGTH = 30
+INNER_WIDTH = 20
+CENTRAL_HOLE_DIA = 20
+
+result = s3d.extrude("result", s3d.rect(OVERALL_LENGTH, OVERALL_WIDTH), BLOCK_THICKNESS)
+s3d.pocket(result, s3d.rect(INNER_LENGTH, INNER_WIDTH), depth=BLOCK_THICKNESS, on=result.face("top"))

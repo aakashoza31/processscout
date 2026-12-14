@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 152.29
+OUTER_HEIGHT = 111.77
+DEPTH = 56.896
+OPENING_WIDTH = 71.81
+OPENING_HEIGHT = 52.59
+OUTER_CENTER_X = -0.0751
+OUTER_CENTER_Y = -0.565
+OPENING_CENTER_X = 37.9
+OPENING_CENTER_Y = -28.65
+
+frame = s3d.extrude("ExtrudedProfile", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT), DEPTH)
+opening = s3d.box("OpeningTool", OPENING_WIDTH, OPENING_HEIGHT, DEPTH + 2 * DEPTH)
+opening = s3d.at(opening, x=OPENING_CENTER_X - OUTER_CENTER_X, y=OPENING_CENTER_Y - OUTER_CENTER_Y, z=-DEPTH)
+s3d.cut(frame, opening)

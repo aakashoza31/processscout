@@ -1,0 +1,19 @@
+import sand3d as s3d
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 8.0
+HOLE_HEIGHT = 12.0
+HOLE_TOP_WIDTH = 6.0
+HOLE_BOTTOM_WIDTH = 12.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+HOLE_ROWS = 2
+HOLES_PER_ROW = 3
+CHAMFER_DISTANCE = 0.5
+
+plate = s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+profile = s3d.poly([(-HOLE_BOTTOM_WIDTH / 2, -HOLE_HEIGHT / 2), (HOLE_BOTTOM_WIDTH / 2, -HOLE_HEIGHT / 2), (HOLE_TOP_WIDTH / 2, HOLE_HEIGHT / 2), (-HOLE_TOP_WIDTH / 2, HOLE_HEIGHT / 2)])
+pocket_tool = s3d.extrude("Pocket", profile, PLATE_THICKNESS / 2)
+frames = s3d.grid(HOLES_PER_ROW, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(y=HOLE_SPACING_Y / 6)
+s3d.cut(plate, s3d.at(pocket_tool, on=frames))
+s3d.chamfer(plate, CHAMFER_DISTANCE)

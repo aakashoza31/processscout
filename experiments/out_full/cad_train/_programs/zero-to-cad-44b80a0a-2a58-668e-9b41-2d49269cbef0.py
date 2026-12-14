@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+WALL_THICKNESS = 5.0
+LENGTH = 70.0
+SPLIT_GAP = 1.0
+BORE_DIAMETER = 30.0
+SEAL_GROOVE_DEPTH = 2.0
+SEAL_GROOVE_WIDTH = 4.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_COUNT = 4
+MOUNT_HOLE_RADIUS = OUTER_DIAMETER / 2 - WALL_THICKNESS - 3.0
+CHAMFER_SIZE = 0.5
+
+part = s3d.cylinder("Part", OUTER_DIAMETER, LENGTH)
+s3d.hole(part, BORE_DIAMETER)
+s3d.hole(part, (BORE_DIAMETER + SEAL_GROOVE_WIDTH), depth=SEAL_GROOVE_DEPTH, on=s3d.Frame((0, 0, LENGTH * 0.85)))
+s3d.hole(part, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))
+s3d.chamfer(part, CHAMFER_SIZE)
+slab = s3d.box("split slab", SPLIT_GAP, OUTER_DIAMETER + 2, LENGTH + 2)
+slab = s3d.at(slab, z=-(LENGTH + 2) / 2)
+s3d.cut(part, slab)

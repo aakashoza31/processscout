@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 50.0
+PLATE_THICKNESS = 8.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 12.0
+HOLE_DIAMETER = 5.0
+HOLE_PITCH_X = 40.0
+HOLE_PITCH_Y = 30.0
+CHAMFER_SIZE = 1.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 4.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 6.0
+
+plate = s3d.extrude("Plate", s3d.poly([
+    (-PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, PLATE_WIDTH / 2 - CHAMFER_SIZE),
+    (PLATE_LENGTH / 2 - CHAMFER_SIZE, PLATE_WIDTH / 2),
+    (-PLATE_LENGTH / 2, PLATE_WIDTH / 2),
+]), PLATE_THICKNESS)
+ribs = s3d.at(s3d.box("Rib", RIB_THICKNESS, PLATE_WIDTH, RIB_HEIGHT), on=s3d.grid(2, 1, PLATE_LENGTH - RIB_THICKNESS))
+s3d.join(plate, ribs)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+s3d.pocket(plate, s3d.rect(SLOT_LENGTH, SLOT_WIDTH), depth=BOSS_HEIGHT, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, depth=PLATE_THICKNESS + BOSS_HEIGHT, on=s3d.grid(2, 2, HOLE_PITCH_X, HOLE_PITCH_Y))

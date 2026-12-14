@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+HALF_WIDTH = 63.5
+HALF_HEIGHT = 114.3
+WIDTH = 2 * HALF_WIDTH
+HEIGHT = 2 * HALF_HEIGHT
+DEPTH = 101.6
+VERTICAL_EDGE_CHAMFER = 12.7
+CAP_EDGE_CHAMFER = 6.35
+POCKET_HALF_WIDTH = 41.275
+POCKET_HALF_HEIGHT = 34.925
+POCKET_WIDTH = 2 * POCKET_HALF_WIDTH
+POCKET_HEIGHT = 2 * POCKET_HALF_HEIGHT
+POCKET_DEPTH = 25.4
+
+body = s3d.extrude("Body", s3d.rect(WIDTH, HEIGHT), DEPTH, both=True)
+s3d.chamfer(body, VERTICAL_EDGE_CHAMFER, edges="side")
+s3d.chamfer(body, CAP_EDGE_CHAMFER, edges="top bottom")
+s3d.pocket(body, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=body.face("-Y"))

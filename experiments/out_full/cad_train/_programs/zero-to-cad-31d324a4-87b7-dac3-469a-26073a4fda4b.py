@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+CASE_LENGTH = 80.0
+CASE_WIDTH = 50.0
+CASE_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+VENT_SLOT_WIDTH = 2.0
+VENT_SLOT_HEIGHT = CASE_HEIGHT - 2 * WALL_THICKNESS
+VENT_SLOT_SPACING = 4.0
+VENT_SLOT_COUNT = 8
+TOP_FILLET_RADIUS = 0.5
+BOSS_DIAMETER = 8.0
+BOSS_HEIGHT = 3.0
+TIE_HOLE_DIAMETER = 2.0
+
+case = s3d.box("Case", CASE_LENGTH, CASE_WIDTH, CASE_HEIGHT)
+interior = s3d.box("Interior cutter", CASE_LENGTH - 2 * WALL_THICKNESS, CASE_WIDTH - 2 * WALL_THICKNESS, CASE_HEIGHT + 2 * WALL_THICKNESS)
+case = s3d.cut(case, s3d.at(interior, z=-WALL_THICKNESS))
+s3d.fillet(case, TOP_FILLET_RADIUS, edges="top")
+vent = s3d.box("Vent cutter", 2 * WALL_THICKNESS, VENT_SLOT_WIDTH, VENT_SLOT_HEIGHT)
+vents = s3d.at(vent, on=s3d.grid(1, VENT_SLOT_COUNT, 0, VENT_SLOT_SPACING).move(x=CASE_LENGTH / 2 - WALL_THICKNESS / 2, z=WALL_THICKNESS))
+case = s3d.cut(case, vents)
+boss = s3d.at(s3d.cylinder("Cable tie boss", BOSS_DIAMETER, BOSS_HEIGHT), z=CASE_HEIGHT)
+case = s3d.join(case, boss)
+s3d.hole(case, TIE_HOLE_DIAMETER, depth=CASE_HEIGHT + BOSS_HEIGHT + WALL_THICKNESS, on=(0, 0, CASE_HEIGHT + BOSS_HEIGHT))

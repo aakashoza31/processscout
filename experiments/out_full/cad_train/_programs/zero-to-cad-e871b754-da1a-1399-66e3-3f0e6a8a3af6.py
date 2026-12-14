@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+HEX_DIAMETER = 60
+CORE_HEIGHT = 20
+WALL_THICKNESS = 2
+HOLE_DIAMETER = 12
+TOP_FILLET_RADIUS = 4
+BOTTOM_CHAMFER = 1
+RIB_WIDTH = 6
+RIB_LENGTH = 30
+RIB_HEIGHT = 4
+SLOT_WIDTH = 8
+SLOT_LENGTH = 20
+SLOT_DEPTH = 5
+
+OFFSET_X = HEX_DIAMETER / 2 - WALL_THICKNESS - RIB_WIDTH / 2
+SLOT_CENTER_X = -OFFSET_X
+CORE_EXTRA_DEPTH = BOTTOM_CHAMFER + TOP_FILLET_RADIUS + 2
+HOLE_CUTTER_DEPTH = CORE_HEIGHT + CORE_EXTRA_DEPTH
+SLOT_CUTTER_EXTRA_DEPTH = 2
+RIB_TOP_FILLET_RADIUS = 0.5
+
+core = s3d.extrude("Hexagonal core", s3d.polygon(6, HEX_DIAMETER), CORE_HEIGHT)
+s3d.chamfer(core, BOTTOM_CHAMFER, edges="bottom")
+s3d.fillet(core, TOP_FILLET_RADIUS, edges="top")
+s3d.hole(core, HOLE_DIAMETER)
+rib = s3d.extrude("Side rib", s3d.rect(RIB_WIDTH, RIB_LENGTH), RIB_HEIGHT)
+rib = s3d.at(rib, x=OFFSET_X, z=CORE_HEIGHT)
+s3d.fillet(rib, RIB_TOP_FILLET_RADIUS, edges="top")
+s3d.join(core, rib)
+s3d.pocket(core, s3d.rect(SLOT_WIDTH, SLOT_LENGTH), SLOT_DEPTH + SLOT_CUTTER_EXTRA_DEPTH, on=core.face("top").move(x=SLOT_CENTER_X))

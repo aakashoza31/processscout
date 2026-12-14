@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+RIGHT_END_X = 264.16
+LEFT_END_X = -269.23
+SKETCH_HEIGHT = 3.175
+UPPER_RIGHT_X = 259.34
+UPPER_LEFT_X = -264.42
+DEPTH = SKETCH_HEIGHT
+
+s3d.extrude("ExtrudedProfile", s3d.poly([(-266.75, 0), (266.64, 0), (261.83, SKETCH_HEIGHT), (-261.91, SKETCH_HEIGHT)]), DEPTH)

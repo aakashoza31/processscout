@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 30.0
+PLATE_THICKNESS = 8.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 5.0
+COUNTERSINK_ANGLE = 90.0
+CHAMFER_DISTANCE = 1.5
+MOUNTING_HOLE_DIA = 6.0
+MOUNTING_HOLE_RADIUS = 35.0
+MOUNTING_HOLE_COUNT = 4
+POCKET_DEPTH = 2.0
+POCKET_DIAMETER = 12.0
+
+plate = s3d.extrude("plate", s3d.circle(OUTER_DIAMETER), PLATE_THICKNESS)
+s3d.hole(plate, INNER_DIAMETER)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="top bottom")
+rib = s3d.extrude("rib", s3d.circle(OUTER_DIAMETER), RIB_HEIGHT)
+s3d.hole(rib, OUTER_DIAMETER - 2 * RIB_WIDTH)
+s3d.at(rib, z=PLATE_THICKNESS)
+s3d.join(plate, rib)
+s3d.hole(plate, MOUNTING_HOLE_DIA, on=s3d.ring(MOUNTING_HOLE_COUNT, MOUNTING_HOLE_RADIUS))

@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+OUTER_DIA = 80.0
+WALL_THICKNESS = 8.0
+INNER_DIA = OUTER_DIA - 2 * WALL_THICKNESS
+LENGTH = 60.0
+SPLIT_GAP = 2.0
+KEYWAY_WIDTH = 6.0
+KEYWAY_DEPTH = WALL_THICKNESS - 1.0
+KEYWAY_LENGTH = 30.0
+CHAMFER_SIZE = 2.0
+MOUNT_HOLE_DIA = 8.0
+MOUNT_HOLE_OFFSET = 20.0
+SPLIT_DEPTH = WALL_THICKNESS * 0.25
+BEVEL_ANGLE = 30.0
+
+collar = s3d.tube("Collar", OUTER_DIA, INNER_DIA, LENGTH)
+s3d.chamfer(collar, CHAMFER_SIZE, angle=BEVEL_ANGLE)
+split_cut = s3d.at(s3d.box("SplitCut", SPLIT_GAP, SPLIT_DEPTH, LENGTH), x=OUTER_DIA / 2 - SPLIT_DEPTH / 2)
+s3d.cut(collar, split_cut)
+keyway = s3d.at(s3d.box("Keyway", KEYWAY_DEPTH, KEYWAY_WIDTH, KEYWAY_LENGTH), x=OUTER_DIA / 2 - KEYWAY_DEPTH / 2)
+s3d.cut(collar, keyway)

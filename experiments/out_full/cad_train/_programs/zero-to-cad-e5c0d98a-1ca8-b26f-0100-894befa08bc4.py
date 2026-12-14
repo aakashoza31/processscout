@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+WEB_HEIGHT = 8.0
+WEB_WIDTH = 15.0
+EDGE_FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 0.8
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 20.0
+NUM_HOLES_X = 3
+NUM_HOLES_Y = 2
+EDGE_MARGIN = 10.0
+RIB_HEIGHT = 2.0
+RIB_THICKNESS = 5.0
+RIB_OFFSET = 12.0
+BOSS_RADIUS = 8.0
+BOSS_HEIGHT = 6.0
+
+TOTAL_WEB_HEIGHT = BASE_THICKNESS + WEB_HEIGHT
+RIB_CENTER_OFFSET = WEB_WIDTH / 2 + RIB_OFFSET
+
+part = s3d.box("base plate", PLATE_LENGTH, PLATE_WIDTH, BASE_THICKNESS)
+part = s3d.chamfer(part, CHAMFER_DISTANCE, edges="top bottom")
+part = s3d.join(part, s3d.box("central web", PLATE_LENGTH, WEB_WIDTH, TOTAL_WEB_HEIGHT))
+rib = s3d.box("reinforcing rib", RIB_THICKNESS, RIB_HEIGHT, TOTAL_WEB_HEIGHT)
+part = s3d.join(part, s3d.at(s3d.copy(rib), y=RIB_CENTER_OFFSET))
+part = s3d.join(part, s3d.at(rib, y=-RIB_CENTER_OFFSET))
+part = s3d.join(part, s3d.cylinder("mounting boss", BOSS_RADIUS * 2, BOSS_HEIGHT))
+s3d.hole(part, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES_X, NUM_HOLES_Y, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=-PLATE_LENGTH / 2 + EDGE_MARGIN + HOLE_SPACING_X, y=-PLATE_WIDTH / 2 + EDGE_MARGIN + HOLE_SPACING_Y / 2))

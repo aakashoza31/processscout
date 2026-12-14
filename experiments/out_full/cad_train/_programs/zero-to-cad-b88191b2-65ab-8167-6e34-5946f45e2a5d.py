@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+TOTAL_WIDTH = 80.0
+TOTAL_HEIGHT = 30.0
+THICKNESS = 5.0
+SLOT_WIDTH = 30.0
+SLOT_HEIGHT = TOTAL_HEIGHT - 4.0
+
+part = s3d.extrude("Part", s3d.rect(TOTAL_WIDTH, TOTAL_HEIGHT), THICKNESS)
+s3d.pocket(part, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=THICKNESS)

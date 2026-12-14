@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+BASE_WIDTH = 60.0
+BASE_HEIGHT = 30.0
+BASE_THICKNESS = 8.0
+BOSS_RADIUS = 12.0
+BOSS_HEIGHT = 12.0
+UNDERCUT_DIAMETER = 20.0
+UNDERCUT_DEPTH = 6.0
+UNDERCUT_TAPER = 15.0
+CHAMFER_DISTANCE = 0.8
+HOLE_DIAMETER = 4.0
+HOLE_OFFSET = 15.0
+
+base = s3d.extrude("Base", s3d.rect(BASE_WIDTH, BASE_HEIGHT, chamfer=CHAMFER_DISTANCE), BASE_THICKNESS)
+boss = s3d.at(s3d.cylinder("Boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, boss)
+s3d.hole(base, HOLE_DIAMETER, on=[(-HOLE_OFFSET, -HOLE_OFFSET), (HOLE_OFFSET, -HOLE_OFFSET), (HOLE_OFFSET, HOLE_OFFSET), (-HOLE_OFFSET, HOLE_OFFSET)])
+undercut_bottom_diameter = UNDERCUT_DIAMETER - 2 * UNDERCUT_DEPTH * math.tan(math.radians(UNDERCUT_TAPER))
+undercut = s3d.at(s3d.cone("Undercut", undercut_bottom_diameter, UNDERCUT_DEPTH, d2=UNDERCUT_DIAMETER), z=BASE_THICKNESS + BOSS_HEIGHT - UNDERCUT_DEPTH)
+s3d.cut(base, undercut)

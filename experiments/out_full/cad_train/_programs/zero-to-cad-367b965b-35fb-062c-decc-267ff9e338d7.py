@@ -1,0 +1,16 @@
+import sand3d as s3d
+OVERALL_LENGTH = 70
+BODY_WIDTH = 20
+BODY_HEIGHT = 15
+FILLET_RADIUS = 5
+CHAMFER_SIZE = 0.8
+KNURL_RADIUS = 0.8
+KNURL_HEIGHT = 1.0
+KNURL_SPACING = 3
+KNURL_COLS = 10
+KNURL_ROWS = 4
+PIN_HOLE_DIAMETER = 4
+body = s3d.extrude("body", s3d.rect(OVERALL_LENGTH, BODY_WIDTH, r=FILLET_RADIUS), BODY_HEIGHT)
+s3d.hole(body, PIN_HOLE_DIAMETER, on=s3d.Frame((0, 0, BODY_HEIGHT / 2), normal=(1, 0, 0), up=(0, 0, 1)))
+knurls = s3d.at(s3d.cylinder("knurl", 2 * KNURL_RADIUS, KNURL_HEIGHT), on=s3d.grid(KNURL_COLS, KNURL_ROWS, KNURL_SPACING, KNURL_SPACING), z=BODY_HEIGHT)
+s3d.join(body, knurls)

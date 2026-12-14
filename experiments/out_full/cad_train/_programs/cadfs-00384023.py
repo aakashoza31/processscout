@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_HALF_STRAIGHT = 20.3
+OUTER_RADIUS = 9.12
+INNER_HALF_STRAIGHT = 19.62
+INNER_RADIUS = 7.36
+BODY_DEPTH = 8.0
+POCKET_DEPTH = 6.0
+
+outer = s3d.poly([(-OUTER_HALF_STRAIGHT, -OUTER_RADIUS), (OUTER_HALF_STRAIGHT, -OUTER_RADIUS), s3d.arc(center=(OUTER_HALF_STRAIGHT, 0), r=OUTER_RADIUS, start=-90, end=90), (-OUTER_HALF_STRAIGHT, OUTER_RADIUS), s3d.arc(center=(-OUTER_HALF_STRAIGHT, 0), r=OUTER_RADIUS, start=90, end=270)])
+body = s3d.extrude("CapsuleBody", outer, BODY_DEPTH)
+inner = s3d.poly([(-INNER_HALF_STRAIGHT, -INNER_RADIUS), (INNER_HALF_STRAIGHT, -INNER_RADIUS), s3d.arc(center=(INNER_HALF_STRAIGHT, 0), r=INNER_RADIUS, start=-90, end=90), (-INNER_HALF_STRAIGHT, INNER_RADIUS), s3d.arc(center=(-INNER_HALF_STRAIGHT, 0), r=INNER_RADIUS, start=90, end=270)])
+s3d.pocket(body, inner, depth=POCKET_DEPTH, on=body.face("top"))

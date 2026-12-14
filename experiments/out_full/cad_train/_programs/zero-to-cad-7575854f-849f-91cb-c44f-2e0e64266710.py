@@ -1,0 +1,30 @@
+import sand3d as s3d
+HANDLE_LENGTH = 80.0
+BODY_RADIUS = 12.0
+TIP_CHAMFER = 2.0
+KNURL_WIDTH = 2.0
+KNURL_DEPTH = 1.5
+KNURL_COUNT = 24
+INNER_HOLE_DIA = 4.0
+GRIP_POCKET_LENGTH = 30.0
+GRIP_POCKET_WIDTH = 14.0
+GRIP_POCKET_DEPTH = 4.0
+RELIEF_CUT_OFFSET = 10.0
+RELIEF_CUT_WIDTH = 6.0
+RELIEF_CUT_HEIGHT = 4.0
+POCKET_CENTER_Z = (HANDLE_LENGTH - GRIP_POCKET_LENGTH) / 2
+RELIEF_CENTER_Z = POCKET_CENTER_Z + RELIEF_CUT_OFFSET
+CUTTER_EXTRA = 2.0
+body = s3d.cylinder("Handle", BODY_RADIUS * 2, HANDLE_LENGTH - TIP_CHAMFER)
+tip = s3d.at(s3d.cone("tip", BODY_RADIUS * 2, TIP_CHAMFER, d2=BODY_RADIUS * 2 - TIP_CHAMFER * 2), z=HANDLE_LENGTH - TIP_CHAMFER)
+s3d.join(body, tip)
+knurl_tool = s3d.box("knurl cutter", KNURL_WIDTH, KNURL_DEPTH, HANDLE_LENGTH + CUTTER_EXTRA)
+knurl_tool = s3d.at(knurl_tool, x=BODY_RADIUS - KNURL_DEPTH / 2, z=-CUTTER_EXTRA / 2)
+s3d.cut(body, s3d.at(knurl_tool, on=s3d.ring(KNURL_COUNT, 0)))
+s3d.hole(body, INNER_HOLE_DIA)
+pocket_tool = s3d.box("grip pocket cutter", GRIP_POCKET_WIDTH, GRIP_POCKET_DEPTH, GRIP_POCKET_DEPTH)
+pocket_tool = s3d.at(pocket_tool, x=BODY_RADIUS, y=GRIP_POCKET_DEPTH / 2, z=POCKET_CENTER_Z - GRIP_POCKET_DEPTH / 2)
+s3d.cut(body, pocket_tool)
+relief_tool = s3d.box("relief cutter", RELIEF_CUT_WIDTH, RELIEF_CUT_HEIGHT, RELIEF_CUT_HEIGHT)
+relief_tool = s3d.at(relief_tool, x=BODY_RADIUS, y=RELIEF_CUT_HEIGHT / 2, z=RELIEF_CENTER_Z - RELIEF_CUT_HEIGHT / 2)
+s3d.cut(body, relief_tool)

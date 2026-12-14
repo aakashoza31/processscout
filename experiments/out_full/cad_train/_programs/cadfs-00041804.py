@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_RADIUS = 18.4
+BASE_DEPTH = 22.0
+MIDDLE_RADIUS = 17.4
+MIDDLE_DEPTH = 30.7
+END_RADIUS = 17.0
+END_DEPTH = 15.4
+BOSS_CENTER_Y = -7.0
+BOSS_RADIUS = 6.0
+BOSS_DEPTH = 6.5
+BOSS_TIP_RADIUS = 3.0
+BOSS_TIP_DEPTH = BASE_DEPTH - BOSS_DEPTH
+BOLT_CIRCLE_RADIUS = 15.5
+BOLT_HOLE_RADIUS = 1.5
+BOLT_HOLE_DEPTH = 4.0
+BOLT_COUNT = 6
+
+body = s3d.at(s3d.cylinder("body", BASE_RADIUS * 2, BASE_DEPTH), z=END_DEPTH + MIDDLE_DEPTH)
+middle = s3d.at(s3d.cylinder("middle", MIDDLE_RADIUS * 2, MIDDLE_DEPTH), z=END_DEPTH)
+end = s3d.cylinder("end", END_RADIUS * 2, END_DEPTH)
+s3d.join(body, middle, end)
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_DEPTH), y=BOSS_CENTER_Y, z=END_DEPTH + MIDDLE_DEPTH + BASE_DEPTH)
+boss_tip = s3d.at(s3d.cylinder("boss tip", BOSS_TIP_RADIUS * 2, BOSS_TIP_DEPTH), y=BOSS_CENTER_Y, z=END_DEPTH + MIDDLE_DEPTH + BASE_DEPTH + BOSS_DEPTH)
+s3d.join(body, boss, boss_tip)
+s3d.hole(body, BOLT_HOLE_RADIUS * 2, depth=BOLT_HOLE_DEPTH, on=s3d.ring(BOLT_COUNT, BOLT_CIRCLE_RADIUS).move(z=END_DEPTH + MIDDLE_DEPTH + BASE_DEPTH))

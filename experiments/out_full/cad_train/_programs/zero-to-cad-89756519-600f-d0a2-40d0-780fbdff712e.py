@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 20.0
+WALL_THICKNESS = 2.0
+ENTRY_WIDTH = 30.0
+
+result = s3d.box("Result", OUTER_LENGTH, OUTER_WIDTH, OUTER_HEIGHT)
+cavity = s3d.at(s3d.box("Cavity", OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(result, cavity)
+entry_block = s3d.at(s3d.box("EntryBlock", ENTRY_WIDTH, OUTER_WIDTH + 2 * WALL_THICKNESS, OUTER_HEIGHT + 2 * WALL_THICKNESS), y=-OUTER_WIDTH / 2, z=-WALL_THICKNESS)
+s3d.cut(result, entry_block)

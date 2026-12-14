@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PANEL_SIZE = 80.0
+PANEL_THICKNESS = 6.0
+HOLE_DIAMETER = 8.0
+COUNTERBORE_DIAMETER = 10.0
+COUNTERBORE_DEPTH = 0.5
+NUM_HOLES = 5
+HOLE_SPACING = 12.0
+CHAMFER_SIZE = 0.5
+RIB_WIDTH = 6.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 4.0
+RIB_OFFSET = 10.0
+POCKET_WIDTH = 30.0
+POCKET_HEIGHT = 30.0
+POCKET_DEPTH = 3.0
+
+panel = s3d.extrude("Panel", s3d.rect(PANEL_SIZE, PANEL_SIZE, chamfer=CHAMFER_SIZE), PANEL_THICKNESS)
+top = panel.face("top")
+s3d.pocket(panel, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=top)
+rib_x = PANEL_SIZE / 2 - RIB_OFFSET - RIB_WIDTH / 2
+rib_y = PANEL_SIZE / 2 - RIB_OFFSET - RIB_THICKNESS / 2
+rib_frames = s3d.grid(2, 2, 2 * rib_x, 2 * rib_y).move(z=PANEL_THICKNESS)
+s3d.pocket(panel, s3d.rect(RIB_WIDTH, RIB_THICKNESS), depth=RIB_HEIGHT, on=rib_frames)
+s3d.hole(panel, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES, 1, HOLE_SPACING), cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))

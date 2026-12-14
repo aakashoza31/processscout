@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+HOUSING_LENGTH = 80.0
+HOUSING_WIDTH = 50.0
+HOUSING_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 10.0
+VENT_SLOT_WIDTH = 8.0
+VENT_SLOT_LENGTH = 30.0
+VENT_SLOT_DEPTH = 3.0
+CHAMFER_SIZE = 0.5
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_SPACING_X = 60.0
+MOUNT_HOLE_SPACING_Y = 20.0
+MOUNT_HOLE_EDGE_MARGIN = 4.0
+
+housing = s3d.box("Housing", HOUSING_LENGTH, HOUSING_WIDTH, HOUSING_HEIGHT)
+inner_length = HOUSING_LENGTH - 2 * WALL_THICKNESS
+inner_width = HOUSING_WIDTH - 2 * WALL_THICKNESS
+cutter_depth = HOUSING_HEIGHT - 2 * WALL_THICKNESS + 2 * WALL_THICKNESS
+s3d.cut(housing, s3d.box("Cavity", inner_length, inner_width, cutter_depth))
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=HOUSING_HEIGHT)
+s3d.join(housing, boss)
+vent = s3d.at(s3d.box("Vent cutter", VENT_SLOT_LENGTH, VENT_SLOT_DEPTH + WALL_THICKNESS, VENT_SLOT_WIDTH), y=-HOUSING_WIDTH / 2 + VENT_SLOT_DEPTH / 2, z=(HOUSING_HEIGHT - VENT_SLOT_WIDTH) / 2)
+s3d.cut(housing, vent)
+s3d.chamfer(housing, CHAMFER_SIZE, edges="side")

@@ -1,0 +1,41 @@
+import sand3d as s3d
+import math
+
+HANDLE_TOTAL_LENGTH = 80.0
+BASE_RADIUS = 12.0
+STEP_RADIUS = 9.0
+STEP_LENGTH = 30.0
+BOSS_RADIUS = 15.0
+BOSS_LENGTH = 12.0
+FILLET_RADIUS = 1.0
+CENTRAL_HOLE_RADIUS = 3.0
+SLOT_WIDTH = 4.0
+SLOT_HEIGHT = 2.0
+SLOT_DEPTH = 1.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 5.0
+RIB_WIDTH = 4.0
+
+BODY_LENGTH = HANDLE_TOTAL_LENGTH - STEP_LENGTH - BOSS_LENGTH
+TOTAL_HEIGHT = HANDLE_TOTAL_LENGTH
+NUM_SLOTS = int((TOTAL_HEIGHT - STEP_LENGTH) / 10)
+CUTTER_CLEARANCE = FILLET_RADIUS
+UNION_OVERLAP = FILLET_RADIUS
+
+handle = s3d.cylinder("handle", 2 * BASE_RADIUS, STEP_LENGTH + UNION_OVERLAP)
+body = s3d.at(s3d.cylinder("body", 2 * STEP_RADIUS, BODY_LENGTH + UNION_OVERLAP), z=STEP_LENGTH - UNION_OVERLAP / 2)
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_LENGTH + UNION_OVERLAP), z=STEP_LENGTH + BODY_LENGTH - UNION_OVERLAP / 2)
+s3d.join(handle, body, boss)
+
+rib_y = BASE_RADIUS + RIB_THICKNESS / 2 - UNION_OVERLAP
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS + UNION_OVERLAP, RIB_HEIGHT), y=rib_y, z=STEP_LENGTH / 2 - RIB_HEIGHT / 2)
+rib_mirror = s3d.transform(s3d.copy(rib), mirror="y")
+s3d.join(handle, rib, rib_mirror)
+
+s3d.hole(handle, 2 * CENTRAL_HOLE_RADIUS)
+
+for zc, radius in [(STEP_LENGTH / 2, BASE_RADIUS), (STEP_LENGTH / 2 + 10, BASE_RADIUS), (STEP_LENGTH / 2 + 20, STEP_RADIUS), (STEP_LENGTH / 2 + 30, STEP_RADIUS), (STEP_LENGTH / 2 + 40, STEP_RADIUS)]:
+    slot = s3d.at(s3d.box("slot", SLOT_WIDTH, SLOT_DEPTH + CUTTER_CLEARANCE, SLOT_HEIGHT), y=radius - SLOT_DEPTH / 2, z=zc - SLOT_HEIGHT / 2)
+    handle = s3d.cut(handle, slot)
+
+s3d.chamfer(handle, FILLET_RADIUS, angle=25)

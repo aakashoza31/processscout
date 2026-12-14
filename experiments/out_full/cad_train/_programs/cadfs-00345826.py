@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+LENGTH = 711.2
+WIDTH = 25.4
+HEIGHT = 50.8
+HOLE_RADIUS = 2.4892
+HOLE_PITCH = 25.4
+HOLE_COUNT = 28
+WINDOW_LENGTH = 63.5
+WINDOW_HEIGHT = 44.45
+WINDOW_CORNER_RADIUS = 6.35
+CENTRAL_HOLE_RADIUS = 19.05
+SMALL_HOLE_OFFSET = 23.8125
+OUTER_HOLE_OFFSET = 57.15
+WINDOW_CENTER_OFFSET = 292.1
+FIRST_HOLE_X = -342.9
+
+body = s3d.box("level_body", LENGTH, WIDTH, HEIGHT)
+window = s3d.extrude("window_tool", s3d.rect(WINDOW_LENGTH, WINDOW_HEIGHT, r=WINDOW_CORNER_RADIUS), WIDTH + 20, both=True)
+window = s3d.at(window, rx=90, z=(HEIGHT - WINDOW_HEIGHT) / 2)
+s3d.cut(body, s3d.at(s3d.copy(window), x=-WINDOW_CENTER_OFFSET), s3d.at(window, x=WINDOW_CENTER_OFFSET))
+s3d.hole(body, HOLE_RADIUS * 2, on=s3d.grid(HOLE_COUNT, 1, HOLE_PITCH).move(x=FIRST_HOLE_X + (HOLE_COUNT - 1) * HOLE_PITCH / 2))
+s3d.hole(body, CENTRAL_HOLE_RADIUS * 2)
+s3d.hole(body, HOLE_RADIUS * 2, on=[s3d.Frame((-OUTER_HOLE_OFFSET, 0, 0)), s3d.Frame((-SMALL_HOLE_OFFSET, 0, 0)), s3d.Frame((SMALL_HOLE_OFFSET, 0, 0)), s3d.Frame((OUTER_HOLE_OFFSET, 0, 0))])

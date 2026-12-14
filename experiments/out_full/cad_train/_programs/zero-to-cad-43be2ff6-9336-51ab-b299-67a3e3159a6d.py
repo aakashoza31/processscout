@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+TOTAL_LENGTH = 80.0
+TOTAL_WIDTH = 50.0
+WALL_THICKNESS = 5.0
+HEIGHT = 20.0
+CORNER_CHAMFER = 2.0
+
+base = s3d.extrude("Base", s3d.rect(TOTAL_LENGTH, TOTAL_WIDTH, chamfer=CORNER_CHAMFER), HEIGHT)
+s3d.pocket(base, s3d.rect(TOTAL_LENGTH - 2 * WALL_THICKNESS, TOTAL_WIDTH - 2 * WALL_THICKNESS), depth=HEIGHT)

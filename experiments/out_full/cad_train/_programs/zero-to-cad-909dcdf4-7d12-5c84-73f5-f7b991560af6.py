@@ -1,0 +1,20 @@
+import sand3d as s3d
+KNOB_OUTER_RADIUS = 30.0
+KNOB_HEIGHT = 20.0
+FLANGE_RADIUS = 22.0
+FLANGE_DEPTH = 3.0
+SHAFT_RADIUS = 8.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 4.0
+RIB_COUNT = 8
+RIB_VERTICAL_OFFSET = 2.0
+RIB_LENGTH = KNOB_HEIGHT - FLANGE_DEPTH - 2.0
+CHAMFER_DISTANCE = 0.5
+OVERLAP = 0.2
+rib_bottom_z = RIB_VERTICAL_OFFSET - RIB_LENGTH / 2
+origin_shift = -rib_bottom_z
+knob = s3d.revolve("Knob", [(SHAFT_RADIUS, origin_shift), (KNOB_OUTER_RADIUS, origin_shift), (KNOB_OUTER_RADIUS, KNOB_HEIGHT - FLANGE_DEPTH + origin_shift), (FLANGE_RADIUS, KNOB_HEIGHT - FLANGE_DEPTH + origin_shift), (FLANGE_RADIUS, KNOB_HEIGHT - CHAMFER_DISTANCE + origin_shift), (FLANGE_RADIUS - CHAMFER_DISTANCE, KNOB_HEIGHT + origin_shift), (SHAFT_RADIUS + CHAMFER_DISTANCE, KNOB_HEIGHT + origin_shift), (SHAFT_RADIUS, KNOB_HEIGHT - CHAMFER_DISTANCE + origin_shift)])
+rib_center_radius = KNOB_OUTER_RADIUS - RIB_HEIGHT / 2 + OVERLAP
+rib = s3d.box("Rib", RIB_HEIGHT, RIB_WIDTH, RIB_LENGTH)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, rib_center_radius))
+s3d.join(knob, ribs)

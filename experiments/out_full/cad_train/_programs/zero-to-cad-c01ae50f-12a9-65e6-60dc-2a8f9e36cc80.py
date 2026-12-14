@@ -1,0 +1,17 @@
+import sand3d as s3d
+OUTER_DIAMETER = 60.0
+INNER_HEX_RATIO = 0.5
+SPACER_THICKNESS = 8.0
+SUPPORT_WIDTH = 30.0
+SUPPORT_HEIGHT = 12.0
+HOLE_DIAMETER = 6.0
+COUNTERSINK_ANGLE = 82.0
+HOLE_RADIUS = 25.0
+CHAMFER = 1.0
+PATTERN_COUNT = 6
+outer = s3d.extrude("outer", s3d.polygon(6, OUTER_DIAMETER), SPACER_THICKNESS)
+inner = s3d.extrude("inner", s3d.polygon(6, OUTER_DIAMETER * INNER_HEX_RATIO), SPACER_THICKNESS)
+s3d.cut(outer, inner)
+s3d.join(outer, s3d.box("support", SUPPORT_WIDTH, SUPPORT_HEIGHT, SPACER_THICKNESS))
+s3d.hole(outer, HOLE_DIAMETER, on=s3d.grid(PATTERN_COUNT, 1, HOLE_RADIUS))
+s3d.chamfer(outer, CHAMFER)

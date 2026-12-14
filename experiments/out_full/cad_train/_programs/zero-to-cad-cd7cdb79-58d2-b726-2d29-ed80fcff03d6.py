@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 60.0
+THICKNESS = 8.0
+PILOT_HOLE_DIAMETER = 4.0
+CHAMFER_DISTANCE = 1.0
+RIB_WIDTH = 6.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 5.0
+RIB_PITCH_X = 12.0
+RIB_PITCH_Y = 12.0
+POCKET_WIDTH = 30.0
+POCKET_DEPTH = 20.0
+POCKET_HEIGHT = 3.0
+
+base = s3d.extrude("Part", s3d.rect(WIDTH, DEPTH, chamfer=CHAMFER_DISTANCE), THICKNESS)
+s3d.hole(base, PILOT_HOLE_DIAMETER)
+s3d.pocket(base, s3d.rect(POCKET_WIDTH, POCKET_DEPTH), depth=POCKET_HEIGHT, on=base.face("bottom"))
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), on=s3d.grid(5, 3, RIB_PITCH_X, RIB_PITCH_Y), z=THICKNESS)
+s3d.join(base, ribs)

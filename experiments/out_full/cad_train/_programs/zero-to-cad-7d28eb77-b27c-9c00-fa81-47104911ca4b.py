@@ -1,0 +1,21 @@
+import sand3d as s3d
+import math
+
+KNOB_DIAMETER = 80.0
+KNOB_HEIGHT = 30.0
+BLIND_HOLE_DIAMETER = 12.0
+BLIND_HOLE_DEPTH = 12.0
+CONCAVE_TOP_RADIUS = 30.0
+CONCAVE_BOTTOM_RADIUS = 35.0
+CONCAVE_DEPTH = 15.0
+SLOT_LENGTH = 20.0
+SLOT_WIDTH = 8.0
+SLOT_DEPTH = 5.0
+CHAMFER_SIZE = 0.8
+
+body = s3d.cylinder("Knob", KNOB_DIAMETER, KNOB_HEIGHT)
+pocket = s3d.at(s3d.cone("pocket", 2 * CONCAVE_BOTTOM_RADIUS, CONCAVE_DEPTH, d2=2 * CONCAVE_TOP_RADIUS), z=KNOB_HEIGHT - CONCAVE_DEPTH)
+s3d.cut(body, pocket)
+slot = s3d.at(s3d.box("slot", SLOT_LENGTH, SLOT_DEPTH, SLOT_WIDTH), x=-KNOB_DIAMETER / 2 + SLOT_LENGTH / 2, y=0, z=(KNOB_HEIGHT - SLOT_WIDTH) / 2)
+s3d.cut(body, slot)
+s3d.chamfer(body, CHAMFER_SIZE, angle=30)

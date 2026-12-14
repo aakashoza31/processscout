@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 20.0
+OVERALL_HEIGHT = 30.0
+RAIL_HEIGHT = 5.0
+SPINE_WIDTH = 10.0
+LENGTH = 200.0
+HOLE_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 8.7
+COUNTERSINK_ANGLE = 90.0
+HOLE_Y = 15.0
+HOLE_POSITIONS = [5.0, 100.0, 185.0]
+
+profile = s3d.poly([
+    (0, 0),
+    (OVERALL_WIDTH, 0),
+    (OVERALL_WIDTH, RAIL_HEIGHT),
+    (SPINE_WIDTH, RAIL_HEIGHT),
+    (SPINE_WIDTH, OVERALL_HEIGHT - RAIL_HEIGHT),
+    (OVERALL_WIDTH, OVERALL_HEIGHT - RAIL_HEIGHT),
+    (OVERALL_WIDTH, OVERALL_HEIGHT),
+    (0, OVERALL_HEIGHT),
+])
+rail = s3d.extrude("Rail", profile, LENGTH)
+rail = s3d.at(rail, x=-OVERALL_WIDTH / 2, y=-OVERALL_HEIGHT / 2)
+s3d.hole(rail, HOLE_DIAMETER, on=[
+    s3d.Frame((-OVERALL_WIDTH / 2, 0, HOLE_POSITIONS[0]), normal=(-1, 0, 0), up=(0, 0, 1)),
+    s3d.Frame((-OVERALL_WIDTH / 2, 0, HOLE_POSITIONS[1]), normal=(-1, 0, 0), up=(0, 0, 1)),
+    s3d.Frame((-OVERALL_WIDTH / 2, 0, HOLE_POSITIONS[2]), normal=(-1, 0, 0), up=(0, 0, 1)),
+], csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))

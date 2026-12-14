@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+BODY_WIDTH = 71.0
+BODY_LENGTH = 57.0
+BODY_HEIGHT = 34.0
+CORNER_RADIUS = 10.0
+TAB_WIDTH = 24.52 - 14.48
+TAB_HEIGHT = 25.47 - 8.53
+TAB_DEPTH = 17.0
+TAB_CENTER_X = -19.5
+TAB_CENTER_Z = 17.0
+
+body = s3d.extrude("Body", s3d.rect(BODY_WIDTH, BODY_LENGTH, r=CORNER_RADIUS), BODY_HEIGHT)
+tab = s3d.box("Side tab", TAB_WIDTH, TAB_DEPTH, TAB_HEIGHT)
+tab = s3d.at(tab, x=TAB_CENTER_X, y=-BODY_LENGTH / 2 - TAB_DEPTH / 2, z=TAB_CENTER_Z - TAB_HEIGHT / 2)
+s3d.join(body, tab)

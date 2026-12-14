@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 609.6
+PLATE_LENGTH = 1219.2
+EXTRUDE_DEPTH = 38.354
+EXTRUDE_OFFSET = 25.4
+CHAMFER_WIDTH = 9.525
+
+plate = s3d.extrude("ChamferedPlate", s3d.rect(PLATE_WIDTH, PLATE_LENGTH, chamfer=CHAMFER_WIDTH), EXTRUDE_DEPTH)
+s3d.at(plate, z=0)

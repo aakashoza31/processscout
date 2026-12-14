@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80
+ARM_WIDTH = 30
+ARM_THICKNESS = 10
+RIB_WIDTH = 40
+RIB_HEIGHT = 6
+RIB_THICKNESS = 6
+HOLE_DIAMETER = 3
+HOLE_SPACING = 12
+HOLE_ROWS = 2
+HOLE_COLS = 3
+HOLE_DEPTH = 4
+CHAMFER_SIZE = 0.5
+
+arm = s3d.extrude("arm", s3d.rect(ARM_LENGTH, ARM_WIDTH, chamfer=CHAMFER_SIZE), ARM_THICKNESS)
+rib = s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT)
+rib = s3d.at(rib, y=ARM_WIDTH / 2 + RIB_THICKNESS / 2, z=ARM_THICKNESS / 2 - RIB_HEIGHT / 2)
+arm = s3d.join(arm, rib)
+s3d.hole(arm, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING, HOLE_SPACING, on=arm.face("top")))

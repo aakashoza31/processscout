@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+HUB_RADIUS = 15.0
+HUB_WIDTH = 20.0
+RIM_RADIUS = 45.0
+RIM_WIDTH = 20.0
+PULLEY_WIDTH = HUB_WIDTH
+WALL_THICKNESS = 3.0
+BORE_DIA = (HUB_RADIUS - WALL_THICKNESS) * 2
+CHAMFER_SIZE = 1.0
+GROOVE_WIDTH = 4.0
+GROOVE_DEPTH = 2.0
+CLEARANCE_HOLE_DIA = 3.0
+HOLE_CIRCLE_RADIUS = HUB_RADIUS + 5.0
+HOLE_COUNT = 6
+
+pulley = s3d.revolve("Pulley", [(0, 0), (HUB_RADIUS, 0), (RIM_RADIUS, PULLEY_WIDTH), (0, PULLEY_WIDTH)])
+s3d.chamfer(pulley, CHAMFER_SIZE, angle=45)
+s3d.hole(pulley, BORE_DIA)
+s3d.hole(pulley, CLEARANCE_HOLE_DIA, on=s3d.ring(HOLE_COUNT, HOLE_CIRCLE_RADIUS))
+s3d.pocket(pulley, s3d.circle(2 * (RIM_RADIUS - GROOVE_WIDTH)), depth=GROOVE_DEPTH, on=pulley.face("top"))

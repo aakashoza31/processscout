@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 20.0
+ARM_THICKNESS = 10.0
+RIB_SPACING = 5.0
+RIB_THICKNESS = 1.0
+BLIND_HOLE_DIAMETER = 5.0
+BLIND_HOLE_DEPTH = 5.0
+EDGE_ROLL_RADIUS = 0.5
+CHAMFER_DISTANCE = 0.5
+SIDE_HOLE_DIAMETER = 4.0
+SLOT_WIDTH = 2.0
+SLOT_LENGTH_FACTOR = 0.6
+EXTERNAL_RIB_THICKNESS = 1.0
+EXTERNAL_RIB_HEIGHT = 2.0
+
+arm = s3d.at(s3d.box("arm", ARM_LENGTH, ARM_WIDTH, ARM_THICKNESS), y=-0.5)
+s3d.chamfer(arm, CHAMFER_DISTANCE, angle=30)
+s3d.hole(arm, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=s3d.Frame((ARM_LENGTH / 2, -0.5, ARM_THICKNESS / 2), normal=(1, 0, 0)))
+s3d.hole(arm, SIDE_HOLE_DIAMETER, on=[s3d.Frame((-ARM_LENGTH / 4, -0.5, ARM_THICKNESS / 2), normal=(0, 1, 0)), s3d.Frame((ARM_LENGTH / 4, -0.5, ARM_THICKNESS / 2), normal=(0, 1, 0))])
+slot = s3d.extrude("slot", s3d.rect(ARM_LENGTH * SLOT_LENGTH_FACTOR, SLOT_WIDTH), ARM_THICKNESS / 2 - RIB_THICKNESS)
+s3d.cut(arm, s3d.at(slot, y=-0.5, z=ARM_THICKNESS - (ARM_THICKNESS / 2 - RIB_THICKNESS)))
+external_rib = s3d.at(s3d.box("external rib", ARM_LENGTH * 0.8, EXTERNAL_RIB_THICKNESS, EXTERNAL_RIB_HEIGHT), y=ARM_WIDTH / 2, z=ARM_THICKNESS / 2)
+s3d.join(arm, external_rib)

@@ -1,0 +1,27 @@
+import sand3d as s3d
+OUTER_DIAMETER = 40.0
+WALL_THICKNESS = 4.0
+INNER_DIAMETER = OUTER_DIAMETER - 2 * WALL_THICKNESS
+TUBE_LENGTH = 80.0
+FLANGE_DIAMETER = 60.0
+FLANGE_THICKNESS = 6.0
+FLANGE_CHAMFER = 1.0
+SOCKET_WIDTH = 30.0
+SOCKET_DEPTH = 20.0
+SOCKET_LENGTH = 30.0
+SOCKET_CHAMFER = 0.8
+SOCKET_INNER_WIDTH = 20.0
+SOCKET_INNER_DEPTH = 12.0
+
+tube = s3d.cylinder("tube", OUTER_DIAMETER, TUBE_LENGTH)
+s3d.hole(tube, INNER_DIAMETER, depth=TUBE_LENGTH)
+flange_lower = s3d.at(s3d.cylinder("flange lower", FLANGE_DIAMETER, FLANGE_THICKNESS - FLANGE_CHAMFER), z=TUBE_LENGTH)
+flange_bevel = s3d.at(s3d.cone("flange bevel", FLANGE_DIAMETER, FLANGE_CHAMFER, d2=FLANGE_DIAMETER - 2 * FLANGE_CHAMFER), z=TUBE_LENGTH + FLANGE_THICKNESS - FLANGE_CHAMFER)
+s3d.join(flange_lower, flange_bevel)
+s3d.join(tube, flange_lower)
+socket_base = s3d.at(s3d.extrude("socket base", s3d.rect(SOCKET_WIDTH, SOCKET_DEPTH), SOCKET_LENGTH - SOCKET_CHAMFER), z=TUBE_LENGTH - SOCKET_LENGTH)
+socket_top = s3d.at(s3d.extrude("socket top", s3d.rect(SOCKET_WIDTH - 2 * SOCKET_CHAMFER, SOCKET_DEPTH - 2 * SOCKET_CHAMFER), SOCKET_CHAMFER), z=TUBE_LENGTH - SOCKET_CHAMFER)
+socket = s3d.join(socket_base, socket_top)
+inner_cut = s3d.at(s3d.box("socket opening", SOCKET_INNER_WIDTH, SOCKET_INNER_DEPTH, SOCKET_LENGTH + WALL_THICKNESS + FLANGE_THICKNESS), z=TUBE_LENGTH - SOCKET_LENGTH - WALL_THICKNESS)
+s3d.cut(socket, inner_cut)
+s3d.cut(tube, socket)

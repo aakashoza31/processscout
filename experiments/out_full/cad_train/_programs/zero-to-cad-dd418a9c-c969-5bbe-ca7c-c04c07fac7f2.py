@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 60.0
+PLATE_LENGTH = 80.0
+PLATE_THICKNESS = 8.0
+TAB_WIDTH = 30.0
+TAB_LENGTH = 20.0
+HOLE_DIAMETER = 12.0
+HOLE_DEPTH = 6.0
+FILLET_RADIUS = 2.0
+CHAMFER_SIZE = 1.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 10.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 3.0
+NUM_RIBS = 4
+RIB_SPACING = (PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET - RIB_WIDTH) / (NUM_RIBS - 1)
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_LENGTH), PLATE_THICKNESS)
+tab = s3d.at(s3d.extrude("tab", s3d.rect(TAB_WIDTH, TAB_LENGTH), PLATE_THICKNESS), y=PLATE_LENGTH / 2 + TAB_LENGTH / 2)
+s3d.join(plate, tab)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="top")
+s3d.fillet(plate, FILLET_RADIUS, edges="side")
+s3d.hole(plate, HOLE_DIAMETER, depth=HOLE_DEPTH, on=(0, 0))
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET))
+ribs = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET), RIB_HEIGHT), on=s3d.grid(NUM_RIBS, 1, RIB_SPACING), z=-RIB_HEIGHT)
+s3d.join(plate, ribs)

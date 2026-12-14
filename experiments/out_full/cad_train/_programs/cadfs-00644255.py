@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+CIRCLE_RADIUS = 1.25
+OUTER_HALF_WIDTH = 5.0
+INNER_OFFSET = 1.5
+ARM_INNER = 1.0
+ARM_OUTER = 4.0
+EXTRUDE_DEPTH = 750.0
+EXTRUDE_OFFSET = 25.0
+
+ARM_LENGTH = 2 ** 0.5 * (OUTER_HALF_WIDTH - ARM_INNER)
+ARM_WIDTH = OUTER_HALF_WIDTH - INNER_OFFSET
+CENTER_DISTANCE = (OUTER_HALF_WIDTH + ARM_INNER) / 2 ** 0.5
+
+main = s3d.cylinder("ExtrudedSketch", 2 * CIRCLE_RADIUS, EXTRUDE_DEPTH)
+arms = s3d.at(s3d.extrude("SketchArm", s3d.rect(ARM_LENGTH, ARM_WIDTH), EXTRUDE_DEPTH), on=s3d.ring(4, CENTER_DISTANCE, start=45))
+s3d.join(main, arms)

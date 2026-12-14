@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+X_LEFT = -18.51
+X_RIGHT = 25.48
+Y_BOTTOM = -4.31
+Y_TOP = 4.49
+WEDGE_LEFT_BASE = -12.69
+WEDGE_LEFT_TOP = -7.76
+WEDGE_RIGHT_TOP = 17.15
+WEDGE_RIGHT_BASE = 22.33
+WEDGE_TOP = 11.34
+DEPTH = 25.4
+
+s3d.extrude("ParametricSolid", s3d.poly([
+    (X_LEFT, Y_BOTTOM),
+    (X_RIGHT, Y_BOTTOM),
+    (X_RIGHT, Y_TOP),
+    (WEDGE_RIGHT_BASE, Y_TOP),
+    (WEDGE_RIGHT_TOP, WEDGE_TOP),
+    (WEDGE_LEFT_TOP, WEDGE_TOP),
+    (WEDGE_LEFT_BASE, Y_TOP),
+    (X_LEFT, Y_TOP),
+]), DEPTH, on=s3d.Frame(origin=(-(X_LEFT + X_RIGHT) / 2, -(Y_BOTTOM + WEDGE_TOP) / 2, 0)))

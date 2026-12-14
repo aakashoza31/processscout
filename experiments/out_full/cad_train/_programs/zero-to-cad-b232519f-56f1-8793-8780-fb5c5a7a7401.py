@@ -1,0 +1,39 @@
+import sand3d as s3d
+
+HOUSING_LENGTH = 80.0
+HOUSING_WIDTH = 50.0
+HOUSING_HEIGHT = 20.0
+WALL_THICKNESS = 2.0
+LID_THICKNESS = 2.5
+SNAP_TAB_HEIGHT = 5.0
+SNAP_TAB_THICKNESS = 1.0
+SIDE_OPEN_WIDTH = 30.0
+SIDE_OPEN_HEIGHT = 10.0
+CHAMFER_LENGTH = 1.0
+MOUNT_HOLE_DIA = 2.0
+MOUNT_HOLE_PITCH_X = 60.0
+MOUNT_HOLE_PITCH_Y = 30.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 12.0
+
+housing = s3d.box("housing", HOUSING_LENGTH, HOUSING_WIDTH, HOUSING_HEIGHT)
+s3d.chamfer(housing, CHAMFER_LENGTH, angle=45)
+cavity = s3d.at(s3d.box("cavity", HOUSING_LENGTH - 2 * WALL_THICKNESS, HOUSING_WIDTH - 2 * WALL_THICKNESS, HOUSING_HEIGHT), z=HOUSING_HEIGHT / 2)
+s3d.cut(housing, cavity)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, HOUSING_WIDTH - 2 * WALL_THICKNESS, RIB_HEIGHT), z=WALL_THICKNESS)
+ribs = s3d.at(s3d.copy(rib), on=s3d.grid(5, 1, RIB_SPACING).move(x=0))
+s3d.join(housing, ribs)
+opening_depth = HOUSING_HEIGHT - 2 * WALL_THICKNESS + WALL_THICKNESS
+opening = s3d.at(s3d.box("side opening", opening_depth, SIDE_OPEN_WIDTH, SIDE_OPEN_HEIGHT), x=HOUSING_LENGTH / 2 - opening_depth / 2 + WALL_THICKNESS, z=HOUSING_HEIGHT / 2)
+s3d.cut(housing, opening)
+s3d.hole(housing, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_PITCH_X).move(y=HOUSING_WIDTH/2, z=HOUSING_HEIGHT/2))
+s3d.hole(housing, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_PITCH_X).move(y=-HOUSING_WIDTH/2, z=HOUSING_HEIGHT/2))
+
+lid = s3d.at(s3d.box("lid", HOUSING_LENGTH - 2 * WALL_THICKNESS, HOUSING_WIDTH - 2 * WALL_THICKNESS, LID_THICKNESS), z=HOUSING_HEIGHT)
+groove = s3d.at(s3d.box("lid groove", HOUSING_LENGTH - 2 * (WALL_THICKNESS + SNAP_TAB_THICKNESS), HOUSING_WIDTH - 2 * (WALL_THICKNESS + SNAP_TAB_THICKNESS), LID_THICKNESS), z=HOUSING_HEIGHT + SNAP_TAB_THICKNESS)
+s3d.cut(lid, groove)
+tabs = s3d.at(s3d.box("snap tabs", SNAP_TAB_THICKNESS, HOUSING_WIDTH - 2 * WALL_THICKNESS, SNAP_TAB_HEIGHT), on=s3d.grid(2, 1, HOUSING_LENGTH - 2 * WALL_THICKNESS - SNAP_TAB_THICKNESS).move(z=HOUSING_HEIGHT))
+rim = s3d.at(s3d.box("lid bottom rim", HOUSING_LENGTH - 2 * WALL_THICKNESS, HOUSING_WIDTH - 2 * WALL_THICKNESS, 1.0), z=HOUSING_HEIGHT - 1.0)
+s3d.join(lid, tabs, rim)
+s3d.join(housing, lid)

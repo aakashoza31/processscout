@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 60.0
+BLOCK_HEIGHT = 40.0
+BLOCK_DEPTH = 20.0
+SPLIT_GAP = 2.0
+HOLE_DIAMETER = 10.0
+FILLET_RADIUS = 0.4
+CHAMFER_DISTANCE = 0.5
+TAB_LENGTH = 12.0
+TAB_WIDTH = 8.0
+POCKET_WIDTH = 30.0
+POCKET_DEPTH = 4.0
+POCKET_OFFSET = 3.0
+CUTTER_EXTRA = 2.0
+FULL_DEPTH = BLOCK_HEIGHT + 2 * CUTTER_EXTRA
+POCKET_CENTER_Y = -BLOCK_DEPTH / 2 + POCKET_WIDTH / 2 + POCKET_OFFSET
+SPLIT_LENGTH = BLOCK_DEPTH + CUTTER_EXTRA
+
+base = s3d.box("Stopper", BLOCK_WIDTH, BLOCK_DEPTH, BLOCK_HEIGHT)
+
+def make_tab(x):
+    return s3d.at(s3d.box("tab", TAB_WIDTH, TAB_LENGTH, BLOCK_HEIGHT), x=x)
+
+left_tab = make_tab(-BLOCK_WIDTH / 2 - TAB_WIDTH / 2)
+right_tab = make_tab(BLOCK_WIDTH / 2 + TAB_WIDTH / 2)
+s3d.join(base, left_tab, right_tab)
+pocket = s3d.at(s3d.box("pocket cutter", POCKET_WIDTH, POCKET_DEPTH, POCKET_DEPTH + CUTTER_EXTRA), y=POCKET_CENTER_Y, z=BLOCK_HEIGHT - POCKET_DEPTH / 2 + CUTTER_EXTRA / 2)
+s3d.cut(base, pocket)
+slot = s3d.at(s3d.box("split cutter", SPLIT_LENGTH, SPLIT_GAP, BLOCK_HEIGHT / 2 + CUTTER_EXTRA), x=SPLIT_LENGTH / 2, z=BLOCK_HEIGHT / 4)
+s3d.cut(base, slot)
+s3d.hole(base, HOLE_DIAMETER)

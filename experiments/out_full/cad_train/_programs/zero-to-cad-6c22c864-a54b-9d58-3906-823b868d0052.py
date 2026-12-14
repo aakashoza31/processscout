@@ -1,0 +1,21 @@
+import sand3d as s3d
+import math
+KNOB_OUTER_RADIUS = 20.0
+KNOB_THICKNESS = 6.0
+POST_BASE_RADIUS = 8.0
+POST_TAPER_ANGLE = 10.0
+POST_HEIGHT = 10.0
+KNURL_RING_INNER_RADIUS = 9.0
+KNURL_RING_OUTER_RADIUS = 12.0
+KNURL_TOOTH_WIDTH = 1.0
+KNURL_TOOTH_DEPTH = 0.8
+KNURL_TOOTH_HEIGHT = 2.0
+KNURL_TOOTH_COUNT = 24
+FILLET_RADIUS = 0.1
+
+disk = s3d.cylinder("Knob", 2 * KNOB_OUTER_RADIUS, KNOB_THICKNESS)
+s3d.fillet(disk, FILLET_RADIUS, edges="bottom")
+post = s3d.extrude("Tapered post", s3d.circle(2 * POST_BASE_RADIUS), POST_HEIGHT, taper=-POST_TAPER_ANGLE)
+post = s3d.at(post, z=KNOB_THICKNESS)
+collar = s3d.at(s3d.tube("Knurl ring", 2 * KNURL_RING_OUTER_RADIUS, 2 * KNURL_RING_INNER_RADIUS, KNURL_TOOTH_HEIGHT), z=KNOB_THICKNESS)
+s3d.join(disk, post, collar)

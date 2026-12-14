@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BASE_WIDTH = 70.0
+BASE_DEPTH = 30.0
+BASE_THICKNESS = 3.0
+BASE_CORNER_RADIUS = 2.5
+CHAMFER_DISTANCE = 0.5
+
+plate = s3d.extrude("BasePlate", s3d.rect(BASE_WIDTH, BASE_DEPTH, r=BASE_CORNER_RADIUS), BASE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="all")

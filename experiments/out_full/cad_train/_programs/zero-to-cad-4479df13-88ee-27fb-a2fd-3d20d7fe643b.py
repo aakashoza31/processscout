@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+WIDTH = 50.0
+WEB_DEPTH = 30.0
+SPACER_THICKNESS = 5.0
+PLATE_LENGTH = 20.0
+TOP_PLATE_THICKNESS = 4.0
+BOTTOM_PLATE_THICKNESS = 4.0
+BOSS_DIAMETER = 10.0
+BOSS_HEIGHT = 6.0
+BLIND_HOLE_DIAMETER = 8.0
+BLIND_HOLE_DEPTH = 3.0
+CHAMFER_SIZE = 1.0
+RIB_WIDTH = 8.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 12.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 30.0
+
+part = s3d.box("web", WIDTH, WEB_DEPTH, SPACER_THICKNESS)
+top_plate = s3d.at(s3d.box("top plate", WIDTH, PLATE_LENGTH, TOP_PLATE_THICKNESS), y=WEB_DEPTH / 2 - PLATE_LENGTH / 2, z=SPACER_THICKNESS)
+bottom_plate = s3d.at(s3d.box("bottom plate", WIDTH, PLATE_LENGTH, BOTTOM_PLATE_THICKNESS), y=-WEB_DEPTH / 2 + PLATE_LENGTH / 2)
+s3d.join(part, top_plate, bottom_plate)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), y=WEB_DEPTH / 2 - PLATE_LENGTH / 2, z=SPACER_THICKNESS + TOP_PLATE_THICKNESS)
+s3d.join(part, boss)
+s3d.hole(part, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(y=WEB_DEPTH / 2 - PLATE_LENGTH / 2))
+s3d.hole(part, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(y=-WEB_DEPTH / 2 + PLATE_LENGTH / 2))
+s3d.hole(part, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=part.face("bottom").move(y=-WEB_DEPTH / 2 + PLATE_LENGTH / 2))
+s3d.chamfer(part, CHAMFER_SIZE, angle=45)

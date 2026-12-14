@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_HALF_X = 104.648
+PLATE_HALF_Y = 66.548
+PLATE_LENGTH = 2.0 * PLATE_HALF_X
+PLATE_WIDTH = 2.0 * PLATE_HALF_Y
+PLATE_THICKNESS = 2.9972
+OPENING_X0 = 0.0
+OPENING_X1 = 12.7
+OPENING_Y0 = -36.322
+OPENING_Y1 = 19.05
+OPENING_FILLET = 0.508
+NOTCH_RADIUS = 3.175
+NOTCH_DEPTH = 6.35
+
+plate = s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.hole(plate, NOTCH_RADIUS * 2, on=(0, -PLATE_HALF_Y), depth=PLATE_THICKNESS)
+s3d.hole(plate, NOTCH_RADIUS * 2, on=(-PLATE_HALF_X, 0), depth=PLATE_THICKNESS)
+opening_w = OPENING_X1 - OPENING_X0
+opening_d = OPENING_Y1 - OPENING_Y0
+opening = s3d.rect(opening_w, opening_d, r=OPENING_FILLET)
+plate = s3d.pocket(plate, opening, depth=PLATE_THICKNESS, on=s3d.Frame((OPENING_X0 + opening_w / 2, OPENING_Y0 + opening_d / 2, PLATE_THICKNESS)))

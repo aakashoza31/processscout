@@ -1,0 +1,17 @@
+import sand3d as s3d
+import math
+
+BRACKET_WIDTH = 80.0
+BRACKET_DEPTH = 40.0
+BRACKET_HEIGHT = 60.0
+TAPER_ANGLE = 5.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 20.0
+
+bracket = s3d.extrude("WallBracket", s3d.rect(BRACKET_WIDTH, BRACKET_DEPTH), BRACKET_HEIGHT, taper=TAPER_ANGLE)
+s3d.chamfer(bracket, CHAMFER_DISTANCE)
+s3d.fillet(bracket, FILLET_RADIUS, edges="top")
+s3d.hole(bracket, HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y).move(z=BRACKET_HEIGHT / 2 - HOLE_SPACING_Y / 2).turn(rx=90))

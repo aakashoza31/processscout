@@ -1,0 +1,21 @@
+import sand3d as s3d
+JAW_LENGTH = 80.0
+JAW_WIDTH = 30.0
+JAW_THICKNESS = 8.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 20.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_SPACING = 30.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 10.0
+RIB_THICKNESS = 3.0
+BOSS_DIA = 10.0
+BOSS_DEPTH = 4.0
+CHAMFER_DISTANCE = 2.0
+jaw = s3d.box("Jaw", JAW_LENGTH, JAW_WIDTH, JAW_THICKNESS)
+s3d.chamfer(jaw, CHAMFER_DISTANCE, edges="side")
+s3d.pocket(jaw, s3d.rect(SLOT_LENGTH, SLOT_WIDTH), depth=JAW_THICKNESS, on=[s3d.Frame((0, JAW_WIDTH / 2 - SLOT_WIDTH / 2, JAW_THICKNESS)), s3d.Frame((0, -JAW_WIDTH / 2 + SLOT_WIDTH / 2, JAW_THICKNESS))])
+s3d.hole(jaw, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=s3d.grid(2, 1, JAW_LENGTH / 2), z=JAW_THICKNESS)
+s3d.join(jaw, ribs)
+s3d.pocket(jaw, s3d.circle(BOSS_DIA), depth=BOSS_DEPTH, on=s3d.Frame((0, 0, JAW_THICKNESS)))

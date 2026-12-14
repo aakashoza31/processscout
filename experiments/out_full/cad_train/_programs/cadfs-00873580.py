@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 127
+OUTER_LENGTH = 457.2
+WALL_THICKNESS = 25.4
+EXTRUSION_DEPTH = 203.2
+EXTRUSION_OFFSET = 25.4
+CHAMFER_WIDTH = 19.05
+
+INNER_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+INNER_LENGTH = OUTER_LENGTH - 2 * WALL_THICKNESS
+
+part = s3d.extrude("Chamfered hollow rectangular solid", s3d.rect(OUTER_WIDTH, OUTER_LENGTH), EXTRUSION_DEPTH)
+part = s3d.chamfer(part, CHAMFER_WIDTH, edges="all")
+part = s3d.pocket(part, s3d.rect(INNER_WIDTH, INNER_LENGTH), depth=EXTRUSION_DEPTH)
+part = s3d.at(part, z=EXTRUSION_OFFSET)

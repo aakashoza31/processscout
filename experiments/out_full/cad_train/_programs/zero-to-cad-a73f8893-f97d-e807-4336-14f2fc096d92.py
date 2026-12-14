@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+
+HEX_DIAMETER = 60.0
+PRISM_HEIGHT = 40.0
+WALL_THICKNESS = 3.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 15.0
+CHAMFER_DISTANCE = 1.0
+BOLT_HOLE_DIAMETER = 5.0
+BOLT_HOLE_COUNT = 6
+BOLT_CIRCLE_RADIUS = 20.0
+
+OUTER_RADIUS = HEX_DIAMETER / 2
+OUTER_APOTHEM = OUTER_RADIUS * math.cos(math.pi / 6)
+INNER_APOTHEM = OUTER_APOTHEM - WALL_THICKNESS
+INNER_RADIUS = INNER_APOTHEM / math.cos(math.pi / 6)
+TAB_LENGTH = PRISM_HEIGHT
+TAB_START_Y = OUTER_APOTHEM
+TAB_MIN_Z = (PRISM_HEIGHT - TAB_HEIGHT) / 2
+
+body = s3d.extrude("shell", s3d.polygon(6, HEX_DIAMETER), PRISM_HEIGHT)
+cavity = s3d.at(s3d.extrude("cavity", s3d.polygon(6, INNER_RADIUS * 2), PRISM_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+s3d.hole(body, BOLT_HOLE_DIAMETER, depth=WALL_THICKNESS, on=s3d.ring(BOLT_HOLE_COUNT, BOLT_CIRCLE_RADIUS, start=0, angle=360))
+tab = s3d.box("tab", TAB_WIDTH, TAB_LENGTH, TAB_HEIGHT)
+tab = s3d.at(tab, y=TAB_START_Y + TAB_LENGTH / 2, z=TAB_MIN_Z)
+s3d.join(body, tab)

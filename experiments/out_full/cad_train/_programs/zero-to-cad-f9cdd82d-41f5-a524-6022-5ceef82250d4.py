@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_DIAMETER = 80.0
+PLATE_THICKNESS = 8.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 4.0
+TOTAL_THICKNESS = PLATE_THICKNESS + BOSS_HEIGHT
+TAP_DIAMETER = 5.0
+TAP_DEPTH = 5.0
+TAP_RADIUS = 30.0
+SLOT_WIDTH = 8.0
+SLOT_LENGTH = 30.0
+SLOT_OFFSET = 25.0
+HEX_HOLE_DIAMETER = 6.0
+HEX_HOLE_DEPTH = 4.0
+
+plate = s3d.cylinder("plate", PLATE_DIAMETER, PLATE_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+s3d.cut(plate, s3d.at(s3d.extrude("slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), TOTAL_THICKNESS), x=SLOT_OFFSET), s3d.at(s3d.extrude("slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), TOTAL_THICKNESS), x=-SLOT_OFFSET))
+s3d.hole(plate, TAP_DIAMETER, depth=TAP_DEPTH, on=s3d.ring(8, TAP_RADIUS).move(z=TOTAL_THICKNESS))
+s3d.hole(plate, HEX_HOLE_DIAMETER, depth=HEX_HOLE_DEPTH, on=s3d.Frame((0, 0, TOTAL_THICKNESS)))

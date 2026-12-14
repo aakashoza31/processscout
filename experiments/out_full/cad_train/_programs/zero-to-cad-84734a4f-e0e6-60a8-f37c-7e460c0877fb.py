@@ -1,0 +1,17 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 45.0
+BASE_THICKNESS = 5.0
+DOME_HEIGHT = 20.0
+SOCKET_DIA = 30.0
+SOCKET_DEPTH = 8.0
+FILLET_RAD = 1.0
+HOLE_DIA = 5.0
+HOLE_COUNT = 6
+HOLE_RADIUS = OUTER_RADIUS - 10.0
+
+part = s3d.revolve("parametric_dome", [(0, 0), (OUTER_RADIUS, 0), (OUTER_RADIUS, BASE_THICKNESS), (OUTER_RADIUS * math.cos(DOME_HEIGHT / OUTER_RADIUS), BASE_THICKNESS + OUTER_RADIUS * math.sin(DOME_HEIGHT / OUTER_RADIUS)), (0, BASE_THICKNESS + DOME_HEIGHT)])
+s3d.hole(part, SOCKET_DIA, depth=SOCKET_DEPTH, on=s3d.Frame((0, 0, BASE_THICKNESS + DOME_HEIGHT)))
+s3d.fillet(part, FILLET_RAD, edges="all")
+s3d.hole(part, HOLE_DIA, on=s3d.ring(HOLE_COUNT, HOLE_RADIUS))

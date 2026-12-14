@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80
+INNER_DIAMETER = 40
+RETAINER_HEIGHT = 20
+GROOVE_DEPTH = 2
+SPLIT_SLOT_WIDTH = 2
+VENT_SLOT_WIDTH = 2
+VENT_SLOT_HEIGHT = 6
+VENT_SLOT_DEPTH = 4
+VENT_COUNT = 8
+CHAMFER_SIZE = 0.5
+BEARING_HOLE_DIAMETER = INNER_DIAMETER - 4
+
+ring_bottom = RETAINER_HEIGHT - GROOVE_DEPTH
+ring = s3d.extrude("retainer", s3d.circle(OUTER_DIAMETER), GROOVE_DEPTH)
+s3d.hole(ring, BEARING_HOLE_DIAMETER)
+split_depth = OUTER_DIAMETER / 2 - INNER_DIAMETER / 2
+split_slot = s3d.at(s3d.box("split slot", SPLIT_SLOT_WIDTH, RETAINER_HEIGHT, RETAINER_HEIGHT), x=INNER_DIAMETER / 2 + split_depth / 2)
+s3d.cut(ring, split_slot)
+s3d.chamfer(ring, CHAMFER_SIZE, angle=30)

@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 30.0
+PLATE_THICKNESS = 5.0
+CORNER_RADIUS = 4.0
+LATTICE_CELL_SIZE = 8.0
+LATTICE_MARGIN = 6.0
+PILOT_HOLE_DIAMETER = 6.0
+HINGE_PIN_DIAMETER = 10.0
+HINGE_PIN_OFFSET = 15.0
+CHAMFER_DISTANCE = 0.5
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=CORNER_RADIUS), PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="top", angle=45)
+s3d.hole(plate, PILOT_HOLE_DIAMETER)
+s3d.hole(plate, HINGE_PIN_DIAMETER, on=(-PLATE_LENGTH / 2 + HINGE_PIN_OFFSET, 0))
+opening = s3d.box("Lattice opening tool", LATTICE_CELL_SIZE * 0.8, LATTICE_CELL_SIZE * 0.8, PLATE_THICKNESS * 3)
+frames = s3d.grid(9, 3, LATTICE_CELL_SIZE, LATTICE_CELL_SIZE).move(x=-2, y=-1)
+s3d.cut(plate, s3d.at(opening, on=frames, z=-PLATE_THICKNESS))

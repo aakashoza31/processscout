@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_OUTER_LENGTH = 70.0
+FRAME_OUTER_WIDTH = 50.0
+FRAME_HEIGHT = 10.0
+FRAME_INNER_LENGTH = 60.0
+FRAME_INNER_WIDTH = 40.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 12.0
+M5_CLEARANCE = 5.5
+SCREW_HOLE_DIAMETER = 5.0
+CHAMFER = 0.5
+CORNER_OFFSET = 5.0
+
+base = s3d.at(s3d.extrude("base", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER), BASE_THICKNESS), z=BOSS_HEIGHT)
+frame = s3d.extrude("frame", s3d.rect(FRAME_OUTER_LENGTH, FRAME_OUTER_WIDTH), FRAME_HEIGHT, on=base.face("top"))
+s3d.join(base, frame)
+s3d.pocket(base, s3d.rect(FRAME_INNER_LENGTH, FRAME_INNER_WIDTH), depth=FRAME_HEIGHT + CHAMFER, on=base.face("top"))
+boss = s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.join(base, boss)
+s3d.hole(base, M5_CLEARANCE)
+corner_holes = s3d.grid(2, 2, FRAME_OUTER_LENGTH - 2 * CORNER_OFFSET, FRAME_OUTER_WIDTH - 2 * CORNER_OFFSET).move(z=BOSS_HEIGHT + BASE_THICKNESS + FRAME_HEIGHT)
+s3d.hole(base, SCREW_HOLE_DIAMETER, on=corner_holes, depth=BASE_THICKNESS + FRAME_HEIGHT + BOSS_HEIGHT)

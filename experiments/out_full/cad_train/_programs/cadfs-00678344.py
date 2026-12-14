@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+TRIANGLE_HALF_WIDTH = 17.5
+TRIANGLE_TOP_Y = 8.12
+TRIANGLE_BOTTOM_Y = -16.24
+BLADE_START_Z = 25.0
+BLADE_DEPTH = 155.0
+CYLINDER_RADIUS = 26.11
+CYLINDER_DEPTH = 40.0
+EDGE_RADIUS = 5.0
+
+blade_profile = s3d.poly([(-TRIANGLE_HALF_WIDTH, TRIANGLE_TOP_Y), (TRIANGLE_HALF_WIDTH, TRIANGLE_TOP_Y), (0, TRIANGLE_BOTTOM_Y)])
+blade = s3d.extrude("triangular_blade", blade_profile, BLADE_DEPTH)
+blade = s3d.at(blade, z=BLADE_START_Z + CYLINDER_DEPTH - BLADE_START_Z)
+boss_profile = s3d.poly([(0, 0), (CYLINDER_RADIUS - EDGE_RADIUS, 0), (CYLINDER_RADIUS, EDGE_RADIUS), (CYLINDER_RADIUS, CYLINDER_DEPTH - EDGE_RADIUS), s3d.arc(center=(CYLINDER_RADIUS - EDGE_RADIUS, CYLINDER_DEPTH - EDGE_RADIUS), r=EDGE_RADIUS, start=0, end=90), (0, CYLINDER_DEPTH)])
+boss = s3d.revolve("circular_boss", boss_profile)
+s3d.join(boss, blade)

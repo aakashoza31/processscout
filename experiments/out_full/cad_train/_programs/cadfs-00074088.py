@@ -1,0 +1,36 @@
+import sand3d as s3d
+
+OUTER_LEFT = -58.2
+OUTER_RIGHT = 57.59
+OUTER_BOTTOM = -29.1
+OUTER_TOP = 41.31
+OPENING_LEFT = -52.08
+OPENING_RIGHT = 51.71
+OPENING_BOTTOM = -23.43
+OPENING_TOP = 37.12
+MAIN_DEPTH = 25.4
+LOWER_LEFT = -48.44
+LOWER_RIGHT = 52.24
+LOWER_TOP = -34.14
+LOWER_BOTTOM = -36.57
+LOWER_DEPTH = 30.88
+SUPPORT_LEFT = -26.69
+SUPPORT_RIGHT = 30.17
+SUPPORT_TOP = OUTER_BOTTOM
+SUPPORT_BOTTOM = -34.27
+
+outer_width = OUTER_RIGHT - OUTER_LEFT
+outer_height = OUTER_TOP - OUTER_BOTTOM
+opening_width = OPENING_RIGHT - OPENING_LEFT
+opening_height = OPENING_TOP - OPENING_BOTTOM
+side_width = OPENING_LEFT - OUTER_LEFT
+top_width = OUTER_TOP - OPENING_TOP
+bottom_width = OPENING_BOTTOM - OUTER_BOTTOM
+
+left = s3d.at(s3d.box("left_frame", side_width, MAIN_DEPTH, outer_height), x=(OUTER_LEFT + OPENING_LEFT) / 2 - (OUTER_LEFT + OUTER_RIGHT) / 2, y=MAIN_DEPTH / 2, z=0)
+right = s3d.at(s3d.box("right_frame", OUTER_RIGHT - OPENING_RIGHT, MAIN_DEPTH, outer_height), x=(OPENING_RIGHT + OUTER_RIGHT) / 2 - (OUTER_LEFT + OUTER_RIGHT) / 2, y=MAIN_DEPTH / 2, z=0)
+top = s3d.at(s3d.box("top_frame", opening_width, MAIN_DEPTH, top_width), x=(OPENING_LEFT + OPENING_RIGHT) / 2 - (OUTER_LEFT + OUTER_RIGHT) / 2, y=MAIN_DEPTH / 2, z=OPENING_TOP - OUTER_BOTTOM)
+bottom = s3d.at(s3d.box("bottom_frame", opening_width, MAIN_DEPTH, bottom_width), x=(OPENING_LEFT + OPENING_RIGHT) / 2 - (OUTER_LEFT + OUTER_RIGHT) / 2, y=MAIN_DEPTH / 2, z=0)
+rail = s3d.at(s3d.box("lower_rail", LOWER_RIGHT - LOWER_LEFT, LOWER_DEPTH, LOWER_TOP - LOWER_BOTTOM), x=(LOWER_LEFT + LOWER_RIGHT) / 2 - (OUTER_LEFT + OUTER_RIGHT) / 2, y=LOWER_DEPTH / 2, z=LOWER_BOTTOM - OUTER_BOTTOM)
+support = s3d.at(s3d.box("lower_support", SUPPORT_RIGHT - SUPPORT_LEFT, MAIN_DEPTH, SUPPORT_TOP - SUPPORT_BOTTOM), x=(SUPPORT_LEFT + SUPPORT_RIGHT) / 2 - (OUTER_LEFT + OUTER_RIGHT) / 2, y=MAIN_DEPTH / 2, z=SUPPORT_BOTTOM - OUTER_BOTTOM)
+s3d.join(left, right, top, bottom, rail, support)

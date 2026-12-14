@@ -1,0 +1,37 @@
+import sand3d as s3d
+
+X_LEFT_TOP = -21.73
+X_RIGHT = 47.5
+X_LEFT = -47.5
+X_LEFT_LOWER_INNER = -37.5
+X_RIGHT_LOWER_INNER = 37.5
+X_LEFT_MID = -27.5
+Y_TOP = 10.5
+Y_UPPER_STEP = 0.5
+Y_LOWER_STEP = -4.5
+Y_BOTTOM = -10.5
+EXTRUSION_DEPTH = 2042.0
+EXTRUSION_OFFSET = 25.0
+SLOT_WIDTH = 3.0
+SLOT_HEIGHT = 3.0
+
+profile = s3d.poly([
+    (X_LEFT_TOP, Y_TOP),
+    (X_RIGHT, Y_TOP),
+    (X_RIGHT, Y_UPPER_STEP),
+    (X_RIGHT_LOWER_INNER, Y_UPPER_STEP),
+    (X_RIGHT_LOWER_INNER, Y_LOWER_STEP),
+    (X_RIGHT, Y_LOWER_STEP),
+    (X_RIGHT, Y_BOTTOM),
+    (X_LEFT_LOWER_INNER, Y_BOTTOM),
+    (X_LEFT_LOWER_INNER, Y_LOWER_STEP),
+    (X_LEFT, Y_LOWER_STEP),
+    (X_LEFT, Y_UPPER_STEP),
+    (X_LEFT_MID, Y_UPPER_STEP),
+])
+part = s3d.extrude("Part", profile, EXTRUSION_DEPTH)
+part = s3d.at(part, z=0)
+s3d.pocket(part, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=EXTRUSION_DEPTH, on=[
+    s3d.Frame(( -12.5 + SLOT_WIDTH / 2, Y_BOTTOM + SLOT_HEIGHT / 2, 0), normal=(0, -1, 0)),
+    s3d.Frame((19.5 + SLOT_WIDTH / 2, Y_BOTTOM + SLOT_HEIGHT / 2, 0), normal=(0, -1, 0)),
+])

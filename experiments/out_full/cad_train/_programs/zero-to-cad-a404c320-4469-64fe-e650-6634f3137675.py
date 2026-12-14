@@ -1,0 +1,24 @@
+import sand3d as s3d
+import math
+
+PLATE_FLAT_TO_FLAT = 80.0
+PLATE_THICKNESS = 10.0
+SHELL_THICKNESS = 2.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 8.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 6.0
+NUM_SLOTS = 6
+FILLET_RADIUS = 2.0
+APOTHEM = PLATE_FLAT_TO_FLAT / 2.0
+PLATE_CIRCUMRADIUS = APOTHEM / math.cos(math.pi / 6.0)
+TOTAL_CUT_DEPTH = PLATE_THICKNESS + BOSS_HEIGHT
+CUTTER_EXTRA_DEPTH = SHELL_THICKNESS
+CUTTER_DEPTH = TOTAL_CUT_DEPTH + CUTTER_EXTRA_DEPTH
+
+plate = s3d.at(s3d.extrude("hex_plate", s3d.polygon(6, 2 * PLATE_CIRCUMRADIUS), PLATE_THICKNESS), rz=30)
+s3d.fillet(plate, FILLET_RADIUS, edges="side")
+boss = s3d.at(s3d.cylinder("central_boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+slot = s3d.at(s3d.box("slot_cutter", SLOT_LENGTH, SLOT_WIDTH, CUTTER_DEPTH), z=PLATE_THICKNESS / 2)
+s3d.cut(plate, s3d.at(slot, on=s3d.ring(NUM_SLOTS, APOTHEM)))

@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_OUTER_RADIUS = 12.0
+FLANGE_RADIUS = 20.0
+FLANGE_THICKNESS = 6.0
+TRANSITION_LENGTH = 5.0
+SHELL_THICKNESS = 2.0
+KEY_SLOT_WIDTH = 4.0
+KEY_SLOT_HEIGHT = 14.0
+KEY_SLOT_DEPTH = 8.0
+MOUNT_HOLE_DIAM = 3.0
+MOUNT_HOLE_SPACING = 30.0
+MOUNT_HOLE_COUNT = 2
+
+arm_cyl_length = ARM_LENGTH - FLANGE_THICKNESS - TRANSITION_LENGTH
+part = s3d.cylinder("flange and arm", 2 * FLANGE_RADIUS, FLANGE_THICKNESS)
+arm = s3d.at(s3d.cylinder("arm", 2 * ARM_OUTER_RADIUS, arm_cyl_length), z=0)
+s3d.join(part, arm)
+s3d.cut(part,
+    s3d.at(s3d.cylinder("flange cavity", 2 * (FLANGE_RADIUS - SHELL_THICKNESS), FLANGE_THICKNESS - 2 * SHELL_THICKNESS), z=SHELL_THICKNESS),
+    s3d.at(s3d.cylinder("arm cavity", 2 * (ARM_OUTER_RADIUS - SHELL_THICKNESS), arm_cyl_length - 2 * SHELL_THICKNESS), z=SHELL_THICKNESS))
+slot = s3d.at(s3d.box("key slot", KEY_SLOT_DEPTH, KEY_SLOT_WIDTH, KEY_SLOT_HEIGHT), x=ARM_OUTER_RADIUS - KEY_SLOT_DEPTH / 2, z=(ARM_LENGTH - KEY_SLOT_HEIGHT) / 2)
+s3d.cut(part, slot)
+s3d.hole(part, MOUNT_HOLE_DIAM, on=s3d.grid(MOUNT_HOLE_COUNT, 1, MOUNT_HOLE_SPACING))

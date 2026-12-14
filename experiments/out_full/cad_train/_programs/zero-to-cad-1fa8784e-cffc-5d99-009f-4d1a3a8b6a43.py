@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+CONDUIT_LENGTH = 80.0
+CONDUIT_WIDTH = 40.0
+CONDUIT_HEIGHT = 30.0
+WALL_THICKNESS = 3.0
+FILLET_RADIUS = 4.0
+CHAMFER_DISTANCE = 1.5
+HOLE_DIAMETER = 5.0
+HOLE_SPACING_X = 15.0
+HOLE_SPACING_Y = 12.0
+HOLE_ROWS = 2
+HOLE_COLUMNS = 3
+RIB_HEIGHT = 6.0
+RIB_THICKNESS = 2.0
+RIB_POSITION = 0.5
+
+body = s3d.box("Conduit", CONDUIT_LENGTH, CONDUIT_WIDTH, CONDUIT_HEIGHT)
+s3d.fillet(body, FILLET_RADIUS, edges="top")
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="bottom")
+cavity = s3d.at(s3d.box("Cavity", CONDUIT_LENGTH - 2 * WALL_THICKNESS, CONDUIT_WIDTH - 2 * WALL_THICKNESS, CONDUIT_HEIGHT), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+rib_center_x = CONDUIT_LENGTH * (RIB_POSITION - 0.5)
+rib = s3d.at(s3d.box("Rib", CONDUIT_WIDTH - 2 * WALL_THICKNESS, RIB_THICKNESS, RIB_HEIGHT), x=rib_center_x, z=-RIB_HEIGHT)
+s3d.join(body, rib)
+hole_plane = s3d.Frame((0, 0, CONDUIT_HEIGHT / 2), normal=(0, 1, 0), up=(0, 0, 1))
+s3d.hole(body, HOLE_DIAMETER, depth=CONDUIT_WIDTH + 2 * (WALL_THICKNESS + RIB_HEIGHT), on=s3d.grid(HOLE_COLUMNS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y, on=hole_plane))

@@ -1,0 +1,41 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40.0
+HUB_THICKNESS = 12.0
+BORE_DIAMETER = 12.0
+TOOTH_COUNT = 12
+TOOTH_WIDTH = 4.0
+TOOTH_HEIGHT = 6.0
+SPLIT_ANGLE_DEG = 40.0
+CHAMFER_LEN = 0.5
+FRICTION_POCKET_WIDTH = 3.0
+FRICTION_POCKET_HEIGHT = 2.0
+FRICTION_POCKET_DEPTH = 1.0
+NOTCH_WIDTH = OUTER_RADIUS * 2
+NOTCH_THICKNESS = HUB_THICKNESS * 0.4
+NOTCH_DEPTH = HUB_THICKNESS / 2
+
+hub = s3d.cylinder("Hub", OUTER_RADIUS * 2, HUB_THICKNESS)
+s3d.hole(hub, BORE_DIAMETER)
+
+teeth = s3d.at(
+    s3d.box("Tooth", TOOTH_WIDTH, TOOTH_HEIGHT, HUB_THICKNESS / 2),
+    on=s3d.ring(TOOTH_COUNT, OUTER_RADIUS),
+    z=HUB_THICKNESS,
+)
+s3d.join(hub, teeth)
+
+notch = s3d.at(
+    s3d.box("Split notch", NOTCH_WIDTH, NOTCH_THICKNESS, NOTCH_DEPTH),
+    z=-NOTCH_DEPTH / 2,
+    rz=SPLIT_ANGLE_DEG / 2,
+)
+s3d.cut(hub, notch)
+
+pockets = s3d.at(
+    s3d.box("Friction pocket cutter", FRICTION_POCKET_WIDTH, FRICTION_POCKET_HEIGHT, FRICTION_POCKET_DEPTH),
+    on=s3d.grid(4, 3, 10, 10),
+    z=HUB_THICKNESS - FRICTION_POCKET_DEPTH / 2,
+)
+s3d.cut(hub, pockets)
+s3d.chamfer(hub, CHAMFER_LEN)

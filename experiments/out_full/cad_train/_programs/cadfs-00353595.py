@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+WIDTH = 69.85
+HEIGHT = 44.45
+BASE_DEPTH = 12.7
+ADDED_DEPTH = 12.7
+HOLE_DIAMETER = 2.0 * 12.97
+HOLE_CUT_DEPTH = 25.4
+WEDGE_BOTTOM_X = 48.9
+WEDGE_LOWER_TIP_X = 41.45
+WEDGE_LOWER_TIP_Y = 11.02
+WEDGE_UPPER_TIP_X = 27.18
+WEDGE_UPPER_TIP_Y = 32.63
+WEDGE_LEFT_X = 17.95
+
+part = s3d.box("Part", WIDTH, HEIGHT, BASE_DEPTH)
+s3d.hole(part, HOLE_DIAMETER, depth=HOLE_CUT_DEPTH, on=(0, 0))
+raised = s3d.extrude("RaisedRegion", s3d.poly([
+    (-WIDTH / 2, -HEIGHT / 2),
+    (WEDGE_BOTTOM_X - WIDTH / 2, -HEIGHT / 2),
+    (WEDGE_LOWER_TIP_X - WIDTH / 2, WEDGE_LOWER_TIP_Y - HEIGHT / 2),
+    (WEDGE_UPPER_TIP_X - WIDTH / 2, WEDGE_UPPER_TIP_Y - HEIGHT / 2),
+    (WEDGE_LEFT_X - WIDTH / 2, HEIGHT / 2),
+    (-WIDTH / 2, HEIGHT / 2),
+]), ADDED_DEPTH)
+s3d.at(raised, z=BASE_DEPTH)
+s3d.join(part, raised)

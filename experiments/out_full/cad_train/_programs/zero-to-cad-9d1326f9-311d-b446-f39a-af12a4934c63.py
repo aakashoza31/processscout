@@ -1,0 +1,23 @@
+import sand3d as s3d
+BEAM_LENGTH = 80.0
+FLANGE_WIDTH = 30.0
+FLANGE_THICKNESS = 5.0
+WEB_HEIGHT = 30.0
+WEB_THICKNESS = 5.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 8.0
+CHAMFER_SIZE = 1.0
+
+beam = s3d.extrude("Beam", s3d.poly([
+    (-FLANGE_WIDTH, 0),
+    (-FLANGE_WIDTH, FLANGE_THICKNESS / 2),
+    (0, FLANGE_THICKNESS / 2),
+    (FLANGE_WIDTH, FLANGE_THICKNESS / 2),
+    (FLANGE_WIDTH, 0),
+    (WEB_THICKNESS / 2, 0),
+    (WEB_THICKNESS / 2, -WEB_HEIGHT / 2),
+    (-WEB_THICKNESS / 2, -WEB_HEIGHT / 2),
+    (-WEB_THICKNESS / 2, 0),
+]), BEAM_LENGTH)
+s3d.chamfer(beam, CHAMFER_SIZE, edges="side")
+s3d.hole(beam, HOLE_DIAMETER, on=s3d.grid(1, 3, 0, HOLE_SPACING).move(y=-HOLE_SPACING))

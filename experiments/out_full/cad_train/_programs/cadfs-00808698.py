@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 190
+SLOT_WIDTH = 12
+SLOT_INNER_RADIUS = 130
+EXTRUSION_OFFSET = 25
+EXTRUSION_DEPTH = 12
+
+SLOT_LENGTH = OUTER_RADIUS - SLOT_INNER_RADIUS + SLOT_WIDTH * 2
+CUTTER_CENTER = (OUTER_RADIUS + SLOT_INNER_RADIUS) / 2
+CUTTER_HEIGHT = EXTRUSION_DEPTH + 2
+
+plate = s3d.extrude("plate", s3d.circle(OUTER_RADIUS * 2), EXTRUSION_DEPTH)
+cutters = s3d.at(
+    s3d.extrude("slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), CUTTER_HEIGHT),
+    on=s3d.ring(4, CUTTER_CENTER),
+    z=-1,
+)
+s3d.cut(plate, cutters)

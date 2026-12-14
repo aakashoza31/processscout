@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 6.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 8.0
+CAVITY_LENGTH = 40.0
+CAVITY_WIDTH = 30.0
+CAVITY_DEPTH = 4.0
+HOLE_DIAMETER = 4.0
+HOLE_DEPTH = 4.0
+HOLE_SPACING = 12.0
+NUM_HOLES = 5
+CHAMFER_SIZE = 0.8
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 8.0
+VENT_WIDTH = 20.0
+VENT_HEIGHT = 30.0
+VENT_DEPTH = 2.0
+
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="side", angle=80)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_WIDTH, RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, rib)
+s3d.chamfer(plate, CHAMFER_SIZE / 2, edges="top", angle=80)
+s3d.hole(plate, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(NUM_HOLES, 1, HOLE_SPACING))
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET))
+s3d.pocket(plate, s3d.rect(CAVITY_LENGTH, CAVITY_WIDTH), depth=CAVITY_DEPTH, on=plate.face("bottom"))

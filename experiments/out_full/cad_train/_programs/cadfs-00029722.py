@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+X_LEFT = -62.07
+STEP_WIDTH = 19.05
+Y_BOTTOM = -57.15
+Y_INNER = -38.1
+Y_TOP = 0.0
+DEPTH = 19.05
+
+X_MID = X_LEFT + STEP_WIDTH
+X_RIGHT = X_MID + STEP_WIDTH
+X_CENTRE = (X_LEFT + X_RIGHT) / 2
+Y_CENTRE = (Y_BOTTOM + Y_TOP) / 2
+outline = [
+    (X_LEFT - X_CENTRE, Y_BOTTOM - Y_CENTRE),
+    (X_MID - X_CENTRE, Y_BOTTOM - Y_CENTRE),
+    (X_MID - X_CENTRE, Y_INNER - Y_CENTRE),
+    (X_RIGHT - X_CENTRE, Y_INNER - Y_CENTRE),
+    (X_RIGHT - X_CENTRE, Y_TOP - Y_CENTRE),
+    (X_LEFT - X_CENTRE, Y_TOP - Y_CENTRE),
+]
+s3d.extrude("ExtrudedL", s3d.poly(outline), DEPTH)

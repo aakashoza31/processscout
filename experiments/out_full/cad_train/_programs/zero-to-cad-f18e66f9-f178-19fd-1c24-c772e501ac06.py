@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BASE_WIDTH = 60
+BASE_HEIGHT = 40
+PART_LENGTH = 80
+CENTRAL_HOLE_DIA = 12
+CHANNEL_WIDTH = 30
+CHANNEL_DEPTH = 10
+BOSS_DIA = 20
+BOSS_HEIGHT = 12
+GROOVE_WIDTH = 3
+GROOVE_DEPTH = 3
+FILLET_RADIUS = 0.5
+CHAMFER_SIZE = 0.8
+MOUNT_HOLE_DIA = 6
+MOUNT_SPACING = 30
+
+CUTTER_EXTRA = CHAMFER_SIZE + FILLET_RADIUS
+base = s3d.box("Base", BASE_WIDTH, BASE_HEIGHT, PART_LENGTH)
+s3d.hole(base, CENTRAL_HOLE_DIA)
+s3d.pocket(base, s3d.rect(CHANNEL_WIDTH, BASE_HEIGHT + CUTTER_EXTRA * 2), depth=CHANNEL_DEPTH + CUTTER_EXTRA)
+s3d.join(base, s3d.cylinder("Central boss", BOSS_DIA, BOSS_HEIGHT))
+side_frames = [s3d.Frame((0, -MOUNT_SPACING / 2, PART_LENGTH), normal=(1, 0, 0)), s3d.Frame((0, MOUNT_SPACING / 2, PART_LENGTH), normal=(1, 0, 0))]
+s3d.hole(base, MOUNT_HOLE_DIA, on=side_frames)
+s3d.chamfer(base, min(FILLET_RADIUS, CHAMFER_SIZE), angle=25)

@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+SPACER_WIDTH = 60.0
+SPACER_DEPTH = 30.0
+SPACER_HEIGHT = 10.0
+CHAMFER_SIZE = 0.8
+RIB_THICKNESS = 2.0
+RIB_WIDTH = 4.0
+KNURL_PITCH = 6.0
+KNURL_DIAMETER = 2.0
+KNURL_DEPTH = 1.0
+HOLE_DIAMETER = 5.0
+COUNTERBORE_DIAMETER = 8.0
+COUNTERBORE_DEPTH = 4.0
+
+plate = s3d.box("Spacer", SPACER_WIDTH, SPACER_DEPTH, SPACER_HEIGHT)
+s3d.chamfer(plate, CHAMFER_SIZE)
+left_rib = s3d.at(s3d.box("Left rib", SPACER_DEPTH, RIB_THICKNESS, SPACER_HEIGHT), x=-(SPACER_WIDTH + SPACER_DEPTH) / 2)
+right_rib = s3d.at(s3d.box("Right rib", SPACER_DEPTH, RIB_THICKNESS, SPACER_HEIGHT), x=(SPACER_WIDTH + SPACER_DEPTH) / 2)
+front_rib = s3d.at(s3d.box("Front rib", RIB_THICKNESS, SPACER_WIDTH, SPACER_HEIGHT), y=-(SPACER_DEPTH + SPACER_WIDTH) / 2)
+back_rib = s3d.at(s3d.box("Back rib", RIB_THICKNESS, SPACER_WIDTH, SPACER_HEIGHT), y=(SPACER_DEPTH + SPACER_WIDTH) / 2)
+s3d.join(plate, left_rib, right_rib, front_rib, back_rib)
+knurls = s3d.at(s3d.cylinder("Knurl", KNURL_DIAMETER, KNURL_DEPTH), on=s3d.grid(10, 5, KNURL_PITCH, KNURL_PITCH), z=SPACER_HEIGHT)
+s3d.join(plate, knurls)
+s3d.hole(plate, HOLE_DIAMETER, cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))

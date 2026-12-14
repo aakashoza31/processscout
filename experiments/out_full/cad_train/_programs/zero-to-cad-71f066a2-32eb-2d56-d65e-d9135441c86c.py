@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 70.0
+PLATE_WIDTH = 30.0
+PLATE_THICKNESS = 8.0
+TAB_HEIGHT = 20.0
+TAB_THICKNESS = 6.0
+STEP_WIDTH = 25.0
+STEP_HEIGHT = 6.0
+STEP1_DEPTH = 3.0
+STEP2_DEPTH = 6.0
+BOLT_HOLE_DIAMETER = 4.0
+BOLT_HOLE_SPACING = 15.0
+BOLT_HOLE_COUNT = 3
+CLEARANCE_HOLE_OFFSET = 5.0
+CHAMFER_DISTANCE = 0.8
+STEP2_WIDTH = STEP_WIDTH - 4
+STEP2_HEIGHT = STEP_HEIGHT - 2
+CUT_EXTRA = PLATE_THICKNESS
+HOLE_LENGTH = TAB_THICKNESS + PLATE_THICKNESS + CUT_EXTRA
+Y_RECENTER = TAB_THICKNESS / 2
+
+base = s3d.at(s3d.box("bracket plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS), y=-Y_RECENTER)
+tab = s3d.at(s3d.box("upright tab", PLATE_LENGTH, TAB_THICKNESS, TAB_HEIGHT), y=PLATE_WIDTH / 2 + TAB_THICKNESS / 2 - Y_RECENTER)
+s3d.join(base, tab)
+cut_center_y = -PLATE_LENGTH / 4 - Y_RECENTER
+cut_center_z = PLATE_THICKNESS / 2
+step1 = s3d.at(s3d.box("outer step cutter", STEP1_DEPTH + CUT_EXTRA, STEP_WIDTH, STEP_HEIGHT), x=PLATE_LENGTH / 2 - STEP1_DEPTH / 2 + CUT_EXTRA / 2, y=cut_center_y, z=cut_center_z)
+step2 = s3d.at(s3d.box("inner step cutter", STEP2_DEPTH + CUT_EXTRA, STEP2_WIDTH, STEP2_HEIGHT), x=PLATE_LENGTH / 2 - STEP2_DEPTH / 2 + CUT_EXTRA / 2, y=cut_center_y, z=cut_center_z)
+s3d.cut(base, step1, step2)
+hole_frames = s3d.grid(BOLT_HOLE_COUNT, 1, BOLT_HOLE_SPACING, on=s3d.Frame((0, PLATE_WIDTH / 2 + TAB_THICKNESS - Y_RECENTER, CLEARANCE_HOLE_OFFSET), normal=(0, 1, 0), up=(0, 0, 1)))
+s3d.hole(base, BOLT_HOLE_DIAMETER, on=hole_frames)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="side")

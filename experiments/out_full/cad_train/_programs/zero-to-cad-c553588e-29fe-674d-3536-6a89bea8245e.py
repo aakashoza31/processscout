@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+BASE_THICKNESS = 5.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 2.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 5.0
+SLOT_PITCH_X = 18.0
+SLOT_PITCH_Y = 25.0
+SLOTS_X = 4
+SLOTS_Y = 2
+CHAMFER_SIZE = 0.7
+
+OUTER_WIDTH = PLATE_WIDTH + 2 * RIB_WIDTH
+OUTER_DEPTH = PLATE_DEPTH + 2 * RIB_WIDTH
+PART_HEIGHT = BASE_THICKNESS + RIB_HEIGHT
+CUT_LENGTH = SLOT_LENGTH + SLOT_PITCH_X * (SLOTS_X - 1)
+
+part = s3d.box("Part", OUTER_WIDTH, OUTER_DEPTH, PART_HEIGHT)
+slot = s3d.extrude("slot cutter", s3d.slot(CUT_LENGTH, SLOT_WIDTH), PART_HEIGHT)
+s3d.cut(part, s3d.at(slot, y=-SLOT_PITCH_Y / 2), s3d.at(s3d.copy(slot), y=SLOT_PITCH_Y / 2))
+s3d.chamfer(part, CHAMFER_SIZE, edges="side", angle=1.0)

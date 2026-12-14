@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BOX_WIDTH = 10
+BOX_DEPTH = 10
+BOX_HEIGHT = 1
+ARRAY_RADIUS = 8
+ARRAY_START_ANGLE = 0
+ARRAY_ANGLE = 360
+ARRAY_COUNT = 20
+CIRCLE_RADIUS = 5
+CUTTER_DEPTH = BOX_HEIGHT * 3
+
+plate = s3d.box("result", BOX_WIDTH, BOX_DEPTH, BOX_HEIGHT)
+cutters = s3d.at(s3d.cylinder("cutter", CIRCLE_RADIUS * 2, CUTTER_DEPTH), on=s3d.ring(ARRAY_COUNT, ARRAY_RADIUS, start=ARRAY_START_ANGLE, angle=ARRAY_ANGLE))
+s3d.cut(plate, cutters)

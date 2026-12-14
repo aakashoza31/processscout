@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+LEG_LENGTH = 60.0
+LEG_WIDTH = 20.0
+BRACKET_THICKNESS = 6.0
+EXTRUDE_LENGTH = 30.0
+SHELL_THICKNESS = 2.0
+CHAMFER_DISTANCE = 0.5
+HOLE_DIAMETER = 2.7
+HOLE_OFFSET = 15.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 8.0
+
+bracket = s3d.extrude("AngleBracket", s3d.poly([(0, 0), (LEG_LENGTH, 0), (LEG_LENGTH, LEG_WIDTH), (LEG_WIDTH, LEG_WIDTH), (LEG_WIDTH, LEG_LENGTH), (0, LEG_LENGTH)]), EXTRUDE_LENGTH)
+s3d.chamfer(bracket, CHAMFER_DISTANCE, edges="all", angle=30.0)
+s3d.hole(bracket, HOLE_DIAMETER, on=[(LEG_LENGTH - HOLE_OFFSET, LEG_WIDTH / 2), (LEG_WIDTH / 2, LEG_LENGTH - HOLE_OFFSET)])
+s3d.pocket(bracket, s3d.rect(POCKET_WIDTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=bracket.face("top").move(x=LEG_WIDTH / 2, y=LEG_WIDTH / 2))

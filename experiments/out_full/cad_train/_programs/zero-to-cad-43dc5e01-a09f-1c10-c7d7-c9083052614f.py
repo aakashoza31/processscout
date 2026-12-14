@@ -1,0 +1,18 @@
+import sand3d as s3d
+import math
+OVERALL_DIAMETER = 60.0
+WALL_THICKNESS = 5.0
+GEAR_HEIGHT = 30.0
+NUMBER_OF_TEETH = 12
+TOOTH_DEPTH = 3.0
+DUTY_CYCLE = 0.5
+CHAMFER_DISTANCE = 0.5
+OUTER_RADIUS = OVERALL_DIAMETER / 2
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+TOOTH_WIDTH = 2 * math.pi * INNER_RADIUS / NUMBER_OF_TEETH * DUTY_CYCLE
+body = s3d.cylinder("GearBody", OVERALL_DIAMETER, GEAR_HEIGHT)
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="bottom")
+cavity = s3d.at(s3d.cylinder("CavityCutter", 2 * INNER_RADIUS, GEAR_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+slots = s3d.at(s3d.box("ToothCutter", TOOTH_DEPTH, TOOTH_WIDTH, GEAR_HEIGHT), on=s3d.ring(NUMBER_OF_TEETH, INNER_RADIUS + TOOTH_DEPTH / 2))
+s3d.cut(body, slots)

@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+HEIGHT = 60.0
+THICKNESS = 15.0
+CORNER_RADIUS = 5.0
+HOLE_DIAMETER = 5.0
+HOLE_X_OFFSET = 30.0
+HOLE_Y_OFFSET = 20.0
+
+plate = s3d.extrude("Plate", s3d.rect(WIDTH, HEIGHT, r=CORNER_RADIUS), THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 1, 2 * HOLE_X_OFFSET).move(y=HOLE_Y_OFFSET))

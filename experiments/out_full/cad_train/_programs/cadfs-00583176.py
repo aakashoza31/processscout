@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+PART_WIDTH = 127.0
+PART_DEPTH = 76.2
+PART_HEIGHT = 38.1
+OPENING_DEPTH = 25.4
+OPENING_HEIGHT = 12.7
+BOTTOM_THICKNESS = 12.7
+
+body = s3d.box("ParametricPart", PART_WIDTH, PART_DEPTH, PART_HEIGHT)
+opening = s3d.at(s3d.box("OpeningCutter", PART_WIDTH + 2, OPENING_DEPTH, OPENING_HEIGHT), y=-PART_DEPTH / 2 + OPENING_DEPTH / 2, z=BOTTOM_THICKNESS)
+s3d.cut(body, opening)

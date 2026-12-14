@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_LENGTH = 100.0
+BASE_THICKNESS = 12.0
+POCKET_RADIUS = 20.0
+POCKET_DEPTH = 8.0
+TAP_DIAMETER = 5.0
+TAP_DEPTH = 6.0
+TAP_PATTERN_RADIUS = 30.0
+TAP_COUNT = 6
+CHAMFER_SIZE = 1.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 15.0
+RIB_OFFSET = 20.0
+
+base = s3d.extrude("Base", s3d.rect(BASE_WIDTH, BASE_LENGTH, chamfer=CHAMFER_SIZE), BASE_THICKNESS)
+s3d.hole(base, POCKET_RADIUS * 2, depth=POCKET_DEPTH, on=s3d.Frame((0, 0, BASE_THICKNESS)))
+s3d.hole(base, TAP_DIAMETER, depth=TAP_DEPTH, on=s3d.ring(TAP_COUNT, TAP_PATTERN_RADIUS).offset(BASE_THICKNESS))
+rib = s3d.extrude("Rib", s3d.rect(RIB_WIDTH, BASE_LENGTH - 2 * RIB_OFFSET, chamfer=CHAMFER_SIZE), RIB_HEIGHT)
+rib = s3d.at(rib, z=BASE_THICKNESS)
+s3d.join(base, rib)

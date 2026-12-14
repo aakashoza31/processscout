@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+BODY_LENGTH = 80.0
+BODY_HEIGHT = 50.0
+BODY_THICKNESS = 12.0
+PORT_RADIUS = 10.0
+FLANGE_WIDTH = 60.0
+FLANGE_LENGTH = 30.0
+FLANGE_THICKNESS = 8.0
+HOLE_DIAMETER = 8.0
+COUNTERSINK_ANGLE = 82.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 20.0
+CHAMFER_SIZE = 1.0
+body = s3d.at(s3d.box("body", BODY_THICKNESS, BODY_HEIGHT, BODY_LENGTH), y=-FLANGE_THICKNESS / 2)
+flange = s3d.at(s3d.box("flange", FLANGE_WIDTH, FLANGE_THICKNESS, FLANGE_LENGTH), y=BODY_HEIGHT / 2 + FLANGE_THICKNESS / 2 - FLANGE_THICKNESS / 2, z=BODY_LENGTH / 2 - FLANGE_LENGTH / 2)
+s3d.join(body, flange)
+port_tool = s3d.at(s3d.cylinder("port tool", 2 * PORT_RADIUS, BODY_THICKNESS + 2 * CHAMFER_SIZE), x=0, y=-FLANGE_THICKNESS / 2, z=BODY_LENGTH / 2, ry=90)
+s3d.cut(body, port_tool)
+face = s3d.Frame((0, BODY_HEIGHT / 2, BODY_LENGTH / 2), normal=(0, 1, 0), up=(0, 0, 1))
+s3d.hole(body, HOLE_DIAMETER, depth=FLANGE_THICKNESS + 2 * CHAMFER_SIZE, csk=(HOLE_DIAMETER * 1.5, COUNTERSINK_ANGLE), on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y, on=face))
+s3d.chamfer(body, CHAMFER_SIZE, edges="bottom")

@@ -1,0 +1,10 @@
+import sand3d as s3d
+OUTER_WIDTH = 150
+OUTER_DEPTH = 108
+INNER_WIDTH = 142
+INNER_DEPTH = 100
+BASE_HEIGHT = 4
+FULL_HEIGHT = 6
+base = s3d.box("base", OUTER_WIDTH, OUTER_DEPTH, BASE_HEIGHT)
+raised = s3d.at(s3d.box("raised", INNER_WIDTH, INNER_DEPTH, FULL_HEIGHT - BASE_HEIGHT), z=BASE_HEIGHT)
+s3d.join(base, raised)

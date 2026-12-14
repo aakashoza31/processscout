@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+HEIGHT = 30.0
+BAR_THICKNESS = 5.0
+SHEET_THICKNESS = 5.0
+FILLET_RADIUS = 1.0
+HOLE_DIAMETER = 3.0
+HOLE_OFFSET_BOTTOM = 20.0
+HOLE_OFFSET_TOP = 20.0
+TAB_WIDTH = 10.0
+TAB_LENGTH = 6.0
+
+profile = s3d.poly([
+    (-WIDTH / 2, -TAB_LENGTH - HEIGHT / 2),
+    (-WIDTH / 2 + TAB_WIDTH, -TAB_LENGTH - HEIGHT / 2),
+    (-WIDTH / 2 + TAB_WIDTH, -HEIGHT / 2),
+    (WIDTH / 2, -HEIGHT / 2),
+    (WIDTH / 2, -HEIGHT / 2 + BAR_THICKNESS),
+    (-WIDTH / 2 + BAR_THICKNESS, HEIGHT / 2 - BAR_THICKNESS),
+    (-WIDTH / 2 + BAR_THICKNESS, HEIGHT / 2),
+    (-WIDTH / 2, HEIGHT / 2),
+    (-WIDTH / 2, HEIGHT / 2 - BAR_THICKNESS),
+], fillet=FILLET_RADIUS)
+part = s3d.extrude("Part", profile, SHEET_THICKNESS)

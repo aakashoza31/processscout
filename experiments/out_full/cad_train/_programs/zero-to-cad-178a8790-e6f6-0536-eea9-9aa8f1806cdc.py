@@ -1,0 +1,19 @@
+import sand3d as s3d
+import math
+BASE_LENGTH = 80
+BASE_WIDTH = 40
+BASE_HEIGHT = 5
+LOFT_OFFSET = 30
+LOFT_LENGTH = 80
+LOFT_WIDTH = 30
+TOP_INSET = 5
+TOP_LENGTH = LOFT_LENGTH - 2 * TOP_INSET
+TOP_WIDTH = LOFT_WIDTH - 2 * TOP_INSET
+TOTAL_LENGTH = BASE_LENGTH + LOFT_LENGTH / 2
+TOTAL_WIDTH = BASE_WIDTH + LOFT_WIDTH / 2
+LOFT_TAPER = math.degrees(math.atan(TOP_INSET / LOFT_OFFSET))
+base = s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_HEIGHT)
+base = s3d.at(base, x=-LOFT_LENGTH / 4, y=-LOFT_WIDTH / 6)
+loft = s3d.extrude("loft", s3d.rect(LOFT_LENGTH, LOFT_WIDTH), LOFT_OFFSET, taper=LOFT_TAPER)
+loft = s3d.at(loft, x=LOFT_LENGTH / 4, y=LOFT_WIDTH / 3, z=BASE_HEIGHT)
+s3d.join(base, loft)

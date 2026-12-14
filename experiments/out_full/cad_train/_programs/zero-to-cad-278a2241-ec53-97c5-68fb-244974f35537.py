@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+LENGTH_BASE = 80.0
+WIDTH_BASE = 80.0
+THICKNESS_BASE = 6.0
+FRAME_HEIGHT = 5.0
+FRAME_THICKNESS = 8.0
+INNER_LENGTH = LENGTH_BASE - 2 * FRAME_THICKNESS
+INNER_WIDTH = WIDTH_BASE - 2 * FRAME_THICKNESS
+POCKET_LENGTH = LENGTH_BASE - 20.0
+POCKET_WIDTH = WIDTH_BASE - 20.0
+POCKET_DEPTH = THICKNESS_BASE / 2.0
+CORNER_OFFSET = 12.0
+HOLE_DIAMETER = 4.0
+CHAMFER_SIZE = 0.5
+
+base = s3d.extrude("Base", s3d.rect(LENGTH_BASE, WIDTH_BASE, chamfer=CHAMFER_SIZE), THICKNESS_BASE)
+s3d.pocket(base, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=base.face("top"))
+frame = s3d.extrude("Frame", s3d.rect(LENGTH_BASE, WIDTH_BASE), FRAME_HEIGHT, on=s3d.Frame((0, 0, THICKNESS_BASE)))
+opening = s3d.extrude("FrameOpening", s3d.rect(INNER_LENGTH, INNER_WIDTH), FRAME_HEIGHT, on=s3d.Frame((0, 0, THICKNESS_BASE)))
+s3d.cut(frame, opening)
+s3d.join(base, frame)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, LENGTH_BASE - 2 * CORNER_OFFSET, WIDTH_BASE - 2 * CORNER_OFFSET))

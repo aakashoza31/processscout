@@ -1,0 +1,18 @@
+import sand3d as s3d
+PLATE_LENGTH = 226.93
+PLATE_WIDTH = 125.4125
+PLATE_THICKNESS = 3.175
+CORNER_RADIUS = 23.8125
+LARGE_HOLE_RADIUS = 4.7625
+SMALL_HOLE_RADIUS = 1.7272
+END_HOLE_RADIUS = 2.15
+# Sketch-coordinate hole centres, rounded to 0.01 mm.
+LARGE_HOLE_CENTER = (-23.81, -23.81)
+SMALL_HOLE_CENTERS = [(-40.31, -14.29), (-7.31, -14.29), (-23.81, -42.86)]
+END_HOLE_CENTERS = [(-14.29, -120.02), (-212.65, -120.02)]
+plate = s3d.extrude("Plate", s3d.poly([(-PLATE_LENGTH, 0), (-CORNER_RADIUS, 0), s3d.arc(center=(-CORNER_RADIUS, -CORNER_RADIUS), r=CORNER_RADIUS, start=90, end=0), (0, -PLATE_WIDTH), (-PLATE_LENGTH, -PLATE_WIDTH)]), PLATE_THICKNESS)
+s3d.hole(plate, 2 * LARGE_HOLE_RADIUS, on=LARGE_HOLE_CENTER)
+s3d.hole(plate, 2 * SMALL_HOLE_RADIUS, on=SMALL_HOLE_CENTERS)
+s3d.hole(plate, 2 * END_HOLE_RADIUS, on=END_HOLE_CENTERS)
+s3d.at(plate, x=0, y=0)
+s3d.transform(plate, x=PLATE_LENGTH / 2, y=PLATE_WIDTH / 2)

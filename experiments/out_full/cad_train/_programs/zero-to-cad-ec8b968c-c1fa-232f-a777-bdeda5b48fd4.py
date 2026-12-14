@@ -1,0 +1,19 @@
+import sand3d as s3d
+LEVER_LENGTH = 80.0
+LEVER_WIDTH = 15.0
+BASE_HEIGHT = 8.0
+STEP_LENGTH = 30.0
+STEP_HEIGHT = 12.0
+FILLET_RADIUS = 3.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 20.0
+RIB_HEIGHT = 2.0
+RIB_THICKNESS = 3.0
+RIB_LENGTH = STEP_LENGTH / 2.0
+Y_SHIFT = 4.25
+profile = s3d.poly([(-LEVER_LENGTH / 2, -Y_SHIFT), (LEVER_LENGTH / 2, -Y_SHIFT), (LEVER_LENGTH / 2, BASE_HEIGHT - Y_SHIFT), (LEVER_LENGTH / 2 - STEP_LENGTH, BASE_HEIGHT - Y_SHIFT), (LEVER_LENGTH / 2 - STEP_LENGTH, STEP_HEIGHT - Y_SHIFT), (-LEVER_LENGTH / 2, STEP_HEIGHT - Y_SHIFT)])
+lever = s3d.extrude("Lever", profile, LEVER_WIDTH)
+side = s3d.Frame((0, -Y_SHIFT, 0), normal=(0, -1, 0), up=(0, 0, 1))
+s3d.hole(lever, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING, on=side).move(x=-20))
+rib = s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_LENGTH, RIB_HEIGHT), x=LEVER_LENGTH / 2 - STEP_LENGTH / 2, y=BASE_HEIGHT / 2 - Y_SHIFT)
+s3d.join(lever, rib)

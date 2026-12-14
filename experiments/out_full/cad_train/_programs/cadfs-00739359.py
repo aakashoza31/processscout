@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+END_CENTER = 34.99
+OUTER_RADIUS = 17.5
+SHELL_THICKNESS = 2.5
+BODY_START = 25.0
+BODY_DEPTH = 7.0
+INNER_RADIUS = OUTER_RADIUS - SHELL_THICKNESS
+
+shell = s3d.extrude("CapsuleShell", s3d.slot(2 * END_CENTER + 2 * OUTER_RADIUS, 2 * OUTER_RADIUS), BODY_DEPTH)
+s3d.pocket(shell, s3d.slot(2 * END_CENTER + 2 * INNER_RADIUS, 2 * INNER_RADIUS), depth=BODY_DEPTH - SHELL_THICKNESS, on=shell.face("top"))

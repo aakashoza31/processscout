@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 8.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 5.0
+RIB_THICKNESS = 3.0
+HOLE_DIAMETER = 3.0
+HOLE_DEPTH = 6.0
+HOLE_SPACING = 12.0
+NUM_HOLES = 5
+CHAMFER_SIZE = 0.8
+CHANNEL_LENGTH = ARM_LENGTH - 10
+CHANNEL_WIDTH = RIB_WIDTH - 2
+CHANNEL_HEIGHT = RIB_HEIGHT + 0.5
+CHANNEL_Z = ARM_THICKNESS - 0.5
+
+plate = s3d.box("base_plate", ARM_LENGTH, ARM_WIDTH, ARM_THICKNESS)
+rib = s3d.at(s3d.box("rib", ARM_LENGTH, RIB_WIDTH, RIB_HEIGHT), z=ARM_THICKNESS)
+s3d.join(plate, rib)
+channel = s3d.at(s3d.box("channel", CHANNEL_LENGTH, CHANNEL_WIDTH, CHANNEL_HEIGHT), z=CHANNEL_Z)
+s3d.cut(plate, channel)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="side")

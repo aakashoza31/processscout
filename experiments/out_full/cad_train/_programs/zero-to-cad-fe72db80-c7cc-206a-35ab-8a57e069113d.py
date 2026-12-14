@@ -1,0 +1,15 @@
+import sand3d as s3d
+OUTER_WIDTH = 80.0
+OUTER_HEIGHT = 40.0
+OUTER_LENGTH = 20.0
+WALL_THICKNESS = 4.0
+RIB_THICKNESS = 2.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 12.0
+BOTTOM_CHAMFER = 2.0
+block = s3d.box("Outer block", OUTER_WIDTH, OUTER_HEIGHT, OUTER_LENGTH)
+s3d.chamfer(block, BOTTOM_CHAMFER, edges="bottom")
+cavity = s3d.at(s3d.box("Inner cavity", OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS, OUTER_LENGTH - WALL_THICKNESS + 0.001), z=-0.001)
+s3d.cut(block, cavity)
+ribs = s3d.at(s3d.box("Ribs", OUTER_LENGTH - WALL_THICKNESS, RIB_THICKNESS, RIB_WIDTH), x=-OUTER_WIDTH / 2 + WALL_THICKNESS + (OUTER_LENGTH - WALL_THICKNESS) / 2, z=WALL_THICKNESS, on=s3d.grid(1, 2, 0, RIB_SPACING).move(y=-4))
+s3d.join(block, ribs)

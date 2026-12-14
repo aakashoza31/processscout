@@ -1,0 +1,16 @@
+import sand3d as s3d
+LENGTH = 80.0
+OUTER_WIDTH = 60.0
+OUTER_HEIGHT = 40.0
+WALL_THICKNESS = 3.0
+ENTRY_FILLET_RADIUS = 5.0
+ENTRY_CHAMFER = 2.0
+VENT_DIAMETER = 12.0
+VENT_OFFSET_X = 20.0
+VENT_OFFSET_Z = 20.0
+
+outer = s3d.box("Hollow enclosure", LENGTH, OUTER_WIDTH, OUTER_HEIGHT)
+inner = s3d.at(s3d.box("cavity", LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(outer, inner)
+vent_frame = s3d.Frame((-LENGTH / 2 + VENT_OFFSET_X, -OUTER_WIDTH / 2, VENT_OFFSET_Z), normal=(0, -1, 0))
+s3d.hole(outer, VENT_DIAMETER, on=vent_frame, depth=OUTER_WIDTH + 2 * WALL_THICKNESS)

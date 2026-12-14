@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40.0
+INNER_RADIUS = 20.0
+PASSAGE_HEIGHT = 30.0
+BOSS_RADIUS = 8.0
+BOSS_HEIGHT = 12.0
+WALL_THICKNESS = 4.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 0.5
+VENT_RADIUS = 2.0
+VENT_COUNT = 8
+CLEARANCE = WALL_THICKNESS / 2
+
+body = s3d.at(s3d.tube("body", OUTER_RADIUS * 2, INNER_RADIUS * 2, PASSAGE_HEIGHT), x=-3.0)
+s3d.fillet(body, FILLET_RADIUS, edges="all")
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT), x=OUTER_RADIUS - WALL_THICKNESS / 2 - 3.0, z=(PASSAGE_HEIGHT - BOSS_HEIGHT) / 2)
+s3d.join(body, boss)
+s3d.hole(body, VENT_RADIUS * 2, on=s3d.ring(VENT_COUNT, (INNER_RADIUS + OUTER_RADIUS) / 2, angle=360.0 / (VENT_COUNT - 1)).move(x=-3.0, z=PASSAGE_HEIGHT))
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="all")

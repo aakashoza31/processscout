@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 6.0
+CUTOUT_SIZE = 30.0
+BOSS_DIA = 20.0
+PILOT_HOLE_DIA = 4.0
+MOUNTING_HOLE_DIA = 4.0
+MOUNTING_HOLE_OFFSET = 5.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 15.0
+EDGE_CHAMFER = 1.0
+
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.cut(plate, s3d.at(s3d.box("cutout", CUTOUT_SIZE, CUTOUT_SIZE, PLATE_THICKNESS), z=0))
+rib_count = int((PLATE_LENGTH - 2 * MOUNTING_HOLE_OFFSET) // RIB_SPACING) + 1
+rib_frames = s3d.grid(rib_count, 1, RIB_SPACING).move(x=-MOUNTING_HOLE_OFFSET)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, PLATE_WIDTH - 2 * MOUNTING_HOLE_OFFSET, RIB_HEIGHT), on=rib_frames, z=-RIB_HEIGHT)
+s3d.join(plate, ribs)
+s3d.chamfer(plate, EDGE_CHAMFER, angle=30.0)

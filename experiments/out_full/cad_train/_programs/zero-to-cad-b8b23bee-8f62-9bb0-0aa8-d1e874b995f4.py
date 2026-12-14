@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 30.0
+THICKNESS = 6.0
+SLOT_WIDTH = 40.0
+SLOT_HEIGHT = 12.0
+HOLE_DIAMETER = 5.0
+CBORE_DIAMETER = 8.5
+CBORE_DEPTH = 4.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 15.0
+CHAMFER = 1.0
+
+plate = s3d.box("Plate", WIDTH, DEPTH, THICKNESS)
+s3d.chamfer(plate, CHAMFER, edges="top bottom")
+s3d.pocket(plate, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=THICKNESS)
+holes = s3d.grid(2, 2, SLOT_WIDTH + HOLE_SPACING_X, SLOT_HEIGHT + HOLE_SPACING_Y)
+s3d.hole(plate, HOLE_DIAMETER, on=holes, cbore=(CBORE_DIAMETER, CBORE_DEPTH))

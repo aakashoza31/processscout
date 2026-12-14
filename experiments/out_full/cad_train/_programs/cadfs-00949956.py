@@ -1,0 +1,15 @@
+import sand3d as s3d
+PLATE_RADIUS = 100.0
+PLATE_THICKNESS = 3.0
+LARGE_HOLE_RADIUS = 32.14
+CENTER_HOLE_RADIUS = 15.0
+RIM_HOLE_RADIUS = 4.0
+LARGE_PATTERN_RADIUS = 59.6
+RIM_PATTERN_RADIUS = 100.0
+RIM_START_ANGLE = 152.7
+BEVEL_WIDTH = 0.75
+plate = s3d.cylinder("Plate", PLATE_RADIUS * 2, PLATE_THICKNESS)
+s3d.hole(plate, LARGE_HOLE_RADIUS * 2, on=s3d.ring(5, LARGE_PATTERN_RADIUS, start=18))
+s3d.hole(plate, CENTER_HOLE_RADIUS * 2)
+s3d.hole(plate, RIM_HOLE_RADIUS * 2, on=s3d.ring(48, RIM_PATTERN_RADIUS, start=RIM_START_ANGLE))
+s3d.chamfer(plate, BEVEL_WIDTH, edges=("top", "bottom"), angle=30)

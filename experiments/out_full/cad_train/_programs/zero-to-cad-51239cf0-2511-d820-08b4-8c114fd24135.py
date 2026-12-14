@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+CHUTE_HEIGHT = 80.0
+CHUTE_TOP_RADIUS = 40.0
+CHUTE_BOTTOM_RADIUS = 20.0
+WALL_THICKNESS = 3.0
+CHAMFER_SIZE = 1.0
+GRIP_SECTION_HEIGHT = 20.0
+GRIP_EXTRA_RADIUS = 5.0
+KNURL_COUNT = 12
+KNURL_WIDTH = 4.0
+KNURL_DEPTH = 1.5
+KNURL_HEIGHT = 2.0
+
+chute = s3d.revolve("Chute", [(CHUTE_BOTTOM_RADIUS, 0), (CHUTE_TOP_RADIUS, CHUTE_HEIGHT), (CHUTE_TOP_RADIUS + WALL_THICKNESS, CHUTE_HEIGHT), (CHUTE_BOTTOM_RADIUS + WALL_THICKNESS, 0)])
+grip_outer_radius = CHUTE_TOP_RADIUS + WALL_THICKNESS + GRIP_EXTRA_RADIUS
+grip = s3d.at(s3d.cylinder("Grip", grip_outer_radius * 2, GRIP_SECTION_HEIGHT), z=CHUTE_HEIGHT)
+s3d.join(chute, grip)
+knurls = s3d.at(s3d.box("Knurl", KNURL_WIDTH, KNURL_DEPTH, KNURL_HEIGHT), on=s3d.ring(KNURL_COUNT, grip_outer_radius), z=CHUTE_HEIGHT + GRIP_SECTION_HEIGHT / 2)
+s3d.join(chute, knurls)
+s3d.chamfer(chute, CHAMFER_SIZE, angle=30)

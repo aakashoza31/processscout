@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BASE_HALF_X = 142.875
+BASE_HALF_Y = 155.575
+BASE_HEIGHT = 25.4
+FLANGE_EXTENSION_Y = 12.7
+FLANGE_EXTENSION_X = 19.05
+FLANGE_THICKNESS = 6.35
+
+base = s3d.box("ParametricPlate", 2 * BASE_HALF_X, 2 * BASE_HALF_Y, BASE_HEIGHT)
+flange = s3d.at(s3d.box("flange", 2 * (BASE_HALF_X + FLANGE_EXTENSION_X), 2 * (BASE_HALF_Y + FLANGE_EXTENSION_Y), FLANGE_THICKNESS), z=-FLANGE_THICKNESS)
+s3d.join(base, flange)

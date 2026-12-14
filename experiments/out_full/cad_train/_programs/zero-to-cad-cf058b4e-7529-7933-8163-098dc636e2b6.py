@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+WALL_THICKNESS = 5.0
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+TOTAL_HEIGHT = 20.0
+RECESS_DEPTH = 3.0
+PLATE_RADIUS = INNER_RADIUS - 2.0
+PLATE_DEPTH = 2.0
+RIB_RADIUS = 2.0
+RIB_HEIGHT = TOTAL_HEIGHT - 4.0
+RIB_COUNT = 8
+VENT_HOLE_DIAMETER = 3.0
+VENT_HOLE_COUNT = 6
+CHAMFER_DISTANCE = 0.5
+
+base = s3d.cylinder("Base", OUTER_RADIUS * 2, TOTAL_HEIGHT)
+inner = s3d.cylinder("InnerCut", INNER_RADIUS * 2, TOTAL_HEIGHT - RECESS_DEPTH)
+s3d.cut(base, inner)
+pocket = s3d.cylinder("Pocket", PLATE_RADIUS * 2, PLATE_DEPTH)
+s3d.cut(base, s3d.at(pocket, z=TOTAL_HEIGHT - PLATE_DEPTH))
+ribs = s3d.at(s3d.cylinder("Rib", RIB_RADIUS * 2, RIB_HEIGHT), on=s3d.ring(RIB_COUNT, OUTER_RADIUS), z=2)
+s3d.join(base, ribs)
+s3d.hole(base, VENT_HOLE_DIAMETER, depth=TOTAL_HEIGHT * 2, on=s3d.ring(VENT_HOLE_COUNT, OUTER_RADIUS - WALL_THICKNESS / 2))
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)

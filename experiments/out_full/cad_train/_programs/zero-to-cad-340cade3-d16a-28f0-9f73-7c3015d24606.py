@@ -1,0 +1,11 @@
+import sand3d as s3d
+RADIUS = 40
+HOLE_RADIUS = 10
+HOLE_DIA = 6
+NUM = 4
+BASE_THICKNESS = 5
+CLEARANCE = BASE_THICKNESS
+SEGMENT_COUNT = 128
+
+base = s3d.cylinder("base", 2 * RADIUS, BASE_THICKNESS)
+s3d.hole(base, HOLE_DIA, on=s3d.ring(NUM, HOLE_RADIUS))

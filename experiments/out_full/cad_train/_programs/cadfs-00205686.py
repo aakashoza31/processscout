@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 67.0
+PLATE_LENGTH = 93.0
+PLATE_THICKNESS = 2.0
+CORNER_RADIUS = 6.35
+LUG_SPACING = 22.94
+LUG_WIDTH = 2.35
+LUG_LENGTH = 6.0
+LUG_HEIGHT = 5.0
+LUG_Y = 35.09
+HOLE_RADIUS = 1.0
+HOLE_HEIGHT = 4.5
+FILLET_RADIUS = 5.08
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_LENGTH, r=CORNER_RADIUS), PLATE_THICKNESS)
+lugs = s3d.at(s3d.box("lug", LUG_WIDTH, LUG_LENGTH, LUG_HEIGHT), on=s3d.grid(2, 1, LUG_SPACING).move(y=LUG_Y), z=PLATE_THICKNESS)
+s3d.join(plate, lugs)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(2, 1, LUG_SPACING).move(y=LUG_Y, z=HOLE_HEIGHT).turn(ry=90))

@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 20.0
+FLANGE_THICKNESS = 5.0
+WEB_HEIGHT = 30.0
+WEB_THICKNESS = 3.0
+POCKET_WIDTH = 12.0
+POCKET_DEPTH = 6.0
+HOLE_DIAMETER = 8.0
+FILLET_RADIUS = 1.0
+CHAMFER_DISTANCE = 0.8
+
+part = s3d.extrude("Arm", s3d.poly([(-ARM_WIDTH / 2, -20), (ARM_WIDTH / 2, -20), (ARM_WIDTH / 2, -15), (WEB_THICKNESS / 2, -15), (WEB_THICKNESS / 2, 15), (ARM_WIDTH / 2, 15), (ARM_WIDTH / 2, 20), (-ARM_WIDTH / 2, 20), (-ARM_WIDTH / 2, 15), (-WEB_THICKNESS / 2, 15), (-WEB_THICKNESS / 2, -15), (-ARM_WIDTH / 2, -15)]), ARM_LENGTH)
+part = s3d.cut(part,
+    s3d.at(s3d.box("lower_pocket", POCKET_DEPTH + 2.0, POCKET_WIDTH, POCKET_WIDTH), x=ARM_WIDTH / 2 - POCKET_DEPTH / 2, y=-17.5, z=ARM_LENGTH / 2),
+    s3d.at(s3d.box("upper_pocket", POCKET_DEPTH + 2.0, POCKET_WIDTH, POCKET_WIDTH), x=ARM_WIDTH / 2 - POCKET_DEPTH / 2, y=17.5, z=ARM_LENGTH / 2))
+part = s3d.hole(part, HOLE_DIAMETER)

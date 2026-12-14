@@ -1,0 +1,40 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 70.0
+INNER_DIAMETER = 58.0
+WALL_THICKNESS = (OUTER_DIAMETER - INNER_DIAMETER) / 2.0
+CAP_HEIGHT = 20.0
+FILLET_RADIUS = 2.0
+CHAMFER_DEPTH = 1.0
+SIDE_CUT_WIDTH = 30.0
+SIDE_CUT_HEIGHT = 12.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 40.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 5.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 8.0
+RIB_COUNT = 6
+FLANGE_EXTRA = 5.0
+FLANGE_THICKNESS = 2.0
+
+INNER_CAVITY_DEPTH = CAP_HEIGHT - WALL_THICKNESS
+CUTOUT_DEPTH = OUTER_DIAMETER * 2.0
+HOLE_DEPTH = CAP_HEIGHT + FLANGE_THICKNESS
+RIB_EXTRUSION = 2.0
+RIB_RADIUS = (OUTER_DIAMETER / 2.0) - 2.0
+
+body = s3d.cylinder("cap_body", OUTER_DIAMETER, CAP_HEIGHT)
+cavity = s3d.at(s3d.cylinder("inner_cavity", INNER_DIAMETER, INNER_CAVITY_DEPTH), z=WALL_THICKNESS)
+body = s3d.cut(body, cavity)
+side_cut = s3d.at(s3d.box("side_cut", CUTOUT_DEPTH, SIDE_CUT_HEIGHT, SIDE_CUT_WIDTH), y=CAP_HEIGHT / 2.0 - SIDE_CUT_HEIGHT / 2.0, z=-SIDE_CUT_WIDTH / 2.0)
+body = s3d.cut(body, side_cut)
+s3d.fillet(body, FILLET_RADIUS)
+
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=CAP_HEIGHT - BOSS_HEIGHT)
+body = s3d.join(body, boss)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING), depth=HOLE_DEPTH)
+flange = s3d.at(s3d.cylinder("flange", OUTER_DIAMETER + 2.0 * FLANGE_EXTRA, FLANGE_THICKNESS), z=CAP_HEIGHT)
+body = s3d.join(body, flange)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_EXTRUSION), on=s3d.ring(RIB_COUNT, RIB_RADIUS), z=CAP_HEIGHT + FLANGE_THICKNESS)
+body = s3d.join(body, ribs)

@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 60.0
+OVERALL_HEIGHT = 30.0
+OVERALL_THICKNESS = 8.0
+Z_GROOVE_WIDTH = 12.0
+Z_GROOVE_DEPTH = 6.0
+Z_GROOVE_OFFSET = 10.0
+Z_GROOVE_CUT_DEPTH = 3.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_SPACING = 40.0
+TAP_HOLE_DIA = 4.0
+CHAMFER_SIZE = 1.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 3.0
+
+GROOVE_CENTER_X = Z_GROOVE_OFFSET + Z_GROOVE_WIDTH / 2 - OVERALL_WIDTH / 2
+RIB_LENGTH = OVERALL_HEIGHT / 2
+RIB_SPACING = OVERALL_WIDTH / 4
+
+base = s3d.box("Base", OVERALL_WIDTH, OVERALL_HEIGHT, OVERALL_THICKNESS)
+s3d.chamfer(base, CHAMFER_SIZE, edges="bottom", angle=45)
+groove = s3d.box("Underside groove cutter", Z_GROOVE_WIDTH, Z_GROOVE_DEPTH, Z_GROOVE_CUT_DEPTH)
+groove = s3d.at(groove, x=GROOVE_CENTER_X, z=-CHAMFER_SIZE)
+s3d.cut(base, groove)
+s3d.hole(base, TAP_HOLE_DIA)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))
+rib = s3d.box("Raised rib", RIB_THICKNESS, RIB_LENGTH, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.grid(2, 1, 2 * RIB_SPACING), z=OVERALL_THICKNESS)
+s3d.join(base, ribs)

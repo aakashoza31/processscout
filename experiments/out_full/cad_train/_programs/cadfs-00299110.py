@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+HALF_WIDTH = 230.1875
+HALF_THICKNESS = 1.5875
+EXTRUSION_DEPTH = 213.52
+
+plate = s3d.box("ExtrudedRectangle", 2 * HALF_WIDTH, 2 * HALF_THICKNESS, EXTRUSION_DEPTH)

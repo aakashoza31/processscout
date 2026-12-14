@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+BODY_HALF_LENGTH = 18.0
+BODY_HALF_HEIGHT = 7.0
+BODY_DEPTH = 12.0
+RECESS_HALF_LENGTH = 15.35
+RECESS_HALF_HEIGHT = 4.2
+RECESS_DEPTH = 5.0
+HOLE_X = -10.0
+HOLE_RADIUS = 1.4
+
+body = s3d.box("Body", 2 * BODY_HALF_LENGTH, 2 * BODY_HALF_HEIGHT, BODY_DEPTH)
+s3d.pocket(body, s3d.rect(2 * RECESS_HALF_LENGTH, 2 * RECESS_HALF_HEIGHT), depth=RECESS_DEPTH, on=body.face("top"))
+s3d.hole(body, 2 * HOLE_RADIUS, on=(HOLE_X, 0), depth=BODY_DEPTH - RECESS_DEPTH)

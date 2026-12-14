@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 60.0
+PLATE_THICKNESS = 8.0
+FIN_WIDTH = 6.0
+FIN_THICKNESS = 4.0
+FIN_SPACING = 15.0
+FIN_COUNT = 5
+HOLE_DIAMETER = 4.0
+LATTICE_ROWS = 5
+LATTICE_COLS = 6
+LATTICE_SPACING = 12.0
+CHAMFER_DIST = 1.0
+MARGIN = 10.0
+
+plate = s3d.extrude("plate", s3d.poly([(-39, -30), (39, -30), (40, -29), (40, 29), (39, 30), (-39, 30), (-40, 29), (-40, -29)]), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(4, 3, LATTICE_SPACING, LATTICE_SPACING).move(y=4))

@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 10.0
+WALL_THICKNESS = 2.0
+POCKET_SIZE = 40.0
+POCKET_DEPTH = 6.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 20.0
+CHAMFER_SIZE = 1.0
+
+plate = s3d.extrude("RectangularPlate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_SIZE), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(POCKET_SIZE, POCKET_SIZE, chamfer=CHAMFER_SIZE), depth=POCKET_DEPTH)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(4, 1, HOLE_SPACING, 0))

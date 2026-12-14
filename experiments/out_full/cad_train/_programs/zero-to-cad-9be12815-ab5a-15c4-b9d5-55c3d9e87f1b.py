@@ -1,0 +1,18 @@
+import sand3d as s3d
+import math
+
+GEAR_OUTER_RADIUS = 30.0
+GEAR_ROOT_RADIUS = 20.0
+GEAR_THICKNESS = 10.0
+TOOTH_BASE_WIDTH = (2 * math.pi * GEAR_ROOT_RADIUS / 10) * 0.6
+TOOTH_DEPTH = GEAR_OUTER_RADIUS - GEAR_ROOT_RADIUS
+TIP_CUTBACK = 1.0
+
+profile = s3d.poly([
+    (-TOOTH_DEPTH / 2, -TOOTH_BASE_WIDTH / 2),
+    (-TOOTH_DEPTH / 2, TOOTH_BASE_WIDTH / 2),
+    (TOOTH_DEPTH / 2 - TIP_CUTBACK, TOOTH_BASE_WIDTH / 2),
+    (TOOTH_DEPTH / 2, 0),
+    (TOOTH_DEPTH / 2 - TIP_CUTBACK, -TOOTH_BASE_WIDTH / 2),
+])
+tooth = s3d.extrude("ExtrudedProfile", profile, GEAR_THICKNESS)

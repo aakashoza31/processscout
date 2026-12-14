@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+HEX_RADIUS = 40
+PLATE_THICKNESS = 8
+POCKET_WIDTH = 30
+POCKET_LENGTH = 20
+POCKET_DEPTH = 4
+HOLE_COUNT = 10
+HOLE_CIRCLE_RADIUS = 30
+SCREW_DIAMETER = 5
+COUNTERSINK_DIAMETER = 9
+COUNTERSINK_ANGLE = 82
+BEVEL_CHAMFER = 1.0
+
+plate = s3d.extrude("Plate", s3d.polygon(6, HEX_RADIUS), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=POCKET_DEPTH, on=plate.face("top"))
+s3d.chamfer(plate, BEVEL_CHAMFER, edges="all")

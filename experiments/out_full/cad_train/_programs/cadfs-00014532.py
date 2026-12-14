@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+X_LEFT = -36.65
+X_RIGHT = -30.66
+Y_BOTTOM = 7.92
+Y_TOP_LEFT = 75.1
+Y_TOP_RIGHT = 75.17
+DEPTH = 18.796
+
+X_CENTER = (X_LEFT + X_RIGHT) / 2
+Y_CENTER = (Y_BOTTOM + max(Y_TOP_LEFT, Y_TOP_RIGHT)) / 2
+PROFILE = [
+    (X_LEFT - X_CENTER, Y_TOP_LEFT - Y_CENTER),
+    (X_LEFT - X_CENTER, Y_BOTTOM - Y_CENTER),
+    (X_RIGHT - X_CENTER, Y_BOTTOM - Y_CENTER),
+    (X_RIGHT - X_CENTER, Y_TOP_RIGHT - Y_CENTER),
+]
+part = s3d.extrude("ExtrudedProfile", s3d.poly(PROFILE), DEPTH)

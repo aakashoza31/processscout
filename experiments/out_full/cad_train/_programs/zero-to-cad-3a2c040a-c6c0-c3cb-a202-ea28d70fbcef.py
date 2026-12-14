@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60
+HEIGHT = 20
+HINGE_TAB_WIDTH = 6
+HINGE_TAB_THICKNESS = 2
+HINGE_TAB_LENGTH = 12
+HINGE_PIN_DIAMETER = 2
+VENT_SLOT_WIDTH = 4
+VENT_SLOT_LENGTH = 30
+WALL_THICKNESS = 4
+CHAMFER_SIZE = 0.5
+FILLET_RADIUS = 1.5
+
+base = s3d.cylinder("Base", OUTER_DIAMETER, HEIGHT)
+tab = s3d.at(s3d.box("HingeTab", HINGE_TAB_THICKNESS, HINGE_TAB_LENGTH, HEIGHT), x=OUTER_DIAMETER / 2 - HINGE_TAB_THICKNESS / 2)
+s3d.join(base, tab)
+vent = s3d.at(s3d.box("VentCutter", VENT_SLOT_WIDTH, VENT_SLOT_LENGTH, WALL_THICKNESS + 0.2), x=-OUTER_DIAMETER / 2 - 0.1, y=HEIGHT / 2)
+s3d.cut(base, vent)
+s3d.chamfer(base, CHAMFER_SIZE, edges="top")
+s3d.fillet(base, FILLET_RADIUS, edges="bottom")

@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+RESERVOIR_OUTER_RADIUS = 30
+RESERVOIR_HEIGHT = 70
+SHELL_THICKNESS = 1.7
+NOZZLE_SEAT_RADIUS = 5
+NOZZLE_SEAT_DEPTH = 8
+VENT_COVER_RADIUS = 20
+VENT_COVER_THICKNESS = 3
+VENT_HOLE_DIAMETER = 3
+VENT_HOLE_COUNT = 12
+VENT_HOLE_RADIUS = 12
+
+reservoir = s3d.cylinder("reservoir", 2 * RESERVOIR_OUTER_RADIUS, RESERVOIR_HEIGHT)
+s3d.pocket(reservoir, s3d.circle(2 * (RESERVOIR_OUTER_RADIUS - SHELL_THICKNESS)), depth=RESERVOIR_HEIGHT - SHELL_THICKNESS, on=reservoir.face("top"))
+s3d.hole(reservoir, 2 * NOZZLE_SEAT_RADIUS, depth=NOZZLE_SEAT_DEPTH, on=reservoir.face("bottom"))
+cover = s3d.at(s3d.cylinder("vent cover", 2 * VENT_COVER_RADIUS, VENT_COVER_THICKNESS), z=RESERVOIR_HEIGHT)
+s3d.join(reservoir, cover)
+s3d.hole(reservoir, VENT_HOLE_DIAMETER, depth=VENT_COVER_THICKNESS, on=s3d.ring(VENT_HOLE_COUNT, VENT_HOLE_RADIUS).move(z=RESERVOIR_HEIGHT))

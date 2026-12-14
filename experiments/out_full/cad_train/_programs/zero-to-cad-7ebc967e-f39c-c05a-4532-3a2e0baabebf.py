@@ -1,0 +1,26 @@
+import sand3d as s3d
+LEVER_LENGTH = 80.0
+LEVER_WIDTH = 30.0
+LEVER_THICKNESS = 12.0
+TUBE_OUTER_DIA = 18.0
+TUBE_INNER_DIA = 12.0
+WALL_THICKNESS = (TUBE_OUTER_DIA - TUBE_INNER_DIA) / 2.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET = 25.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 6.0
+RIB_THICKNESS = 2.0
+SLOT_LENGTH = LEVER_WIDTH * 0.6
+SLOT_WIDTH = 4.0
+
+base = s3d.cylinder("Outer tube", TUBE_OUTER_DIA, LEVER_LENGTH * 2.0)
+flange = s3d.box("Rectangular flange", LEVER_WIDTH, LEVER_THICKNESS, LEVER_LENGTH * 2.0)
+s3d.join(base, flange)
+s3d.hole(base, TUBE_INNER_DIA)
+ribs = s3d.at(s3d.box("Side ribs", RIB_THICKNESS, RIB_WIDTH, RIB_HEIGHT), on=s3d.grid(2, 1, LEVER_WIDTH + RIB_THICKNESS), z=LEVER_LENGTH - RIB_HEIGHT / 2.0)
+s3d.join(base, ribs)
+slot = s3d.at(s3d.box("Central top slot", SLOT_LENGTH, SLOT_WIDTH, LEVER_THICKNESS / 2.0), z=LEVER_LENGTH * 2.0 - LEVER_THICKNESS / 2.0)
+s3d.cut(base, slot)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=25.0)

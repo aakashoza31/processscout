@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 18.2
+OVERALL_LENGTH = 8.0
+BASE_DEPTH = 2.7
+RECESS_WIDTH = 15.0
+RECESS_DEPTH = 2.0
+CHAMFER_WIDTH = 0.8
+
+tray_profile = s3d.poly([
+    (-OVERALL_WIDTH / 2 + CHAMFER_WIDTH, 0),
+    (OVERALL_WIDTH / 2 - CHAMFER_WIDTH, 0),
+    (OVERALL_WIDTH / 2, CHAMFER_WIDTH),
+    (OVERALL_WIDTH / 2, BASE_DEPTH),
+    (RECESS_WIDTH / 2, BASE_DEPTH),
+    (RECESS_WIDTH / 2, BASE_DEPTH - RECESS_DEPTH),
+    (-RECESS_WIDTH / 2, BASE_DEPTH - RECESS_DEPTH),
+    (-RECESS_WIDTH / 2, BASE_DEPTH),
+    (-OVERALL_WIDTH / 2, BASE_DEPTH),
+    (-OVERALL_WIDTH / 2, CHAMFER_WIDTH),
+])
+tray = s3d.extrude("ParametricTray", tray_profile, OVERALL_LENGTH, both=True)
+tray = s3d.at(tray, rx=90, z=OVERALL_LENGTH / 2)

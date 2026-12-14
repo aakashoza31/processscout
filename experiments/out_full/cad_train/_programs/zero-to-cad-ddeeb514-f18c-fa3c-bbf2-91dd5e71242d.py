@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+COVER_WIDTH = 80
+COVER_DEPTH = 70
+COVER_HEIGHT = 15
+CORNER_RADIUS = 5
+CHAMFER = 1
+HOLE_DIAMETER = 4
+HOLE_MARGIN = 12
+SOCKET_WIDTH = 30
+SOCKET_DEPTH = 20
+SOCKET_HEIGHT = 10
+TAPER_OFFSET = 3
+GROOVE_OFFSET = 6
+GROOVE_DEPTH = 2
+
+cover = s3d.extrude("Cover", s3d.rect(COVER_WIDTH, COVER_DEPTH, r=CORNER_RADIUS), COVER_HEIGHT)
+s3d.chamfer(cover, CHAMFER, edges="top")
+s3d.hole(cover, HOLE_DIAMETER, on=s3d.grid(2, 2, COVER_WIDTH - 2 * HOLE_MARGIN, COVER_DEPTH - 2 * HOLE_MARGIN))
+s3d.pocket(cover, s3d.rect(SOCKET_WIDTH + 2 * TAPER_OFFSET, SOCKET_DEPTH + 2 * TAPER_OFFSET), depth=SOCKET_HEIGHT, on=cover.face("bottom"))
+s3d.pocket(cover, s3d.rect(COVER_WIDTH - 2 * GROOVE_OFFSET, COVER_DEPTH - 2 * GROOVE_OFFSET), depth=GROOVE_DEPTH, on=cover.face("top"))

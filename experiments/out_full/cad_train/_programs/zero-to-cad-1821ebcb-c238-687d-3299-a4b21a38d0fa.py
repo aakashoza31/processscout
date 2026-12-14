@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+BOX_LENGTH = 20
+BOX_WIDTH = 20
+BOX_HEIGHT = 5
+HOLE_DIAMETER = 3
+CSK_DIAMETER = 2
+CSK_ANGLE = 90
+
+part = s3d.box("Part", BOX_LENGTH, BOX_WIDTH, BOX_HEIGHT)
+s3d.hole(part, HOLE_DIAMETER)

@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 6.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 6.0
+SLOT_SPACING = 12.0
+BOSS_LENGTH = 20.0
+BOSS_WIDTH = 12.0
+BOSS_HEIGHT = 4.0
+CHAMFER_DISTANCE = 1.5
+HOLE_DIAMETER = 4.0
+HOLE_OFFSET = 15.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 12.0
+
+plate = s3d.chamfer(s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS), CHAMFER_DISTANCE, angle=45)
+slot = s3d.extrude("slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS + BOSS_HEIGHT + RIB_HEIGHT + 2 * CHAMFER_DISTANCE, on=s3d.Frame((0, 0, -RIB_HEIGHT - CHAMFER_DISTANCE)))
+s3d.cut(plate, s3d.at(s3d.copy(slot), y=SLOT_SPACING / 2), s3d.at(slot, y=-SLOT_SPACING / 2))
+boss = s3d.at(s3d.box("boss", BOSS_LENGTH, BOSS_WIDTH, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_OFFSET, PLATE_WIDTH - 2 * HOLE_OFFSET))
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, PLATE_WIDTH - 2 * HOLE_OFFSET, RIB_HEIGHT), on=s3d.grid(5, 1, RIB_SPACING).move(x=RIB_SPACING - (PLATE_LENGTH / 2 - HOLE_OFFSET)))
+s3d.join(plate, ribs)

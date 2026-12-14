@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+X_LEFT = -33.07
+X_RIGHT = 36.12
+X_INNER = 10.52
+Y_TOP = 34.75
+Y_RIGHT_STEP = 9.14
+Y_INNER_BOTTOM = -20.42
+Y_LEFT_BOTTOM = -21.64
+EXTRUSION_DEPTH = 48.26
+EXTRUSION_OFFSET = 25.4
+
+PROFILE = [
+    (X_LEFT, Y_TOP),
+    (X_RIGHT, Y_TOP),
+    (X_RIGHT, Y_RIGHT_STEP),
+    (X_INNER, Y_RIGHT_STEP),
+    (X_INNER, Y_INNER_BOTTOM),
+    (X_LEFT, Y_LEFT_BOTTOM),
+]
+
+s3d.at(s3d.extrude("ExtrudedProfile", s3d.poly(PROFILE), EXTRUSION_DEPTH), x=-(X_LEFT + X_RIGHT) / 2, y=-(Y_TOP + Y_LEFT_BOTTOM) / 2)

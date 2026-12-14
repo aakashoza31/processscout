@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 5.0
+RIB_WIDTH = 8.0
+RIB_SPACING = 20.0
+CUTOUT_WIDTH = 40.0
+CUTOUT_HEIGHT = 30.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 3.0
+EDGE_FILLET_RADIUS = 2.0
+TOP_EDGE_CHAMFER = 0.5
+RIB_HEIGHT = 3.0
+EDGE_MARGIN = 10.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+s3d.fillet(plate, EDGE_FILLET_RADIUS, edges="side")
+s3d.pocket(plate, s3d.slot(CUTOUT_WIDTH, CUTOUT_HEIGHT), depth=PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, depth=HOLE_DEPTH, on=[(10, 10), (70, 10), (10, 50), (70, 50), (40, 10), (40, 50), (10, 30), (70, 30)])
+s3d.chamfer(plate, TOP_EDGE_CHAMFER, edges="top")

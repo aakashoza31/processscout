@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+BASE_WIDTH = 690
+BASE_HEIGHT = 560
+BASE_DEPTH = 700
+INNER_WIDTH = 300
+INNER_HEIGHT = 500
+INNER_OFFSET = 165
+ADDITION_DEPTH = 30
+
+base = s3d.box("Base", BASE_WIDTH, BASE_HEIGHT, BASE_DEPTH)
+additions = s3d.at(s3d.box("Addition", INNER_WIDTH, INNER_HEIGHT, ADDITION_DEPTH), on=s3d.grid(2, 1, 2 * INNER_OFFSET), z=BASE_DEPTH)
+s3d.join(base, additions)

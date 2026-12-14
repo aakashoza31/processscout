@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 15
+INNER_RADIUS = 1.5875
+DEPTH = 6
+SEGMENT_COUNT = 96
+
+washer = s3d.tube("Washer", OUTER_RADIUS * 2, INNER_RADIUS * 2, DEPTH)

@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+HALF_WIDTH = 104.07
+HALF_HEIGHT = 44.28
+PLATE_THICKNESS = 3.81
+OFFSET_DISTANCE = 25.4
+
+plate = s3d.box("HazardLightPanel", 2 * HALF_WIDTH, 2 * HALF_HEIGHT, PLATE_THICKNESS)

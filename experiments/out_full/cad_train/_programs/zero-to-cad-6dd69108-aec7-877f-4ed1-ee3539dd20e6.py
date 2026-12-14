@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BASE_WIDTH = 20
+BASE_DEPTH = 20
+BASE_HEIGHT = 10
+HALF_GAP_OFFSET = 0.25
+TAB_WIDTH = 5
+TAB_DEPTH = 5
+TAB_HEIGHT = 0.55
+BOOLEAN_TOLERANCE = 0.001
+
+top = s3d.at(s3d.box("Top", BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT / 2), z=BASE_HEIGHT / 4 + HALF_GAP_OFFSET)
+bottom = s3d.at(s3d.box("Bottom", BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT / 2), z=-(BASE_HEIGHT / 4 + HALF_GAP_OFFSET))
+tab = s3d.box("Tab", TAB_WIDTH, TAB_DEPTH, TAB_HEIGHT)
+s3d.join(top, bottom, tab)

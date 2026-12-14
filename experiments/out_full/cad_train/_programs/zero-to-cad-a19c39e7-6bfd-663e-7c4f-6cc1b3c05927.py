@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 50.0
+INNER_DIAMETER = 30.0
+HOUSING_LENGTH = 60.0
+COLLAR_THICKNESS = 10.0
+SPLIT_GAP = 2.0
+THREAD_DIAMETER = 12.0
+THREAD_LENGTH = HOUSING_LENGTH - COLLAR_THICKNESS - 5.0
+THREAD_TURNS = 4
+CHAMFER_SIZE = 1.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_SPACING = 30.0
+TOP_POCKET_WIDTH = 12.0
+TOP_POCKET_LENGTH = 20.0
+TOP_POCKET_DEPTH = 5.0
+RELIEF_DIAMETER = 20.0
+RELIEF_DEPTH = 5.0
+
+housing = s3d.cylinder("housing collar", OUTER_DIAMETER, COLLAR_THICKNESS)
+upper = s3d.at(s3d.cylinder("upper housing", INNER_DIAMETER, HOUSING_LENGTH - COLLAR_THICKNESS), z=COLLAR_THICKNESS)
+s3d.join(housing, upper)
+s3d.hole(housing, THREAD_DIAMETER)
+s3d.hole(housing, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_SPACING))
+pocket = s3d.at(s3d.box("connector pocket", TOP_POCKET_WIDTH, TOP_POCKET_LENGTH, TOP_POCKET_DEPTH), z=HOUSING_LENGTH - TOP_POCKET_DEPTH)
+s3d.cut(housing, pocket)
+splitter = s3d.at(s3d.box("split cutter", OUTER_DIAMETER + CHAMFER_SIZE * 4, SPLIT_GAP, HOUSING_LENGTH + 10.0), x=(OUTER_DIAMETER + CHAMFER_SIZE * 4) / 2, z=HOUSING_LENGTH / 2)
+s3d.cut(housing, splitter)
+relief = s3d.at(s3d.cylinder("tool relief", RELIEF_DIAMETER, RELIEF_DEPTH), z=COLLAR_THICKNESS + THREAD_LENGTH / 2)
+s3d.cut(housing, relief)
+s3d.chamfer(housing, CHAMFER_SIZE, angle=35)

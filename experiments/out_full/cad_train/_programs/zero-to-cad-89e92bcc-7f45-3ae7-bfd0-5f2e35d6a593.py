@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 60.0
+BLOCK_THICKNESS = 12.0
+CENTRAL_BORE_DIAMETER = 30.0
+CLEARANCE_HOLE_DIAMETER = 11.0
+HOLE_OFFSET_X = 30.0
+HOLE_OFFSET_Y = 20.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_SPACING = 20.0
+CHAMFER_DISTANCE = 1.0
+SLOT_WIDTH = 8.0
+
+base = s3d.box("base", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_THICKNESS)
+s3d.join(base, s3d.at(s3d.cylinder("end pad", 10.0, BLOCK_THICKNESS), x=-BLOCK_LENGTH / 2), s3d.at(s3d.cylinder("end pad", 10.0, BLOCK_THICKNESS), x=BLOCK_LENGTH / 2))
+s3d.hole(base, CENTRAL_BORE_DIAMETER)
+s3d.hole(base, CLEARANCE_HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_OFFSET_X * 2, HOLE_OFFSET_Y * 2))
+num_ribs_x = int((BLOCK_LENGTH - RIB_SPACING) // (RIB_SPACING + RIB_THICKNESS))
+rib_length = BLOCK_WIDTH - 2 * SLOT_WIDTH
+rib = s3d.box("rib", RIB_THICKNESS, rib_length, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.grid(num_ribs_x + 1, 1, RIB_SPACING + RIB_THICKNESS), x=RIB_THICKNESS, z=BLOCK_THICKNESS - RIB_HEIGHT)
+s3d.join(base, ribs)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)

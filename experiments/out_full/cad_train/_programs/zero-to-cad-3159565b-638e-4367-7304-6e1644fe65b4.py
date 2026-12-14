@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 60.0
+THICKNESS = 2.0
+LIP_HEIGHT = 4.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 20.0
+EDGE_CHAMFER = 0.5
+POCKET_DEPTH = 0.8
+POCKET_MARGIN = 10.0
+HOLE_OFFSET_Y = 30.0
+
+plate = s3d.box("Lid cover", WIDTH, DEPTH + LIP_HEIGHT, THICKNESS)
+s3d.chamfer(plate, EDGE_CHAMFER)
+s3d.pocket(plate, s3d.rect(WIDTH - 2 * POCKET_MARGIN, DEPTH - 2 * POCKET_MARGIN), depth=POCKET_DEPTH, on=s3d.Frame((0, 0, THICKNESS)))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(3, 1, HOLE_SPACING).move(y=HOLE_OFFSET_Y - (DEPTH + LIP_HEIGHT) / 2))

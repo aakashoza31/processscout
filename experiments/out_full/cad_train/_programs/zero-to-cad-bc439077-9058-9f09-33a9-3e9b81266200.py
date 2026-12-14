@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+BOTTOM_THICKNESS = 3.0
+LABEL_LENGTH = 60.0
+LABEL_WIDTH = 40.0
+LABEL_DEPTH = 2.0
+FILLET_RADIUS = 1.0
+CHAMFER_DISTANCE = 0.8
+MOUNT_HOLE_DIAMETER = 3.0
+MOUNT_HOLE_OFFSET = 5.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 10.0
+RIB_SPACING = 15.0
+
+base = s3d.extrude("enclosure", s3d.rect(OUTER_LENGTH, OUTER_WIDTH, r=FILLET_RADIUS), OUTER_HEIGHT)
+cavity = s3d.at(s3d.extrude("cavity", s3d.rect(OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS), OUTER_HEIGHT - BOTTOM_THICKNESS + WALL_THICKNESS), z=BOTTOM_THICKNESS)
+s3d.cut(base, cavity)
+label = s3d.at(s3d.extrude("label recess", s3d.rect(LABEL_LENGTH, LABEL_WIDTH, r=FILLET_RADIUS), LABEL_DEPTH + WALL_THICKNESS), z=BOTTOM_THICKNESS - LABEL_DEPTH)
+s3d.cut(base, label)
+ribs = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, OUTER_WIDTH - 2 * WALL_THICKNESS), RIB_HEIGHT), on=s3d.grid(3, 1, OUTER_LENGTH / 2 - WALL_THICKNESS - RIB_SPACING))
+ribs = s3d.at(ribs, z=BOTTOM_THICKNESS)
+s3d.join(base, ribs)
+s3d.chamfer(base, FILLET_RADIUS, edges="top")

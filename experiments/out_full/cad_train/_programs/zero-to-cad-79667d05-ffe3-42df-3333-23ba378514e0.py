@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+PLATE_SIZE = 80.0
+PLATE_THICKNESS = 6.0
+CORNER_FILLET = 4.0
+CHAMFER_SIZE = 0.5
+RIB_WIDTH = 12.0
+RIB_HEIGHT = 2.5
+FASTENER_DIA = 5.0
+COUNTERSINK_DIA = 9.0
+COUNTERSINK_ANGLE = 82.0
+EDGE_MARGIN = 12.0
+HOLE_SPACING = 14.0
+ROWS = 2
+COLS = 5
+
+plate = s3d.extrude("base_plate", s3d.rect(PLATE_SIZE, PLATE_SIZE, r=CORNER_FILLET), PLATE_THICKNESS)
+s3d.soften(plate, CORNER_FILLET, angle=30)
+rib = s3d.at(s3d.box("central_rib", RIB_WIDTH, PLATE_SIZE, RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, rib)
+s3d.hole(plate, FASTENER_DIA, on=s3d.grid(3, ROWS, HOLE_SPACING, HOLE_SPACING), csk=(COUNTERSINK_DIA, COUNTERSINK_ANGLE))

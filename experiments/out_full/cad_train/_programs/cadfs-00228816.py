@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+WIDTH = 10.0
+OVERALL_LENGTH = 37.0
+DEPTH = 10.0
+FILLET_RADIUS = WIDTH / 2.0
+STRAIGHT_LENGTH = OVERALL_LENGTH - 2.0 * FILLET_RADIUS
+END_CENTER_OFFSET = STRAIGHT_LENGTH / 2.0
+
+profile = s3d.poly([
+    (-FILLET_RADIUS, -END_CENTER_OFFSET),
+    (-FILLET_RADIUS, END_CENTER_OFFSET),
+    s3d.arc(center=(0, END_CENTER_OFFSET), r=FILLET_RADIUS, start=180, end=0),
+    (FILLET_RADIUS, -END_CENTER_OFFSET),
+    s3d.arc(center=(0, -END_CENTER_OFFSET), r=FILLET_RADIUS, start=0, end=-180),
+])
+shape = s3d.extrude("RoundedExtrusion", profile, DEPTH)

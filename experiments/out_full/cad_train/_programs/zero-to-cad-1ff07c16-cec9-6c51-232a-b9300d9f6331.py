@@ -1,0 +1,33 @@
+import sand3d as s3d
+import math
+
+MODULE = 2.0
+NUM_TEETH = 24
+PRESSURE_ANGLE = 20.0
+CONE_ANGLE_DEG = 40.0
+HUB_RADIUS = 10.0
+HUB_THICKNESS = 12.0
+SHAFT_HOLE_DIA = 6.0
+
+GEAR_PITCH_DIA = MODULE * NUM_TEETH
+ADDENDUM = MODULE
+DEDENDUM = 1.25 * MODULE
+OUTER_RADIUS = GEAR_PITCH_DIA / 2 + ADDENDUM
+ROOT_RADIUS = GEAR_PITCH_DIA / 2 - DEDENDUM
+CONE_HEIGHT = (OUTER_RADIUS - HUB_RADIUS) / math.tan(math.radians(CONE_ANGLE_DEG))
+TOTAL_HEIGHT = HUB_THICKNESS + CONE_HEIGHT
+TOOTH_HEIGHT = TOTAL_HEIGHT + 5
+HALF_GAP = math.radians((360 / NUM_TEETH) * (1 - 0.6) / 2)
+INNER_OVERLAP = HUB_RADIUS - 0.5
+
+gear = s3d.revolve("Gear", [(0, 0), (HUB_RADIUS, 0), (HUB_RADIUS, HUB_THICKNESS), (OUTER_RADIUS, TOTAL_HEIGHT), (0, TOTAL_HEIGHT)])
+tooth_profile = s3d.poly([
+    (INNER_OVERLAP * math.cos(-HALF_GAP), INNER_OVERLAP * math.sin(-HALF_GAP)),
+    (OUTER_RADIUS * math.cos(-HALF_GAP), OUTER_RADIUS * math.sin(-HALF_GAP)),
+    (OUTER_RADIUS * math.cos(HALF_GAP), OUTER_RADIUS * math.sin(HALF_GAP)),
+    (INNER_OVERLAP * math.cos(HALF_GAP), INNER_OVERLAP * math.sin(HALF_GAP)),
+])
+tooth = s3d.extrude("Tooth", tooth_profile, TOOTH_HEIGHT)
+teeth = s3d.at(tooth, on=s3d.ring(NUM_TEETH, 0))
+s3d.join(gear, teeth)
+s3d.hole(gear, SHAFT_HOLE_DIA)

@@ -1,0 +1,29 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 30.0
+THICKNESS = 15.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_OFFSET = 5.0
+KEYWAY_WIDTH = 8.0
+KEYWAY_DEPTH = 5.0
+CHAMFER_DISTANCE = 1.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 5.0
+POCKET_HEIGHT = 8.0
+RIB_EXTRA_RADIUS = 2.0
+RIB_HEIGHT = 2.0
+
+base = s3d.cylinder("Disk", OUTER_DIAMETER, THICKNESS)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top", angle=45)
+s3d.hole(base, INNER_DIAMETER, depth=THICKNESS + RIB_HEIGHT + 2 * CHAMFER_DISTANCE)
+bore_relief = s3d.cone("Bore chamfer", INNER_DIAMETER, CHAMFER_DISTANCE, d2=INNER_DIAMETER + 2 * CHAMFER_DISTANCE)
+s3d.cut(base, s3d.at(bore_relief, z=THICKNESS - CHAMFER_DISTANCE))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, OUTER_DIAMETER / 2 - MOUNT_HOLE_OFFSET))
+keyway = s3d.box("Keyway", KEYWAY_DEPTH, KEYWAY_WIDTH, THICKNESS)
+s3d.cut(base, s3d.at(keyway, x=OUTER_DIAMETER / 2 - KEYWAY_DEPTH / 2, z=-THICKNESS / 2))
+pocket = s3d.box("Pocket", POCKET_DEPTH, POCKET_WIDTH, POCKET_HEIGHT)
+s3d.cut(base, s3d.at(pocket, x=-OUTER_DIAMETER / 2 + POCKET_DEPTH, z=-POCKET_HEIGHT / 2))
+rib = s3d.cylinder("Top rib", INNER_DIAMETER + 2 * RIB_EXTRA_RADIUS, RIB_HEIGHT)
+s3d.join(base, s3d.at(rib, z=THICKNESS))

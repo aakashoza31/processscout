@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+FLANGE_RADIUS = 40.0
+FRAME_THICKNESS = 8.0
+FLANGE_THICKNESS = 6.0
+HUB_RADIUS = 15.0
+HUB_HEIGHT = 20.0
+HOLE_DIAMETER = 6.0
+HOLE_CIRCLE_RADIUS = FLANGE_RADIUS - 12.0
+CHAMFER_DISTANCE = 2.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 12.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 8.0
+TAB_OFFSET = -FLANGE_RADIUS + 5.0
+INNER_RADIUS = FLANGE_RADIUS - FRAME_THICKNESS
+
+flange = s3d.tube("flange", 2 * FLANGE_RADIUS, 2 * INNER_RADIUS, FLANGE_THICKNESS)
+hub = s3d.cylinder("hub", 2 * HUB_RADIUS, HUB_HEIGHT + FLANGE_THICKNESS)
+s3d.join(flange, hub)
+rib_count = int((2 * FLANGE_RADIUS) // RIB_SPACING)
+ribs = s3d.extrude("rib cutter", s3d.rect(RIB_WIDTH, RIB_WIDTH), FRAME_THICKNESS + FLANGE_THICKNESS)
+ribs = s3d.at(ribs, z=FLANGE_THICKNESS - FRAME_THICKNESS)
+ribs = s3d.at(ribs, on=s3d.grid(rib_count, 1, RIB_SPACING).move(x=-FLANGE_RADIUS + RIB_SPACING / 2))
+s3d.cut(flange, ribs)
+tab = s3d.box("tab", TAB_WIDTH, TAB_HEIGHT, FRAME_THICKNESS / 2)
+tab = s3d.at(tab, x=TAB_OFFSET, y=FLANGE_THICKNESS / 2)
+s3d.join(flange, tab)
+s3d.chamfer(flange, CHAMFER_DISTANCE, angle=30)

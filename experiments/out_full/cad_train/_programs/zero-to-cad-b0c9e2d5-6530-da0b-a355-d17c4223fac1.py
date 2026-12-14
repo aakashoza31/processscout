@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 100.0
+PANEL_THICKNESS = 5.0
+CLEARANCE_HOLE_DIAMETER = 2.5
+HOLE_SPACING = 10.0
+HOLE_COUNT = 7
+HOLE_ROW_Y_OFFSET = -30.0
+RIB_HEIGHT = 40.0
+RIB_THICKNESS = 10.0
+RIB_DEPTH = 5.0
+RIB_OFFSET_FROM_BOTTOM = -20.0
+EDGE_FILLET_RADIUS = 1.0
+
+panel = s3d.extrude("Panel", s3d.rect(PANEL_WIDTH, PANEL_HEIGHT), PANEL_THICKNESS)
+s3d.fillet(panel, EDGE_FILLET_RADIUS, edges="side")
+s3d.hole(panel, CLEARANCE_HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING).move(y=HOLE_ROW_Y_OFFSET))
+
+rib_profile = s3d.poly([
+    (0, 0),
+    (RIB_THICKNESS / 2, 0),
+    (RIB_THICKNESS, 0),
+    (RIB_THICKNESS, RIB_HEIGHT - RIB_THICKNESS / 2),
+    (RIB_THICKNESS / 2, RIB_HEIGHT + RIB_THICKNESS / 2),
+    (0, RIB_HEIGHT - RIB_THICKNESS / 2),
+])
+rib = s3d.extrude("Rib", rib_profile, RIB_DEPTH, on=s3d.Frame((0, RIB_OFFSET_FROM_BOTTOM, 0), normal=(1, 0, 0), up=(0, 0, 1)))
+s3d.join(panel, rib)

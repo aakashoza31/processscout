@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 12.5
+HOLE_OFFSET = 5
+HOLE_RADIUS = 4
+THICKNESS = 2
+BOOLEAN_MARGIN = THICKNESS
+
+body = s3d.cylinder("Washer", 2 * OUTER_RADIUS, THICKNESS)
+s3d.hole(body, 2 * HOLE_RADIUS, on=(HOLE_OFFSET, 0))

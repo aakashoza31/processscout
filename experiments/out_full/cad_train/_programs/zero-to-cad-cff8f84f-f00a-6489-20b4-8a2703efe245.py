@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+MODULE = 0.5
+NUM_TEETH = 90
+TOOTH_PITCH = 2 * MODULE
+TOOTH_THICKNESS = TOOTH_PITCH * 0.5
+BASE_HEIGHT = 5.0
+TOOTH_HEIGHT = 10.0
+GEAR_THICKNESS = 8.0
+TOTAL_LENGTH = NUM_TEETH * TOOTH_PITCH
+
+base = s3d.at(s3d.extrude("Gear", s3d.rect(TOTAL_LENGTH, BASE_HEIGHT), GEAR_THICKNESS), y=-BASE_HEIGHT)
+teeth = s3d.at(s3d.extrude("Tooth", s3d.rect(TOOTH_THICKNESS, TOOTH_HEIGHT), GEAR_THICKNESS), y=TOOTH_HEIGHT / 2 - BASE_HEIGHT / 2)
+teeth = s3d.at(teeth, on=s3d.grid(NUM_TEETH, 1, TOOTH_PITCH).move(x=-TOOTH_PITCH / 4))
+s3d.join(base, teeth)

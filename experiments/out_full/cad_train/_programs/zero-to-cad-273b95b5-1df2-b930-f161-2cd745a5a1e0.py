@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_OUTER_LENGTH = 70.0
+FRAME_OUTER_WIDTH = 50.0
+FRAME_WALL_THICKNESS = 4.0
+FRAME_HEIGHT = 8.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 12.0
+SCREW_HOLE_DIAMETER = 3.0
+SCREW_SPACING = 30.0
+EDGE_CHAMFER = 0.5
+
+base = s3d.extrude("base", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_THICKNESS)
+s3d.chamfer(base, EDGE_CHAMFER, edges="side", angle=45)
+frame = s3d.at(s3d.extrude("frame", s3d.rect(FRAME_OUTER_LENGTH, FRAME_OUTER_WIDTH), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, frame)
+opening = s3d.extrude("frame opening", s3d.rect(FRAME_OUTER_LENGTH - 2 * FRAME_WALL_THICKNESS, FRAME_OUTER_WIDTH - 2 * FRAME_WALL_THICKNESS), BASE_THICKNESS + FRAME_HEIGHT + 2 * RIB_HEIGHT, both=True, on=s3d.Frame((0, 0, BASE_THICKNESS + FRAME_HEIGHT / 2)))
+s3d.cut(base, opening)
+long_rib = s3d.at(s3d.extrude("long rib", s3d.rect(RIB_WIDTH, FRAME_OUTER_WIDTH - 2 * FRAME_WALL_THICKNESS), RIB_HEIGHT), z=BASE_THICKNESS + FRAME_HEIGHT)
+cross_rib = s3d.at(s3d.extrude("cross rib", s3d.rect(FRAME_OUTER_LENGTH - 2 * FRAME_WALL_THICKNESS, RIB_WIDTH), RIB_HEIGHT), z=BASE_THICKNESS + FRAME_HEIGHT)
+s3d.join(base, long_rib, cross_rib)
+s3d.hole(base, SCREW_HOLE_DIAMETER, depth=BASE_THICKNESS + FRAME_HEIGHT + 2 * RIB_HEIGHT + (BASE_THICKNESS + FRAME_HEIGHT + 2 * RIB_HEIGHT), on=s3d.grid(3, 3, SCREW_SPACING, SCREW_SPACING).move(z=BASE_THICKNESS + FRAME_HEIGHT + RIB_HEIGHT / 2))

@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+LENGTH = 200
+HEIGHT = 100
+EXTRUDE_DEPTH = 30
+EXTRUDE_OFFSET = 25.4
+CHAMFER_WIDTH = 10
+
+plate = s3d.box("Chamfered plate", LENGTH, HEIGHT, EXTRUDE_DEPTH)

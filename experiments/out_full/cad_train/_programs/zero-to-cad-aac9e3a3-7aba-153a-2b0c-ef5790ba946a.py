@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 70.0
+BLOCK_WIDTH = 50.0
+BLOCK_THICKNESS = 12.0
+CENTRAL_CYL_DIA = 20.0
+CENTRAL_CYL_HEIGHT = 8.0
+RIB_CLEARANCE = 4.0
+RIB_OUTER_DIA = 40.0
+RIB_HEIGHT = 4.0
+FILLET_RADIUS = 3.0
+CHAMFER_SIZE = 0.6
+CORNER_OFFSET = 10.0
+CBORE_R1 = 2.0
+CBORE_R2 = 4.0
+CBORE_DEPTH = 2.0
+
+base = s3d.extrude("Base", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, r=FILLET_RADIUS), BLOCK_THICKNESS)
+boss = s3d.at(s3d.cylinder("CentralCylinder", CENTRAL_CYL_DIA, CENTRAL_CYL_HEIGHT), z=BLOCK_THICKNESS / 2)
+s3d.join(base, boss)
+holes = s3d.grid(2, 2, BLOCK_LENGTH - 2 * CORNER_OFFSET, BLOCK_WIDTH - 2 * CORNER_OFFSET)
+s3d.hole(base, CBORE_R1 * 2, on=holes, depth=BLOCK_THICKNESS, cbore=(CBORE_R2 * 2, CBORE_DEPTH))
+s3d.chamfer(base, CHAMFER_SIZE, edges="top", angle=45)

@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 5.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_OFFSET = 12.0
+VENT_SLOT_WIDTH = 4.0
+VENT_SLOT_LENGTH = 12.0
+VENT_ROWS = 5
+VENT_COLS = 7
+VENT_SPACING_X = 12.0
+VENT_SPACING_Y = 14.0
+CHAMFER_SIZE = 1.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 8.0
+
+plate = s3d.box("BasePlate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE, angle=30)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS / 2)
+s3d.join(plate, boss)
+vent_frames = s3d.grid(VENT_COLS, VENT_ROWS, VENT_SPACING_X, VENT_SPACING_Y).move(z=PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(VENT_SLOT_WIDTH, VENT_SLOT_LENGTH), depth=PLATE_THICKNESS, on=vent_frames)
+mount_frames = s3d.grid(2, 2, 2 * (PLATE_LENGTH / 2 - MOUNT_HOLE_OFFSET), 2 * (PLATE_WIDTH / 2 - MOUNT_HOLE_OFFSET))
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=mount_frames)

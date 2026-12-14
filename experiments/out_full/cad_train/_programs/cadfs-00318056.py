@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BASE_RADIUS = 8
+SHOULDER_X = 9.61
+SHOULDER_RADIUS = 22
+SHOULDER_MID_X = 2.64
+SHOULDER_MID_RADIUS = 16.49
+NECK_X = 12
+NECK_RADIUS = 18.35
+NECK_MID_X = 11.59
+NECK_MID_RADIUS = 20.69
+RIM_X = 15
+RIM_RADIUS = 13.16
+RIM_MID_X = 14.2
+RIM_MID_RADIUS = 16.16
+
+profile = [(0, 0), (BASE_RADIUS, 0), s3d.arc(through=(SHOULDER_MID_RADIUS, SHOULDER_MID_X), to=(SHOULDER_RADIUS, SHOULDER_X)), s3d.arc(through=(NECK_MID_RADIUS, NECK_MID_X), to=(NECK_RADIUS, NECK_X)), s3d.arc(through=(RIM_MID_RADIUS, RIM_MID_X), to=(RIM_RADIUS, RIM_X)), (0, RIM_X)]
+body = s3d.revolve("RevolvedProfile", profile)
+s3d.transform(body, ry=90, x=RIM_X / 2)

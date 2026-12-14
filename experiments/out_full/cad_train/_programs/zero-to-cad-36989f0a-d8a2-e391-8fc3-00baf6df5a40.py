@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BOX_LENGTH = 10
+BOX_WIDTH = 10
+BOX_HEIGHT = 10
+CHAMFER_LENGTH = 1
+CHAMFER_LENGTH2 = 2
+
+box = s3d.box("ChamferedBox", BOX_LENGTH, BOX_WIDTH, BOX_HEIGHT)
+s3d.chamfer(box, CHAMFER_LENGTH)

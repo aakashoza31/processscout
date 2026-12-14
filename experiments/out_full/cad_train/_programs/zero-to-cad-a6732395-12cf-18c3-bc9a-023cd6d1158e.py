@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 80.0
+OVERALL_HEIGHT = 40.0
+BODY_THICKNESS = 8.0
+WEB_WIDTH = OVERALL_WIDTH * 0.2
+WEB_HEIGHT = 30.0
+FLANGE_WIDTH = OVERALL_WIDTH * 0.8
+FLANGE_HEIGHT = 10.0
+TAB_LENGTH = 20.0
+TAB_WIDTH = 30.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 30.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 15.0
+RIB_WIDTH = OVERALL_WIDTH * 0.1
+RIB_HEIGHT = OVERALL_HEIGHT * 0.6
+RIB_DEPTH = BODY_THICKNESS * 0.5
+
+body = s3d.at(s3d.box("web", WEB_WIDTH, WEB_HEIGHT, BODY_THICKNESS), z=4, y=5)
+flange = s3d.at(s3d.box("flange", FLANGE_WIDTH, FLANGE_HEIGHT, BODY_THICKNESS), z=4, y=25)
+tab = s3d.at(s3d.box("tab", TAB_WIDTH, TAB_LENGTH, BODY_THICKNESS), z=4, y=-20)
+s3d.join(body, flange, tab)
+slot = s3d.at(s3d.box("slot", SLOT_WIDTH, SLOT_LENGTH, BODY_THICKNESS * 2), z=4, y=25)
+s3d.cut(body, slot)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(y=-20))
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_DEPTH), z=0, y=5)
+s3d.join(body, rib)
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="top")

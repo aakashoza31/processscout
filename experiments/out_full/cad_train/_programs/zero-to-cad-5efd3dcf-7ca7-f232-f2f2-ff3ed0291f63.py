@@ -1,0 +1,22 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 20.0
+THICKNESS = 6.0
+CHAMFER_SIZE = 0.8
+EDGE_RADIUS = 2.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 30.0
+SLOT_COUNT = 6
+PERIPHERAL_HOLE_DIAMETER = 5.0
+PERIPHERAL_HOLE_COUNT = 8
+PERIPHERAL_HOLE_RADIUS = 30.0
+RELIEF_WIDTH = 6.0
+RELIEF_DEPTH = 2.0
+
+part = s3d.cylinder("Part", OUTER_DIAMETER, THICKNESS)
+s3d.hole(part, INNER_DIAMETER)
+slot_tool = s3d.extrude("slot cutter", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), THICKNESS)
+s3d.cut(part, s3d.at(slot_tool, on=s3d.ring(SLOT_COUNT, 0)))
+s3d.hole(part, PERIPHERAL_HOLE_DIAMETER, on=s3d.ring(PERIPHERAL_HOLE_COUNT, PERIPHERAL_HOLE_RADIUS))
+s3d.chamfer(part, CHAMFER_SIZE, edges="top bottom")
+s3d.fillet(part, EDGE_RADIUS, edges="top")

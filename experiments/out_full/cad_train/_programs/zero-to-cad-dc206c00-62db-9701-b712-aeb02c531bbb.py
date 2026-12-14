@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 30.0
+BRACKET_THICKNESS = 8.0
+RIB_HEIGHT = 6.0
+RIB_WIDTH = 10.0
+RIB_LENGTH = 60.0
+HOLE_DIAMETER = 5.0
+COUNTERSINK_DIA = 9.0
+COUNTERSINK_DEPTH = 3.0
+CHAMFER_DIST = 1.0
+MOUNT_HOLE_DIA = 3.0
+MOUNT_SPACING = 20.0
+MOUNT_OFFSET = 8.0
+POCKET_WIDTH = 12.0
+POCKET_DEPTH = 4.0
+POCKET_LENGTH = 40.0
+CSK_ANGLE = 82.0
+
+base = s3d.extrude("Base", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH, chamfer=CHAMFER_DIST), BRACKET_THICKNESS)
+rib_profile = s3d.poly([(-RIB_HEIGHT / 2, 0), (RIB_HEIGHT / 2, 0), (0, RIB_WIDTH)])
+rib = s3d.extrude("Rib", rib_profile, RIB_LENGTH, both=True)
+rib = s3d.at(rib, x=0, z=BRACKET_THICKNESS, rx=90, rz=90)
+s3d.join(base, rib)
+left_end = s3d.Frame((-BRACKET_LENGTH / 2, 0, BRACKET_THICKNESS / 2), normal=(-1, 0, 0))
+s3d.hole(base, HOLE_DIAMETER, depth=COUNTERSINK_DEPTH + HOLE_DIAMETER / 2 + BRACKET_THICKNESS, csk=(COUNTERSINK_DIA, CSK_ANGLE), on=left_end)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_SPACING).move(x=BRACKET_LENGTH / 2 - MOUNT_OFFSET), depth=BRACKET_THICKNESS)
+relief_frame = s3d.Frame((0, BRACKET_WIDTH / 2 - POCKET_WIDTH / 2, 0), normal=(0, 0, -1))
+s3d.pocket(base, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH + BRACKET_THICKNESS, on=relief_frame)

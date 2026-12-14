@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+LEG_LENGTH = 70.0
+LEG_WIDTH = 30.0
+THICKNESS = 10.0
+RIB_OVERHANG = 15.0
+HOLE_DIAMETER = 8.0
+HOLE_OFFSET = 20.0
+CHAMFER_SIZE = 1.0
+
+base = s3d.extrude("Base", s3d.poly([
+    (-LEG_WIDTH/2, -LEG_LENGTH/2), (LEG_WIDTH/2, -LEG_LENGTH/2),
+    (LEG_WIDTH/2, -LEG_WIDTH/2), (LEG_LENGTH/2, -LEG_WIDTH/2),
+    (LEG_LENGTH/2, LEG_WIDTH/2), (LEG_WIDTH/2, LEG_WIDTH/2),
+    (LEG_WIDTH/2, LEG_LENGTH/2), (-LEG_WIDTH/2, LEG_LENGTH/2),
+    (-LEG_WIDTH/2, LEG_WIDTH/2), (-LEG_LENGTH/2, LEG_WIDTH/2),
+    (-LEG_LENGTH/2, -LEG_WIDTH/2), (-LEG_WIDTH/2, -LEG_WIDTH/2)
+], chamfer=CHAMFER_SIZE), THICKNESS)
+rib = s3d.extrude("Rib", s3d.poly([
+    (LEG_LENGTH/2, -LEG_WIDTH/2),
+    (LEG_LENGTH/2, LEG_LENGTH/2),
+    (-LEG_WIDTH/2, LEG_LENGTH/2),
+]), THICKNESS)
+rib = s3d.at(rib, z=THICKNESS)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, on=(HOLE_OFFSET, HOLE_OFFSET))

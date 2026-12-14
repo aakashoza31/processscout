@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80
+PANEL_HEIGHT = 60
+PANEL_THICKNESS = 4
+REDUCTION_THICKNESS = 2
+REDUCTION_LENGTH = 30
+EDGE_MARGIN = 10
+CLEARANCE_HOLE_DIAMETER = 3
+CLEARANCE_HOLE_SPACING = 12
+CLEARANCE_HOLE_COUNT = 5
+CLEARANCE_HOLE_START_X = -PANEL_WIDTH / 2 + 15
+CLEARANCE_HOLE_Y = 0
+CENTRAL_CUTOUT_RADIUS = 8
+CHAMFER_SIZE = 0.5
+
+pocket_center_x = -PANEL_WIDTH / 2 + EDGE_MARGIN + REDUCTION_LENGTH / 2
+pocket_height = PANEL_HEIGHT - 2 * EDGE_MARGIN
+pocket_depth = PANEL_THICKNESS - REDUCTION_THICKNESS
+panel = s3d.box("Panel", PANEL_WIDTH, PANEL_HEIGHT, PANEL_THICKNESS)
+s3d.hole(panel, 2 * CENTRAL_CUTOUT_RADIUS)
+s3d.hole(panel, CLEARANCE_HOLE_DIAMETER,
+         on=s3d.grid(CLEARANCE_HOLE_COUNT, 1, CLEARANCE_HOLE_SPACING).move(
+             x=CLEARANCE_HOLE_START_X + (CLEARANCE_HOLE_COUNT - 1) * CLEARANCE_HOLE_SPACING / 2,
+             y=CLEARANCE_HOLE_Y))
+pocket = s3d.extrude("Pocket", s3d.rect(REDUCTION_LENGTH, pocket_height), pocket_depth)
+s3d.at(pocket, x=pocket_center_x, y=0, z=PANEL_THICKNESS - pocket_depth)
+s3d.cut(panel, pocket)
+s3d.chamfer(panel, CHAMFER_SIZE, edges="side")

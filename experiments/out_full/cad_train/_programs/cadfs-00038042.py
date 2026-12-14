@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+HALF_NARROW = 0.845
+HALF_BROAD = 2.413
+NARROW_WIDTH = 2 * HALF_NARROW
+BROAD_WIDTH = 2 * HALF_BROAD
+MAIN_DEPTH = 31.75
+CROSS_DEPTH = 23.8125
+
+main = s3d.box("Main prism", NARROW_WIDTH, BROAD_WIDTH, MAIN_DEPTH)
+cross = s3d.at(s3d.box("Cross prism", BROAD_WIDTH, NARROW_WIDTH, CROSS_DEPTH), z=(MAIN_DEPTH - CROSS_DEPTH) / 2)
+s3d.join(main, cross)

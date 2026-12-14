@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_WIDTH = 30.0
+RAIL_HEIGHT = 12.0
+CHANNEL_WIDTH = 10.0
+CHANNEL_DEPTH = 6.0
+RIDGE_WIDTH = 2.0
+RIDGE_SPACING = 2.0
+RIDGE_HEIGHT = 2.0
+TOP_FILLET_RADIUS = 0.2
+CHAMFER_DISTANCE = 0.2
+HOLE_DIAMETER = 5.0
+HOLE_POSITION_X = 80.0
+
+rail = s3d.box("Rail", RAIL_LENGTH, RAIL_WIDTH, RAIL_HEIGHT)
+s3d.pocket(rail, s3d.rect(CHANNEL_WIDTH, CHANNEL_DEPTH), depth=CHANNEL_DEPTH, on=rail.face("top").move(x=-RAIL_LENGTH / 2 + CHANNEL_WIDTH / 2))
+ridges = s3d.at(s3d.box("Ridge", RAIL_LENGTH, RIDGE_WIDTH, RIDGE_HEIGHT), on=s3d.grid(1, 3, 0, RIDGE_WIDTH + RIDGE_SPACING).move(y=-4), z=RAIL_HEIGHT - CHANNEL_DEPTH)
+s3d.join(rail, ridges)
+s3d.hole(rail, HOLE_DIAMETER, on=(HOLE_POSITION_X - RAIL_LENGTH / 2, 0))
+s3d.chamfer(rail, CHAMFER_DISTANCE, edges="side")

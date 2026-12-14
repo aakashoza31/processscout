@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 45.0
+PLATE_THICKNESS = 6.0
+WALL_THICKNESS = 1.5
+POCKET_RADIUS = 12.0
+POCKET_DEPTH = 10.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = PLATE_THICKNESS
+RIB_OFFSET = OUTER_RADIUS - RIB_WIDTH / 2
+CHAMFER_SIZE = 0.8
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = PLATE_THICKNESS
+HOLE_CIRCLE_RADIUS = (OUTER_RADIUS + POCKET_RADIUS) / 2
+NUM_HOLES = 12
+
+base = s3d.cylinder("base", 2 * OUTER_RADIUS, PLATE_THICKNESS)
+s3d.pocket(base, s3d.circle(2 * (OUTER_RADIUS - WALL_THICKNESS)), depth=PLATE_THICKNESS - WALL_THICKNESS, on=base.face("top"))
+s3d.hole(base, 2 * POCKET_RADIUS)
+rib = s3d.tube("rib", 2 * (RIB_OFFSET + RIB_WIDTH), 2 * RIB_OFFSET, RIB_HEIGHT)
+rib = s3d.at(rib, z=-RIB_HEIGHT / 2)
+s3d.join(base, rib)
+s3d.chamfer(base, CHAMFER_SIZE, angle=30)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.ring(NUM_HOLES, HOLE_CIRCLE_RADIUS))

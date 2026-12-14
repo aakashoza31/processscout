@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+BASE_RADIUS = 30.0
+BASE_HEIGHT = 10.0
+BOSS_RADIUS = 18.0
+BOSS_HEIGHT = 12.0
+GRIP_RADIUS = 35.0
+GRIP_HEIGHT = 20.0
+SHOULDER_FILLET = 3.0
+KNURL_DEPTH = 2.0
+KNURL_WIDTH = 4.0
+KNURL_COUNT = 12
+KNURL_REGION_HEIGHT = 12.0
+SHAFT_RADIUS = 5.0
+MOUNT_HOLE_RADIUS = 2.5
+MOUNT_OFFSET = BASE_RADIUS * 0.7
+POCKET_WIDTH = 6.0
+POCKET_DEPTH = 4.0
+POCKET_HEIGHT = BOSS_HEIGHT / 2.0
+RIB_RADIUS = 4.0
+RIB_HEIGHT = 3.0
+
+body = s3d.at(s3d.cylinder("grip", GRIP_RADIUS * 2, GRIP_HEIGHT), x=-2)
+s3d.chamfer(body, SHOULDER_FILLET, edges="top bottom", angle=20)
+s3d.hole(body, SHAFT_RADIUS * 2, on=(-2, 0))
+s3d.hole(body, MOUNT_HOLE_RADIUS * 2, on=[(-2 + MOUNT_OFFSET, 0), (-2 - MOUNT_OFFSET, 0)])
+rib = s3d.at(s3d.cylinder("radial_rib", RIB_RADIUS * 2, RIB_HEIGHT), x=GRIP_RADIUS - 2)
+s3d.join(body, rib)

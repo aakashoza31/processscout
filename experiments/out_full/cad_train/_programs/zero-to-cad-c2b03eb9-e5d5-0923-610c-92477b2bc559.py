@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 20
+PLATE_DEPTH = 20
+PLATE_HEIGHT = 5
+BOX_WIDTH = 4
+BOX_DEPTH = 4
+BOX_HEIGHT = 10
+BOX_WORKPLANE_OFFSET = 5
+
+plate = s3d.box("plate", PLATE_WIDTH, PLATE_DEPTH, PLATE_HEIGHT)
+box = s3d.at(s3d.box("box", BOX_WIDTH, BOX_DEPTH, BOX_HEIGHT), z=BOX_WORKPLANE_OFFSET - BOX_HEIGHT / 2)
+s3d.join(plate, box)

@@ -1,0 +1,20 @@
+import sand3d as s3d
+FRAME_LENGTH = 80.0
+FRAME_WIDTH = 40.0
+FRAME_THICKNESS = 5.0
+SLOT_WIDTH = 10.0
+SLOT_HEIGHT = 30.0
+SLOT_SPACING = 20.0
+FILLET_RADIUS = 5.0
+HOLE_CLEARANCE_DIA = 11.0
+HOLE_OFFSET_X = 15.0
+HOLE_OFFSET_Y = 12.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 4.0
+
+frame = s3d.box("Frame", FRAME_WIDTH, FRAME_LENGTH, FRAME_THICKNESS)
+slots = s3d.extrude("Slot cutters", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT, r=FILLET_RADIUS), FRAME_THICKNESS)
+s3d.cut(frame, s3d.at(slots, x=SLOT_SPACING / 2, z=-1), s3d.at(s3d.copy(slots), x=-SLOT_SPACING / 2, z=-1))
+s3d.hole(frame, HOLE_CLEARANCE_DIA, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))
+rib = s3d.at(s3d.box("Rib", RIB_THICKNESS, FRAME_LENGTH, RIB_HEIGHT), x=FRAME_WIDTH / 2 - RIB_THICKNESS / 2, z=FRAME_THICKNESS)
+s3d.join(frame, rib)

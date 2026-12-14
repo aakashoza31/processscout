@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+COVER_WIDTH = 80
+COVER_HEIGHT = 60
+COVER_THICKNESS = 12
+LATCH_WIDTH = 20
+LATCH_HEIGHT = 10
+LATCH_THICKNESS = 4
+
+body = s3d.box("cover", COVER_WIDTH, COVER_HEIGHT, COVER_THICKNESS)
+latch_y = COVER_HEIGHT / 2 + LATCH_THICKNESS / 2 - 0.1
+latch = s3d.at(s3d.box("latch", LATCH_WIDTH, LATCH_THICKNESS, LATCH_HEIGHT), y=latch_y, z=(COVER_THICKNESS - LATCH_HEIGHT) / 2)
+s3d.join(body, latch)

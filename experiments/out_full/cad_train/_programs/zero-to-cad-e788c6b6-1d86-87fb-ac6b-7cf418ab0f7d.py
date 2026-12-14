@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 80.0
+BASE_THICKNESS = 6.0
+FRAME_OUTER_SIZE = 70.0
+FRAME_INNER_SIZE = 58.0
+FRAME_HEIGHT = 8.0
+HOLE_CIRCLE_RADIUS = 24.0
+SCREW_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 8.0
+COUNTERSINK_DEPTH = 2.0
+EDGE_CHAMFER = 0.5
+
+base = s3d.extrude("Base", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_THICKNESS)
+s3d.chamfer(base, EDGE_CHAMFER, edges="bottom")
+frame = s3d.extrude("RaisedPlate", s3d.rect(FRAME_OUTER_SIZE, FRAME_OUTER_SIZE, chamfer=EDGE_CHAMFER), FRAME_HEIGHT, on=base.face("top"))
+s3d.join(base, frame)
+s3d.hole(base, SCREW_DIAMETER, on=s3d.ring(8, HOLE_CIRCLE_RADIUS), csk=(COUNTERSINK_DIAMETER, 90))

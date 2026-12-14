@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 70
+BRACKET_WIDTH = 40
+BRACKET_THICKNESS = 8
+SLOT_WIDTH = 10
+SLOT_DEPTH = 6
+SLOT_OFFSET = 5
+
+slot_center_y = BRACKET_WIDTH / 2 - SLOT_DEPTH / 2 - SLOT_OFFSET
+plate = s3d.box("Bracket", BRACKET_LENGTH, BRACKET_WIDTH, BRACKET_THICKNESS)
+s3d.cut(plate, s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_DEPTH, BRACKET_THICKNESS + 2), y=slot_center_y, z=-1))

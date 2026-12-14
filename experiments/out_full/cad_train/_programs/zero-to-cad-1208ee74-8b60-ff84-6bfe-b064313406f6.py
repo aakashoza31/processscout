@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BASE_DIAMETER = 100.0
+BASE_THICKNESS = 10.0
+DOME_BASE_DIAMETER = 40.0
+DOME_HEIGHT = 15.0
+HOLE_DIAMETER = 10.0
+HOLE_CIRCLE_RADIUS = 35.0
+HOLE_COUNT = 8
+OUTER_CHAMFER = 2.0
+DOME_TOP_CHAMFER = 1.0
+RIB_WIDTH = 6.0
+RIB_LENGTH = 20.0
+RIB_HEIGHT = 5.0
+RIB_OFFSET_ANGLE = 0.0
+
+base = s3d.cylinder("Base", BASE_DIAMETER, BASE_THICKNESS)
+boss = s3d.at(s3d.cylinder("Boss", DOME_BASE_DIAMETER, DOME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, boss)
+s3d.hole(base, HOLE_DIAMETER)
+s3d.chamfer(base, OUTER_CHAMFER, edges="top bottom", angle=30)
+s3d.chamfer(base, DOME_TOP_CHAMFER, edges="Boss.top")

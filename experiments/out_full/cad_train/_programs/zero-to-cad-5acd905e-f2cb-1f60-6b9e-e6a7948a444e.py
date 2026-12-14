@@ -1,0 +1,21 @@
+import sand3d as s3d
+OUTER_RADIUS = 30
+HOUSING_HEIGHT = 50
+WALL_THICKNESS = 2
+RIB_HEIGHT = 30
+RIB_WIDTH = 5
+RIB_THICKNESS = 2
+MOUNT_HOLE_DIAMETER = 4
+COUNTERSINK_DIAMETER = 6
+COUNTERSINK_ANGLE = 45
+COUNTERSINK_DEPTH = 3
+CHAMFER_SIZE = 0.5
+
+housing = s3d.cylinder("SensorHousing", OUTER_RADIUS * 2, HOUSING_HEIGHT)
+inner = s3d.at(s3d.cylinder("interior", (OUTER_RADIUS - WALL_THICKNESS) * 2, HOUSING_HEIGHT - WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(housing, inner)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), x=OUTER_RADIUS - WALL_THICKNESS - RIB_THICKNESS / 2, z=(HOUSING_HEIGHT - RIB_HEIGHT) / 2)
+s3d.join(housing, rib)
+entry = s3d.Frame((OUTER_RADIUS, 0, HOUSING_HEIGHT / 2), normal=(1, 0, 0), up=(0, 0, 1))
+s3d.hole(housing, MOUNT_HOLE_DIAMETER, on=entry, csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))
+s3d.chamfer(housing, CHAMFER_SIZE, angle=45)

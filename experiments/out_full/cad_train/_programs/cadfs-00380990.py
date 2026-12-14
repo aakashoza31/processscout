@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 50.8
+INNER_HALF_WIDTH = 44.45
+TUBE_LENGTH = 1023.175
+FILLET_RADIUS = 2.5
+
+outer = s3d.extrude("FilletedSquareTube", s3d.rect(2 * OUTER_HALF_WIDTH, 2 * OUTER_HALF_WIDTH, r=FILLET_RADIUS), TUBE_LENGTH)
+s3d.hole(outer, 2 * INNER_HALF_WIDTH, depth=TUBE_LENGTH)

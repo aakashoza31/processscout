@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 16.5
+PLATE_LENGTH = 52.0
+PLATE_DEPTH = 3.0
+HOLE_DIAMETER = 2.5
+HOLE_X_OFFSET = 3.25
+HOLE_Y_OFFSET = 9.5
+FILLET_RADIUS = 1.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_LENGTH, PLATE_DEPTH)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_WIDTH - 2 * HOLE_X_OFFSET, PLATE_LENGTH - 2 * HOLE_Y_OFFSET).move(x=0, y=0))
+s3d.fillet(plate, FILLET_RADIUS, edges="all")

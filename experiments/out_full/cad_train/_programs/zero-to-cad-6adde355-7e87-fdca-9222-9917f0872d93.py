@@ -1,0 +1,32 @@
+import sand3d as s3d
+OVERALL_WIDTH = 80.0
+OVERALL_HEIGHT = 60.0
+THICKNESS = 10.0
+WALL_THICKNESS = 3.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 30.0
+MOUNTING_HOLE_DIA = 4.0
+MOUNTING_HOLE_SPACING = 40.0
+MOUNTING_HOLE_OFFSET = 15.0
+RIB_WIDTH = WALL_THICKNESS * 0.6
+RIB_HEIGHT = 8.0
+CHAMFER_DIST = 0.5
+FILLET_RADIUS = 0.5
+CUTTER_DEPTH = THICKNESS + 2 * CHAMFER_DIST
+POCKET_WIDTH = OVERALL_WIDTH - 2 * WALL_THICKNESS
+POCKET_HEIGHT = OVERALL_HEIGHT - 2 * WALL_THICKNESS
+SLOT_X = OVERALL_WIDTH / 2 - WALL_THICKNESS - SLOT_WIDTH / 2
+
+plate = s3d.box("Plate", OVERALL_WIDTH, OVERALL_HEIGHT, THICKNESS)
+pocket = s3d.box("Inner pocket cutter", POCKET_WIDTH, POCKET_HEIGHT, THICKNESS / 2)
+pocket = s3d.at(pocket, z=THICKNESS / 4)
+s3d.cut(plate, pocket)
+slots = s3d.extrude("Slot cutter", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), CUTTER_DEPTH)
+slots = s3d.at(slots, on=s3d.grid(2, 1, 2 * SLOT_X), z=-CHAMFER_DIST)
+s3d.cut(plate, slots)
+s3d.hole(plate, MOUNTING_HOLE_DIA, on=s3d.grid(2, 1, MOUNTING_HOLE_SPACING).move(y=MOUNTING_HOLE_OFFSET))
+rib = s3d.box("Reinforcing rib", RIB_WIDTH, RIB_HEIGHT, THICKNESS / 3)
+rib = s3d.at(rib, z=THICKNESS * 2 / 3)
+s3d.join(plate, rib)
+s3d.chamfer(plate, CHAMFER_DIST, angle=45)
+s3d.chamfer(plate, FILLET_RADIUS, angle=45)

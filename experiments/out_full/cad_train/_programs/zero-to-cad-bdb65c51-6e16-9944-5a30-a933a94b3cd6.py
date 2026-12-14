@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BASE_SIZE = 80.0
+HEIGHT = 40.0
+STEPS = 3
+STEP_HEIGHT = HEIGHT / (STEPS + 1)
+TOP_RADIUS = 30.0
+SIZE_DECREMENT = (BASE_SIZE - 2 * TOP_RADIUS) / (STEPS + 1)
+WALL_THICKNESS = 5.0
+INNER_SIZE = min(BASE_SIZE - 2 * WALL_THICKNESS, 2 * TOP_RADIUS - 2 * WALL_THICKNESS)
+HOLE_DIAMETER = 10.0
+MOUNT_HOLE_DIA = 5.0
+CAVITY_DEPTH = HEIGHT * 0.5
+
+body = s3d.loft("Lofted body",
+    s3d.at(s3d.rect(BASE_SIZE, BASE_SIZE), z=0),
+    s3d.at(s3d.rect(BASE_SIZE - SIZE_DECREMENT, BASE_SIZE - SIZE_DECREMENT), z=STEP_HEIGHT),
+    s3d.at(s3d.rect(BASE_SIZE - 2 * SIZE_DECREMENT, BASE_SIZE - 2 * SIZE_DECREMENT), z=2 * STEP_HEIGHT),
+    s3d.at(s3d.rect(BASE_SIZE - 3 * SIZE_DECREMENT, BASE_SIZE - 3 * SIZE_DECREMENT), z=3 * STEP_HEIGHT),
+    s3d.at(s3d.circle(2 * TOP_RADIUS), z=HEIGHT))
+body = s3d.cut(body, s3d.at(s3d.box("Square recess", INNER_SIZE, INNER_SIZE, CAVITY_DEPTH), z=0))
+s3d.hole(body, HOLE_DIAMETER)
+s3d.hole(body, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, INNER_SIZE, INNER_SIZE))

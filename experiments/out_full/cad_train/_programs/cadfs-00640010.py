@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+LEFT_X = -42.27
+RIGHT_X = 57.76
+TOP_Y = 42.27
+BOTTOM_Y = -57.76
+EXTRUSION_DEPTH = 50.0
+
+WIDTH = RIGHT_X - LEFT_X
+HEIGHT = TOP_Y - BOTTOM_Y
+CENTER_X = (LEFT_X + RIGHT_X) / 2
+CENTER_Y = (TOP_Y + BOTTOM_Y) / 2
+
+solid = s3d.box("Solid", WIDTH, HEIGHT, EXTRUSION_DEPTH)
+s3d.at(solid, x=CENTER_X, y=CENTER_Y)

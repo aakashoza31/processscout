@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 30.0
+PROTRUSION_RADIUS = 12.0
+PROTRUSION_HEIGHT = 20.0
+PROTRUSION_OFFSET_X = BLOCK_LENGTH / 2 - PROTRUSION_RADIUS - 5.0
+SLOT_LENGTH = 40.0
+SLOT_WIDTH = 6.0
+SLOT_SPACING = 20.0
+SHELL_THICKNESS = 2.0
+CHAMFER_DISTANCE = 1.0
+
+block = s3d.box("block", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+protrusion = s3d.at(s3d.cylinder("protrusion", 2 * PROTRUSION_RADIUS, PROTRUSION_HEIGHT), x=PROTRUSION_OFFSET_X)
+s3d.join(block, protrusion)
+s3d.chamfer(block, CHAMFER_DISTANCE, angle=30)
+inner = s3d.at(s3d.box("cavity", BLOCK_LENGTH - 2 * SHELL_THICKNESS, BLOCK_WIDTH - 2 * SHELL_THICKNESS, BLOCK_HEIGHT - 2 * SHELL_THICKNESS), z=SHELL_THICKNESS)
+s3d.cut(block, inner)
+slots = s3d.at(s3d.box("slot cutter", BLOCK_LENGTH + 2 * SHELL_THICKNESS, SLOT_LENGTH, SLOT_WIDTH), y=0, z=BLOCK_HEIGHT / 2)
+slots = s3d.at(slots, on=s3d.grid(1, 2, 0, SLOT_SPACING).move(y=-SLOT_SPACING / 2))
+s3d.cut(block, slots)

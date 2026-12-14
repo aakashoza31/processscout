@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+CIRCLE_RADIUS = 22.5
+MAIN_DEPTH = 20.0
+OFFSET_DISTANCE = 25.0
+TAB_HALF_WIDTH = 0.7485
+TAB_BOTTOM_Y = 20.5
+TAB_TOP_HALF_WIDTH = 1.13
+TAB_TOP_Y = 22.8
+
+body = s3d.cylinder("MainBody", CIRCLE_RADIUS * 2, MAIN_DEPTH)
+tab = s3d.extrude("Tab", s3d.poly([(-TAB_HALF_WIDTH, TAB_BOTTOM_Y), (TAB_HALF_WIDTH, TAB_BOTTOM_Y), (TAB_TOP_HALF_WIDTH, TAB_TOP_Y), (-TAB_TOP_HALF_WIDTH, TAB_TOP_Y)]), MAIN_DEPTH)
+s3d.join(body, s3d.at(tab, z=0))

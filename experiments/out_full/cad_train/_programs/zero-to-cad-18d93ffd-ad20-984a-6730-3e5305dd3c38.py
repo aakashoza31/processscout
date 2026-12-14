@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_HEIGHT = 20.0
+RAIL_WIDTH = 15.0
+BEARING_DIAMETER = 30.0
+BEARING_SEAT_DEPTH = 6.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 25.0
+HOLE_ROW_OFFSET = 8.0
+MOUNTING_HOLE_DIAMETER = 4.0
+MOUNTING_HOLE_SPACING = 30.0
+RIB_CUT_WIDTH = 6.0
+RIB_CUT_DEPTH = 2.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 30.0
+SLOT_OFFSET = 15.0
+CHAMFER_DIST = 1.0
+
+rail = s3d.box("rail", RAIL_LENGTH, RAIL_WIDTH, RAIL_HEIGHT)
+s3d.chamfer(rail, CHAMFER_DIST, angle=45)
+s3d.pocket(rail, s3d.circle(BEARING_DIAMETER), depth=BEARING_SEAT_DEPTH, on=rail.face("top"))
+s3d.hole(rail, HOLE_DIAMETER, on=s3d.grid(4, 2, HOLE_SPACING, 2 * (RAIL_HEIGHT / 2 - HOLE_ROW_OFFSET)))
+rib = s3d.at(s3d.extrude("rib_tool", s3d.rect(RIB_CUT_WIDTH, RAIL_HEIGHT - 2 * CHAMFER_DIST), RIB_CUT_DEPTH), z=RAIL_HEIGHT - RIB_CUT_DEPTH)
+slot = s3d.at(s3d.extrude("slot_tool", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), SLOT_LENGTH), z=RAIL_HEIGHT / 2 - SLOT_OFFSET)
+s3d.cut(rail, rib, slot)

@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 50.0
+PLATE_THICKNESS = 5.0
+CORNER_FILLET = 2.0
+BEARING_DIAMETER = 20.0
+BEARING_CLEARANCE = 0.2
+BEARING_DEPTH = PLATE_THICKNESS - BEARING_CLEARANCE
+BOLT_HOLE_DIAMETER = 5.0
+BOLT_HOLE_SPACING = 30.0
+BOLT_EDGE_MARGIN = 8.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 25.0
+SLOT_OFFSET = -PLATE_WIDTH / 2 + 12.0
+RIB_WIDTH = 8.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 15.0
+RIB_EDGE_MARGIN = 10.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=CORNER_FILLET), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.circle(BEARING_DIAMETER), depth=BEARING_DEPTH)
+s3d.hole(plate, BOLT_HOLE_DIAMETER, on=s3d.grid(2, 1, BOLT_HOLE_SPACING).move(y=BOLT_EDGE_MARGIN))
+slot = s3d.extrude("slot cutter", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), PLATE_THICKNESS * 3)
+s3d.cut(plate, s3d.at(slot, y=SLOT_OFFSET, z=-PLATE_THICKNESS))
+rib_count = int((PLATE_LENGTH - 2 * RIB_EDGE_MARGIN - RIB_SPACING) // RIB_SPACING) + 1
+rib_start = -PLATE_LENGTH / 2 + RIB_EDGE_MARGIN
+rib_offset = rib_start + (rib_count - 1) * RIB_SPACING / 2
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, PLATE_THICKNESS + RIB_HEIGHT), on=s3d.grid(rib_count, 1, RIB_SPACING).move(x=rib_offset))
+s3d.join(plate, ribs)

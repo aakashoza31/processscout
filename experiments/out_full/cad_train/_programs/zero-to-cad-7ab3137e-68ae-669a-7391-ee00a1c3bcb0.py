@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80
+ARM_WIDTH = 20
+ARM_THICKNESS = 10
+TAPER_LENGTH = 15
+RIB_THICKNESS = 2
+RIB_WIDTH = 8
+RIB_OFFSET = 10
+HOLE_DIAMETER = 5
+END_CHAMFER = 2
+
+arm = s3d.at(s3d.box("arm", ARM_WIDTH, ARM_THICKNESS, ARM_LENGTH), y=-RIB_THICKNESS / 2)
+rib_length = ARM_LENGTH - TAPER_LENGTH - RIB_OFFSET
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, rib_length), y=ARM_THICKNESS / 2, z=RIB_OFFSET)
+s3d.join(arm, rib)
+s3d.hole(arm, HOLE_DIAMETER)

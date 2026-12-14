@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_SIZE = 100
+PLATE_THICKNESS = 10
+RIB_WIDTH = 10
+RIB_HEIGHT = 5
+BOSS_DIAMETER = 30
+BOSS_HEIGHT = 8
+HOLE_DIAMETER = 4.5
+HOLE_DEPTH = PLATE_THICKNESS + RIB_HEIGHT
+HOLE_SPACING = 40
+CHAMFER_DIST = 2
+CSK_DIAMETER = 8
+CSK_ANGLE = 82
+
+base = s3d.extrude("base bevel", s3d.rect(PLATE_SIZE - 2 * CHAMFER_DIST, PLATE_SIZE - 2 * CHAMFER_DIST), CHAMFER_DIST, taper=-45)
+plate = s3d.at(s3d.extrude("plate", s3d.rect(PLATE_SIZE, PLATE_SIZE), PLATE_THICKNESS - CHAMFER_DIST), z=CHAMFER_DIST)
+s3d.join(base, plate)
+rib = s3d.at(s3d.extrude("rib", s3d.rect(PLATE_SIZE - 2 * RIB_WIDTH, PLATE_SIZE - 2 * RIB_WIDTH), RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(base, rib)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT - CHAMFER_DIST), z=PLATE_THICKNESS + RIB_HEIGHT)
+boss_cap = s3d.at(s3d.cone("boss chamfer", BOSS_DIAMETER, CHAMFER_DIST, d2=BOSS_DIAMETER - 2 * CHAMFER_DIST), z=PLATE_THICKNESS + RIB_HEIGHT + BOSS_HEIGHT - CHAMFER_DIST)
+s3d.join(base, boss, boss_cap)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH - BOSS_HEIGHT, on=s3d.grid(3, 2, HOLE_SPACING, HOLE_SPACING))

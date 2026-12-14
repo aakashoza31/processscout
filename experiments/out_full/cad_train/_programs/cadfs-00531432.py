@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+HALF_WIDTH = 51.59
+HALF_HEIGHT = 31.75
+TIP_DEPTH = 57.15
+EXTRUSION_DEPTH = 76.2
+FILLET_RADIUS = 5.08
+
+part = s3d.extrude("Part", s3d.poly([(-HALF_WIDTH, -HALF_HEIGHT), (0, -TIP_DEPTH), (HALF_WIDTH, -HALF_HEIGHT), (HALF_WIDTH, HALF_HEIGHT), (-HALF_WIDTH, HALF_HEIGHT)]), EXTRUSION_DEPTH)
+part = s3d.at(part, y=(TIP_DEPTH - HALF_HEIGHT) / 2)
+part = s3d.fillet(part, FILLET_RADIUS, edges="top")

@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+BODY_HALF_WIDTH = 46.5
+BODY_HALF_DEPTH = 41.5
+BODY_HEIGHT = 47.6
+PORCH_X0 = 18.1
+PORCH_X1 = 54.5
+PORCH_Y0 = -49.5
+PORCH_Y1 = -11.2
+PORCH_HEIGHT = 23.8
+PORCH_Z0 = 25.0
+ROOF_APEX_Z = 72.3
+ROOF_OUTER_X = 51.41
+ROOF_OUTER_Z = 44.99
+ROOF_EAVE_X = 50.0
+ROOF_EAVE_Z = 42.34
+ROOF_BASE_X = 40.1
+ROOF_BASE_Z = 47.6
+ROOF_DEPTH = 2.0 * BODY_HALF_DEPTH
+ROOF_THICKNESS = 5.0
+
+body = s3d.box("body", 2 * BODY_HALF_WIDTH, 2 * BODY_HALF_DEPTH, BODY_HEIGHT)
+porch = s3d.at(s3d.box("porch", PORCH_X1 - PORCH_X0, PORCH_Y1 - PORCH_Y0, PORCH_HEIGHT), x=(PORCH_X0 + PORCH_X1) / 2, y=(PORCH_Y0 + PORCH_Y1) / 2, z=PORCH_Z0)
+s3d.join(body, porch)
+roof_profile = s3d.poly([
+    (0, ROOF_APEX_Z),
+    (-ROOF_OUTER_X, ROOF_OUTER_Z),
+    (-ROOF_EAVE_X, ROOF_EAVE_Z),
+    (-ROOF_BASE_X, ROOF_BASE_Z),
+    (ROOF_BASE_X, ROOF_BASE_Z),
+    (ROOF_EAVE_X, ROOF_EAVE_Z),
+    (ROOF_OUTER_X, ROOF_OUTER_Z),
+])
+roof = s3d.at(s3d.extrude("roof", roof_profile, ROOF_DEPTH + 2 * ROOF_THICKNESS, both=True), rx=90)
+s3d.join(body, roof)

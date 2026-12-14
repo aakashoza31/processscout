@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_HEIGHT = 10.0
+FRAME_WALL_THICKNESS = 4.0
+EDGE_FILLET_RADIUS = 1.0
+GROOVE_WIDTH = 8.0
+GROOVE_DEPTH = 6.0
+HOLE_DIAMETER = 4.0
+HOLE_DEPTH = 6.0
+
+part = s3d.extrude("base_and_frame", s3d.rect(BASE_LENGTH, BASE_WIDTH, r=EDGE_FILLET_RADIUS), BASE_THICKNESS)
+frame = s3d.at(s3d.extrude("frame", s3d.rect(BASE_LENGTH, BASE_WIDTH), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(part, frame)
+s3d.pocket(part, s3d.rect(BASE_LENGTH - 2 * FRAME_WALL_THICKNESS, BASE_WIDTH - 2 * FRAME_WALL_THICKNESS), depth=FRAME_HEIGHT, on=part.face("top"))
+groove = s3d.at(s3d.box("groove_tool", GROOVE_DEPTH + BASE_THICKNESS, GROOVE_WIDTH, FRAME_HEIGHT), x=BASE_LENGTH / 2 - GROOVE_DEPTH / 2 + BASE_THICKNESS / 2, z=BASE_THICKNESS)
+s3d.cut(part, groove)
+s3d.hole(part, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(3, 2, (BASE_LENGTH - 2 * FRAME_WALL_THICKNESS) / 2, BASE_WIDTH - 2 * FRAME_WALL_THICKNESS))

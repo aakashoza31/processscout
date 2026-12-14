@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BOX_WIDTH = 20
+BOX_DEPTH = 20
+BOX_HEIGHT = 4
+CHAMFER_DISTANCE = 0.5
+BEVEL_SEGMENTS = 1
+
+box = s3d.box("box", BOX_WIDTH, BOX_DEPTH, BOX_HEIGHT)
+s3d.chamfer(box, CHAMFER_DISTANCE)

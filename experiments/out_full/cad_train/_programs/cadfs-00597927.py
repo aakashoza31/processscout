@@ -1,0 +1,27 @@
+import sand3d as s3d
+PLATE_WIDTH = 69.0
+PLATE_HEIGHT = 147.0
+PLATE_THICKNESS = 2.0
+CORNER_RADIUS = 2.0
+EDGE_FILLET = 1.0
+TOP_RECESS_X0 = 1.0
+TOP_RECESS_X1 = 68.0
+TOP_RECESS_Y0 = 133.0
+TOP_RECESS_Y1 = 146.0
+TOP_RECESS_RADIUS = 2.0
+TOP_RECESS_DEPTH = 1.0
+LOGO_X0 = 28.0
+LOGO_X1 = 40.0
+LOGO_Y0 = 108.0
+LOGO_Y1 = 120.0
+LOGO_RADIUS = 1.0
+LOGO_DEPTH = 1.0
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, r=CORNER_RADIUS), PLATE_THICKNESS)
+s3d.transform(plate, x=PLATE_WIDTH / 2, y=PLATE_HEIGHT / 2)
+s3d.fillet(plate, EDGE_FILLET, edges="top bottom")
+panel = s3d.extrude("Upper recess tool", s3d.rect(TOP_RECESS_X1 - TOP_RECESS_X0, TOP_RECESS_Y1 - TOP_RECESS_Y0, r=TOP_RECESS_RADIUS), TOP_RECESS_DEPTH + 0.5)
+s3d.at(panel, x=PLATE_WIDTH / 2 - (TOP_RECESS_X0 + TOP_RECESS_X1) / 2, y=(TOP_RECESS_Y0 + TOP_RECESS_Y1) / 2, z=PLATE_THICKNESS - TOP_RECESS_DEPTH)
+s3d.cut(plate, panel)
+logo = s3d.extrude("Logo recess tool", s3d.rect(LOGO_X1 - LOGO_X0, LOGO_Y1 - LOGO_Y0, r=LOGO_RADIUS), LOGO_DEPTH + 0.5)
+s3d.at(logo, x=PLATE_WIDTH / 2 - (LOGO_X0 + LOGO_X1) / 2, y=(LOGO_Y0 + LOGO_Y1) / 2, z=PLATE_THICKNESS - LOGO_DEPTH)
+s3d.cut(plate, logo)

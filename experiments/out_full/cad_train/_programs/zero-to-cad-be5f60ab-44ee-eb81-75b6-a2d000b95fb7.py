@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_SIZE = 80
+PLATE_THICKNESS = 6
+WEB_WIDTH = 10
+WEB_EXTRA_HEIGHT = 4
+BOSS_DIAMETER = 30
+BOSS_HEIGHT = 8
+HOLE_DIAMETER = 8
+HOLE_SPACING = 25
+CHAMFER_SIZE = 1
+INNER_SIZE = PLATE_SIZE - 2 * WEB_WIDTH
+OUTER_HEIGHT = PLATE_THICKNESS + WEB_EXTRA_HEIGHT
+
+plate = s3d.box("plate", PLATE_SIZE, PLATE_SIZE, OUTER_HEIGHT)
+inner = s3d.box("inner cut", INNER_SIZE, INNER_SIZE, PLATE_THICKNESS)
+s3d.cut(plate, s3d.at(inner, z=0))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(3, 2, HOLE_SPACING, HOLE_SPACING))
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=OUTER_HEIGHT)
+s3d.join(plate, boss)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="side")

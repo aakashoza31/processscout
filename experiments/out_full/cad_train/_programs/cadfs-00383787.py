@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+LEFT_X = -13.75
+RIGHT_X = 13.75
+BOTTOM_Y = -7.485
+TOP_Y = 7.485
+NOTCH_LEFT_X = 2.65
+NOTCH_LOWER_Y = -1.185
+NOTCH_UPPER_Y = 1.485
+THICKNESS = 2.57
+HOLE_DIAMETER = 2.4
+HOLE_X = 9.46
+HOLE_Y_TOP = 4.485
+HOLE_Y_BOTTOM = -4.335
+
+plate = s3d.extrude("plate", s3d.poly([
+    (LEFT_X, BOTTOM_Y),
+    (RIGHT_X, BOTTOM_Y),
+    (RIGHT_X, NOTCH_LOWER_Y),
+    (NOTCH_LEFT_X, NOTCH_LOWER_Y),
+    s3d.arc(center=(NOTCH_LEFT_X, (NOTCH_LOWER_Y + NOTCH_UPPER_Y) / 2), r=(NOTCH_UPPER_Y - NOTCH_LOWER_Y) / 2, start=270, end=450),
+    (RIGHT_X, NOTCH_UPPER_Y),
+    (RIGHT_X, TOP_Y),
+    (LEFT_X, TOP_Y),
+]), THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=[s3d.Frame((HOLE_X, HOLE_Y_BOTTOM, 0)), s3d.Frame((HOLE_X, HOLE_Y_TOP, 0))])

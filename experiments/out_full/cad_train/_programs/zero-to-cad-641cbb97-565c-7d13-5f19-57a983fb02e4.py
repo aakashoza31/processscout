@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 60.0
+BRACKET_THICKNESS = 8.0
+POCKET_LENGTH = 30.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 6.0
+FILLET_RADIUS = 1.5
+HOLE_DIAMETER = 5.0
+COUNTERSINK_DIAMETER = 10.0
+COUNTERSINK_DEPTH = 3.0
+HOLE_OFFSET = 12.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 5.0
+RIB_SPACING = 10.0
+CHAMFER_DISTANCE = 0.8
+
+base = s3d.box("Bracket", BRACKET_LENGTH, BRACKET_WIDTH, BRACKET_THICKNESS)
+pocket_tool = s3d.extrude("Pocket cutter", s3d.rect(POCKET_LENGTH, POCKET_WIDTH, r=FILLET_RADIUS), POCKET_DEPTH + BRACKET_THICKNESS)
+pocket_tool = s3d.at(pocket_tool, z=BRACKET_THICKNESS - POCKET_DEPTH)
+s3d.cut(base, pocket_tool)
+ribs_x = int((BRACKET_LENGTH - 2 * RIB_SPACING) / RIB_SPACING)
+ribs_y = int((BRACKET_WIDTH - 2 * RIB_SPACING) / RIB_SPACING)
+rib_depth = RIB_HEIGHT + POCKET_DEPTH
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_WIDTH, rib_depth), z=BRACKET_THICKNESS - POCKET_DEPTH - RIB_HEIGHT / 2)
+ribs = s3d.at(ribs, on=s3d.grid(ribs_x, ribs_y, RIB_SPACING, RIB_SPACING))
+s3d.join(base, ribs)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(3, HOLE_OFFSET, start=0, angle=240), cbore=(COUNTERSINK_DIAMETER, COUNTERSINK_DEPTH))
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=45)

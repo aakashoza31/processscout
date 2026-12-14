@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 6.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 12.0
+SET_SCREW_DIAMETER = 4.0
+SET_SCREW_HEAD_DIAMETER = 8.0
+SET_SCREW_HEAD_DEPTH = 2.0
+FILLET_RADIUS = 2.0
+CHAMFER_SIZE = 1.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 30.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 15.0
+NUM_RIBS = 3
+
+plate = s3d.at(s3d.box("base plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS), z=PLATE_THICKNESS / 2)
+s3d.chamfer(plate, CHAMFER_SIZE, angle=30)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT), on=[s3d.Frame((-PLATE_LENGTH / 2 + RIB_SPACING, 0, 0)), s3d.Frame((-PLATE_LENGTH / 2 + 2 * RIB_SPACING, 0, 0)), s3d.Frame((-PLATE_LENGTH / 2 + 3 * RIB_SPACING, 0, 0))])
+s3d.join(plate, ribs)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS / 2)
+s3d.fillet(boss, FILLET_RADIUS, edges="all")
+s3d.join(plate, boss)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, PLATE_LENGTH - 2 * MOUNT_HOLE_SPACING))
+s3d.hole(plate, SET_SCREW_DIAMETER, cbore=(SET_SCREW_HEAD_DIAMETER, SET_SCREW_HEAD_DEPTH))

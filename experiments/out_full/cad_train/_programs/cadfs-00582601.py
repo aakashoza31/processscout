@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 100.0
+PLATE_HEIGHT = 100.0
+PLATE_THICKNESS = 2.0
+CORNER_RADIUS = 5.0
+SLOT_LEFT = -30.08
+SLOT_RIGHT = 45.0
+SLOT_HALF_HEIGHT = 39.5
+SLOT_END_RADIUS = 5.0
+HOLE_RADIUS = 2.0
+HOLE_X = -44.86
+HOLE_Y = 44.75
+RELIEF_X = -35.08
+RELIEF_Y = 39.5
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, r=CORNER_RADIUS), PLATE_THICKNESS)
+slot_profile = s3d.poly([
+    (SLOT_LEFT, -SLOT_HALF_HEIGHT),
+    (SLOT_RIGHT - SLOT_END_RADIUS, -SLOT_HALF_HEIGHT),
+    s3d.arc(center=(SLOT_RIGHT - SLOT_END_RADIUS, 0), r=SLOT_END_RADIUS, start=-90, end=90),
+    (SLOT_RIGHT - SLOT_END_RADIUS, SLOT_HALF_HEIGHT),
+    (SLOT_LEFT, SLOT_HALF_HEIGHT),
+])
+opening = s3d.at(s3d.extrude("Opening", slot_profile, PLATE_THICKNESS * 2), z=-PLATE_THICKNESS / 2)
+s3d.cut(plate, opening)
+s3d.hole(plate, HOLE_RADIUS * 2, on=[(HOLE_X, HOLE_Y), (HOLE_X, -HOLE_Y)])
+s3d.hole(plate, SLOT_END_RADIUS * 2, on=[(RELIEF_X, RELIEF_Y), (RELIEF_X, -RELIEF_Y)])

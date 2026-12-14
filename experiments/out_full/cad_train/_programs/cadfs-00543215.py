@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+HALF_LENGTH = 285.75
+HALF_WIDTH = 152.4
+SLAB_LENGTH = 2 * HALF_LENGTH
+SLAB_WIDTH = 2 * HALF_WIDTH
+SLAB_THICKNESS = 12.7
+RAIL_WIDTH = 19.05
+RAIL_HEIGHT = 63.5
+SHORT_RAIL_HALF_LENGTH = 266.7
+
+slab = s3d.box("Slab", SLAB_LENGTH, SLAB_WIDTH, SLAB_THICKNESS)
+negative_rail = s3d.at(s3d.box("NegativeRail", SLAB_LENGTH, RAIL_WIDTH, RAIL_HEIGHT), y=-HALF_WIDTH + RAIL_WIDTH / 2, z=-RAIL_HEIGHT)
+positive_rail = s3d.at(s3d.box("PositiveRail", 2 * SHORT_RAIL_HALF_LENGTH, RAIL_WIDTH, RAIL_HEIGHT), y=HALF_WIDTH - RAIL_WIDTH / 2, z=-RAIL_HEIGHT)
+s3d.join(slab, negative_rail, positive_rail)

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+BASE_THICKNESS = 4.0
+STEP_EXTRA_THICKNESS = 3.0
+STEP_MARGIN = 10.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 15.0
+CHAMFER_DISTANCE = 0.5
+FILLET_RADIUS = 1.0
+SLOT_WIDTH = 48.0
+SLOT_HEIGHT = 5.0
+
+plate = s3d.box("parametric_plate", PLATE_WIDTH, PLATE_DEPTH, BASE_THICKNESS)
+s3d.pocket(plate, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=BASE_THICKNESS)
+step_profile = s3d.rect(PLATE_WIDTH - 2 * STEP_MARGIN, PLATE_DEPTH - 2 * STEP_MARGIN, chamfer=CHAMFER_DISTANCE)
+step = s3d.extrude("raised_step", step_profile, STEP_EXTRA_THICKNESS)
+s3d.at(step, z=BASE_THICKNESS)
+s3d.join(plate, step)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))

@@ -1,0 +1,46 @@
+import sand3d as s3d
+
+PLATE_THICKNESS = 5.0
+ARM_LENGTH = 40.0
+ARM_WIDTH = 15.0
+CENTRAL_BOSS_DIA = 20.0
+CENTRAL_BOSS_HEIGHT = 8.0
+SLOT_WIDTH = 3.0
+SLOT_LENGTH = 30.0
+SLOT_DEPTH = 2.5
+HOLE_DIA = 4.0
+HOLE_PITCH = 12.0
+HOLE_ROWS = 2
+HOLE_COLS = 2
+CHAMFER_DIST = 0.5
+RIB_WIDTH = 5.0
+RIB_THICKNESS = 2.0
+HOLE_DEPTH = 8.0
+
+BASE_HALF_WIDTH = ARM_WIDTH / 2
+ARM_END = BASE_HALF_WIDTH + ARM_LENGTH
+
+plate = s3d.extrude("CrossPlate", s3d.poly([
+    (-BASE_HALF_WIDTH, BASE_HALF_WIDTH),
+    (-BASE_HALF_WIDTH, ARM_END),
+    (BASE_HALF_WIDTH, ARM_END),
+    (BASE_HALF_WIDTH, BASE_HALF_WIDTH),
+    (ARM_END, BASE_HALF_WIDTH),
+    (ARM_END, -BASE_HALF_WIDTH),
+    (BASE_HALF_WIDTH, -BASE_HALF_WIDTH),
+    (BASE_HALF_WIDTH, -ARM_END),
+    (-BASE_HALF_WIDTH, -ARM_END),
+    (-BASE_HALF_WIDTH, -BASE_HALF_WIDTH),
+    (-ARM_END, -BASE_HALF_WIDTH),
+    (-ARM_END, BASE_HALF_WIDTH),
+], chamfer=CHAMFER_DIST), PLATE_THICKNESS)
+boss = s3d.cylinder("CentralBoss", CENTRAL_BOSS_DIA, CENTRAL_BOSS_HEIGHT)
+s3d.join(plate, boss)
+slots = s3d.extrude("SlotCutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), SLOT_DEPTH)
+slots = s3d.at(slots, x=ARM_LENGTH / 2, z=CENTRAL_BOSS_HEIGHT - SLOT_DEPTH)
+s3d.cut(plate, slots,
+    s3d.at(s3d.copy(slots), x=-ARM_LENGTH / 2),
+    s3d.at(s3d.copy(slots), x=0, y=ARM_LENGTH / 2, rz=90),
+    s3d.at(s3d.copy(slots), x=0, y=-ARM_LENGTH / 2, rz=90))
+s3d.hole(plate, HOLE_DIA, depth=HOLE_DEPTH,
+    on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_PITCH, HOLE_PITCH).move(x=-HOLE_PITCH / 2, y=-HOLE_PITCH / 2))

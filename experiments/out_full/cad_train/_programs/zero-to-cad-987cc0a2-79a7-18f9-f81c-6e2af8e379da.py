@@ -1,0 +1,26 @@
+import sand3d as s3d
+OUTER_WIDTH = 80.0
+OUTER_DEPTH = 60.0
+OUTER_HEIGHT = 30.0
+WALL_THICK = 2.0
+POCKET_WIDTH = 70.0
+POCKET_DEPTH = 50.0
+POCKET_HEIGHT = 20.0
+VENT_WIDTH = 30.0
+VENT_HEIGHT = 12.0
+VENT_Z_OFFSET = 20.0
+LATCH_WIDTH = 25.0
+LATCH_THICKNESS = 5.0
+LATCH_LENGTH = 15.0
+LATCH_Z_CENTER = OUTER_HEIGHT / 2
+CHAMFER_DIST = 0.5
+CUTTER_EXTRA = WALL_THICK
+base = s3d.at(s3d.box("Parametric enclosure", OUTER_WIDTH, OUTER_DEPTH, OUTER_HEIGHT), y=-LATCH_LENGTH / 2)
+inner = s3d.at(s3d.box("Interior cutter", OUTER_WIDTH - 2 * WALL_THICK, OUTER_DEPTH - 2 * WALL_THICK, OUTER_HEIGHT + 2 * CUTTER_EXTRA), y=-LATCH_LENGTH / 2)
+base = s3d.cut(base, inner)
+vent = s3d.at(s3d.box("Vent cutter", VENT_WIDTH, WALL_THICK + CUTTER_EXTRA, VENT_HEIGHT), y=-OUTER_DEPTH / 2 + WALL_THICK / 2 - LATCH_LENGTH / 2, z=VENT_Z_OFFSET - VENT_HEIGHT / 2)
+base = s3d.cut(base, vent)
+latch = s3d.box("Latch", LATCH_WIDTH, LATCH_LENGTH, LATCH_THICKNESS)
+latch = s3d.at(latch, y=OUTER_DEPTH / 2, z=LATCH_Z_CENTER - LATCH_THICKNESS / 2)
+s3d.chamfer(latch, CHAMFER_DIST, edges="side")
+s3d.join(base, latch)

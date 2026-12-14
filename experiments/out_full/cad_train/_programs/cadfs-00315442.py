@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+OUTER_SHARP_HALF = 85.85
+OUTER_CORNER_RADIUS = 10.0
+PLATE_THICKNESS = 1.2
+BORDER_SHARP_HALF = 75.6
+BORDER_CORNER_RADIUS = 1.8
+BORDER_GROOVE_WIDTH = 0.35
+BORDER_GROOVE_DEPTH = 0.18
+HOLE_OFFSET = 66.35
+HOLE_RADIUS = 4.25
+HOLE_DEPTH = 1.2
+POCKET_HALF_X = 20.3
+POCKET_HALF_Y = 50.45
+POCKET_SIDE_OFFSET = 22.3
+POCKET_DEPTH = 0.18
+SLOT_HALF_WIDTH = 5.0
+SLOT_HEIGHT = 10.0
+SLOT_DEPTH = 0.18
+SLOT_CENTERS_Y = (75.6, 50.45)
+
+plate = s3d.extrude("Plate", s3d.rect(2 * OUTER_SHARP_HALF, 2 * OUTER_SHARP_HALF, r=OUTER_CORNER_RADIUS), PLATE_THICKNESS)
+s3d.hole(plate, 2 * HOLE_RADIUS, depth=HOLE_DEPTH, on=s3d.grid(2, 2, 2 * HOLE_OFFSET, 2 * HOLE_OFFSET))
+s3d.pocket(plate, s3d.rect(2 * POCKET_HALF_X, 2 * POCKET_HALF_Y), depth=POCKET_DEPTH, on=plate.face("top"))
+slots = s3d.at(s3d.extrude("Slot", s3d.rect(2 * SLOT_HALF_WIDTH, SLOT_HEIGHT), SLOT_DEPTH), on=s3d.grid(1, 2, 0, 2 * (SLOT_CENTERS_Y[1] - SLOT_CENTERS_Y[0])).move(y=sum(SLOT_CENTERS_Y) / 2), z=PLATE_THICKNESS - SLOT_DEPTH)
+s3d.cut(plate, slots)
+outer_channel = s3d.rect(2 * BORDER_SHARP_HALF, 2 * BORDER_SHARP_HALF, r=BORDER_CORNER_RADIUS)
+inner_channel = s3d.rect(2 * (BORDER_SHARP_HALF - BORDER_GROOVE_WIDTH), 2 * (BORDER_SHARP_HALF - BORDER_GROOVE_WIDTH), r=BORDER_CORNER_RADIUS - BORDER_GROOVE_WIDTH)
+ring_cutter = s3d.extrude("BorderGroove", outer_channel, BORDER_GROOVE_DEPTH)
+s3d.cut(ring_cutter, s3d.extrude("inner", inner_channel, BORDER_GROOVE_DEPTH))
+s3d.at(ring_cutter, z=PLATE_THICKNESS - BORDER_GROOVE_DEPTH)
+s3d.cut(plate, ring_cutter)
+s3d.at(plate, z=0)

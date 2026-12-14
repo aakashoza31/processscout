@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 44.45
+BORE_DIAMETER = 22.225
+HEIGHT = 12.7
+BOSS_SPACING = 11.79
+BOSS_DIAMETER = 7.9375
+BOLT_HOLE_DIAMETER = 4.3053
+RECESS_INNER_DIAMETER = 26.5
+RECESS_OUTER_DIAMETER = 38.1
+RECESS_DEPTH = 3.175
+RELIEF_DIAMETER = 4.3
+RELIEF_DEPTH = 1.23
+RELIEF_CENTER_RADIUS = BORE_DIAMETER / 2 + RELIEF_DIAMETER / 2
+
+body = s3d.at(s3d.cylinder("Body", OUTER_DIAMETER, HEIGHT), x=-0.0248)
+s3d.hole(body, BORE_DIAMETER)
+boss_frames = [s3d.Frame((BOSS_SPACING - 0.0248, BOSS_SPACING, 0)), s3d.Frame((-BOSS_SPACING - 0.0248, BOSS_SPACING, 0)), s3d.Frame((-BOSS_SPACING - 0.0248, -BOSS_SPACING, 0)), s3d.Frame((BOSS_SPACING - 0.0248, -BOSS_SPACING, 0))]
+bosses = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, HEIGHT), on=boss_frames)
+s3d.join(body, bosses)
+s3d.hole(body, BOLT_HOLE_DIAMETER, on=boss_frames)
+channel = s3d.at(s3d.tube("Recess channel", RECESS_OUTER_DIAMETER, RECESS_INNER_DIAMETER, RECESS_DEPTH), x=-0.0248, z=HEIGHT - RECESS_DEPTH)
+s3d.cut(body, channel)
+s3d.hole(body, RELIEF_DIAMETER, depth=RELIEF_DEPTH, on=s3d.ring(6, RELIEF_CENTER_RADIUS).move(x=-0.0248, z=HEIGHT))

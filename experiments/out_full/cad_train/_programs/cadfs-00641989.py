@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+CONSTRUCTION_CIRCLE_RADIUS = 32.68
+X_OUTER = 37.63
+Y_OUTER = 2.91
+X_UPPER_LEFT = 21.33
+Y_UPPER_LEFT = 31.13
+X_UPPER_RIGHT = 16.3
+Y_UPPER_RIGHT = 34.04
+DEPTH = 25.4
+OFFSET = 25.4
+
+hexagon = s3d.poly([(-X_OUTER, -Y_OUTER), (-X_UPPER_LEFT, Y_UPPER_LEFT), (X_UPPER_RIGHT, Y_UPPER_RIGHT), (X_OUTER, Y_OUTER), (X_UPPER_LEFT, -Y_UPPER_LEFT), (-X_UPPER_RIGHT, -Y_UPPER_RIGHT)])
+solid = s3d.extrude("ExtrudedHexagonalSolid", hexagon, DEPTH)
+s3d.at(solid, z=OFFSET)

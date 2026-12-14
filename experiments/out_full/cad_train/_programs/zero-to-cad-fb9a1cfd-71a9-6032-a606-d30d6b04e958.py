@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_HEIGHT = 50.0
+THICKNESS = 5.0
+CHAMFER_SIZE = 2.0
+CUTOUT_RADIUS = 12.0
+BOLT_HOLE_DIAMETER = 5.0
+BOLT_OFFSET_X = 15.0
+BOLT_OFFSET_Y = 12.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 15.0
+RIB_SPACING = OUTER_HEIGHT / 2.0
+
+plate = s3d.extrude("BasePlate", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT, chamfer=CHAMFER_SIZE), THICKNESS)
+s3d.hole(plate, CUTOUT_RADIUS * 2)
+s3d.hole(plate, BOLT_HOLE_DIAMETER, on=s3d.grid(2, 2, OUTER_WIDTH - 2 * BOLT_OFFSET_X, OUTER_HEIGHT - 2 * BOLT_OFFSET_Y))
+ribs = s3d.at(s3d.box("ReinforcementRib", RIB_WIDTH, RIB_HEIGHT, THICKNESS), on=s3d.grid(1, 2, 0, RIB_SPACING / 2), z=0)
+s3d.join(plate, ribs)

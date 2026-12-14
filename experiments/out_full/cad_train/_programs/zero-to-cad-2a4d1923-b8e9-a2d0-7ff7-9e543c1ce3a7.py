@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+PLATE_SIZE = 100
+PLATE_THICKNESS = 10
+WALL_THICKNESS = 5
+CENTRAL_OPENING_SIZE = 60
+CHAMFER_DISTANCE = 1
+
+plate = s3d.extrude("base_block", s3d.rect(PLATE_SIZE, PLATE_SIZE), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(CENTRAL_OPENING_SIZE, CENTRAL_OPENING_SIZE), depth=PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="side")

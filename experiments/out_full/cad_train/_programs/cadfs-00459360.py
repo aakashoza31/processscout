@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BASE_WIDTH = 304.8
+BASE_HEIGHT = 457.2
+BASE_DEPTH = 6.35
+RAISED_WIDTH = 304.8
+RAISED_HEIGHT = 6.35
+RAISED_DEPTH = 31.75
+
+base = s3d.box("Base", BASE_WIDTH, BASE_HEIGHT, BASE_DEPTH)
+raised = s3d.at(s3d.box("RaisedStrip", RAISED_WIDTH, RAISED_HEIGHT, RAISED_DEPTH), y=218.17)
+s3d.join(base, raised)

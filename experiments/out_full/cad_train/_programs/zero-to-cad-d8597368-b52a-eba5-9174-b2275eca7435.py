@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 50.0
+PLATE_THICKNESS = 5.0
+CORNER_CHAMFER = 3.0
+BEARING_HOLE_DIA = 20.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_OFFSET = 10.0
+RIB_WIDTH = 8.0
+RIB_DEPTH = 3.0
+RIB_SPACING = 20.0
+TAB_WIDTH = 15.0
+TAB_HEIGHT = 10.0
+TAB_THICKNESS = PLATE_THICKNESS
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, chamfer=CORNER_CHAMFER), PLATE_THICKNESS)
+s3d.hole(plate, BEARING_HOLE_DIA)
+s3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET, 2 * MOUNT_HOLE_OFFSET))
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, PLATE_WIDTH, RIB_DEPTH), on=s3d.grid(1, 2, 0, RIB_SPACING / 2), z=PLATE_THICKNESS)
+s3d.join(plate, ribs)
+tab = s3d.at(s3d.box("tab", TAB_WIDTH, TAB_HEIGHT, TAB_THICKNESS), x=PLATE_WIDTH / 2 + TAB_WIDTH / 2)
+s3d.join(plate, tab)

@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+TUBE_LENGTH = 80.0
+TUBE_WIDTH = 30.0
+TUBE_HEIGHT = 20.0
+WALL_THICKNESS = 1.2
+RELIEF_LENGTH = 40.0
+RELIEF_WIDTH = 6.0
+SCREW_HOLE_DIAMETER = 3.0
+SCREW_COUNT = 5
+CHAMFER_DISTANCE = 0.5
+
+body = s3d.box("Tube", TUBE_LENGTH, TUBE_WIDTH, TUBE_HEIGHT)
+interior = s3d.at(s3d.box("Interior", TUBE_LENGTH + 2 * WALL_THICKNESS, TUBE_WIDTH - 2 * WALL_THICKNESS, TUBE_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(body, interior)
+relief = s3d.at(s3d.box("Side relief", RELIEF_LENGTH, RELIEF_WIDTH, TUBE_HEIGHT - 2 * WALL_THICKNESS), x=-TUBE_LENGTH / 2 + RELIEF_LENGTH / 2, y=TUBE_WIDTH / 2 - RELIEF_WIDTH / 2, z=WALL_THICKNESS)
+s3d.cut(body, relief)
+s3d.hole(body, SCREW_HOLE_DIAMETER, on=s3d.grid(SCREW_COUNT, 1, (TUBE_LENGTH - 2 * WALL_THICKNESS) / (SCREW_COUNT + 1), on=body.face("top")), depth=TUBE_HEIGHT)
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="all")

@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 5.0
+BOSS_HEX_DIA = 20.0
+BOSS_HEIGHT = 12.0
+VENT_SLOT_LENGTH = 30.0
+VENT_SLOT_WIDTH = 6.0
+VENT_SPACING_X = 25.0
+VENT_SPACING_Y = 20.0
+VENT_ROWS = 2
+VENT_COLUMNS = 3
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 3.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 30.0
+HOLE_ROWS = 2
+HOLE_COLUMNS = 2
+CHAMFER_DIST = 0.8
+
+base = s3d.box("Base", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+boss = s3d.at(s3d.extrude("Hexagonal boss", s3d.polygon(6, BOSS_HEX_DIA), BOSS_HEIGHT), rz=30)
+s3d.join(base, boss)
+cutter_height = 2 * (PLATE_THICKNESS + BOSS_HEIGHT)
+cutter_bottom = -(PLATE_THICKNESS + BOSS_HEIGHT) / 2
+slots = s3d.at(s3d.extrude("Vent slot", s3d.rect(VENT_SLOT_LENGTH, VENT_SLOT_WIDTH), cutter_height), on=s3d.grid(VENT_COLUMNS, VENT_ROWS, VENT_SPACING_X, VENT_SPACING_Y), z=cutter_bottom)
+s3d.cut(base, slots)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(HOLE_COLUMNS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(z=PLATE_THICKNESS))
+s3d.chamfer(base, CHAMFER_DIST)

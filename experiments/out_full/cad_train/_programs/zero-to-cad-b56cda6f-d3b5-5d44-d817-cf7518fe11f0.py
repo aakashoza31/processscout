@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+PLATE_THICKNESS = 5.0
+INNER_DIAMETER = 60.0
+GROOVE_WIDTH = 3.0
+GROOVE_DEPTH = 1.0
+HOLE_DIAMETER = 5.5
+HOLE_SPACING = 25.0
+HOLE_COUNT = 3
+EDGE_FILLET_RADIUS = 2.0
+EDGE_CHAMFER = 0.5
+RIB_WIDTH = 12.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 20.0
+RIB_COUNT = 2
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 10.0
+
+base = s3d.cylinder("plate", OUTER_DIAMETER, PLATE_THICKNESS)
+s3d.fillet(base, EDGE_FILLET_RADIUS)
+tab = s3d.box("tab", TAB_WIDTH, TAB_HEIGHT, PLATE_THICKNESS)
+tab = s3d.at(tab, x=OUTER_DIAMETER / 2 - TAB_WIDTH / 2)
+s3d.chamfer(tab, EDGE_CHAMFER)
+s3d.join(base, tab)
+groove = s3d.tube("groove cutter", INNER_DIAMETER + GROOVE_WIDTH, INNER_DIAMETER - GROOVE_WIDTH, GROOVE_DEPTH)
+groove = s3d.at(groove, z=PLATE_THICKNESS - GROOVE_DEPTH)
+s3d.cut(base, groove)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING))
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_WIDTH, RIB_HEIGHT), on=s3d.grid(RIB_COUNT, 1, RIB_SPACING), z=-RIB_HEIGHT)
+s3d.join(base, ribs)

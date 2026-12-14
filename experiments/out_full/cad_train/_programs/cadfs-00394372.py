@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+MAIN_LEFT = -138.36
+MAIN_RIGHT = 115.64
+MAIN_BOTTOM = -48.53
+MAIN_TOP = 48.53
+UPPER_LEFT = -90.86
+UPPER_RIGHT = 83.63
+UPPER_TOP = 78.47
+EXTRUSION_DEPTH = 101.6
+
+profile = s3d.poly([
+    (MAIN_LEFT, MAIN_BOTTOM),
+    (MAIN_RIGHT, MAIN_BOTTOM),
+    (MAIN_RIGHT, MAIN_TOP),
+    (UPPER_RIGHT, MAIN_TOP),
+    (UPPER_RIGHT, UPPER_TOP),
+    (UPPER_LEFT, UPPER_TOP),
+    (UPPER_LEFT, MAIN_TOP),
+    (MAIN_LEFT, MAIN_TOP),
+])
+part = s3d.extrude("SteppedExtrusion", profile, EXTRUSION_DEPTH, both=True)
+s3d.at(part, x=(MAIN_LEFT + MAIN_RIGHT) / 2, y=(MAIN_BOTTOM + UPPER_TOP) / 2, z=EXTRUSION_DEPTH / 2)

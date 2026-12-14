@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+PLATE_DIAMETER = 60.0
+PLATE_THICKNESS = 5.0
+PILLAR_DIAMETER = 12.0
+PILLAR_HEIGHT = 20.0
+CLEARANCE_HOLE_DIAMETER = 8.0
+MOUNTING_HOLE_DIAMETER = 4.0
+MOUNTING_HOLE_OFFSET = 30.0
+CHAMFER_DISTANCE = 1.0
+
+plate = s3d.extrude("Plate", s3d.polygon(6, PLATE_DIAMETER), PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="side")
+s3d.hole(plate, MOUNTING_HOLE_DIAMETER, on=s3d.ring(6, MOUNTING_HOLE_OFFSET))
+pillar = s3d.at(s3d.cylinder("Pillar", PILLAR_DIAMETER, PILLAR_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, pillar)
+s3d.hole(plate, CLEARANCE_HOLE_DIAMETER)

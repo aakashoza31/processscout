@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 50.0
+HUB_RADIUS = 15.0
+PULLEY_WIDTH = 20.0
+BORE_DIAMETER = 6.0
+KEYSEAT_WIDTH = 10.0
+KEYSEAT_DEPTH = 3.0
+RIB_COUNT = 6
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 8.0
+BOLT_HOLE_DIAMETER = 4.0
+BOLT_CIRCLE_RADIUS = 38.0
+BOLT_HOLE_COUNT = 3
+CHAMFER_DISTANCE = 0.8
+
+base = s3d.extrude("pulley", s3d.circle(2 * OUTER_RADIUS), PULLEY_WIDTH)
+s3d.hole(base, 2 * HUB_RADIUS)
+ribs = s3d.at(s3d.extrude("rib", s3d.rect(RIB_THICKNESS, RIB_HEIGHT), PULLEY_WIDTH), on=s3d.ring(RIB_COUNT, HUB_RADIUS))
+s3d.join(base, ribs)
+keyseat = s3d.at(s3d.box("keyseat", KEYSEAT_WIDTH, KEYSEAT_DEPTH, KEYSEAT_DEPTH), x=HUB_RADIUS, z=PULLEY_WIDTH - KEYSEAT_DEPTH)
+s3d.cut(base, keyseat)
+s3d.hole(base, BOLT_HOLE_DIAMETER, on=s3d.ring(BOLT_HOLE_COUNT, BOLT_CIRCLE_RADIUS))
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=20.0)

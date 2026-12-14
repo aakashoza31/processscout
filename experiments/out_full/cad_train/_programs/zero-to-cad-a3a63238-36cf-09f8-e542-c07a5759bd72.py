@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 45.0
+LENGTH = 60.0
+WALL_THICKNESS = 5.0
+CHAMFER_SIZE = 1.0
+DRAIN_HOLE_DIAMETER = 4.0
+DRAIN_HOLE_COUNT = 8
+DRAIN_HOLE_ANGLE_OFFSET = 22.5
+BEARING_SEAT_DIAMETER = 55.0
+BEARING_SEAT_LENGTH = 12.0
+
+body = s3d.cylinder("Housing", OUTER_DIAMETER, LENGTH)
+cavity = s3d.at(s3d.cylinder("Shell cavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+seat = s3d.at(s3d.cylinder("Bearing seat", BEARING_SEAT_DIAMETER, BEARING_SEAT_LENGTH), z=LENGTH - BEARING_SEAT_LENGTH)
+s3d.join(body, seat)
+s3d.hole(body, INNER_DIAMETER, depth=LENGTH + 2 * CHAMFER_SIZE)
+s3d.chamfer(body, CHAMFER_SIZE, angle=45)
+drain = s3d.at(s3d.cylinder("Drain cutter", DRAIN_HOLE_DIAMETER, WALL_THICKNESS + 0.2), x=0, z=LENGTH / 2)
+s3d.hole(body, DRAIN_HOLE_DIAMETER, depth=WALL_THICKNESS + 0.2, on=s3d.ring(DRAIN_HOLE_COUNT, OUTER_DIAMETER / 2 - WALL_THICKNESS / 2, start=DRAIN_HOLE_ANGLE_OFFSET).turn(ry=90).move(z=LENGTH / 2))

@@ -1,0 +1,15 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+CAP_HEIGHT = 15.0
+WALL_THICKNESS = 5.0
+POCKET_DIAMETER = 30.0
+POCKET_DEPTH = 8.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_SPACING = 40.0
+POST_HEIGHT = 2.0
+POST_CLEARANCE = 2.0
+body = s3d.cylinder("cap", OUTER_DIAMETER, CAP_HEIGHT)
+s3d.pocket(body, s3d.circle(POCKET_DIAMETER), depth=POCKET_DEPTH, on=body.face("top"))
+post = s3d.at(s3d.cylinder("post", POCKET_DIAMETER - 2 * POST_CLEARANCE, POST_HEIGHT), z=CAP_HEIGHT - POCKET_DEPTH)
+s3d.join(body, post)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))

@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+HOUSING_LENGTH = 80
+HOUSING_WIDTH = 40
+HOUSING_HEIGHT = 20
+PORT_WIDTH = 20
+SHOULDER_FILLET = 3
+HOLE_DIA = 5
+HOLE_SPACING_X = 12
+HOLE_SPACING_Y = 15
+HOLE_ROWS = 2
+HOLE_COLS = 3
+
+housing = s3d.box("Housing", HOUSING_LENGTH, HOUSING_WIDTH, HOUSING_HEIGHT)
+port = s3d.at(s3d.box("Port cutter", PORT_WIDTH, HOUSING_HEIGHT + 2, HOUSING_HEIGHT), y=HOUSING_WIDTH / 2 - HOUSING_HEIGHT / 2)
+s3d.cut(housing, port)
+s3d.chamfer(housing, SHOULDER_FILLET, edges="side")
+s3d.hole(housing, HOLE_DIA, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))

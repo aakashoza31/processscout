@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 6.0
+RIB_WIDTH = 30.0
+RIB_HEIGHT = 12.0
+RIB_THICKNESS = 4.0
+CENTRAL_HOLE_DIAMETER = 15.0
+FILLET_SIZE = 0.8
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_OFFSET = 10.0
+CUT_EXTRA_DEPTH = PLATE_THICKNESS + RIB_THICKNESS
+
+base = s3d.box("base", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.fillet(base, FILLET_SIZE, edges="bottom")
+rib_bottom = PLATE_THICKNESS - 0.5
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), z=rib_bottom)
+s3d.join(base, rib)
+rib_top = rib_bottom + RIB_THICKNESS
+s3d.hole(base, RIB_WIDTH / 3, on=(RIB_WIDTH / 4, 0, rib_top), depth=RIB_THICKNESS / 2)
+s3d.hole(base, CENTRAL_HOLE_DIAMETER)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET))

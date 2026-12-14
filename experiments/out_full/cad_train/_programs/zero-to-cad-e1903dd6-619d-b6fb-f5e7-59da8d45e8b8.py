@@ -1,0 +1,25 @@
+import sand3d as s3d
+OUTER_KNOB_RADIUS = 30.0
+INNER_KNOB_RADIUS = OUTER_KNOB_RADIUS - 8.0
+KNOB_TOTAL_HEIGHT = 45.0
+SHELL_THICKNESS = 4.0
+CENTRAL_PIN_RADIUS = 5.0
+TOP_DOME_RADIUS = 12.0
+TOP_DOME_HEIGHT = 8.0
+FLANGE_RADIUS = 38.0
+FLANGE_THICKNESS = 5.0
+BOLT_HOLE_RADIUS = 2.0
+BOLT_CIRCLE_RADIUS = 32.0
+BOLT_COUNT = 6
+EDGE_CHAMFER = 1.0
+KNOB_TOP = FLANGE_THICKNESS + KNOB_TOTAL_HEIGHT
+PART_TOP = KNOB_TOP + TOP_DOME_HEIGHT
+body = s3d.cylinder("Knob", 2 * FLANGE_RADIUS, FLANGE_THICKNESS)
+extension = s3d.at(s3d.cylinder("Knob extension", 2 * OUTER_KNOB_RADIUS, KNOB_TOTAL_HEIGHT), z=FLANGE_THICKNESS)
+s3d.join(body, extension)
+cavity = s3d.at(s3d.cylinder("Inner cavity", 2 * INNER_KNOB_RADIUS, KNOB_TOTAL_HEIGHT), z=0)
+s3d.cut(body, cavity)
+dome = s3d.at(s3d.cylinder("Top dome", 2 * TOP_DOME_RADIUS, TOP_DOME_HEIGHT), z=KNOB_TOP)
+s3d.join(body, dome)
+s3d.hole(body, 2 * BOLT_HOLE_RADIUS, on=s3d.ring(BOLT_COUNT, BOLT_CIRCLE_RADIUS))
+s3d.chamfer(body, EDGE_CHAMFER, edges="bottom top")

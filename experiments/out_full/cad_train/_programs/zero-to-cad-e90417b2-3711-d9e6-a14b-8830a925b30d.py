@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+FRAME_LENGTH = 70.0
+FRAME_WIDTH = 50.0
+FRAME_HEIGHT = 8.0
+CHAMFER_SIZE = 0.5
+FRAME_FILLET = 1.0
+GROOVE_WIDTH = 5.0
+GROOVE_DEPTH = 3.0
+GROOVE_LENGTH = 50.0
+HOLE_DIAMETER = 5.0
+EDGE_MARGIN = 5.0
+COLUMNS = 5
+ROWS = 2
+HOLE_SPACING_X = (FRAME_LENGTH - 2 * EDGE_MARGIN) / (COLUMNS - 1)
+HOLE_SPACING_Y = (FRAME_WIDTH - 2 * EDGE_MARGIN) / (ROWS - 1)
+
+base = s3d.extrude("base", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_SIZE), BASE_THICKNESS)
+frame = s3d.extrude("frame", s3d.rect(FRAME_LENGTH, FRAME_WIDTH), FRAME_HEIGHT)
+s3d.fillet(frame, FRAME_FILLET, edges="top")
+frame = s3d.at(frame, z=BASE_THICKNESS)
+s3d.join(base, frame)
+
+groove = s3d.box("groove cutter", GROOVE_DEPTH * 2, GROOVE_LENGTH, GROOVE_WIDTH)
+groove = s3d.at(groove, x=-FRAME_LENGTH / 2 - GROOVE_DEPTH / 2, z=BASE_THICKNESS + FRAME_HEIGHT / 2 - GROOVE_WIDTH / 2)
+s3d.cut(base, groove)
+s3d.hole(base, HOLE_DIAMETER, depth=BASE_THICKNESS + FRAME_HEIGHT, on=s3d.grid(COLUMNS, ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))

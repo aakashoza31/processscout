@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+OUTER_RADIUS = 30
+BASE_THICKNESS = 5
+DOME_HEIGHT = 20
+CHAMFER = 0.5
+BOSS_RADIUS = 5
+BOSS_HEIGHT = 10
+HOLE_DIAMETER = 4
+HOLE_COUNT = 4
+VENT_SLOT_WIDTH = 6
+VENT_SLOT_HEIGHT = 2
+VENT_SLOT_COUNT = 6
+TOP_PLATE_THICKNESS = 2
+TOP_PLATE_RADIUS_FACTOR = 0.5
+ARC_RADIUS = math.sqrt(329.68)
+ARC_START = math.degrees(math.atan2(-11.8, 13.8))
+ARC_END = math.degrees(math.atan2(8.2, -16.2))
+body = s3d.revolve("MainBody", [(0, BASE_THICKNESS), (OUTER_RADIUS, BASE_THICKNESS), s3d.arc(center=(16.2, 16.8), r=ARC_RADIUS, start=ARC_START, end=ARC_END)])
+plate = s3d.at(s3d.cylinder("TopPlate", OUTER_RADIUS * TOP_PLATE_RADIUS_FACTOR * 2, TOP_PLATE_THICKNESS), z=BASE_THICKNESS + DOME_HEIGHT + TOP_PLATE_THICKNESS / 2)
+s3d.join(body, plate)
+cutters = s3d.at(s3d.box("VentCutter", VENT_SLOT_WIDTH, VENT_SLOT_HEIGHT, BASE_THICKNESS + 3), on=s3d.ring(VENT_SLOT_COUNT, OUTER_RADIUS * 0.7), z=BASE_THICKNESS / 2)
+s3d.cut(body, cutters)

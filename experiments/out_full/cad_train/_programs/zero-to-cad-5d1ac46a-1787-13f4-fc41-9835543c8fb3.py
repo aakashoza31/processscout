@@ -1,0 +1,58 @@
+import sand3d as s3d
+
+CHANNEL_LENGTH = 100.0
+CHANNEL_WIDTH = 30.0
+CHANNEL_HEIGHT = 20.0
+WALL_THICKNESS = 1.0
+NOTCH_WIDTH = 6.0
+NOTCH_DEPTH = 3.0
+TAB_WIDTH = 8.0
+TAB_LENGTH = 20.0
+TAB_THICKNESS = 2.0
+SCREW_DIAMETER = 3.0
+CBORE_DIAMETER = 5.0
+CBORE_DEPTH = 2.0
+GRID_COLUMNS = 4
+GRID_ROWS = 3
+EDGE_CHAMFER = 0.3
+MARGIN = 5.0
+
+OUTER_WIDTH = CHANNEL_WIDTH + 2 * WALL_THICKNESS
+OUTER_HEIGHT = CHANNEL_HEIGHT + 2 * WALL_THICKNESS
+INNER_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+INNER_HEIGHT = OUTER_HEIGHT - 2 * WALL_THICKNESS
+CAVITY_LENGTH = CHANNEL_LENGTH - 2 * WALL_THICKNESS
+SPACING_X = (OUTER_WIDTH - 2 * MARGIN) / (GRID_COLUMNS - 1)
+SPACING_Y = (OUTER_HEIGHT - 2 * MARGIN) / (GRID_ROWS - 1)
+
+body = s3d.extrude("Channel", s3d.poly([
+    (-OUTER_WIDTH / 2, -OUTER_HEIGHT / 2),
+    ( OUTER_WIDTH / 2, -OUTER_HEIGHT / 2),
+    ( OUTER_WIDTH / 2, OUTER_HEIGHT / 2 - NOTCH_DEPTH),
+    ( OUTER_WIDTH / 2 - NOTCH_WIDTH, OUTER_HEIGHT / 2 - NOTCH_DEPTH),
+    ( OUTER_WIDTH / 2 - NOTCH_WIDTH, OUTER_HEIGHT / 2),
+    (-OUTER_WIDTH / 2, OUTER_HEIGHT / 2),
+]), CHANNEL_LENGTH)
+s3d.chamfer(body, EDGE_CHAMFER, angle=45)
+
+cavity = s3d.extrude("Cavity", s3d.poly([
+    (-INNER_WIDTH / 2, -INNER_HEIGHT / 2),
+    ( INNER_WIDTH / 2, -INNER_HEIGHT / 2),
+    ( INNER_WIDTH / 2, INNER_HEIGHT / 2 - NOTCH_DEPTH),
+    ( INNER_WIDTH / 2 - NOTCH_WIDTH, INNER_HEIGHT / 2 - NOTCH_DEPTH),
+    ( INNER_WIDTH / 2 - NOTCH_WIDTH, INNER_HEIGHT / 2),
+    (-INNER_WIDTH / 2, INNER_HEIGHT / 2),
+]), CAVITY_LENGTH)
+s3d.cut(body, s3d.at(cavity, z=WALL_THICKNESS))
+
+tab_center_y = -OUTER_HEIGHT / 2 + TAB_LENGTH / 2
+tab_center_x = OUTER_WIDTH / 2 - TAB_WIDTH / 2
+tab = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_LENGTH, TAB_THICKNESS),
+             x=-tab_center_x, y=tab_center_y, z=-TAB_THICKNESS)
+tab_other = s3d.at(s3d.copy(tab), x=tab_center_x)
+s3d.join(body, tab, tab_other)
+
+hole_frames = s3d.grid(GRID_COLUMNS, GRID_ROWS, SPACING_X, SPACING_Y,
+                       on=s3d.Frame((0, 0, CHANNEL_LENGTH)))
+s3d.hole(body, SCREW_DIAMETER, on=hole_frames,
+         cbore=(CBORE_DIAMETER, CBORE_DEPTH))

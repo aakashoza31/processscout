@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+FLANGE_DIAMETER = 80.0
+FLANGE_THICKNESS = 8.0
+PLATE_DIAMETER = 40.0
+PLATE_HEIGHT = 5.0
+PLATE_CHAMFER = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET = 20.0
+SLOT_WIDTH = 12.0
+SLOT_LENGTH = 30.0
+SLOT_DEPTH = 2.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 3.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 25.0
+
+part = s3d.cylinder("flange", FLANGE_DIAMETER, FLANGE_THICKNESS)
+lower_plate = s3d.at(s3d.cylinder("plate lower", PLATE_DIAMETER, PLATE_HEIGHT - PLATE_CHAMFER), z=FLANGE_THICKNESS)
+top_bevel = s3d.at(s3d.cone("plate chamfer", PLATE_DIAMETER, PLATE_CHAMFER, d2=PLATE_DIAMETER - 2 * PLATE_CHAMFER), z=FLANGE_THICKNESS + PLATE_HEIGHT - PLATE_CHAMFER)
+part = s3d.join(part, lower_plate, top_bevel)
+s3d.hole(part, HOLE_DIAMETER, depth=FLANGE_THICKNESS + 1, on=[(HOLE_OFFSET, 0), (-HOLE_OFFSET, 0), (0, HOLE_OFFSET), (0, -HOLE_OFFSET)])
+slot = s3d.at(s3d.box("slot cutter", SLOT_LENGTH, SLOT_WIDTH, SLOT_DEPTH + 1), z=FLANGE_THICKNESS + PLATE_HEIGHT - (SLOT_DEPTH + 1))
+part = s3d.cut(part, slot)

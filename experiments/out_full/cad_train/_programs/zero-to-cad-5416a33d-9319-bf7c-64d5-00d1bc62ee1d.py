@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 5.0
+CHAMFER_DISTANCE = 1.0
+SET_SCREW_HOLE_DIAMETER = 5.0
+SET_SCREW_OFFSET = 15.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_OFFSET = 10.0
+CENTRAL_BOSS_DIAMETER = 12.0
+CENTRAL_BOSS_HEIGHT = 6.0
+
+plate = s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+rib = s3d.extrude("Rib", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), RIB_HEIGHT)
+rib = s3d.at(rib, z=PLATE_THICKNESS)
+s3d.join(plate, rib)
+rib_opening = s3d.extrude("Rib opening", s3d.rect(PLATE_LENGTH - 2 * RIB_WIDTH, PLATE_WIDTH - 2 * RIB_WIDTH), PLATE_THICKNESS + RIB_HEIGHT)
+rib_opening = s3d.at(rib_opening, z=PLATE_THICKNESS / 2)
+s3d.cut(plate, rib_opening)
+boss = s3d.cylinder("Central boss", CENTRAL_BOSS_DIAMETER, CENTRAL_BOSS_HEIGHT)
+boss = s3d.at(boss, z=PLATE_THICKNESS)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=(MOUNT_HOLE_OFFSET, MOUNT_HOLE_OFFSET))
+s3d.hole(plate, SET_SCREW_HOLE_DIAMETER, on=(SET_SCREW_OFFSET, SET_SCREW_OFFSET))
+s3d.chamfer(plate, CHAMFER_DISTANCE, angle=30)
+s3d.chamfer(boss, CHAMFER_DISTANCE, angle=30)

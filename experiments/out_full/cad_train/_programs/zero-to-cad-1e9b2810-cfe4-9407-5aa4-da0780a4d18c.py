@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+CLIP_LENGTH = 80.0
+CLIP_WIDTH = 30.0
+CLIP_THICKNESS = 5.0
+WALL_THICKNESS = 2.0
+CHANNEL_DEPTH = 4.0
+RIB_WIDTH = 8.0
+RIB_HEIGHT = 2.0
+SPRING_LEG_WIDTH = WALL_THICKNESS
+SPRING_LEG_THICKNESS = 2.0
+SPRING_AMPLITUDE = 3.0
+SPRING_WAVELENGTH = 10.0
+SPRING_TURNS = 2
+CHAMFER_SIZE = 0.8
+
+body = s3d.box("Clip", CLIP_WIDTH, CLIP_LENGTH, CLIP_THICKNESS)
+s3d.pocket(body, s3d.rect(CLIP_WIDTH - 2 * WALL_THICKNESS, CLIP_LENGTH - 2 * WALL_THICKNESS), depth=CHANNEL_DEPTH, on=body.face("top"))
+rib = s3d.at(s3d.box("Channel rib", RIB_WIDTH, CLIP_LENGTH - 4 * WALL_THICKNESS, RIB_HEIGHT), z=CLIP_THICKNESS - CHANNEL_DEPTH)
+s3d.join(body, rib)
+path = s3d.spline([(0, 0, 0), (0, 5, SPRING_AMPLITUDE), (0, 10, 0), (0, 15, SPRING_AMPLITUDE), (0, 20, 0)], tangents=((0, 1, 0), (0, 1, 0)))
+spring = s3d.sweep("Spring leg", s3d.rect(SPRING_LEG_WIDTH, SPRING_LEG_THICKNESS), path)
+spring = s3d.at(spring, x=CLIP_WIDTH / 2, y=CLIP_LENGTH / 2 - WALL_THICKNESS, z=CLIP_THICKNESS - CHANNEL_DEPTH)
+s3d.join(body, spring)
+s3d.chamfer(body, CHAMFER_SIZE, angle=45)

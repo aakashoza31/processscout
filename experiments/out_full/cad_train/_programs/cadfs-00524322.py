@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+HALF_WIDTH = 556
+HALF_HEIGHT = 248
+BODY_DEPTH = 176
+START_OFFSET = 25
+
+body = s3d.at(s3d.box("Body", 2 * HALF_WIDTH, 2 * HALF_HEIGHT, BODY_DEPTH), z=START_OFFSET)

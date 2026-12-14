@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+CAP_OUTER_DIA = 80.0
+CAP_HEIGHT = 20.0
+FILLET_RADIUS = 2.0
+CHAMFER_DIST = 1.0
+FASTENER_SHANK_DIA = 6.0
+COUNTERBORE_DIA = 12.0
+COUNTERBORE_DEPTH = 4.0
+RIB_THICKNESS = 3.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 12.0
+RIB_COUNT = 4
+SIDE_SLOT_WIDTH = 8.0
+SIDE_SLOT_DEPTH = 4.0
+SIDE_SLOT_HEIGHT = 6.0
+WALL_THICKNESS = 4.0
+LIP_HEIGHT = 2.0
+SUPPORT_DIA = 30.0
+SUPPORT_HEIGHT = 6.0
+SUPPORT_OFFSET = 5.0
+
+body = s3d.at(s3d.cylinder("cap", CAP_OUTER_DIA, CAP_HEIGHT), z=6)
+s3d.fillet(body, FILLET_RADIUS, edges="top bottom")
+s3d.hole(body, FASTENER_SHANK_DIA, cbore=(COUNTERBORE_DIA, COUNTERBORE_DEPTH))
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_WIDTH, RIB_HEIGHT), on=s3d.ring(RIB_COUNT, CAP_OUTER_DIA / 2 - RIB_THICKNESS, start=90), z=0)
+s3d.join(body, ribs)
+slot = s3d.at(s3d.box("side slot", SIDE_SLOT_DEPTH, SIDE_SLOT_WIDTH, SIDE_SLOT_HEIGHT), x=CAP_OUTER_DIA / 2 - SIDE_SLOT_DEPTH / 2, z=CAP_HEIGHT / 2 + 6 - SIDE_SLOT_HEIGHT / 2)
+s3d.cut(body, slot)
+lip = s3d.at(s3d.tube("lip", CAP_OUTER_DIA, CAP_OUTER_DIA - 2 * WALL_THICKNESS, LIP_HEIGHT), z=6)
+s3d.join(body, lip)
+support = s3d.at(s3d.cylinder("support", SUPPORT_DIA, SUPPORT_HEIGHT), z=SUPPORT_OFFSET + 6)
+s3d.join(body, support)

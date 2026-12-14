@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+TAB_WIDTH = 12.0
+TAB_LENGTH = 20.0
+TAB_OVERLAP = 5.0
+TOTAL_THICKNESS = 15.0
+
+base = s3d.cylinder("Base", OUTER_DIAMETER, TOTAL_THICKNESS)
+tab = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_LENGTH, TOTAL_THICKNESS), x=OUTER_DIAMETER / 2 + TAB_LENGTH / 2 - TAB_OVERLAP)
+s3d.join(base, tab)

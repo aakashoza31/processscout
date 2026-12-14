@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+CLAMP_LENGTH = 80.0
+CLAMP_WIDTH = 40.0
+CLAMP_THICKNESS = 10.0
+CORNER_RADIUS = 5.0
+JAW_SLOT_LENGTH = 30.0
+JAW_SLOT_WIDTH = 12.0
+BOSS_RADIUS = 12.0
+BOSS_HEIGHT = 15.0
+HOLE_DIAMETER = 4.0
+HOLE_CLEARANCE = 0.2
+HOLE_SPACING = 20.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+CHAMFER_SIZE = 1.0
+RIB_HEIGHT = 5.0
+RIB_THICKNESS = 3.0
+
+slot_center_y = CLAMP_WIDTH / 2 - CORNER_RADIUS - JAW_SLOT_WIDTH / 2
+hole_diameter = HOLE_DIAMETER + HOLE_CLEARANCE
+
+plate = s3d.at(s3d.extrude("ClampBody", s3d.rect(CLAMP_LENGTH, CLAMP_WIDTH, r=CORNER_RADIUS), CLAMP_THICKNESS), z=RIB_HEIGHT)
+slot = s3d.at(s3d.extrude("JawSlotTool", s3d.rect(JAW_SLOT_LENGTH, JAW_SLOT_WIDTH), CLAMP_THICKNESS + 2 * (CHAMFER_SIZE + HOLE_CLEARANCE)), y=slot_center_y, z=RIB_HEIGHT - CHAMFER_SIZE - HOLE_CLEARANCE)
+s3d.cut(plate, slot)
+rib = s3d.extrude("ReinforcingRib", s3d.rect(CLAMP_LENGTH * 0.8, RIB_THICKNESS), RIB_HEIGHT)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=RIB_HEIGHT)
+s3d.join(plate, rib, boss)
+s3d.hole(plate, hole_diameter, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING, HOLE_SPACING))

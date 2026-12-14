@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+CAP_OUTER_DIAMETER = 70.0
+CAP_HEIGHT = 30.0
+WALL_THICKNESS = 4.0
+EMBOSS_COUNT = 8
+EMBOSS_HEIGHT = 5.0
+EMBOSS_WIDTH = 2.0
+RIB_WIDTH = 6.0
+FILLET_RADIUS = 0.8
+SLOT_WIDTH = 15.0
+SLOT_HEIGHT = 12.0
+SLOT_DEPTH = WALL_THICKNESS + 2.0
+
+cap = s3d.extrude("Cap", s3d.circle(CAP_OUTER_DIAMETER), CAP_HEIGHT)
+inner = s3d.at(s3d.cylinder("inner", CAP_OUTER_DIAMETER - 2 * WALL_THICKNESS, CAP_HEIGHT - WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(cap, inner)
+ribs = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, EMBOSS_WIDTH), EMBOSS_HEIGHT), on=s3d.ring(EMBOSS_COUNT, CAP_OUTER_DIAMETER / 2 + EMBOSS_WIDTH / 2), z=CAP_HEIGHT - EMBOSS_HEIGHT)
+s3d.join(cap, ribs)
+s3d.fillet(cap, FILLET_RADIUS, edges="side")
+slot = s3d.at(s3d.box("slot", SLOT_WIDTH, SLOT_DEPTH, SLOT_HEIGHT), y=CAP_OUTER_DIAMETER / 2 - WALL_THICKNESS / 2, z=CAP_HEIGHT / 2 - SLOT_HEIGHT / 2)
+s3d.cut(cap, slot)

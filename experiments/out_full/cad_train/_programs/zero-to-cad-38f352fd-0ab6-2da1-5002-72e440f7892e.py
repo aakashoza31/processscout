@@ -1,0 +1,36 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80
+ARM_WIDTH = 30
+ARM_HEIGHT = 15
+WALL_THICKNESS = 3
+HOLE_DIAMETER = 6
+HOLE_SPACING = 20
+HOLE_OFFSET = 10
+CHAMFER_DISTANCE = 2
+RIB_WIDTH = 10
+RIB_HEIGHT = 8
+RIB_THICKNESS = 2
+TAB_WIDTH = 20
+TAB_HEIGHT = 12
+TAB_THICKNESS = 3
+
+OUTER_WIDTH = ARM_WIDTH + 2 * WALL_THICKNESS
+OUTER_HEIGHT = ARM_HEIGHT + 2 * WALL_THICKNESS
+INNER_LENGTH = ARM_LENGTH - 2 * WALL_THICKNESS
+HOLE_DEPTH = OUTER_WIDTH + 2 * WALL_THICKNESS
+OUTER_Y = OUTER_WIDTH / 2
+
+arm = s3d.extrude("outer_shell", s3d.rect(OUTER_HEIGHT, OUTER_WIDTH, chamfer=CHAMFER_DISTANCE), ARM_LENGTH, both=True)
+arm = s3d.at(arm, ry=90, z=OUTER_HEIGHT / 2)
+cavity = s3d.box("inner_cavity", INNER_LENGTH, ARM_WIDTH, ARM_HEIGHT)
+cavity = s3d.at(cavity, z=WALL_THICKNESS)
+s3d.cut(arm, cavity)
+hole_frame = s3d.Frame((-ARM_LENGTH / 2 + HOLE_OFFSET + HOLE_SPACING, OUTER_Y, OUTER_HEIGHT / 2), normal=(0, 1, 0))
+s3d.hole(arm, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(3, 1, HOLE_SPACING, on=hole_frame))
+rib = s3d.box("reinforcing_rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT)
+rib = s3d.at(rib, y=OUTER_Y + RIB_THICKNESS / 2, z=WALL_THICKNESS + RIB_HEIGHT / 2)
+s3d.join(arm, rib)
+tab = s3d.box("mounting_tab", TAB_THICKNESS, TAB_WIDTH, TAB_HEIGHT)
+tab = s3d.at(tab, x=ARM_LENGTH / 2 + TAB_THICKNESS / 2, z=WALL_THICKNESS + TAB_HEIGHT / 2)
+s3d.join(arm, tab)

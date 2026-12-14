@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+WIDTH = 50.0
+LENGTH = 30.0
+SPACER_THICKNESS = 10.0
+RIB_WIDTH = 20.0
+RIB_LENGTH = 8.0
+RIB_HEIGHT = 3.0
+POCKET_WIDTH = 15.0
+POCKET_HEIGHT = 8.0
+POCKET_DEPTH = 6.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 30.0
+HOLE_COUNT = 2
+CHAMFER_DIST = 1.5
+
+spacer = s3d.box("Spacer", WIDTH, LENGTH, SPACER_THICKNESS)
+rib_profile = s3d.poly([(-RIB_WIDTH / 2, 0), (RIB_WIDTH / 2, 0), (RIB_WIDTH / 2, RIB_HEIGHT - CHAMFER_DIST), (RIB_WIDTH / 2 - CHAMFER_DIST, RIB_HEIGHT), (-RIB_WIDTH / 2 + CHAMFER_DIST, RIB_HEIGHT), (-RIB_WIDTH / 2, RIB_HEIGHT - CHAMFER_DIST)])
+rib = s3d.extrude("Rib", rib_profile, RIB_LENGTH)
+rib = s3d.at(rib, rx=90, y=RIB_LENGTH / 2, z=SPACER_THICKNESS)
+s3d.join(spacer, rib)
+pocket_tool = s3d.box("SidePocketTool", POCKET_DEPTH * 2, POCKET_WIDTH, POCKET_HEIGHT)
+pocket_tool = s3d.at(pocket_tool, x=WIDTH / 2 + POCKET_DEPTH / 2, z=(SPACER_THICKNESS - POCKET_HEIGHT) / 2)
+s3d.cut(spacer, pocket_tool)
+s3d.hole(spacer, HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING), depth=SPACER_THICKNESS + RIB_HEIGHT + HOLE_DIAMETER)

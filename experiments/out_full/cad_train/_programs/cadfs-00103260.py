@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+HALF_SIDE = 150
+SIDE_LENGTH = 2 * HALF_SIDE
+HOLE_OFFSET = 115
+HOLE_DIAMETER = 2 * 1.5
+THICKNESS = 3
+
+plate = s3d.box("Plate", SIDE_LENGTH, SIDE_LENGTH, THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET, 2 * HOLE_OFFSET))

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+KNOB_DIAMETER = 60
+KNOB_HEIGHT = 30
+WALL_THICKNESS = 4
+TEXTURE_DEPTH = 1.5
+TEXTURE_PITCH = 10
+TEXTURE_CELL_WIDTH = 6
+TEXTURE_CELL_HEIGHT = 6
+FILLET_RADIUS = 1
+CHAMFER_DISTANCE = 0.8
+THROUGH_HOLE_DIAMETER = 5
+SLOT_WIDTH = 12
+SLOT_HEIGHT = 20
+
+knob = s3d.cylinder("Knob", KNOB_DIAMETER, KNOB_HEIGHT)
+s3d.hole(knob, THROUGH_HOLE_DIAMETER)
+s3d.pocket(knob, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT, r=FILLET_RADIUS), depth=WALL_THICKNESS, on=knob.face("top"))
+cell = s3d.extrude("texture cell", s3d.rect(TEXTURE_CELL_WIDTH, TEXTURE_CELL_HEIGHT), TEXTURE_DEPTH)
+s3d.chamfer(cell, CHAMFER_DISTANCE)
+cells = s3d.at(cell, on=s3d.grid(6, 3, TEXTURE_PITCH, TEXTURE_PITCH).move(z=KNOB_HEIGHT))
+s3d.join(knob, cells)

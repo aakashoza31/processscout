@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 10
+INNER_RADIUS = OUTER_RADIUS / 2
+MAIN_LENGTH = 638
+END_EXTENSION = 25
+BORE_DEPTH = END_EXTENSION
+TOTAL_LENGTH = MAIN_LENGTH + END_EXTENSION
+
+rod = s3d.cylinder("ParametricRod", OUTER_RADIUS * 2, TOTAL_LENGTH)
+s3d.hole(rod, INNER_RADIUS * 2, depth=BORE_DEPTH, on=rod.face("top"))

@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+FLANGE_THICKNESS = 5.0
+HUB_DIAMETER = 30.0
+HUB_THICKNESS = 12.0
+HOLE_DIAMETER = 8.0
+HOLE_PITCH_RADIUS = 25.0
+CENTRAL_HOLE_DIAMETER = 6.0
+COUNTERBORE_DIAMETER = 12.0
+COUNTERBORE_DEPTH = 4.0
+FILLET_RADIUS = 1.5
+CHAMFER_SIZE = 0.5
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 4.0
+RIB_COUNT = 6
+SLOT_LENGTH = 40.0
+SLOT_WIDTH = 10.0
+NOTCH_WIDTH = 2.0
+NOTCH_DEPTH = 2.0
+NOTCH_COUNT = 12
+
+flange = s3d.extrude("Flange", s3d.circle(OUTER_DIAMETER), FLANGE_THICKNESS)
+hub = s3d.extrude("Hub", s3d.circle(HUB_DIAMETER), HUB_THICKNESS)
+s3d.join(flange, hub)
+s3d.fillet(flange, FILLET_RADIUS, edges="all")
+s3d.hole(flange, HOLE_DIAMETER, on=s3d.ring(6, HOLE_PITCH_RADIUS), depth=HUB_THICKNESS)
+s3d.hole(flange, CENTRAL_HOLE_DIAMETER, depth=HUB_THICKNESS)
+s3d.pocket(flange, s3d.circle(COUNTERBORE_DIAMETER), depth=COUNTERBORE_DEPTH, on=s3d.Frame((0, 0, HUB_THICKNESS)))
+s3d.pocket(flange, s3d.rect(SLOT_LENGTH, SLOT_WIDTH), depth=FLANGE_THICKNESS, on=s3d.Frame((0, 0, HUB_THICKNESS)))
+notch = s3d.extrude("Rim notch", s3d.rect(NOTCH_WIDTH, NOTCH_DEPTH), FLANGE_THICKNESS)
+s3d.cut(flange, s3d.at(notch, on=s3d.ring(NOTCH_COUNT, OUTER_DIAMETER / 2 - NOTCH_WIDTH / 2)))

@@ -1,0 +1,19 @@
+import sand3d as s3d
+OVERALL_LENGTH = 80.0
+OVERALL_WIDTH = 30.0
+OVERALL_THICKNESS = 8.0
+WALL_THICKNESS = 2.0
+END_MARGIN = 5.0
+SCREW_DIAMETER = 4.0
+CHAMFER_SIZE = 0.5
+RIB_WIDTH = 60.0
+RIB_HEIGHT = 6.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 30.0
+base = s3d.box("Base", OVERALL_WIDTH, OVERALL_LENGTH, OVERALL_THICKNESS)
+s3d.cut(base, s3d.at(s3d.box("Opening cutter", OVERALL_WIDTH - 2 * WALL_THICKNESS, OVERALL_LENGTH - 2 * END_MARGIN, OVERALL_THICKNESS * 3), z=-OVERALL_THICKNESS))
+s3d.hole(base, SCREW_DIAMETER, on=s3d.Frame((0, 0, OVERALL_THICKNESS / 2), normal=(1, 0, 0)), depth=OVERALL_WIDTH + 2 * OVERALL_THICKNESS)
+rib_center_y = -OVERALL_WIDTH / 2 + WALL_THICKNESS + RIB_THICKNESS / 2
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=s3d.grid(2, 1, RIB_SPACING), y=rib_center_y)
+s3d.join(base, ribs)
+s3d.chamfer(base, CHAMFER_SIZE, edges="side")

@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 60.0
+PLATE_LENGTH = 80.0
+PLATE_THICKNESS = 8.0
+HOLE_SPACING_X = 7.5
+HOLE_SPACING_Y = 12.5
+COUNTERBORE_RADIUS = 4.5
+THROUGH_HOLE_RADIUS = 1.6
+COUNTERBORE_DEPTH = 5.0
+GROOVE_INNER_X = 19.1
+GROOVE_OUTER_X = 20.5
+GROOVE_LENGTH = 75.0
+GROOVE_DEPTH = 5.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_LENGTH, PLATE_THICKNESS)
+s3d.hole(plate, THROUGH_HOLE_RADIUS * 2, on=s3d.grid(2, 2, HOLE_SPACING_X * 2, HOLE_SPACING_Y * 2), cbore=(COUNTERBORE_RADIUS * 2, COUNTERBORE_DEPTH))
+groove_width = GROOVE_OUTER_X - GROOVE_INNER_X
+groove = s3d.box("Groove tool", groove_width, GROOVE_LENGTH, GROOVE_DEPTH)
+grooves = s3d.at(groove, on=s3d.grid(2, 1, 2 * (GROOVE_INNER_X + groove_width / 2)))
+s3d.cut(plate, s3d.at(grooves, z=PLATE_THICKNESS - GROOVE_DEPTH))

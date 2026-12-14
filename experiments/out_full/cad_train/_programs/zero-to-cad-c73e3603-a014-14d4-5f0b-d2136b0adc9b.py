@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+WIDTH = 40.0
+DEPTH = 30.0
+HEIGHT = 20.0
+TAPER_LENGTH = 10.0
+BASE_FILLET = 2.0
+TOP_CHAMFER = 1.0
+HOLE_DIAMETER = 4.0
+HOLE_OFFSET_X = 10.0
+HOLE_OFFSET_Y = 12.0
+HOLE_SPACING = 15.0
+
+part = s3d.extrude("Part", s3d.poly([(-WIDTH / 2, -DEPTH / 2), (WIDTH / 2, -DEPTH / 2), (WIDTH / 2, DEPTH / 2 - TAPER_LENGTH), (WIDTH / 2 - TAPER_LENGTH, DEPTH / 2), (-WIDTH / 2, DEPTH / 2)]), HEIGHT)
+s3d.fillet(part, BASE_FILLET, edges="side")
+s3d.chamfer(part, TOP_CHAMFER, edges="bottom")
+s3d.hole(part, HOLE_DIAMETER, on=[(-WIDTH / 2 + HOLE_OFFSET_X, -DEPTH / 2 + HOLE_OFFSET_Y), (WIDTH / 2 - HOLE_OFFSET_X, -DEPTH / 2 + HOLE_OFFSET_Y), (-WIDTH / 2 + HOLE_OFFSET_X, DEPTH / 2 - HOLE_OFFSET_Y), (WIDTH / 2 - HOLE_OFFSET_X, DEPTH / 2 - HOLE_OFFSET_Y)])

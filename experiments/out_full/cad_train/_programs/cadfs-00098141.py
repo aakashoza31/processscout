@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+LARGE_RADIUS = 26.12
+LARGE_DEPTH = 93.77
+SHAFT_RADIUS = 8.17
+SHAFT_DEPTH = 107.8945
+PLATE_HALF_WIDTH = 26.3652
+PLATE_HALF_HEIGHT = 26.14
+PLATE_THICKNESS = 4.4
+
+body = s3d.cylinder("body", 2 * LARGE_RADIUS, LARGE_DEPTH)
+shaft = s3d.at(s3d.cylinder("shaft", 2 * SHAFT_RADIUS, SHAFT_DEPTH), z=LARGE_DEPTH)
+plate = s3d.at(s3d.box("plate", 2 * PLATE_HALF_WIDTH, 2 * PLATE_HALF_HEIGHT, PLATE_THICKNESS), z=LARGE_DEPTH + SHAFT_DEPTH)
+s3d.join(body, shaft, plate)

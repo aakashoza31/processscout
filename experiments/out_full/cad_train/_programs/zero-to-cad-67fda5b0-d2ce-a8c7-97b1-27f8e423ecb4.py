@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 80.0
+THICKNESS = 15.0
+CHAMFER = 1.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 10.0
+CENTRAL_RECESS_DIAMETER = 30.0
+CENTRAL_RECESS_DEPTH = 5.0
+DOWEL_DIAMETER = 5.0
+DOWEL_GRID_ROWS = 2
+DOWEL_GRID_COLS = 3
+DOWEL_SPACING = 30.0
+WALL_HOLE_DIAMETER = 6.0
+WALL_HOLE_SPACING = 40.0
+WALL_HOLE_OFFSET = 25.0
+
+flange = s3d.extrude("flange", s3d.polygon(6, OUTER_DIAMETER), THICKNESS)
+tab = s3d.at(s3d.box("tab", TAB_WIDTH, TAB_HEIGHT, THICKNESS), y=OUTER_DIAMETER / 2 + TAB_HEIGHT / 2)
+s3d.chamfer(flange, CHAMFER, angle=30)
+s3d.pocket(flange, s3d.circle(CENTRAL_RECESS_DIAMETER), depth=CENTRAL_RECESS_DEPTH, on=flange.face("top"))
+s3d.hole(flange, WALL_HOLE_DIAMETER, on=[(-WALL_HOLE_SPACING / 2, WALL_HOLE_OFFSET), (WALL_HOLE_SPACING / 2, WALL_HOLE_OFFSET)])
+s3d.hole(flange, DOWEL_DIAMETER, on=s3d.grid(DOWEL_GRID_COLS, DOWEL_GRID_ROWS, DOWEL_SPACING, DOWEL_SPACING))
+center_y = (OUTER_DIAMETER / 2 + TAB_HEIGHT - OUTER_DIAMETER * math.sqrt(3) / 4) / 2
+s3d.transform(flange, y=-center_y)
+s3d.transform(tab, y=-center_y)

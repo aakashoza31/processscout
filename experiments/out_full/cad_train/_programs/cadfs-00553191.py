@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 44.45
+PLATE_THICKNESS = 6.35
+HUB_RADIUS = 25.4
+HUB_DEPTH = 12.7
+GROOVE_OUTER_RADIUS = 28.575
+GROOVE_INNER_RADIUS = 25.4
+GROOVE_DEPTH = 3.175
+HOLE_RADIUS = 3.175
+BOLT_CIRCLE_RADIUS = 38.1
+HOLE_COUNT = 6
+SEGMENT_COUNT = 96
+
+plate = s3d.at(s3d.cylinder("plate", OUTER_RADIUS * 2, PLATE_THICKNESS), z=HUB_DEPTH)
+hub = s3d.cylinder("hub", HUB_RADIUS * 2, HUB_DEPTH)
+groove = s3d.at(s3d.tube("groove", GROOVE_OUTER_RADIUS * 2, GROOVE_INNER_RADIUS * 2, GROOVE_DEPTH), z=HUB_DEPTH + (PLATE_THICKNESS - GROOVE_DEPTH) / 2)
+s3d.cut(plate, groove)
+s3d.join(plate, hub)
+s3d.hole(plate, HOLE_RADIUS * 2, on=s3d.ring(HOLE_COUNT, BOLT_CIRCLE_RADIUS, start=90).move(z=HUB_DEPTH), depth=PLATE_THICKNESS)

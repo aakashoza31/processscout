@@ -1,0 +1,19 @@
+import sand3d as s3d
+TOTAL_HEIGHT = 70.0
+STEP_HEIGHT = 10.0
+NUM_STEPS = 4
+BASE_WIDTH = 70.0
+BASE_THICKNESS = 20.0
+WIDTH_TAPER = 0.85
+ROTATION_PER_STEP = 5.0
+PIN_DIAMETER = 6.0
+CHAMFER_SIZE = 1.0
+section0 = s3d.at(s3d.rect(BASE_WIDTH, BASE_THICKNESS), z=0, rz=0)
+section1 = s3d.at(s3d.rect(BASE_WIDTH * WIDTH_TAPER, BASE_THICKNESS), z=STEP_HEIGHT, rz=ROTATION_PER_STEP)
+section2 = s3d.at(s3d.rect(BASE_WIDTH * WIDTH_TAPER**2, BASE_THICKNESS), z=2*STEP_HEIGHT, rz=ROTATION_PER_STEP*3)
+section3 = s3d.at(s3d.rect(BASE_WIDTH * WIDTH_TAPER**3, BASE_THICKNESS), z=3*STEP_HEIGHT, rz=ROTATION_PER_STEP*6)
+section4 = s3d.at(s3d.rect(BASE_WIDTH * WIDTH_TAPER**4, BASE_THICKNESS), z=4*STEP_HEIGHT, rz=ROTATION_PER_STEP*10)
+section5 = s3d.at(s3d.rect(BASE_WIDTH * WIDTH_TAPER**4 * 0.9, BASE_THICKNESS * 0.9), z=NUM_STEPS*STEP_HEIGHT + TOTAL_HEIGHT-(NUM_STEPS+1)*STEP_HEIGHT, rz=ROTATION_PER_STEP*10)
+body = s3d.loft("LoftBody", section0, section1, section2, section3, section4, section5)
+s3d.hole(body, PIN_DIAMETER)
+s3d.chamfer(body, CHAMFER_SIZE, edges="end", angle=30)

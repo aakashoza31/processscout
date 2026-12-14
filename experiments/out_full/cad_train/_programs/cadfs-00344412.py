@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+HALF_WIDTH = 35.98
+HALF_HEIGHT = 36.54
+THICKNESS = 25.0
+HOLE_DIAMETER = 6.7564
+
+block = s3d.box("Block", 2 * HALF_WIDTH, 2 * HALF_HEIGHT, THICKNESS)
+s3d.hole(block, HOLE_DIAMETER)

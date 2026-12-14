@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+LENGTH = 25
+EXTENSION_LENGTH = 6
+RADIUS = 1
+COLLAR_RADIUS = 1.1
+
+rod = s3d.cylinder("Rod", COLLAR_RADIUS * 2, LENGTH + EXTENSION_LENGTH)
+rod = s3d.at(rod, ry=90, x=-(LENGTH + EXTENSION_LENGTH) / 2, z=COLLAR_RADIUS)

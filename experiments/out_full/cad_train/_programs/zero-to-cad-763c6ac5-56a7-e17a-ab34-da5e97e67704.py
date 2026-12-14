@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 50.0
+PLATE_THICKNESS = 5.0
+CUTOUT_RADIUS = 8.0
+BOSS_RADIUS = 12.0
+BOSS_HEIGHT = 10.0
+FILLET_RADIUS = 3.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_CBORE_DIAMETER = 8.5
+HOLE_CBORE_DEPTH = 4.0
+HOLE_X = 0.0
+HOLE_Y = -10.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+s3d.hole(plate, 2 * CUTOUT_RADIUS)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="top")
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+s3d.hole(plate, HOLE_DIAMETER, on=(HOLE_X, HOLE_Y), cbore=(HOLE_CBORE_DIAMETER, HOLE_CBORE_DEPTH))

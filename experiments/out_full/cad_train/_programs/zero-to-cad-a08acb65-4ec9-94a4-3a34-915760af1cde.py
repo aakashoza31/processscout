@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 8.0
+FRAME_THICKNESS = 6.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 15.0
+CHAMFER_RADIUS = 0.5
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_OFFSET = 10.0
+
+INNER_LENGTH = PLATE_LENGTH - 2 * FRAME_THICKNESS
+INNER_WIDTH = PLATE_WIDTH - 2 * FRAME_THICKNESS
+NUM_RIBS_X = int(INNER_LENGTH // RIB_SPACING) + 1
+NUM_RIBS_Y = int(INNER_WIDTH // RIB_SPACING) + 1
+
+frame = s3d.extrude("Frame", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_RADIUS), PLATE_THICKNESS)
+opening = s3d.extrude("Frame opening", s3d.rect(INNER_LENGTH, INNER_WIDTH, chamfer=CHAMFER_RADIUS), PLATE_THICKNESS + 2 * CHAMFER_RADIUS, on=s3d.Frame((0, 0, -CHAMFER_RADIUS)))
+s3d.cut(frame, opening)
+
+rib_bottom = PLATE_THICKNESS / 2 + RIB_HEIGHT / 2
+length_ribs = s3d.at(s3d.box("Length rib", RIB_WIDTH, INNER_WIDTH, RIB_HEIGHT), on=s3d.grid(NUM_RIBS_X, 1, RIB_SPACING).move(x=-(PLATE_LENGTH / 2 - FRAME_THICKNESS) + (NUM_RIBS_X - 1) * RIB_SPACING / 2), z=rib_bottom)
+width_ribs = s3d.at(s3d.box("Width rib", INNER_LENGTH, RIB_WIDTH, RIB_HEIGHT), on=s3d.grid(1, NUM_RIBS_Y, 0, RIB_SPACING).move(y=-PLATE_WIDTH / 2 + FRAME_THICKNESS + (NUM_RIBS_Y - 1) * RIB_SPACING / 2), z=rib_bottom)
+s3d.join(frame, length_ribs, width_ribs)
+s3d.hole(frame, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET))

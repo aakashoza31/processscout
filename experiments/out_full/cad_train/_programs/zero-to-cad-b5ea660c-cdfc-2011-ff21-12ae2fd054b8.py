@@ -1,0 +1,34 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 50.0
+PLATE_THICKNESS = 5.0
+SLOT_DEPTH = 8.0
+SLOT_WIDTH = 15.0
+SLOT_TOP_OFFSET = 10.0
+FILLET_RADIUS = 1.0
+CHAMFER_SIZE = 0.5
+CLEARANCE_HOLE_DIAMETER = 5.5
+CLEARANCE_HOLE_SPACING = 30.0
+EDGE_MARGIN = 12.0
+
+slot_top_y = PLATE_WIDTH / 2 - SLOT_TOP_OFFSET
+slot_bottom_y = slot_top_y - SLOT_WIDTH
+plate = s3d.extrude("YokePlate", s3d.poly([
+    (-PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, slot_bottom_y),
+    (PLATE_LENGTH / 2 - SLOT_DEPTH + FILLET_RADIUS, slot_bottom_y),
+    s3d.arc(center=(PLATE_LENGTH / 2 - SLOT_DEPTH + FILLET_RADIUS, slot_bottom_y + FILLET_RADIUS), r=FILLET_RADIUS, start=-90, end=-180),
+    (PLATE_LENGTH / 2 - SLOT_DEPTH, slot_top_y - FILLET_RADIUS),
+    s3d.arc(center=(PLATE_LENGTH / 2 - SLOT_DEPTH + FILLET_RADIUS, slot_top_y - FILLET_RADIUS), r=FILLET_RADIUS, start=180, end=90),
+    (PLATE_LENGTH / 2, slot_top_y),
+    (PLATE_LENGTH / 2, PLATE_WIDTH / 2),
+    (-PLATE_LENGTH / 2, PLATE_WIDTH / 2),
+]), PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE, angle=20.0)
+s3d.hole(plate, CLEARANCE_HOLE_DIAMETER, on=[
+    (EDGE_MARGIN, -CLEARANCE_HOLE_SPACING / 2),
+    (EDGE_MARGIN, 0),
+    (EDGE_MARGIN, CLEARANCE_HOLE_SPACING / 2),
+])

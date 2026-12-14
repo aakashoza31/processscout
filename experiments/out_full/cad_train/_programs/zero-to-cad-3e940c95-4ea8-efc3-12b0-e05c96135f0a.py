@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 80.0
+OVERALL_HEIGHT = 50.0
+THICKNESS = 5.0
+SLOT_WIDTH = 30.0
+SLOT_HEIGHT = 20.0
+SLOT_FILLET_RADIUS = 1.5
+HOLE_DIAMETER = 6.0
+HOLE_SPACING = 40.0
+HOLE_OFFSET_Y = 0.0
+
+plate = s3d.extrude("plate", s3d.rect(OVERALL_WIDTH, OVERALL_HEIGHT, r=SLOT_FILLET_RADIUS), THICKNESS)
+slot = s3d.extrude("slot cutter", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT, r=SLOT_FILLET_RADIUS), THICKNESS)
+s3d.cut(plate, slot)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING, 0).move(y=HOLE_OFFSET_Y))

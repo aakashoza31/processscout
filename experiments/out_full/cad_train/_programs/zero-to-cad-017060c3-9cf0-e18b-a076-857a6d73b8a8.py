@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80
+COVER_HEIGHT = 20
+SKIRT_THICKNESS = 5
+SKIRT_HEIGHT = 10
+RIB_COUNT = 8
+RIB_WIDTH = 4
+RIB_HEIGHT = 3
+RIB_OVERLAP = 0.5
+BASE_SKIRT_OVERLAP = 0.5
+GUARD_DIAMETER = 30
+GUARD_DEPTH = 2
+CHAMFER_SIZE = 1
+HOLE_DIA = 4
+HOLE_COUNT = 4
+HOLE_CIRCLE_RADIUS = 25
+
+cover = s3d.cylinder("cover", OUTER_DIAMETER, COVER_HEIGHT)
+skirt = s3d.tube("skirt", OUTER_DIAMETER + 2 * SKIRT_THICKNESS, OUTER_DIAMETER, SKIRT_HEIGHT)
+skirt = s3d.at(skirt, z=COVER_HEIGHT - BASE_SKIRT_OVERLAP)
+s3d.join(cover, skirt)
+rib_center_radius = OUTER_DIAMETER / 2 + SKIRT_THICKNESS + RIB_HEIGHT / 2 - RIB_OVERLAP
+ribs = s3d.at(s3d.box("rib", RIB_HEIGHT, RIB_WIDTH, SKIRT_HEIGHT), z=COVER_HEIGHT - BASE_SKIRT_OVERLAP, on=s3d.ring(RIB_COUNT, rib_center_radius))
+s3d.join(cover, ribs)
+s3d.hole(cover, HOLE_DIA, on=s3d.ring(HOLE_COUNT, HOLE_CIRCLE_RADIUS))
+s3d.chamfer(cover, CHAMFER_SIZE, angle=30, edges="side")

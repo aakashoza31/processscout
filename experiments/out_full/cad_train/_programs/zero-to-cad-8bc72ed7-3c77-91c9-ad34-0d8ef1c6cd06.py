@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+GEAR_OUTER_DIA = 80.0
+GEAR_INNER_BORE = 20.0
+GEAR_THICKNESS = 15.0
+FLANGE_DIA = 100.0
+FLANGE_THICKNESS = 5.0
+SET_SCREW_HOLE_DIA = 4.0
+SET_SCREW_OFFSET = 30.0
+CHAMFER_SIZE = 0.8
+
+base = s3d.tube("Base ring", GEAR_OUTER_DIA, GEAR_INNER_BORE, GEAR_THICKNESS)
+flange = s3d.at(s3d.cylinder("Flange", FLANGE_DIA, FLANGE_THICKNESS), z=GEAR_THICKNESS)
+part = s3d.join(base, flange)
+s3d.hole(part, SET_SCREW_HOLE_DIA, on=(SET_SCREW_OFFSET, 0))
+s3d.chamfer(part, CHAMFER_SIZE)

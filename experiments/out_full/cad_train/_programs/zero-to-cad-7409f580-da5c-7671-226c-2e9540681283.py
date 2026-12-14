@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+DISC_DIAMETER = 80.0
+DISC_THICKNESS = 4.0
+OUTER_FILLET_RADIUS = 2.0
+PERIPHERAL_RIB_HEIGHT = 2.0
+PERIPHERAL_RIB_WIDTH = 5.0
+PERIPHERAL_RIB_OFFSET = 2.0
+CENTRAL_HOLE_DIAMETER = 12.0
+CENTRAL_HOLE_DEPTH = 3.0
+MOUNTING_HOLE_DIAMETER = 4.0
+MOUNTING_HOLE_RADIUS = 30.0
+MOUNTING_HOLE_DEPTH = 2.5
+NOTCH_WIDTH = 10.0
+NOTCH_DEPTH = 2.0
+NOTCH_FILLET = 1.0
+
+base = s3d.cylinder("disc", DISC_DIAMETER, DISC_THICKNESS)
+s3d.fillet(base, OUTER_FILLET_RADIUS, edges="top")
+notch_tool = s3d.box("notch tool", NOTCH_WIDTH, NOTCH_DEPTH, DISC_THICKNESS + PERIPHERAL_RIB_HEIGHT)
+notch_tool = s3d.at(notch_tool, z=-DISC_THICKNESS / 4)
+s3d.cut(base, notch_tool)
+rib_outer = s3d.cylinder("rib outer", DISC_DIAMETER - 2 * PERIPHERAL_RIB_OFFSET, PERIPHERAL_RIB_HEIGHT)
+rib_outer = s3d.at(rib_outer, z=DISC_THICKNESS)
+rib_inner = s3d.cylinder("rib inner cutter", DISC_DIAMETER - 2 * (PERIPHERAL_RIB_OFFSET + PERIPHERAL_RIB_WIDTH), DISC_THICKNESS + PERIPHERAL_RIB_HEIGHT)
+rib_inner = s3d.at(rib_inner, z=DISC_THICKNESS)
+s3d.cut(rib_outer, rib_inner)
+s3d.join(base, rib_outer)
+s3d.hole(base, CENTRAL_HOLE_DIAMETER, depth=CENTRAL_HOLE_DEPTH, on=s3d.Frame((0, 0, DISC_THICKNESS + PERIPHERAL_RIB_HEIGHT)))
+s3d.hole(base, MOUNTING_HOLE_DIAMETER, depth=MOUNTING_HOLE_DEPTH, on=s3d.ring(4, MOUNTING_HOLE_RADIUS, on=s3d.Frame((0, 0, DISC_THICKNESS + PERIPHERAL_RIB_HEIGHT))))

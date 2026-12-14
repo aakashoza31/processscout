@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BASE_PLATE_LENGTH = 80.0
+BASE_PLATE_WIDTH = 30.0
+BASE_PLATE_THICKNESS = 4.0
+BASE_CORNER_RADIUS = 2.0
+CLIP_LENGTH = 45.0
+CLIP_THICKNESS = 3.0
+CLIP_WALL = 1.2
+LATCH_EXTENSION = 10.0
+LATCH_THICKNESS = 2.0
+HINGE_PIN_DIAMETER = 4.0
+HINGE_PIN_LENGTH = BASE_PLATE_THICKNESS + CLIP_THICKNESS + 2.0
+COUNTERSINK_DIAMETER = 5.0
+COUNTERSINK_ANGLE = 82.0
+COUNTERSINK_DEPTH = 2.0
+CHAMFER_DISTANCE = 2.0
+
+base = s3d.extrude("ClipPlate", s3d.rect(BASE_PLATE_LENGTH, BASE_PLATE_WIDTH, chamfer=CHAMFER_DISTANCE), BASE_PLATE_THICKNESS)
+hook_offset = -(BASE_PLATE_LENGTH / 2 - CLIP_LENGTH / 2)
+hook = s3d.extrude("Hook", s3d.rect(CLIP_LENGTH, CLIP_WALL), CLIP_THICKNESS, on=s3d.Frame((hook_offset + CLIP_LENGTH / 2, CLIP_WALL / 2, BASE_PLATE_THICKNESS)))
+latch_center_x = CLIP_LENGTH - LATCH_EXTENSION / 2 + hook_offset
+latch_center_y = -CLIP_WALL / 2
+latch_tool = s3d.extrude("LatchCutter", s3d.rect(LATCH_EXTENSION, LATCH_THICKNESS), CLIP_THICKNESS, on=s3d.Frame((latch_center_x, latch_center_y, BASE_PLATE_THICKNESS)))
+s3d.cut(hook, latch_tool)
+pin_x = hook_offset + CLIP_WALL / 2
+pin = s3d.at(s3d.cylinder("HingePin", HINGE_PIN_DIAMETER, HINGE_PIN_LENGTH), x=pin_x, z=BASE_PLATE_THICKNESS - HINGE_PIN_LENGTH / 2)
+s3d.join(base, hook, pin)
+hole_x = -(BASE_PLATE_LENGTH / 2) + 15
+s3d.hole(base, COUNTERSINK_DIAMETER, on=(hole_x, 0), csk=(COUNTERSINK_DIAMETER * 1.5, COUNTERSINK_ANGLE))

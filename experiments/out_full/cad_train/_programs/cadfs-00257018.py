@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 63.5
+PLATE_WIDTH = 25.4
+PLATE_THICKNESS = 6.35
+FEATURE_OFFSET = 15.875
+FEATURE_RADIUS = 6.35
+BOSS_HEIGHT = 6.35
+
+plate = s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.hole(plate, FEATURE_RADIUS * 2, on=(-FEATURE_OFFSET, 0))
+boss = s3d.at(s3d.cylinder("Boss", FEATURE_RADIUS * 2, BOSS_HEIGHT), x=FEATURE_OFFSET, z=PLATE_THICKNESS)
+s3d.join(plate, boss)

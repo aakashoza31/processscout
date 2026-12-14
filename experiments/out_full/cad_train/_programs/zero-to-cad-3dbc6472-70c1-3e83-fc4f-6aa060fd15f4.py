@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+COVER_WIDTH = 80.0
+COVER_DEPTH = 60.0
+COVER_THICKNESS = 8.0
+GUSSET_THICKNESS = 4.0
+BASE_FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 4.0
+HOLE_OFFSET_X = 30.0
+HOLE_OFFSET_Y = 20.0
+SLOT_WIDTH = 10.0
+SLOT_MARGIN = 5.0
+RIB_WIDTH = 20.0
+RIB_HEIGHT = 2.0
+RIB_MARGIN = 5.0
+
+base = s3d.extrude("cover", s3d.poly([(-COVER_WIDTH / 2, -COVER_DEPTH / 2), (COVER_WIDTH / 2, -COVER_DEPTH / 2), (COVER_WIDTH / 2 + GUSSET_THICKNESS, 0), (COVER_WIDTH / 2, COVER_DEPTH / 2), (-COVER_WIDTH / 2, COVER_DEPTH / 2)]), COVER_THICKNESS)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))
+slot = s3d.extrude("slot cutter", s3d.rect(COVER_WIDTH - 2 * SLOT_MARGIN, SLOT_WIDTH), COVER_THICKNESS)
+s3d.cut(base, s3d.at(slot, z=0))
+rib = s3d.box("rib", COVER_DEPTH - 2 * RIB_MARGIN, RIB_WIDTH, RIB_HEIGHT)
+s3d.join(base, rib)
+s3d.fillet(base, BASE_FILLET_RADIUS, edges="side")

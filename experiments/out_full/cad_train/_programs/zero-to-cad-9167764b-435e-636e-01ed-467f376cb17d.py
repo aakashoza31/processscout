@@ -1,0 +1,21 @@
+import sand3d as s3d
+import math
+
+PANEL_LENGTH = 80.0
+PANEL_WIDTH = 40.0
+PANEL_THICKNESS = 4.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 10.0
+HOLE_DIAMETER = 3.0
+NUM_HOLES = 12
+HOLE_MARGIN = 5.0
+EDGE_FILLET = 1.0
+SLOT_WIDTH = 8.0
+SLOT_HEIGHT = 12.0
+SLOT_OFFSET = PANEL_WIDTH / 2 - 2.0
+
+panel = s3d.box("Panel", PANEL_LENGTH, PANEL_WIDTH, PANEL_THICKNESS)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, PANEL_LENGTH, RIB_HEIGHT), z=PANEL_THICKNESS)
+s3d.join(panel, rib)
+s3d.hole(panel, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES, 1, (PANEL_LENGTH - 2 * HOLE_MARGIN) / (NUM_HOLES - 1)), depth=PANEL_THICKNESS)
+s3d.fillet(panel, EDGE_FILLET, edges="all")

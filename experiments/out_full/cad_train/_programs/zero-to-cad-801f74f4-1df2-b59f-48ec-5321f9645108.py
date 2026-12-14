@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+OUTER_HEIGHT = 40.0
+SHOULDER_DIAMETER = 50.0
+SHOULDER_HEIGHT = 10.0
+CAVITY_DIAMETER = 40.0
+ENTRY_CHAMFER = 2.0
+FLANGE_THICKNESS = 5.0
+FLANGE_DIAMETER = 92.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 30.0
+
+body = s3d.revolve("socket", [(40, 0), (40, 8), (27, 10), (25, 40), (20, 40), (20, 10)])
+body = s3d.at(body, rx=-90, z=40)
+flange = s3d.at(s3d.tube("flange", FLANGE_DIAMETER, FLANGE_DIAMETER - 2 * FLANGE_THICKNESS, FLANGE_THICKNESS), z=35)
+s3d.join(body, flange)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, depth=15, on=s3d.grid(2, 2, MOUNT_HOLE_SPACING, MOUNT_HOLE_SPACING).move(z=35))

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60.0
+INNER_DIAMETER = 20.0
+HEIGHT_TOTAL = 10.0
+OFFSET_WIDTH = 2.0
+STEP_HEIGHT = 5.0
+CHAMFER_DISTANCE = 0.1
+MOUNT_HOLE_DIAMETER = 3.0
+KEY_SLOT_WIDTH = 5.0
+KEY_SLOT_LENGTH = 20.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 30.0
+
+part = s3d.cylinder("Part", OUTER_DIAMETER, HEIGHT_TOTAL)
+s3d.hole(part, INNER_DIAMETER)
+recess = s3d.at(s3d.cylinder("Recess", OUTER_DIAMETER - 2 * OFFSET_WIDTH, STEP_HEIGHT), z=HEIGHT_TOTAL - STEP_HEIGHT)
+s3d.cut(part, recess)
+s3d.chamfer(part, CHAMFER_DISTANCE, angle=30)
+s3d.hole(part, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, OUTER_DIAMETER / 2 - OFFSET_WIDTH / 2))
+s3d.cut(part, s3d.box("Key slot", KEY_SLOT_LENGTH, KEY_SLOT_WIDTH, HEIGHT_TOTAL))
+ribs = s3d.at(s3d.box("Rim rib", RIB_WIDTH, RIB_WIDTH, RIB_HEIGHT), on=s3d.ring(int(360 / RIB_SPACING), OUTER_DIAMETER / 2 - OFFSET_WIDTH / 2), z=HEIGHT_TOTAL)
+s3d.join(part, ribs)

@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 40.0
+SOCKET_HEIGHT = 30.0
+RIB_THICKNESS = 5.0
+RIB_HEIGHT = 5.0
+RIB_BASE_HEIGHT = 20.0
+CHAMFER_DIST = 2.0
+NOTCH_WIDTH = 10.0
+NOTCH_DEPTH = 8.0
+NOTCH_CENTER_HEIGHT = 15.0
+
+body = s3d.extrude("Socket", s3d.circle(OUTER_DIAMETER), SOCKET_HEIGHT)
+s3d.hole(body, INNER_DIAMETER)
+rib = s3d.at(s3d.tube("Rib", OUTER_DIAMETER + 2 * RIB_THICKNESS, OUTER_DIAMETER, RIB_HEIGHT), z=RIB_BASE_HEIGHT)
+s3d.join(body, rib)
+notch = s3d.at(s3d.box("Notch", NOTCH_DEPTH, NOTCH_WIDTH, SOCKET_HEIGHT), x=OUTER_DIAMETER / 2 - NOTCH_DEPTH / 2, y=0, z=NOTCH_CENTER_HEIGHT - SOCKET_HEIGHT)
+s3d.cut(body, notch)
+s3d.chamfer(body, CHAMFER_DIST, edges="top")

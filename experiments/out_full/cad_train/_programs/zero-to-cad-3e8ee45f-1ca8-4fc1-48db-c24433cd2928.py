@@ -1,0 +1,20 @@
+import sand3d as s3d
+FLANGE_WIDTH = 80.0
+FLANGE_LENGTH = 60.0
+FLANGE_THICKNESS = 5.0
+ROUNDED_EDGE_RADIUS = 10.0
+HOLE_DIAMETER = 36.0
+MOUNT_HOLE_DIAMETER = 8.0
+MOUNT_HOLE_OFFSET = 15.0
+RIB_WIDTH = 10.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 2.0
+CHAMFER_DISTANCE = 1.0
+plate = s3d.extrude("Flange", s3d.rect(FLANGE_WIDTH, FLANGE_LENGTH, r=ROUNDED_EDGE_RADIUS), FLANGE_THICKNESS)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=FLANGE_THICKNESS)
+plate = s3d.join(plate, boss)
+plate = s3d.hole(plate, HOLE_DIAMETER)
+plate = s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, FLANGE_WIDTH-2*MOUNT_HOLE_OFFSET, FLANGE_LENGTH-2*MOUNT_HOLE_OFFSET))
+long_rib = s3d.at(s3d.box("LongitudinalRib", RIB_WIDTH, FLANGE_LENGTH, FLANGE_THICKNESS), z=-FLANGE_THICKNESS)
+cross_rib = s3d.at(s3d.box("CrossRib", FLANGE_WIDTH, RIB_WIDTH, FLANGE_THICKNESS), z=-FLANGE_THICKNESS)
+plate = s3d.join(plate, long_rib, cross_rib)

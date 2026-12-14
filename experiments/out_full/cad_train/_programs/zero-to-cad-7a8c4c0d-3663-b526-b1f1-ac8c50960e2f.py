@@ -1,0 +1,24 @@
+import sand3d as s3d
+KNOB_RADIUS = 30.0
+KNOB_HEIGHT = 20.0
+CENTRAL_HOLE_RADIUS = 8.0
+SOCKET_RADIUS = 2.5
+SOCKET_DEPTH = 5.0
+NOTCH_WIDTH = 6.0
+NOTCH_HEIGHT = 4.0
+NOTCH_DEPTH = 2.0
+GRIP_ZONE_START = 5.0
+GRIP_ZONE_HEIGHT = 8.0
+KNURL_WIDTH = 2.0
+KNURL_DEPTH = 1.0
+KNURL_COUNT = 12
+CHAMFER_DIST = 0.8
+knob = s3d.cylinder("Knob", 2 * KNOB_RADIUS, KNOB_HEIGHT)
+s3d.hole(knob, 2 * CENTRAL_HOLE_RADIUS)
+notch = s3d.box("Rim notch", NOTCH_WIDTH, NOTCH_HEIGHT, NOTCH_DEPTH + KNOB_HEIGHT / 10)
+notch = s3d.at(notch, y=KNOB_RADIUS - NOTCH_DEPTH, z=KNOB_HEIGHT - NOTCH_DEPTH)
+s3d.cut(knob, notch)
+grips = s3d.box("Grip cut", KNURL_WIDTH, KNURL_DEPTH, GRIP_ZONE_HEIGHT)
+grips = s3d.at(grips, z=GRIP_ZONE_START, on=s3d.ring(KNURL_COUNT, KNOB_RADIUS - KNURL_DEPTH / 2))
+s3d.cut(knob, grips)
+s3d.chamfer(knob, CHAMFER_DIST, edges="top")

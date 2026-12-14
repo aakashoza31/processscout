@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 50.8
+BORE_DIAMETER = 20.6502
+THICKNESS = 15.875
+HOLE_SPACING_RADIUS = 19.05
+HOLE_X = 16.5
+HOLE_Y = 9.525
+HOLE_DIAMETER = 4.7752
+COUNTERBORE_DIAMETER = 8.7376
+COUNTERBORE_DEPTH = 3.9624
+RADIAL_HOLE_DIAMETER = 3.175
+RADIAL_HOLE_Z = 7.9502
+
+body = s3d.cylinder("Flanged ring", OUTER_DIAMETER, THICKNESS)
+s3d.hole(body, BORE_DIAMETER, depth=THICKNESS + 2)
+mounts = [(0, HOLE_SPACING_RADIUS), (-HOLE_X, -HOLE_Y), (HOLE_X, -HOLE_Y)]
+s3d.hole(body, HOLE_DIAMETER, on=mounts, depth=THICKNESS + 2, cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))
+radial = s3d.cylinder("Radial cross-hole tool", RADIAL_HOLE_DIAMETER, OUTER_DIAMETER / 2 + 2)
+radial = s3d.at(radial, x=-(OUTER_DIAMETER / 4 + 2), z=RADIAL_HOLE_Z, ry=90, rz=60)
+s3d.cut(body, radial)

@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+WHEEL_RADIUS = 40.0
+WHEEL_WIDTH = 15.0
+RIB_COUNT = 12
+RIB_HEIGHT = 5.0
+RIB_WIDTH = 4.0
+GEAR_PITCH_RADIUS = 30.0
+GEAR_TOOTH_DEPTH = 3.0
+GEAR_TOOTH_COUNT = 20
+CENTRAL_HOLE_DIAMETER = 8.0
+CHAMFER_DISTANCE = 0.8
+
+wheel = s3d.cylinder("Wheel", 2 * WHEEL_RADIUS, WHEEL_WIDTH)
+ribs = s3d.at(s3d.box("Rib", RIB_HEIGHT, RIB_WIDTH, WHEEL_WIDTH), on=s3d.ring(RIB_COUNT, WHEEL_RADIUS - RIB_HEIGHT * 0.25))
+s3d.join(wheel, ribs)
+s3d.hole(wheel, CENTRAL_HOLE_DIAMETER)
+s3d.chamfer(wheel, CHAMFER_DISTANCE, edges="top", angle=45)
+s3d.at(wheel, z=WHEEL_WIDTH / 2)

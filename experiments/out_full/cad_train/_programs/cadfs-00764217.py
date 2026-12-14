@@ -1,0 +1,8 @@
+import sand3d as s3d
+OUTER_LENGTH = 110
+OUTER_WIDTH = 80
+BORDER = 5
+EXTRUSION_DEPTH = 9
+OFFSET_DISTANCE = 25
+frame = s3d.extrude("RectangularFrame", s3d.rect(OUTER_LENGTH, OUTER_WIDTH), EXTRUSION_DEPTH)
+s3d.pocket(frame, s3d.rect(OUTER_LENGTH - 2 * BORDER, OUTER_WIDTH - 2 * BORDER), depth=EXTRUSION_DEPTH)

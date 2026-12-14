@@ -12,8 +12,8 @@ from concurrent.futures import ThreadPoolExecutor
 PKG_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 BODY = r'''
-def one(file, th):
-  r = scout(file, None, thresholds=th)
+def one(file, th, entry=None):
+  r = scout(file, entry or None, thresholds=th)
   out = dict(error=r["error"], seconds=r["seconds"], n_parts=r["n_parts"], n_unique=r["n_unique"], parts=[])
   for p in r["parts"]:
       m = p["measures"]
@@ -43,7 +43,7 @@ th = config.apply(config.load(sys.argv[3] or None))
 '''
 
 CHILD = HEAD + BODY + r'''
-print("@@RESULT " + json.dumps(one(sys.argv[2], th), default=str))
+print("@@RESULT " + json.dumps(one(sys.argv[2], th, sys.argv[4] if len(sys.argv) > 4 else None), default=str))
 '''
 
 # many programs per process (saves start-up time); a per-program alarm stops a hang
@@ -57,7 +57,7 @@ tmo = int(sys.argv[2])
 for it in items:
   signal.alarm(tmo)
   try:
-    out = one(it["file"], th)
+    out = one(it["file"], th, it.get("entry"))
   except TimeoutError:
     out = dict(error=f"timeout {tmo}s", parts=[])
   except Exception as e:
@@ -70,7 +70,7 @@ for it in items:
 
 def run_one(item, timeout, config_path):
     try:
-        cp = subprocess.run([sys.executable, "-I", "-c", CHILD, PKG_PARENT, item["file"], config_path or ""],
+        cp = subprocess.run([sys.executable, "-I", "-c", CHILD, PKG_PARENT, item["file"], config_path or "", item.get("entry") or ""],
                             capture_output=True, text=True, timeout=timeout, cwd="/tmp" if os.path.isdir("/tmp") else None)
         line = next((l for l in cp.stdout.splitlines() if l.startswith("@@RESULT ")), None)
         if line is None:

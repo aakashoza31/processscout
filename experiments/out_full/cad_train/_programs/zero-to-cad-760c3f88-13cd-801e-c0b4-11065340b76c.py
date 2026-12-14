@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+SHOULDER_DIAMETER = 100.0
+SHOULDER_LENGTH = 15.0
+GEAR_OUTER_DIAMETER = 80.0
+GEAR_BODY_LENGTH = 20.0
+GEAR_INNER_DIAMETER = 40.0
+NUM_TEETH = 12
+TOOTH_WIDTH = 5.0
+TOOTH_HEIGHT = 5.0
+TOOTH_DEPTH = GEAR_BODY_LENGTH
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_RADIUS = 40.0
+CHAMFER_SIZE = 1.0
+
+shoulder = s3d.cylinder("shoulder", SHOULDER_DIAMETER, SHOULDER_LENGTH)
+body = s3d.at(s3d.cylinder("gear body", GEAR_OUTER_DIAMETER, GEAR_BODY_LENGTH), z=SHOULDER_LENGTH)
+teeth = s3d.at(s3d.box("tooth", TOOTH_WIDTH, TOOTH_DEPTH, TOOTH_HEIGHT), on=s3d.ring(NUM_TEETH, GEAR_OUTER_DIAMETER / 2 + TOOTH_HEIGHT / 2), z=0)
+s3d.join(shoulder, body, teeth)
+s3d.hole(shoulder, GEAR_INNER_DIAMETER)
+s3d.hole(shoulder, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, MOUNT_HOLE_RADIUS))
+s3d.chamfer(shoulder, CHAMFER_SIZE, edges="top")

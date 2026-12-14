@@ -1,0 +1,33 @@
+import sand3d as s3d
+import math
+
+BRACKET_LENGTH = 80.0
+BRACKET_HEIGHT = 40.0
+BRACKET_THICKNESS = 8.0
+GUSSET_WIDTH = 20.0
+GUSSET_HEIGHT = 30.0
+HOLE_DIAMETER = 6.0
+HOLE_DEPTH = 5.0
+HOLE_TRIANGLE_SIDE = 20.0
+CHAMFER_DISTANCE = 1.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 6.0
+RIB_SPACING = 20.0
+
+left = -BRACKET_LENGTH / 2 + GUSSET_WIDTH / 2
+base = s3d.extrude("bracket", s3d.poly([
+    (left, -BRACKET_HEIGHT / 2),
+    (BRACKET_LENGTH / 2 + GUSSET_WIDTH / 2, -BRACKET_HEIGHT / 2),
+    (BRACKET_LENGTH / 2 + GUSSET_WIDTH / 2, BRACKET_HEIGHT / 2),
+    (left, BRACKET_HEIGHT / 2),
+    (left, GUSSET_HEIGHT / 2),
+    (-BRACKET_LENGTH / 2 - GUSSET_WIDTH / 2, 0),
+    (left, -GUSSET_HEIGHT / 2),
+]), BRACKET_THICKNESS)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)
+r = HOLE_TRIANGLE_SIDE / math.sqrt(3.0)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=[
+    (GUSSET_WIDTH / 2, 2.0 * r / 3.0),
+    (GUSSET_WIDTH / 2 - r, -r / 3.0),
+    (GUSSET_WIDTH / 2 + r, -r / 3.0),
+])

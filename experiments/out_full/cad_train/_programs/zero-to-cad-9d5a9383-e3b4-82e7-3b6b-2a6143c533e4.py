@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+STRIP_LENGTH = 100.0
+STRIP_WIDTH = 40.0
+STRIP_THICKNESS = 6.0
+BEARING_GROOVE_WIDTH = 12.0
+BEARING_GROOVE_LENGTH = 80.0
+BEARING_GROOVE_DEPTH = 3.0
+PIN_DIAMETER = 4.0
+PIN_HEIGHT = 5.0
+PIN_SPACING = 20.0
+NUM_PINS = 3
+CHAMFER_SIZE = 0.5
+MOUNTING_HOLE_DIA = 5.0
+MOUNTING_HOLE_SPACING = 30.0
+MOUNTING_HOLE_OFFSET = 10.0
+SLOT_WIDTH = 6.0
+SLOT_HEIGHT = 10.0
+SLOT_DEPTH = 2.0
+
+base = s3d.extrude("parametric_part", s3d.rect(STRIP_WIDTH, STRIP_LENGTH, chamfer=CHAMFER_SIZE), STRIP_THICKNESS)
+s3d.pocket(base, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT, chamfer=CHAMFER_SIZE), depth=SLOT_DEPTH, on=s3d.grid(1, 2, py=STRIP_LENGTH - 30.0).move(y=0).move(x=0).turn())
+s3d.pocket(base, s3d.rect(BEARING_GROOVE_WIDTH, BEARING_GROOVE_LENGTH, chamfer=CHAMFER_SIZE), depth=BEARING_GROOVE_DEPTH, on=base.face("top").move(y=-STRIP_LENGTH / 4))
+pins = s3d.at(s3d.cylinder("pin", PIN_DIAMETER, PIN_HEIGHT), on=s3d.grid(NUM_PINS, 1, PIN_SPACING))
+s3d.join(base, pins)
+s3d.hole(base, MOUNTING_HOLE_DIA, on=s3d.grid(1, 2, py=MOUNTING_HOLE_SPACING).move(x=MOUNTING_HOLE_OFFSET))

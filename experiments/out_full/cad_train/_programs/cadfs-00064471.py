@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 30
+OUTER_WIDTH = 10
+EXTRUSION_DEPTH = 10
+SHELL_THICKNESS = 2.5
+
+shell = s3d.extrude("shell", s3d.rect(OUTER_LENGTH, OUTER_WIDTH), EXTRUSION_DEPTH)
+s3d.pocket(shell, s3d.rect(OUTER_LENGTH - 2 * SHELL_THICKNESS, OUTER_WIDTH - 2 * SHELL_THICKNESS), EXTRUSION_DEPTH - SHELL_THICKNESS, on=shell.face("top"))

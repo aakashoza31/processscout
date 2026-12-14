@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+FLANGE_OUTER_HALF = 118.5
+FLANGE_INNER_HALF = 113.5
+DUCT_HALF = 82.0
+TRANSITION_DEPTH = 20.0
+STRAIGHT_DEPTH = 16.0
+WALL_THICKNESS = 1.0
+
+outer = s3d.loft("outer duct", s3d.at(s3d.rect(2 * DUCT_HALF, 2 * DUCT_HALF), z=0), s3d.at(s3d.rect(2 * DUCT_HALF, 2 * DUCT_HALF), z=STRAIGHT_DEPTH), s3d.at(s3d.rect(2 * FLANGE_INNER_HALF, 2 * FLANGE_INNER_HALF), z=STRAIGHT_DEPTH + TRANSITION_DEPTH))
+inner = s3d.loft("inner duct", s3d.at(s3d.rect(2 * (DUCT_HALF - WALL_THICKNESS), 2 * (DUCT_HALF - WALL_THICKNESS)), z=0), s3d.at(s3d.rect(2 * (DUCT_HALF - WALL_THICKNESS), 2 * (DUCT_HALF - WALL_THICKNESS)), z=STRAIGHT_DEPTH), s3d.at(s3d.rect(2 * (FLANGE_INNER_HALF - WALL_THICKNESS), 2 * (FLANGE_INNER_HALF - WALL_THICKNESS)), z=STRAIGHT_DEPTH + TRANSITION_DEPTH))
+flange = s3d.extrude("flange", s3d.rect(2 * FLANGE_OUTER_HALF, 2 * FLANGE_OUTER_HALF), WALL_THICKNESS)
+flange = s3d.at(flange, z=STRAIGHT_DEPTH + TRANSITION_DEPTH - WALL_THICKNESS)
+s3d.cut(outer, inner)
+s3d.cut(flange, s3d.at(s3d.extrude("flange opening", s3d.rect(2 * (FLANGE_INNER_HALF - WALL_THICKNESS), 2 * (FLANGE_INNER_HALF - WALL_THICKNESS)), WALL_THICKNESS), z=STRAIGHT_DEPTH + TRANSITION_DEPTH - WALL_THICKNESS))
+s3d.join(outer, flange)

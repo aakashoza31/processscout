@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+HUB_RADIUS = 6.35
+HUB_LENGTH = 25.4
+DISC_RADIUS = 63.5
+DISC_THICKNESS = 5.08
+EDGE_FILLET = 2.54
+
+DISC_CORE_RADIUS = DISC_RADIUS - EDGE_FILLET
+HUB_TOP = DISC_THICKNESS + HUB_LENGTH
+
+profile = s3d.poly([
+    (0, 0),
+    (DISC_CORE_RADIUS, 0),
+    s3d.arc(center=(DISC_CORE_RADIUS, EDGE_FILLET), r=EDGE_FILLET, start=-90, end=0),
+    (DISC_RADIUS, DISC_THICKNESS - EDGE_FILLET),
+    s3d.arc(center=(DISC_CORE_RADIUS, DISC_THICKNESS - EDGE_FILLET), r=EDGE_FILLET, start=0, end=90),
+    (HUB_RADIUS, DISC_THICKNESS),
+    (HUB_RADIUS, HUB_TOP),
+    (0, HUB_TOP),
+])
+s3d.revolve("ParametricDisc", profile)

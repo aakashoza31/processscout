@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+OUTER_DIA = 80.0
+INNER_DIA = 40.0
+THICKNESS = 10.0
+COUNTERBORE_DIA = 30.0
+COUNTERBORE_DEPTH = 6.0
+GROOVE_WIDTH = 4.0
+GROOVE_DEPTH = 1.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_COUNT = 8
+MOUNT_HOLE_RADIUS = OUTER_DIA / 2 - 6.0
+HEX_FLAT_TO_FLAT = 12.0
+HEX_DEPTH = 2.5
+CHAMFER_DIST = 0.5
+
+plate = s3d.cylinder("Annular plate", OUTER_DIA, THICKNESS)
+s3d.hole(plate, INNER_DIA)
+groove = s3d.tube("groove tool", OUTER_DIA, OUTER_DIA - 2 * GROOVE_WIDTH, GROOVE_DEPTH)
+s3d.at(groove, z=THICKNESS - GROOVE_DEPTH)
+s3d.cut(plate, groove)
+s3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS, angle=360 / MOUNT_HOLE_COUNT))

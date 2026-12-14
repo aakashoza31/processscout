@@ -1,0 +1,19 @@
+import sand3d as s3d
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 10.0
+RECESS_RADIUS = 20.0
+RECESS_DEPTH = 6.0
+HOLE_DIAMETER = 8.0
+HOLE_OFFSET = 10.0
+CHAMFER_SIZE = 1.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 20.0
+RIB_COUNT = int((PLATE_LENGTH - 2 * HOLE_OFFSET) / RIB_SPACING) + 1
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT), on=s3d.grid(RIB_COUNT, 1, RIB_SPACING), z=-RIB_HEIGHT)
+s3d.join(plate, ribs)
+s3d.pocket(plate, s3d.circle(2 * RECESS_RADIUS), depth=RECESS_DEPTH, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_OFFSET, PLATE_WIDTH - 2 * HOLE_OFFSET))

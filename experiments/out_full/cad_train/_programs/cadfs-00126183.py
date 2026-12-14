@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 381.0
+INNER_DIAMETER = 304.8
+BODY_DEPTH = 406.4
+NOTCH_DIAMETER = 203.2
+NOTCH_OFFSET = 25.4
+NOTCH_DEPTH = 254.0
+
+body = s3d.tube("ParametricShell", OUTER_DIAMETER, INNER_DIAMETER, BODY_DEPTH)
+notch = s3d.at(s3d.cylinder("notch tool", NOTCH_DIAMETER, NOTCH_DEPTH), y=OUTER_DIAMETER / 2 - NOTCH_OFFSET, rx=90)
+s3d.cut(body, notch)

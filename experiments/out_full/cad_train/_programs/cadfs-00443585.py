@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 45.0
+PLATE_HEIGHT = 80.0
+PLATE_DEPTH = 5.842
+HOLE_RADIUS = 2.275
+HOLE_SPACING = 15.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_DEPTH)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(2, 1, HOLE_SPACING).move(y=-PLATE_HEIGHT / 2 + 10.0))

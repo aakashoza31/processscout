@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+HOUSING_WIDTH = 80
+HOUSING_HEIGHT = 50
+HOUSING_THICKNESS = 20
+BEARING_RADIUS = 12
+BEARING_DEPTH = 10
+TAB_THICKNESS = 5
+TAB_WIDTH = 15
+TAB_HEIGHT = 8
+TAB_CHAMFER = 1
+COOLANT_HOLE_DIAMETER = 6
+COOLANT_HOLE_OFFSET_X = 20
+
+housing = s3d.box("Housing", HOUSING_WIDTH, HOUSING_HEIGHT, HOUSING_THICKNESS)
+s3d.hole(housing, BEARING_RADIUS * 2, depth=BEARING_DEPTH, on=s3d.Frame((0, HOUSING_HEIGHT / 2, HOUSING_THICKNESS / 2), normal=(0, 1, 0)))
+tab_profile = s3d.poly([(-TAB_THICKNESS / 2, -TAB_HEIGHT / 2), (TAB_THICKNESS / 2 - TAB_CHAMFER, -TAB_HEIGHT / 2), (TAB_THICKNESS / 2, -TAB_HEIGHT / 2 + TAB_CHAMFER), (TAB_THICKNESS / 2, TAB_HEIGHT / 2 - TAB_CHAMFER), (TAB_THICKNESS / 2 - TAB_CHAMFER, TAB_HEIGHT / 2), (-TAB_THICKNESS / 2, TAB_HEIGHT / 2)])
+tab = s3d.extrude("tab", tab_profile, TAB_WIDTH, both=True)
+tab = s3d.at(tab, x=HOUSING_WIDTH / 2 + TAB_THICKNESS / 2, z=HOUSING_THICKNESS / 2, rx=90)
+other_tab = s3d.transform(s3d.copy(tab), mirror="x")
+s3d.join(housing, tab, other_tab)
+s3d.hole(housing, COOLANT_HOLE_DIAMETER, on=(COOLANT_HOLE_OFFSET_X, 0), depth=HOUSING_THICKNESS * 2)

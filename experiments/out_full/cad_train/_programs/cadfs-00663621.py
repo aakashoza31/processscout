@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 17.2
+HOLE_RADIUS = 2.58
+HOLE_COUNT = 8
+BOLT_CIRCLE_RADIUS = 10.16
+CENTER_HOLE_RADIUS = 1.5875
+THICKNESS = 2.54
+
+wheel = s3d.extrude("Wheel", s3d.circle(OUTER_RADIUS * 2), THICKNESS)
+s3d.hole(wheel, CENTER_HOLE_RADIUS * 2)
+s3d.hole(wheel, HOLE_RADIUS * 2, on=s3d.ring(HOLE_COUNT, BOLT_CIRCLE_RADIUS))

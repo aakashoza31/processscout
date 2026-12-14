@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+KNOB_OUTER_RADIUS = 30.0
+KNOB_BASE_HEIGHT = 12.0
+RIB_OFFSET = 4.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 5.0
+CENTRAL_HOLE_DIAMETER = 8.0
+TOP_CHAMFER = 0.5
+GRIP_NOTCH_WIDTH = 6.0
+GRIP_NOTCH_DEPTH = 3.0
+GRIP_NOTCH_SPACING = 90.0
+
+RIB_OUTER_RADIUS = KNOB_OUTER_RADIUS - RIB_OFFSET
+RIB_INNER_RADIUS = RIB_OUTER_RADIUS - RIB_THICKNESS
+
+knob = s3d.cylinder("Knob", 2 * KNOB_OUTER_RADIUS, KNOB_BASE_HEIGHT)
+rim = s3d.at(s3d.tube("Raised annular rib", 2 * RIB_OUTER_RADIUS, 2 * RIB_INNER_RADIUS, RIB_HEIGHT), z=KNOB_BASE_HEIGHT)
+s3d.join(knob, rim)
+recess = s3d.at(s3d.cylinder("Rib interior overlap", 2 * RIB_INNER_RADIUS, 1.0), z=KNOB_BASE_HEIGHT - 1.0)
+s3d.cut(knob, recess)
+s3d.hole(knob, CENTRAL_HOLE_DIAMETER)
+s3d.chamfer(knob, TOP_CHAMFER, edges="top", angle=30)

@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 45.0
+INNER_RADIUS = 25.0
+PLATE_THICKNESS = 5.0
+RECESS_DEPTH = 2.0
+HOLE_RADIUS = 6.0
+BLIND_HOLE_DEPTH = 4.0
+RIB_COUNT = 8
+RIB_WIDTH = 2.0
+RIB_HEIGHT = 8.0
+RIB_DEPTH = 1.0
+CHAMFER_SIZE = 0.5
+
+OUTER_DISC_HEIGHT = PLATE_THICKNESS - RECESS_DEPTH
+
+base = s3d.extrude("base", s3d.circle(OUTER_RADIUS * 2), OUTER_DISC_HEIGHT)
+inner = s3d.extrude("inner", s3d.circle(INNER_RADIUS * 2), PLATE_THICKNESS)
+s3d.join(base, inner)
+s3d.hole(base, HOLE_RADIUS * 2, depth=BLIND_HOLE_DEPTH)
+s3d.chamfer(base, CHAMFER_SIZE, angle=30)

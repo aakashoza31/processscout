@@ -1,0 +1,16 @@
+import sand3d as s3d
+PLATE_LENGTH = 134.96
+PLATE_WIDTH = 69.98
+PLATE_THICKNESS = 3.81
+POST_HEIGHT = 53.848
+PLATE_CENTER_X = 1.35
+PLATE_CENTER_Y = 4.72
+POST_1_X = -59.86 - PLATE_CENTER_X
+POST_2_X = 60.47 - PLATE_CENTER_X
+POST_Y = -PLATE_CENTER_Y
+POST_1_RADIUS = 3.22
+POST_2_RADIUS = 3.26
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+post_1 = s3d.at(s3d.cylinder("post_1", 2 * POST_1_RADIUS, POST_HEIGHT), x=POST_1_X, y=POST_Y)
+post_2 = s3d.at(s3d.cylinder("post_2", 2 * POST_2_RADIUS, POST_HEIGHT), x=POST_2_X, y=POST_Y)
+s3d.join(plate, post_1, post_2)

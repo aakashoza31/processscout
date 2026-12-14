@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 20.0
+CUTOUT_WIDTH = 30.0
+CUTOUT_HEIGHT = 12.0
+CUTOUT_OFFSET = 5.0
+CUTOUT_DEPTH_FACTOR = 0.6
+HOLE_DIAMETER = 8.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 15.0
+CORNER_POCKET_SIZE = 15.0
+CORNER_POCKET_DEPTH = 5.0
+CORNER_CHAMFER = 1.5
+SLOT_WIDTH = 8.0
+SLOT_LENGTH = 20.0
+SLOT_DEPTH = 5.0
+SLOT_SPACING = 12.0
+WEB_THICKNESS = 4.0
+WEB_HEIGHT = 6.0
+DIAG_CUT_WIDTH = 10.0
+DIAG_CUT_DEPTH = 8.0
+
+base = s3d.extrude("Base", s3d.poly([(-BLOCK_LENGTH / 2, -BLOCK_WIDTH / 2), (BLOCK_LENGTH / 2, -BLOCK_WIDTH / 2), (BLOCK_LENGTH / 2, BLOCK_WIDTH / 2 - CORNER_CHAMFER), (BLOCK_LENGTH / 2 - CORNER_CHAMFER, BLOCK_WIDTH / 2), (-BLOCK_LENGTH / 2, BLOCK_WIDTH / 2)]), BLOCK_HEIGHT)
+s3d.cut(base, s3d.at(s3d.extrude("Peripheral Cutout", s3d.rect(BLOCK_HEIGHT * CUTOUT_DEPTH_FACTOR, CUTOUT_WIDTH), CUTOUT_HEIGHT, both=True), x=BLOCK_LENGTH / 2 - BLOCK_HEIGHT * CUTOUT_DEPTH_FACTOR / 2, y=CUTOUT_OFFSET, z=BLOCK_HEIGHT / 2))
+s3d.hole(base, HOLE_DIAMETER, on=(HOLE_OFFSET_X, HOLE_OFFSET_Y))
+s3d.pocket(base, s3d.rect(CORNER_POCKET_SIZE, CORNER_POCKET_SIZE), depth=CORNER_POCKET_DEPTH, on=base.face("top").move(x=BLOCK_LENGTH / 2 - CORNER_POCKET_SIZE / 2, y=BLOCK_WIDTH / 2 - CORNER_POCKET_SIZE / 2))
+slots = s3d.at(s3d.extrude("Side Slots", s3d.rect(SLOT_DEPTH, SLOT_WIDTH), SLOT_LENGTH, both=True), on=s3d.grid(1, 2, 0, SLOT_SPACING).move(x=BLOCK_LENGTH / 2 - SLOT_DEPTH / 2, z=BLOCK_HEIGHT / 2))
+s3d.cut(base, slots)
+other_slots = s3d.at(s3d.extrude("Other Side Slots", s3d.rect(SLOT_DEPTH, SLOT_WIDTH), SLOT_LENGTH, both=True), on=s3d.grid(1, 2, 0, SLOT_SPACING).move(x=-BLOCK_LENGTH / 2 + SLOT_DEPTH / 2, z=BLOCK_HEIGHT / 2))
+s3d.cut(base, other_slots)
+s3d.pocket(base, s3d.rect(WEB_THICKNESS, BLOCK_WIDTH - 2 * WEB_THICKNESS), depth=WEB_HEIGHT, on=base.face("top"))
+diagonal = s3d.at(s3d.extrude("Diagonal Cut", s3d.rect(DIAG_CUT_WIDTH, DIAG_CUT_DEPTH), BLOCK_LENGTH, both=True), x=0, y=BLOCK_WIDTH / 2 - DIAG_CUT_DEPTH / 2, z=BLOCK_HEIGHT / 2, ry=45)
+s3d.cut(base, diagonal)

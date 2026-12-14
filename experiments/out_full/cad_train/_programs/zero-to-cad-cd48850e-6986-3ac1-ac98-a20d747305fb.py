@@ -1,0 +1,23 @@
+import sand3d as s3d
+OUTER_RADIUS = 30.0
+WALL_THICKNESS = 4.0
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+HEIGHT = 40.0
+GROOVE_DEPTH = 2.0
+GROOVE_WIDTH = 5.0
+GROOVE_POSITION = 20.0
+SNAP_LATCH_WIDTH = 10.0
+SNAP_LATCH_THICKNESS = 2.0
+SNAP_LATCH_EXTENSION = 6.0
+SNAP_LATCH_OVERLAP = 0.5
+SNAP_LATCH_CENTER_Z = HEIGHT / 2.0
+CHAMFER_DISTANCE = 0.5
+latch_depth = SNAP_LATCH_EXTENSION + SNAP_LATCH_OVERLAP
+x_shift = -(OUTER_RADIUS - SNAP_LATCH_OVERLAP + latch_depth) / 2
+body = s3d.at(s3d.tube("Body", OUTER_RADIUS * 2, INNER_RADIUS * 2, HEIGHT), rx=90, x=x_shift, y=HEIGHT / 2, z=OUTER_RADIUS)
+groove = s3d.at(s3d.cylinder("Groove cutter", (OUTER_RADIUS - GROOVE_DEPTH) * 2, GROOVE_WIDTH), x=x_shift, y=-HEIGHT / 2, z=GROOVE_POSITION + GROOVE_WIDTH / 2 + OUTER_RADIUS)
+s3d.cut(body, groove)
+latch = s3d.box("Latch", latch_depth, SNAP_LATCH_WIDTH, SNAP_LATCH_THICKNESS)
+latch = s3d.at(latch, x=OUTER_RADIUS - SNAP_LATCH_OVERLAP + latch_depth / 2 + x_shift, z=OUTER_RADIUS)
+s3d.join(body, latch)
+s3d.chamfer(body, CHAMFER_DISTANCE, angle=30)

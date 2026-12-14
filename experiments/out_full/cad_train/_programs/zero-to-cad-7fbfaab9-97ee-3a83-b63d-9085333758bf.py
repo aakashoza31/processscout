@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+WIDTH = 80
+HEIGHT = 80
+THICKNESS = 5
+CHAMFER = 5
+
+plate = s3d.extrude("Plate", s3d.poly([(-WIDTH / 2 + CHAMFER, -HEIGHT / 2), (WIDTH / 2 - CHAMFER, -HEIGHT / 2), (WIDTH / 2, -HEIGHT / 2 + CHAMFER), (WIDTH / 2, HEIGHT / 2 - CHAMFER), (WIDTH / 2 - CHAMFER, HEIGHT / 2), (-WIDTH / 2 + CHAMFER, HEIGHT / 2), (-WIDTH / 2, HEIGHT / 2 - CHAMFER), (-WIDTH / 2, -HEIGHT / 2 + CHAMFER)]), THICKNESS)

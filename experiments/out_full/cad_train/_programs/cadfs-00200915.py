@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BOTTOM_Z = -33.92
+BULB_MID_Z = -25.29
+BULB_END_Z = -20.72
+STEM_JOIN_Z = 6.08
+FLANGE_Z = 8.91
+TOP_Z = 14.57
+BOTTOM_RADIUS = 13.0
+BULB_MID_RADIUS = 13.86
+BULB_END_RADIUS = 6.5
+STEM_RADIUS = 8.37
+FLANGE_RADIUS = 11.2
+TOP_RADIUS = 10.72
+
+profile = s3d.poly([
+    (0, 0),
+    (BOTTOM_RADIUS, 0),
+    s3d.arc(through=(BULB_MID_RADIUS, BULB_MID_Z - BOTTOM_Z), to=(BULB_END_RADIUS, BULB_END_Z - BOTTOM_Z)),
+    (STEM_RADIUS, STEM_JOIN_Z - BOTTOM_Z),
+    (FLANGE_RADIUS, FLANGE_Z - BOTTOM_Z),
+    (STEM_RADIUS, FLANGE_Z - BOTTOM_Z),
+    s3d.arc(through=(10.11, 11.51 - BOTTOM_Z), to=(TOP_RADIUS, TOP_Z - BOTTOM_Z)),
+    (0, TOP_Z - BOTTOM_Z),
+])
+s3d.revolve("ParametricRevolvedSolid", profile)

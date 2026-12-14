@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 80.0
+BASE_THICKNESS = 5.0
+RIB_OUTER_RADIUS = 35.0
+RIB_INNER_RADIUS = 25.0
+RIB_HEIGHT = 6.0
+RIB_RECT_WIDTH = RIB_OUTER_RADIUS * 1.2
+RIB_RECT_HEIGHT = RIB_OUTER_RADIUS * 0.2
+HOLE_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 8.0
+COUNTERSINK_ANGLE = 90.0
+HOLE_OFFSET_RADIUS = (RIB_OUTER_RADIUS + RIB_INNER_RADIUS) / 2.0
+
+base = s3d.box("Base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+rib = s3d.cylinder("Outer rib", 2 * RIB_OUTER_RADIUS, RIB_HEIGHT)
+reinforcement = s3d.box("Rectangular reinforcement", RIB_RECT_WIDTH, RIB_RECT_HEIGHT, RIB_HEIGHT)
+s3d.join(rib, reinforcement)
+rib = s3d.at(rib, z=BASE_THICKNESS)
+s3d.join(base, rib)
+cavity = s3d.at(s3d.cylinder("Inner cavity", 2 * RIB_INNER_RADIUS, RIB_HEIGHT), z=BASE_THICKNESS)
+s3d.cut(base, cavity)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(4, HOLE_OFFSET_RADIUS), csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))

@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+FLANGE_OUTER_DIA = 80.0
+FLANGE_THICKNESS = 8.0
+CENTRAL_BOSS_DIA = 30.0
+CENTRAL_BOSS_HEIGHT = 12.0
+GROOVE_DIA = 24.0
+GROOVE_DEPTH = 2.0
+HOLE_CLEARANCE = 9.0
+HOLE_SPACING_X = 40.0
+HOLE_SPACING_Y = 30.0
+HOLE_DEPTH = FLANGE_THICKNESS + CENTRAL_BOSS_HEIGHT + 2.0
+RIM_CHAMFER = 1.0
+EDGE_CHAMFER = 0.5
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 2.0
+RIB_Z_OFFSET = FLANGE_THICKNESS - 0.5
+
+INNER_START = CENTRAL_BOSS_DIA / 2 + RIM_CHAMFER
+RIB_LENGTH = FLANGE_OUTER_DIA / 2 - RIM_CHAMFER - INNER_START
+
+flange = s3d.cylinder("flange", FLANGE_OUTER_DIA, FLANGE_THICKNESS)
+boss = s3d.cylinder("boss", CENTRAL_BOSS_DIA, CENTRAL_BOSS_HEIGHT)
+s3d.chamfer(boss, RIM_CHAMFER, edges="top")
+s3d.join(flange, boss)
+s3d.pocket(flange, s3d.circle(GROOVE_DIA), depth=GROOVE_DEPTH, on=flange.face("top"))
+s3d.hole(flange, HOLE_CLEARANCE, depth=HOLE_DEPTH + FLANGE_THICKNESS, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y))
+rib = s3d.extrude("rib", s3d.rect(RIB_WIDTH, RIB_LENGTH), RIB_HEIGHT)
+rib = s3d.at(rib, y=INNER_START + RIB_LENGTH / 2, z=RIB_Z_OFFSET)
+ribs = s3d.at(rib, on=s3d.ring(3, 0))
+s3d.join(flange, ribs)

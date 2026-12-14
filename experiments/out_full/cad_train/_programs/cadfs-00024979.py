@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BAR_LENGTH = 22.225
+STEM_WIDTH = 3.175
+BAR_THICKNESS = 3.175
+EXTRUSION_DEPTH = 896.1247
+BAR_TOP_Y = 9.39
+BAR_BOTTOM_Y = 6.22
+STEM_BOTTOM_Y = -16.01
+
+profile = s3d.poly([
+    (-BAR_LENGTH, BAR_TOP_Y),
+    (STEM_WIDTH, BAR_TOP_Y),
+    (STEM_WIDTH, STEM_BOTTOM_Y),
+    (0.0, STEM_BOTTOM_Y),
+    (0.0, BAR_BOTTOM_Y),
+    (-BAR_LENGTH, BAR_BOTTOM_Y),
+])
+part = s3d.extrude("ExtrudedLProfile", profile, EXTRUSION_DEPTH)

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_LENGTH = 50.0
+BASE_THICKNESS = 15.0
+RIB_HEIGHT = 5.0
+RIB_WIDTH = 5.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_OFFSET = 10.0
+RESISTOR_POCKET_WIDTH = 30.0
+RESISTOR_POCKET_LENGTH = 20.0
+RESISTOR_POCKET_DEPTH = 8.0
+SPLIT_GAP_WIDTH = 4.0
+CHAMFER_SIZE = 1.0
+
+base = s3d.box("Split resistor bracket", BASE_WIDTH, BASE_LENGTH, BASE_THICKNESS)
+ribs = s3d.at(s3d.box("Ribs", RIB_WIDTH, BASE_LENGTH, RIB_HEIGHT), on=s3d.grid(2, 1, (BASE_WIDTH - 2 * RIB_WIDTH) / 2), z=BASE_THICKNESS)
+s3d.join(base, ribs)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, BASE_WIDTH - 2 * MOUNT_HOLE_OFFSET, BASE_LENGTH - 2 * MOUNT_HOLE_OFFSET))
+s3d.pocket(base, s3d.rect(RESISTOR_POCKET_WIDTH, RESISTOR_POCKET_LENGTH), depth=RESISTOR_POCKET_DEPTH, on=base.face("top"))
+split = s3d.extrude("Split slot", s3d.slot(BASE_LENGTH, SPLIT_GAP_WIDTH), BASE_THICKNESS + RIB_HEIGHT + 2 * CHAMFER_SIZE)
+split = s3d.at(split, z=-CHAMFER_SIZE)
+s3d.cut(base, split)
+s3d.chamfer(base, CHAMFER_SIZE)

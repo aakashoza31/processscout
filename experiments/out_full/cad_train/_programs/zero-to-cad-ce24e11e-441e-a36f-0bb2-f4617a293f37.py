@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+CAP_OUTER_DIA = 80.0
+CAP_INNER_DIA = 64.0
+CAP_HEIGHT = 40.0
+FLANGE_THICKNESS = 8.0
+FLANGE_OUTER_DIA = 100.0
+WALL_THICKNESS = (CAP_OUTER_DIA - CAP_INNER_DIA) / 2.0
+GROOVE_DEPTH = 2.0
+GROOVE_WIDTH = 6.0
+GROOVE_POSITION = 20.0
+FILLET_RADIUS = 1.5
+CHAMFER_DISTANCE = 0.8
+HOLE_DIA = 5.0
+HOLE_SPACING = 30.0
+RIB_HEIGHT = 8.0
+RIB_THICKNESS = 4.0
+RIB_COUNT = 3
+CUTTER_EXTRA_DEPTH = 2.0
+
+body = s3d.cylinder("cap", CAP_OUTER_DIA, CAP_HEIGHT)
+body = s3d.join(body, s3d.at(s3d.cylinder("flange", FLANGE_OUTER_DIA, FLANGE_THICKNESS), z=0))
+s3d.hole(body, CAP_INNER_DIA, depth=CAP_HEIGHT)
+s3d.cut(body, s3d.at(s3d.cylinder("groove cutter", CAP_INNER_DIA + 2 * GROOVE_DEPTH, GROOVE_WIDTH), z=GROOVE_POSITION))
+rib = s3d.box("rib", RIB_THICKNESS, RIB_HEIGHT, WALL_THICKNESS)
+rib = s3d.at(rib, x=CAP_INNER_DIA / 2 + WALL_THICKNESS / 2, z=CAP_HEIGHT / 2)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, 0))
+body = s3d.join(body, ribs)
+s3d.chamfer(body, CHAMFER_DISTANCE, angle=30)

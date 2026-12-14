@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+LEVER_LENGTH = 80.0
+LEVER_WIDTH = 20.0
+ARM_THICKNESS = 8.0
+GRIP_LENGTH = 30.0
+GRIP_WIDTH = 30.0
+GRIP_EXTRA_HEIGHT = 4.0
+PILOT_HOLE_DIAMETER = 4.0
+PILOT_HOLE_OFFSET = 10.0
+SET_SCREW_HOLE_DIAMETER = 3.0
+SET_SCREW_DEPTH = 6.0
+KNURL_PITCH = 5.0
+KNURL_DIAMETER = 2.0
+KNURL_HEIGHT = 1.0
+CHAMFER_SIZE = 0.5
+
+GRIP_HEIGHT = ARM_THICKNESS + GRIP_EXTRA_HEIGHT
+PILOT_X = LEVER_LENGTH / 2 - PILOT_HOLE_OFFSET
+GRIP_CENTER_X = LEVER_LENGTH / 2 - GRIP_LENGTH / 2
+CUTTER_EXTRA = CHAMFER_SIZE * 2
+
+lever = s3d.box("Lever", LEVER_LENGTH, LEVER_WIDTH, ARM_THICKNESS)
+grip = s3d.at(s3d.box("Grip", GRIP_LENGTH, GRIP_WIDTH, GRIP_HEIGHT), x=GRIP_CENTER_X)
+s3d.join(lever, grip)
+s3d.hole(lever, PILOT_HOLE_DIAMETER, on=(PILOT_X, 0))
+side_hole = s3d.at(s3d.cylinder("Set screw cutter", SET_SCREW_HOLE_DIAMETER, SET_SCREW_DEPTH + CUTTER_EXTRA), x=PILOT_X, y=GRIP_WIDTH / 2 - SET_SCREW_DEPTH / 2 + CUTTER_EXTRA / 2, z=ARM_THICKNESS / 2, rx=90)
+s3d.cut(lever, side_hole)
+s3d.chamfer(lever, CHAMFER_SIZE, angle=30)
+knurl_cutter = s3d.cylinder("Knurl cutter", KNURL_DIAMETER, KNURL_HEIGHT + CUTTER_EXTRA)
+knurl_frames = s3d.grid(6, 6, KNURL_PITCH, KNURL_PITCH).move(x=GRIP_CENTER_X, y=0)
+knurl_cutters = s3d.at(knurl_cutter, on=knurl_frames, z=GRIP_HEIGHT - KNURL_HEIGHT)
+s3d.cut(lever, knurl_cutters)

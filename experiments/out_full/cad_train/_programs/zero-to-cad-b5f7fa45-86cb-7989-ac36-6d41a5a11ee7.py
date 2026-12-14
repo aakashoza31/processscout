@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+OUTER_FILLET_RADIUS = 3.0
+BOTTOM_FILLET_RADIUS = 1.0
+FRAME_HEIGHT = 12.0
+FRAME_THICKNESS = 4.0
+HEX_RADIUS = 20.0
+OUTER_HEX_DIAMETER = HEX_RADIUS * 2.0
+INNER_HEX_DIAMETER = (HEX_RADIUS - FRAME_THICKNESS) * 2.0
+HOLE_DIAMETER = 4.0
+CHAMFER_DISTANCE = 0.5
+HOLE_OFFSET_X = 15.0
+HOLE_OFFSET_Y = 10.0
+
+base = s3d.box("Result", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+s3d.fillet(base, OUTER_FILLET_RADIUS, edges="all")
+outer_frame = s3d.at(s3d.extrude("OuterFrame", s3d.polygon(6, OUTER_HEX_DIAMETER), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, outer_frame)
+inner = s3d.at(s3d.extrude("InnerCutter", s3d.polygon(6, INNER_HEX_DIAMETER), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.cut(base, inner)
+s3d.hole(base, HOLE_DIAMETER, on=[(HOLE_OFFSET_X, HOLE_OFFSET_Y), (-HOLE_OFFSET_X, HOLE_OFFSET_Y), (HOLE_OFFSET_X, -HOLE_OFFSET_Y), (-HOLE_OFFSET_X, -HOLE_OFFSET_Y), (0, 0)])
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="side", angle=89)

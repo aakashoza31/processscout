@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 30.0
+PLATE_THICKNESS = 8.0
+GROOVE_WIDTH = 10.0
+GROOVE_DEPTH = 2.0
+INNER_CHAMFER = 1.0
+NUM_MOUNT_HOLES = 6
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_MARGIN = 8.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 30.0
+RIB_THICKNESS = 2.0
+RIB_SPACING_X = 20.0
+RIB_SPACING_Y = 20.0
+NUM_RIBS_X = 3
+NUM_RIBS_Y = 3
+
+plate = s3d.cylinder("Plate", OUTER_DIAMETER, PLATE_THICKNESS)
+s3d.hole(plate, INNER_DIAMETER)
+s3d.chamfer(plate, INNER_CHAMFER, edges="top")
+groove = s3d.cylinder("Groove cutter", INNER_DIAMETER + 2 * GROOVE_WIDTH, GROOVE_DEPTH)
+groove = s3d.at(groove, z=PLATE_THICKNESS - GROOVE_DEPTH)
+s3d.cut(plate, groove)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.ring(NUM_MOUNT_HOLES, OUTER_DIAMETER / 2 - MOUNT_HOLE_MARGIN, angle=60))
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=s3d.grid(NUM_RIBS_X, NUM_RIBS_Y, RIB_SPACING_X, RIB_SPACING_Y))
+s3d.join(plate, ribs)

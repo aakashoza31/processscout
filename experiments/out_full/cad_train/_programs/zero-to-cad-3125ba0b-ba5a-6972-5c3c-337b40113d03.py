@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 70.0
+BRACKET_WIDTH = 45.0
+BRACKET_THICKNESS = 6.0
+REINFORCEMENT_LENGTH = 40.0
+REINFORCEMENT_WIDTH = 20.0
+REINFORCEMENT_HEIGHT = 4.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 0.8
+HOLE_DIAMETER = 8.5
+HOLE_OFFSET_X = 12.0
+HOLE_OFFSET_Y = 10.0
+POCKET_LENGTH = 30.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 2.0
+TAB_THICKNESS = 4.0
+TAB_LENGTH = 15.0
+TAB_HOLE_DIA = 8.5
+
+base = s3d.extrude("bracket", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH), BRACKET_THICKNESS)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="all")
+reinforcement = s3d.at(s3d.extrude("reinforcement", s3d.rect(REINFORCEMENT_LENGTH, REINFORCEMENT_WIDTH, r=FILLET_RADIUS), REINFORCEMENT_HEIGHT), z=BRACKET_THICKNESS)
+s3d.join(base, reinforcement)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, BRACKET_LENGTH - 2 * HOLE_OFFSET_X, BRACKET_WIDTH - 2 * HOLE_OFFSET_Y))
+s3d.pocket(base, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=base.face("bottom"))
+tabs = s3d.at(s3d.extrude("tab", s3d.rect(TAB_THICKNESS, TAB_LENGTH), BRACKET_THICKNESS), x=BRACKET_LENGTH / 2 + TAB_THICKNESS / 2)
+tabs = s3d.join(tabs, s3d.transform(s3d.copy(tabs), mirror="x"))
+s3d.join(base, tabs)
+s3d.hole(base, TAB_HOLE_DIA, on=[s3d.Frame((-BRACKET_LENGTH / 2 - TAB_THICKNESS / 2, 0, 0)), s3d.Frame((BRACKET_LENGTH / 2 + TAB_THICKNESS / 2, 0, 0))])

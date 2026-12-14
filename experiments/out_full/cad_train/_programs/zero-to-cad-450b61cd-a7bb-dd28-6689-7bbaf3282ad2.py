@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+WIDTH = 70.0
+DEPTH = 40.0
+BASE_THICKNESS = 6.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 3.0
+CHAMFER = 0.5
+HOLE_DIAMETER = 4.0
+PATTERN_ROWS = 4
+PATTERN_COLS = 3
+SPACING_X = 12.0
+SPACING_Y = 10.0
+OFFSET_X = -6.0
+OFFSET_Y = 0.0
+
+part = s3d.box("Part", WIDTH, DEPTH, BASE_THICKNESS)
+upper = s3d.at(s3d.box("upper", WIDTH + 2 * RIB_WIDTH, DEPTH + 2 * RIB_WIDTH, RIB_HEIGHT), z=BASE_THICKNESS)
+part = s3d.join(part, upper)
+part = s3d.chamfer(part, CHAMFER)
+s3d.hole(part, HOLE_DIAMETER, on=s3d.grid(PATTERN_COLS, PATTERN_ROWS, SPACING_X, SPACING_Y).move(x=OFFSET_X, y=OFFSET_Y))

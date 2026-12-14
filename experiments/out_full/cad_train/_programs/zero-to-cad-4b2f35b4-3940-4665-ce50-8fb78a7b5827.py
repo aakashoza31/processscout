@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+WIDTH = 50.0
+HEIGHT = 15.0
+CORNER_RADIUS = 8.0
+INLET_DIAMETER = 12.0
+INLET_OFFSET_Y = 25.0
+SLOT_WIDTH = 20.0
+SLOT_LENGTH = 30.0
+SLOT_DEPTH = 5.0
+CHAMFER_SIZE = 1.5
+RIB_HEIGHT = 3.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 10.0
+BOSS_WIDTH = 15.0
+BOSS_LENGTH = 25.0
+BOSS_HEIGHT = 5.0
+
+base = s3d.extrude("Base", s3d.poly([(-LENGTH / 2 - BOSS_LENGTH / 4, -WIDTH / 2 - BOSS_WIDTH / 4), (LENGTH / 2 - BOSS_LENGTH / 4, -WIDTH / 2 - BOSS_WIDTH / 4), (LENGTH / 2 - BOSS_LENGTH / 4, WIDTH / 2 - CORNER_RADIUS - BOSS_WIDTH / 4), s3d.arc(center=(LENGTH / 2 - CORNER_RADIUS - BOSS_LENGTH / 4, WIDTH / 2 - CORNER_RADIUS - BOSS_WIDTH / 4), r=CORNER_RADIUS, start=0, end=90), (-LENGTH / 2 - BOSS_LENGTH / 4, WIDTH / 2 - BOSS_WIDTH / 4)]), HEIGHT)
+s3d.hole(base, INLET_DIAMETER, depth=LENGTH, on=s3d.Frame((-BOSS_LENGTH / 4, INLET_OFFSET_Y - BOSS_WIDTH / 4, HEIGHT / 2), normal=(1, 0, 0)))
+slot = s3d.at(s3d.extrude("Slot", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), SLOT_DEPTH), x=LENGTH / 2 - BOSS_LENGTH / 4, y=WIDTH / 2 - BOSS_WIDTH / 4)
+s3d.cut(base, slot)
+s3d.chamfer(base, CHAMFER_SIZE, edges="bottom", angle=30)
+boss = s3d.at(s3d.box("Boss", BOSS_LENGTH, BOSS_WIDTH, BOSS_HEIGHT), x=LENGTH / 2 - BOSS_LENGTH / 4, y=WIDTH / 2 - BOSS_WIDTH / 4)
+s3d.join(base, boss)

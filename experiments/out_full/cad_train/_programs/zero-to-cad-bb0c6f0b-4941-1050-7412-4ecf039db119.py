@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+
+BASE_WIDTH = 80.0
+BASE_LENGTH = 50.0
+BASE_HEIGHT = 20.0
+RIB_WIDTH = 8.0
+RIB_HEIGHT = 6.0
+BOSS_BASE_WIDTH = 30.0
+BOSS_TOP_WIDTH = 12.0
+BOSS_HEIGHT = 25.0
+CHAMFER_DIST = 1.5
+HOLE_DIA = 5.0
+HOLE_PITCH = 30.0
+HOLE_ROWS = 2
+HOLE_COLS = 2
+POCKET_WIDTH = 20.0
+POCKET_LENGTH = 12.0
+POCKET_DEPTH = 8.0
+
+core = s3d.box("Core", BASE_WIDTH, BASE_LENGTH, BASE_HEIGHT)
+s3d.chamfer(core, CHAMFER_DIST)
+boss = s3d.extrude("Tapered boss", s3d.rect(BOSS_TOP_WIDTH, BOSS_TOP_WIDTH), BOSS_HEIGHT, taper=-math.degrees(math.atan((BOSS_BASE_WIDTH-BOSS_TOP_WIDTH)/(2*BOSS_HEIGHT))))
+boss = s3d.at(boss, z=BASE_HEIGHT)
+s3d.join(core, boss)
+s3d.hole(core, HOLE_DIA, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_PITCH, HOLE_PITCH))
+s3d.pocket(core, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=POCKET_DEPTH, on=s3d.Frame((0, 0, BASE_HEIGHT + BOSS_HEIGHT)))

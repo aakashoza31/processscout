@@ -1,0 +1,25 @@
+import sand3d as s3d
+BASE_WIDTH = 70.0
+BASE_DEPTH = 30.0
+BASE_THICKNESS = 5.0
+STEP1_WIDTH = 55.0
+STEP1_DEPTH = 20.0
+STEP1_HEIGHT = 10.0
+STEP2_WIDTH = 45.0
+STEP2_DEPTH = 15.0
+STEP2_HEIGHT = 5.0
+PIN_HOLE_DIAMETER = 5.0
+FILLET_RADIUS = 1.0
+CHAMFER_DISTANCE = 0.8
+SLOT_WIDTH = 20.0
+SLOT_HEIGHT = 5.0
+SLOT_OFFSET_Y = 0.0
+base = s3d.box("base", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS)
+slot_tool = s3d.extrude("slot tool", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), BASE_THICKNESS + 0.01)
+s3d.cut(base, s3d.at(slot_tool, z=-0.005, y=SLOT_OFFSET_Y))
+step1 = s3d.at(s3d.box("step 1", STEP1_WIDTH, STEP1_DEPTH, STEP1_HEIGHT), z=BASE_THICKNESS)
+step2 = s3d.at(s3d.box("step 2", STEP2_WIDTH, STEP2_DEPTH, STEP2_HEIGHT), z=BASE_THICKNESS + STEP1_HEIGHT)
+s3d.join(base, step1, step2)
+s3d.hole(base, PIN_HOLE_DIAMETER)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")
+s3d.fillet(base, FILLET_RADIUS, edges="side")

@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+COVER_THICKNESS = 5.0
+BEVEL_DISTANCE = 1.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 12.0
+HOLE_COUNT_X = 6
+HOLE_COUNT_Y = 6
+
+plate = s3d.extrude("CoverPlate", s3d.polygon(6, OUTER_DIAMETER), COVER_THICKNESS)
+s3d.chamfer(plate, BEVEL_DISTANCE, edges="side")
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT_X, HOLE_COUNT_Y, HOLE_SPACING, HOLE_SPACING))

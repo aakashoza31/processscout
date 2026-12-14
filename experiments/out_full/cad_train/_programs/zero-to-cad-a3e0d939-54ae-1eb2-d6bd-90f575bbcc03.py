@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 30.0
+PLATE_THICKNESS = 5.0
+TAB_WIDTH = 20.0
+TAB_DEPTH = 10.0
+SLOT_LENGTH = 50.0
+SLOT_WIDTH = 20.0
+HOLE_DIAMETER = 3.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+HOLE_SPACING_X = 25.0
+HOLE_SPACING_Y = 15.0
+FILLET_RADIUS = 2.0
+
+plate = s3d.at(s3d.box("Base plate", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS), y=-TAB_DEPTH / 2)
+tab = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_DEPTH, PLATE_THICKNESS), y=PLATE_DEPTH / 2 + TAB_DEPTH / 2 - TAB_DEPTH / 2, z=PLATE_THICKNESS / 2)
+s3d.chamfer(tab, FILLET_RADIUS, edges="top")
+s3d.join(plate, tab)
+slot_tool = s3d.at(s3d.box("Slot cutter", SLOT_LENGTH, SLOT_WIDTH, PLATE_THICKNESS), y=-TAB_DEPTH / 2)
+s3d.cut(plate, slot_tool)
+s3d.hole(plate, HOLE_DIAMETER, depth=PLATE_THICKNESS, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(y=-TAB_DEPTH / 2))

@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+FLANGE_OUTER_RADIUS = 40
+FLANGE_THICKNESS = 10
+LIP_HEIGHT = 15
+LIP_EXTENSION = 12
+CENTRAL_HOLE_RADIUS = 5
+BOLT_HOLE_RADIUS = 2
+BOLT_CIRCLE_RADIUS = 30
+BOLT_HOLE_COUNT = 6
+FILLET_RADIUS = 2
+RIB_THICKNESS = 4
+RIB_WIDTH = 6
+RIB_OFFSET = 5
+
+flanged_part = s3d.cylinder("flanged_part", 2 * FLANGE_OUTER_RADIUS, FLANGE_THICKNESS)
+lip = s3d.at(s3d.cone("lip", 2 * FLANGE_OUTER_RADIUS, LIP_HEIGHT, d2=2 * (FLANGE_OUTER_RADIUS + LIP_EXTENSION)), z=FLANGE_THICKNESS)
+s3d.join(flanged_part, lip)
+s3d.soften(flanged_part, FILLET_RADIUS, angle=20)
+s3d.hole(flanged_part, 2 * CENTRAL_HOLE_RADIUS)
+s3d.hole(flanged_part, 2 * BOLT_HOLE_RADIUS, on=s3d.ring(BOLT_HOLE_COUNT, BOLT_CIRCLE_RADIUS))
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_THICKNESS + RIB_THICKNESS / 1000), x=RIB_OFFSET, z=-RIB_THICKNESS)
+s3d.join(flanged_part, rib)

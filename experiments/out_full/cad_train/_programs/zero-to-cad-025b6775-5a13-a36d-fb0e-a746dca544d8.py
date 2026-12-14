@@ -1,0 +1,16 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 50.0
+RING_THICKNESS = 10.0
+SHOULDER_EXTRA = 10.0
+SHOULDER_HEIGHT = 4.0
+RECESS_MARGIN = 5.0
+RECESS_DEPTH = 6.0
+HOLE_DIAMETER = 6.0
+HOLE_COUNT = 8
+CHAMFER_SIZE = 0.5
+ring = s3d.extrude("ring", s3d.circle(OUTER_DIAMETER), RING_THICKNESS)
+s3d.hole(ring, INNER_DIAMETER)
+shoulder = s3d.at(s3d.extrude("shoulder", s3d.circle(OUTER_DIAMETER + SHOULDER_EXTRA), SHOULDER_HEIGHT), z=RING_THICKNESS)
+s3d.join(ring, shoulder)
+s3d.hole(ring, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, (INNER_DIAMETER / 2 + OUTER_DIAMETER / 2) / 2))

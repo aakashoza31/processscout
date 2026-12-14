@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.25
+BORE_RADIUS = 17.75
+BODY_DEPTH = 24.0
+BODY_FRONT = 25.0
+BOLT_OFFSET = 22.0
+BOLT_THROUGH_RADIUS = 1.25
+BOLT_COUNTERBORE_RADIUS = 5.9
+BOLT_COUNTERBORE_DEPTH = 23.0
+SMALL_HOLE_RADIUS = 2.0
+SMALL_HOLE_CHAMFER = 3.0
+DIAGONAL_X = 18.62
+DIAGONAL_Z = 10.75
+VERTICAL_HOLE_OFFSET = 20.07
+RADIAL_COUNTERBORE_RADIUS = 9.125
+RADIAL_THROUGH_RADIUS = 8.0
+RADIAL_HOLE_Y = -24.0
+
+body = s3d.at(s3d.cylinder("Body", OUTER_RADIUS * 2, BODY_DEPTH), rx=90, y=-BODY_DEPTH / 2, z=OUTER_RADIUS)
+front = body.face("top").move(y=OUTER_RADIUS)
+s3d.hole(body, BORE_RADIUS * 2, on=front, depth=BODY_DEPTH)
+s3d.hole(body, BOLT_THROUGH_RADIUS * 2, on=[front.move(x=-BOLT_OFFSET), front.move(x=BOLT_OFFSET)], depth=BODY_DEPTH)
+s3d.hole(body, BOLT_COUNTERBORE_RADIUS * 2, on=[front.move(x=-BOLT_OFFSET), front.move(x=BOLT_OFFSET)], depth=BOLT_COUNTERBORE_DEPTH)
+s3d.hole(body, SMALL_HOLE_RADIUS * 2, on=[front.move(x=-DIAGONAL_X, y=DIAGONAL_Z), front.move(x=DIAGONAL_X, y=-DIAGONAL_Z), front.move(y=-VERTICAL_HOLE_OFFSET), front.move(y=VERTICAL_HOLE_OFFSET)], depth=BODY_DEPTH)
+radial_face = s3d.Frame((0, RADIAL_HOLE_Y, OUTER_RADIUS * 2), normal=(0, 0, 1))
+s3d.hole(body, RADIAL_THROUGH_RADIUS * 2, on=radial_face, depth=OUTER_RADIUS * 2)
+s3d.hole(body, RADIAL_COUNTERBORE_RADIUS * 2, on=radial_face.move(z=-(OUTER_RADIUS - BORE_RADIUS)), depth=OUTER_RADIUS - BORE_RADIUS)

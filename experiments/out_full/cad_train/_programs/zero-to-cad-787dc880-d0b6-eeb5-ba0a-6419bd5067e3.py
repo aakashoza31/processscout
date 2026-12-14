@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80
+FLANGE_THICKNESS = 10
+POCKET_DIAMETER = 40
+POCKET_DEPTH = 6
+HOLE_DIAMETER = 4
+HOLE_COUNT = 8
+HOLE_RADIUS = OUTER_DIAMETER / 2 - 5
+CHAMFER_SIZE = 1
+NOTCH_WIDTH = OUTER_DIAMETER / 3
+NOTCH_HEIGHT = OUTER_DIAMETER / 6
+RIB_WIDTH = 5
+RIB_HEIGHT = 2
+
+base = s3d.cylinder("base", OUTER_DIAMETER, FLANGE_THICKNESS)
+notch = s3d.at(s3d.extrude("notch", s3d.rect(NOTCH_WIDTH, NOTCH_HEIGHT), FLANGE_THICKNESS), z=0)
+s3d.cut(base, notch)
+pocket_tool = s3d.at(s3d.cylinder("pocket_tool", POCKET_DIAMETER, POCKET_DEPTH), z=FLANGE_THICKNESS-POCKET_DEPTH)
+s3d.cut(base, pocket_tool)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_RADIUS))

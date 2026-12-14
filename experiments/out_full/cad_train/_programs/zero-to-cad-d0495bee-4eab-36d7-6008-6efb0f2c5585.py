@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+SOCKET_WIDTH = 60
+SOCKET_DEPTH = 45
+SOCKET_HEIGHT = 30
+SOCKET_WALL_THICKNESS = 4
+SOCKET_CHAMFER = 2
+KEYWAY_WIDTH = 6
+KEYWAY_DEPTH = 2
+KEYWAY_OFFSET_Y = 10
+KEYWAY_RECESS_DEPTH = 3
+RIB_WIDTH = 3
+RIB_DEPTH = 8
+RIB_HEIGHT = 5
+RIB_COUNT = 5
+
+body = s3d.extrude("XMountSocket", s3d.poly([(-58, -45), (-2, -45), (0, -43), (0, -2), (-2, 0), (-58, 0), (-60, -2), (-60, -43)]), SOCKET_HEIGHT)
+keyway_x = -0.5 * SOCKET_WIDTH + SOCKET_WALL_THICKNESS + 0.5 * KEYWAY_WIDTH
+keyway_y = -0.5 * SOCKET_DEPTH + KEYWAY_OFFSET_Y + 0.5 * KEYWAY_DEPTH
+cutter = s3d.at(s3d.box("KeywayCutter", KEYWAY_WIDTH, KEYWAY_DEPTH, KEYWAY_RECESS_DEPTH + SOCKET_HEIGHT), x=keyway_x, y=keyway_y, z=SOCKET_HEIGHT - KEYWAY_RECESS_DEPTH)
+s3d.cut(body, cutter)

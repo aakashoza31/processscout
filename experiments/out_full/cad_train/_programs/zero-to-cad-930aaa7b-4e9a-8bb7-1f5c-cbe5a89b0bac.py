@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+CHANNEL_WIDTH = 60
+CHANNEL_HEIGHT = 30
+WALL_THICKNESS = 4
+LENGTH = 80
+RIB_WIDTH = 12
+RIB_HEIGHT = 6
+POCKET_DIAMETER = 8
+POCKET_DEPTH = 12
+CHAMFER_DISTANCE = 0.8
+MOUNTING_HOLE_DIA = 5
+MOUNTING_HOLE_SPACING = 40
+
+channel = s3d.box("channel", CHANNEL_WIDTH, CHANNEL_HEIGHT, LENGTH)
+inner = s3d.at(s3d.box("inner", CHANNEL_WIDTH - 2 * WALL_THICKNESS, CHANNEL_HEIGHT - 2 * WALL_THICKNESS, LENGTH + 2 * WALL_THICKNESS), z=-WALL_THICKNESS / 2)
+s3d.cut(channel, inner)
+rib_center_y = -CHANNEL_HEIGHT / 2 + WALL_THICKNESS + RIB_HEIGHT / 2
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, LENGTH), y=rib_center_y)
+s3d.join(channel, rib)
+s3d.chamfer(channel, CHAMFER_DISTANCE, edges="all", angle=45)

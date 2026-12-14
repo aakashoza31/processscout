@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 127.0
+PLATE_DEPTH = 10.0
+HOLE_DIAMETER = 5.0
+HOLE_CENTER_X = 0.0
+HOLE_CENTER_Y = -3.99
+
+plate = s3d.extrude("part", s3d.circle(OUTER_DIAMETER), PLATE_DEPTH)
+s3d.hole(plate, HOLE_DIAMETER, on=(HOLE_CENTER_X, HOLE_CENTER_Y))

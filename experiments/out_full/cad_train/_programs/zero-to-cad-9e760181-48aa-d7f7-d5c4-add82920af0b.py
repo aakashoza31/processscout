@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 10.0
+WALL_THICKNESS = 1.0
+LATCH_WIDTH = 12.0
+LATCH_HEIGHT = 5.0
+LATCH_THICKNESS = 0.8
+REAR_FILLET_RADIUS = 1.0
+HOLE_DIAMETER = 2.0
+HOLE_DEPTH = 5.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 20.0
+HOLE_ROWS = 2
+HOLE_COLS = 2
+
+body = s3d.extrude("Body", s3d.rect(OUTER_LENGTH, OUTER_WIDTH, r=REAR_FILLET_RADIUS), OUTER_HEIGHT)
+cavity = s3d.at(s3d.extrude("Cavity", s3d.rect(OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS), OUTER_HEIGHT), z=0)
+s3d.cut(body, cavity)
+latch = s3d.at(s3d.box("Latch", LATCH_WIDTH, LATCH_THICKNESS, LATCH_HEIGHT), y=OUTER_WIDTH / 2 + LATCH_THICKNESS / 2, z=OUTER_HEIGHT / 2)
+s3d.join(body, latch)
+notch_depth = WALL_THICKNESS + LATCH_THICKNESS
+notch = s3d.hole(body, LATCH_THICKNESS, depth=notch_depth, on=s3d.Frame((0, OUTER_WIDTH / 2 + LATCH_THICKNESS, 0.5), normal=(0, 1, 0)))

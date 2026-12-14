@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+PART_WIDTH = 120.0
+PART_HEIGHT = 85.0
+PART_DEPTH = 25.0
+FILLET_RADIUS = 5.0
+CHAMFER_WIDTH = 5.0
+
+part = s3d.extrude("ParametricPart", s3d.poly([
+    (-PART_WIDTH / 2, -PART_HEIGHT / 2),
+    (PART_WIDTH / 2, -PART_HEIGHT / 2),
+    (PART_WIDTH / 2, PART_HEIGHT / 2 - CHAMFER_WIDTH),
+    (PART_WIDTH / 2 - CHAMFER_WIDTH, PART_HEIGHT / 2),
+    (-PART_WIDTH / 2 + FILLET_RADIUS, PART_HEIGHT / 2),
+    s3d.arc(center=(-PART_WIDTH / 2 + FILLET_RADIUS, PART_HEIGHT / 2 - FILLET_RADIUS), r=FILLET_RADIUS, start=90, end=180),
+]), PART_DEPTH)

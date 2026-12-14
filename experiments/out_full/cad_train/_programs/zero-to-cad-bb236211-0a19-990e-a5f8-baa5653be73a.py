@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BLOCK_SIZE = 80.0
+BLOCK_THICKNESS = 12.0
+CENTRAL_CYLINDER_DIAMETER = 20.0
+CENTRAL_CYLINDER_HEIGHT = 8.0
+CORNER_OFFSET = 15.0
+HOLE_DIAMETER = 4.0
+EDGE_FILLET_RADIUS = 2.0
+TOP_CHAMFER_SIZE = 0.5
+SIDE_NOTCH_WIDTH = 10.0
+SIDE_NOTCH_DEPTH = 4.0
+
+base = s3d.extrude("Part", s3d.rect(BLOCK_SIZE, BLOCK_SIZE, r=EDGE_FILLET_RADIUS), BLOCK_THICKNESS)
+s3d.pocket(base, s3d.rect(SIDE_NOTCH_WIDTH, SIDE_NOTCH_DEPTH), depth=BLOCK_THICKNESS / 2, on=s3d.grid(2, 1, BLOCK_SIZE / 2, 0, on=base.face("top")))
+boss_profile = [(CENTRAL_CYLINDER_DIAMETER / 2, 0), (CENTRAL_CYLINDER_DIAMETER / 2, CENTRAL_CYLINDER_HEIGHT - TOP_CHAMFER_SIZE), (CENTRAL_CYLINDER_DIAMETER / 2 - TOP_CHAMFER_SIZE, CENTRAL_CYLINDER_HEIGHT), (0, CENTRAL_CYLINDER_HEIGHT), (0, 0)]
+boss = s3d.revolve("central cylinder", boss_profile)
+boss = s3d.at(boss, z=BLOCK_THICKNESS)
+s3d.join(base, boss)
+hole_spacing = BLOCK_SIZE - 2 * CORNER_OFFSET
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, hole_spacing, hole_spacing))

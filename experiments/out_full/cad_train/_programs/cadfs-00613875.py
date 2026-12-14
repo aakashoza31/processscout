@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+WIDTH = 419.1
+HEIGHT = 266.7
+POCKET_WIDTH = 307.18 - 111.92
+POCKET_HEIGHT = 208.76 - 57.94
+THICKNESS = 14.2875
+POCKET_DEPTH = 4.7625
+
+body = s3d.box("Plate", WIDTH, HEIGHT, THICKNESS)
+s3d.pocket(body, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=s3d.Frame((-WIDTH / 2 + (111.92 + 307.18) / 2, -HEIGHT / 2 + (57.94 + 208.76) / 2, THICKNESS)))

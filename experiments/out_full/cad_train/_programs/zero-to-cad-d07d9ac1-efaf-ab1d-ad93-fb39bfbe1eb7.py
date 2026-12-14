@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+WIDTH = 60.0
+BASE_THICKNESS = 10.0
+FLANGE_EXTENSION = 10.0
+FLANGE_HEIGHT = 5.0
+RIB_THICKNESS = 5.0
+RIB_WIDTH = 20.0
+RIB_LENGTH = 60.0
+VENT_DIAMETER = 6.0
+VENT_SPACING_X = 20.0
+VENT_SPACING_Y = 18.0
+VENT_ROWS = 2
+VENT_COLS = 3
+CHAMFER_SIZE = 1.0
+
+base = s3d.box("base", LENGTH, WIDTH, BASE_THICKNESS)
+flange = s3d.extrude("flange", s3d.rect(LENGTH + 2 * FLANGE_EXTENSION, WIDTH + 2 * FLANGE_EXTENSION, chamfer=CHAMFER_SIZE), FLANGE_HEIGHT)
+flange = s3d.at(flange, z=BASE_THICKNESS)
+s3d.join(base, flange)
+rib = s3d.box("rib", RIB_LENGTH, RIB_WIDTH, RIB_THICKNESS)
+rib = s3d.at(rib, z=BASE_THICKNESS + FLANGE_HEIGHT)
+s3d.join(base, rib)
+s3d.hole(base, VENT_DIAMETER, on=s3d.grid(VENT_COLS, VENT_ROWS, VENT_SPACING_X, VENT_SPACING_Y))

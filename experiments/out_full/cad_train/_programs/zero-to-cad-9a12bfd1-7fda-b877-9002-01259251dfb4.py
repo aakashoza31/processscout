@@ -1,0 +1,19 @@
+import sand3d as s3d
+RUNNER_LENGTH = 80.0
+RUNNER_WIDTH = 30.0
+RUNNER_HEIGHT = 15.0
+INLET_WIDTH = 12.0
+INLET_DEPTH = 6.0
+INLET_RADIUS = 2.0
+RELIEF_WIDTH = 4.0
+RELIEF_DEPTH = 1.5
+WALL_THICKNESS = 2.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_OFFSET = 6.0
+runner = s3d.box("runner", RUNNER_LENGTH, RUNNER_WIDTH, RUNNER_HEIGHT)
+inlet_profile = s3d.poly([(-INLET_WIDTH / 2, 0), (INLET_WIDTH / 2, 0), (INLET_WIDTH / 2, INLET_DEPTH - INLET_RADIUS), s3d.arc(center=(0, INLET_DEPTH - INLET_RADIUS), r=INLET_WIDTH / 2, start=0, end=180), (-INLET_WIDTH / 2, 0)])
+inlet = s3d.at(s3d.extrude("inlet", inlet_profile, RUNNER_HEIGHT * 3), z=-RUNNER_HEIGHT)
+s3d.cut(runner, inlet)
+px = RUNNER_LENGTH / 2 - MOUNT_HOLE_OFFSET - MOUNT_HOLE_DIA / 2
+py = RUNNER_WIDTH / 2 - MOUNT_HOLE_OFFSET - MOUNT_HOLE_DIA / 2
+s3d.hole(runner, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, 2 * px, 2 * py))

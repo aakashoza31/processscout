@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BASE_RADIUS = 72.39
+BASE_DEPTH = 38.1
+SQUARE_HALF_WIDTH = 38.1
+SQUARE_HEIGHT = 73.025
+CORNER_RADIUS = 6.35
+MOUNTING_OFFSET = 48.38
+MOUNTING_HOLE_RADIUS = 1.7272
+MOUNTING_HOLE_DEPTH = 6.35
+CENTRAL_RECESS_RADIUS = 34.29
+CENTRAL_RECESS_DEPTH = 25.4
+
+base = s3d.cylinder("base", 2 * BASE_RADIUS, BASE_DEPTH)
+boss = s3d.at(s3d.extrude("boss", s3d.rect(2 * SQUARE_HALF_WIDTH, 2 * SQUARE_HALF_WIDTH, r=CORNER_RADIUS), SQUARE_HEIGHT), z=BASE_DEPTH)
+s3d.join(base, boss)
+underside = base.face("bottom")
+s3d.hole(base, 2 * MOUNTING_HOLE_RADIUS, depth=MOUNTING_HOLE_DEPTH, on=s3d.grid(2, 2, 2 * MOUNTING_OFFSET, 2 * MOUNTING_OFFSET, on=underside))
+s3d.hole(base, 2 * CENTRAL_RECESS_RADIUS, depth=CENTRAL_RECESS_DEPTH, on=underside)

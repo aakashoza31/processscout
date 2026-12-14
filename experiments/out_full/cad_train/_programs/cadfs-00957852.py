@@ -1,0 +1,14 @@
+import sand3d as s3d
+OUTER_WIDTH = 99.0
+OUTER_DEPTH = 109.0
+OUTER_CORNER_RADIUS = 2.0
+HEIGHT = 20.0
+WALL_THICKNESS = 2.0
+DIVIDER_WIDTH = 2.0
+DIVIDER_X = 13.5
+
+tray = s3d.extrude("Tray", s3d.rect(OUTER_WIDTH, OUTER_DEPTH, r=OUTER_CORNER_RADIUS), HEIGHT)
+cavity = s3d.at(s3d.extrude("Cavity", s3d.rect(OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_DEPTH - 2 * WALL_THICKNESS), HEIGHT), z=WALL_THICKNESS)
+s3d.cut(tray, cavity)
+divider = s3d.at(s3d.box("Divider", DIVIDER_WIDTH, OUTER_DEPTH - 2 * WALL_THICKNESS, HEIGHT - WALL_THICKNESS), x=DIVIDER_X, z=WALL_THICKNESS)
+s3d.join(tray, divider)

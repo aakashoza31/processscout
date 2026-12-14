@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+JAW_HEIGHT = 30
+JAW_ROOT_THICKNESS = 20
+JAW_TIP_THICKNESS = 10
+TAPER_LENGTH = 20
+FILLET_RADIUS = 3
+CHAMFER_DISTANCE = 1
+HOLE_DIAMETER = 5
+HOLE_OFFSET = 12
+SLOT_WIDTH = 6
+SLOT_DEPTH = 8
+RIB_HEIGHT = 6
+RIB_THICKNESS = 2
+RIB_SPACING = 8
+
+jaw = s3d.cone("Jaw", 2 * JAW_ROOT_THICKNESS, JAW_HEIGHT, d2=2 * JAW_TIP_THICKNESS)
+s3d.chamfer(jaw, CHAMFER_DISTANCE, angle=30)
+slot = s3d.at(s3d.box("Clearance slot", SLOT_DEPTH, SLOT_WIDTH, JAW_HEIGHT + 5), x=-SLOT_DEPTH / 2, z=JAW_HEIGHT + 5 - (JAW_HEIGHT + 5) / 2)
+s3d.cut(jaw, slot)
+ribs = s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_HEIGHT, RIB_SPACING), x=-RIB_THICKNESS / 2, z=RIB_SPACING / 2)
+ribs2 = s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_HEIGHT, RIB_SPACING), x=-RIB_THICKNESS / 2, z=RIB_SPACING + RIB_SPACING / 2)
+ribs3 = s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_HEIGHT, RIB_SPACING), x=-RIB_THICKNESS / 2, z=2 * RIB_SPACING + RIB_SPACING / 2)
+s3d.join(jaw, ribs, ribs2, ribs3)
+s3d.hole(jaw, HOLE_DIAMETER, on=[s3d.Frame((0, HOLE_OFFSET, JAW_HEIGHT - TAPER_LENGTH / 2), normal=(1, 0, 0)), s3d.Frame((0, -HOLE_OFFSET, JAW_HEIGHT - TAPER_LENGTH / 2), normal=(1, 0, 0))])

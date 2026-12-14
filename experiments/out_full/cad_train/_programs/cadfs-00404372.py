@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+LENGTH = 40.19
+OUTER_RADIUS = 58.94
+OUTER_STEP = 26.47
+INNER_STEP = 11.27
+INNER_RADIUS = 49.13
+
+profile = s3d.poly([
+    (OUTER_RADIUS, -LENGTH),
+    (OUTER_RADIUS, -OUTER_STEP),
+    (INNER_RADIUS, -OUTER_STEP),
+    (INNER_RADIUS, -INNER_STEP),
+    (OUTER_RADIUS, -INNER_STEP),
+    (OUTER_RADIUS, INNER_STEP),
+    (INNER_RADIUS, INNER_STEP),
+    (INNER_RADIUS, OUTER_STEP),
+    (OUTER_RADIUS, OUTER_STEP),
+    (OUTER_RADIUS, LENGTH),
+    (0, LENGTH),
+    (0, -LENGTH),
+])
+part = s3d.revolve("SteppedRevolve", profile)
+s3d.transform(part, ry=90, z=OUTER_RADIUS)

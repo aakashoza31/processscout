@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+RADIUS = 5.715
+DIAMETER = 2.0 * RADIUS
+ROD_LENGTH = 457.2
+EXTRUDE_OFFSET = 25.4
+NOTCH_WIDTH = 6.35
+NOTCH_DEPTH = 3.175
+NOTCH_CUT_DEPTH = 5.08
+
+rod = s3d.cylinder("Rod", DIAMETER, ROD_LENGTH)
+notch = s3d.at(s3d.box("EndRelief", NOTCH_WIDTH, DIAMETER + 2.0 * NOTCH_CUT_DEPTH, NOTCH_DEPTH), x=NOTCH_WIDTH / 2.0, z=0)
+s3d.cut(rod, notch)

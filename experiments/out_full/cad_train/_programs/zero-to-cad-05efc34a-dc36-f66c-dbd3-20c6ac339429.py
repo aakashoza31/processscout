@@ -1,0 +1,21 @@
+import sand3d as s3d
+import math
+
+NUM_TEETH = 22
+GEAR_THICKNESS = 10.0
+BASE_RADIUS = 25.0
+RIB_HEIGHT = 5.0
+CHAMFER_DIST = 0.5
+
+OUTER_RADIUS = BASE_RADIUS + RIB_HEIGHT
+PITCH_ANGLE_DEG = 360.0 / NUM_TEETH
+MID_RADIUS = BASE_RADIUS + RIB_HEIGHT / 2.0
+TOOTH_WIDTH = 2 * MID_RADIUS * math.sin(math.radians(PITCH_ANGLE_DEG) / 2.0) * 0.9
+CUTTER_EXTRA_DEPTH = GEAR_THICKNESS * 0.2
+CUTTER_DEPTH = GEAR_THICKNESS + CUTTER_EXTRA_DEPTH
+
+gear = s3d.cylinder("Gear", 2 * OUTER_RADIUS, GEAR_THICKNESS)
+cutter = s3d.box("tooth cutter", TOOTH_WIDTH, RIB_HEIGHT, CUTTER_DEPTH)
+cutter = s3d.at(cutter, x=BASE_RADIUS, y=0, z=(GEAR_THICKNESS-CUTTER_DEPTH)/2)
+s3d.cut(gear, s3d.at(cutter, on=s3d.ring(NUM_TEETH, 0)))
+s3d.chamfer(gear, CHAMFER_DIST, edges="top")

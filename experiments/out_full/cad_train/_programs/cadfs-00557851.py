@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+HALF_WIDTH = 47.51
+HALF_HEIGHT = 49.34
+OFFSET_DISTANCE = 25
+THICKNESS = 6
+
+plate = s3d.at(s3d.box("Plate", 2 * HALF_WIDTH, 2 * HALF_HEIGHT, THICKNESS), z=OFFSET_DISTANCE)

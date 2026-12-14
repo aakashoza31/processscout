@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+WIDTH = 480
+LOWER_HEIGHT = 200
+SHOULDER_HEIGHT = 400
+PEAK_X = 130
+PEAK_HEIGHT = 600
+DEPTH = 350
+SHELL_THICKNESS = 2
+
+prism = s3d.extrude("Prism", s3d.poly([
+    (-WIDTH / 2, -PEAK_HEIGHT / 2),
+    (WIDTH / 2, -PEAK_HEIGHT / 2),
+    (WIDTH / 2, SHOULDER_HEIGHT - PEAK_HEIGHT / 2),
+    (PEAK_X - WIDTH / 2, PEAK_HEIGHT / 2),
+    (-WIDTH / 2, LOWER_HEIGHT - PEAK_HEIGHT / 2),
+]), DEPTH)

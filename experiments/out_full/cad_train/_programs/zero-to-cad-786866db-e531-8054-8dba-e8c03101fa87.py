@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+CHUTE_LENGTH = 80.0
+INLET_RADIUS = 15.0
+OUTLET_RADIUS = 30.0
+WALL_THICKNESS = 3.0
+CHAMFER_SIZE = 1.0
+SLOT_WIDTH = 5.0
+SLOT_HEIGHT = 20.0
+SLOT_DEPTH = WALL_THICKNESS + 1.0
+SLOT_COUNT = 4
+SLOT_CENTER_RADIUS = (INLET_RADIUS + OUTLET_RADIUS) / 2.0
+INNER_INLET_RADIUS = INLET_RADIUS - WALL_THICKNESS
+INNER_OUTLET_RADIUS = OUTLET_RADIUS - WALL_THICKNESS
+INNER_LENGTH = CHUTE_LENGTH - 2.0 * WALL_THICKNESS
+
+chute = s3d.loft("Chute", s3d.at(s3d.circle(2 * INLET_RADIUS), z=0), s3d.at(s3d.circle(2 * OUTLET_RADIUS), z=CHUTE_LENGTH))
+s3d.chamfer(chute, CHAMFER_SIZE, edges=["start", "end"], angle=30)
+inner = s3d.loft("Inner cavity", s3d.at(s3d.circle(2 * INNER_INLET_RADIUS), z=WALL_THICKNESS), s3d.at(s3d.circle(2 * INNER_OUTLET_RADIUS), z=CHUTE_LENGTH - WALL_THICKNESS))
+s3d.cut(chute, inner)
+slot_tool = s3d.box("Slot", SLOT_DEPTH, SLOT_HEIGHT, CHUTE_LENGTH)
+s3d.cut(chute, s3d.at(slot_tool, on=s3d.ring(SLOT_COUNT, SLOT_CENTER_RADIUS)))

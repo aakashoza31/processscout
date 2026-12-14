@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+PART_LENGTH = 5130.8
+PART_WIDTH = 6350
+BASE_THICKNESS = 25.4
+WEDGE_HEIGHT = 381
+WEDGE_END = 1449.79
+WEDGE_RUN = PART_WIDTH - WEDGE_END
+
+section = s3d.poly([(-PART_WIDTH / 2, 0), (PART_WIDTH / 2, 0), (PART_WIDTH / 2, BASE_THICKNESS), (PART_WIDTH / 2 - WEDGE_END, BASE_THICKNESS), (-PART_WIDTH / 2, WEDGE_HEIGHT), (-PART_WIDTH / 2, BASE_THICKNESS)])
+part = s3d.extrude("mesh", section, PART_LENGTH, both=True, on=s3d.Frame(normal=(1, 0, 0), up=(0, 0, 1)))

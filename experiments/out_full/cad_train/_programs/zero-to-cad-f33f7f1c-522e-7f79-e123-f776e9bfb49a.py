@@ -1,0 +1,20 @@
+import sand3d as s3d
+LENGTH = 100.0
+WIDTH = 40.0
+HEIGHT = 30.0
+WALL_THICKNESS = 4.0
+GROOVE_WIDTH = 20.0
+GROOVE_DEPTH = 4.0
+HOLE_DIAMETER = 9.0
+HOLE_OFFSET_X = 30.0
+HOLE_OFFSET_Y = 12.0
+CHAMFER_DISTANCE = 1.0
+
+body = s3d.box("Body", LENGTH, WIDTH, HEIGHT)
+core = s3d.at(s3d.box("Core", LENGTH + 2 * (WALL_THICKNESS + CHAMFER_DISTANCE), WIDTH - 2 * WALL_THICKNESS, HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(body, core)
+groove = s3d.at(s3d.box("Groove", GROOVE_WIDTH, GROOVE_DEPTH, GROOVE_DEPTH), z=HEIGHT - 1.5 * GROOVE_DEPTH)
+s3d.cut(body, groove)
+s3d.chamfer(body, CHAMFER_DISTANCE, angle=1.0)
+hole_y = WIDTH / 2 - WALL_THICKNESS - HOLE_OFFSET_Y
+s3d.hole(body, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * hole_y))

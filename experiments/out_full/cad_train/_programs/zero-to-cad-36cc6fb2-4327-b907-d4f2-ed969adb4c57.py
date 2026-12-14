@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+
+NUM_TEETH = 24
+GEAR_RADIUS = 40.0
+HUB_RADIUS = 15.0
+GEAR_THICKNESS = 12.0
+HUB_HEIGHT = 8.0
+CHAMFER_SIZE = 1.0
+RECESS_DEPTH = 2.0
+OVERLAP = 0.6
+
+TOOTH_HEIGHT = GEAR_RADIUS - HUB_RADIUS
+TOOTH_BASE_WIDTH = (2 * math.pi * GEAR_RADIUS) / NUM_TEETH * 0.8
+TOOTH_TOP_WIDTH = TOOTH_BASE_WIDTH * 0.6
+RECESS_RADIUS = HUB_RADIUS - 2.0
+HUB_OUTER_RADIUS = HUB_RADIUS + OVERLAP
+
+hub = s3d.cylinder("Gear", 2 * HUB_OUTER_RADIUS, HUB_HEIGHT)
+tooth = s3d.extrude("Tooth", s3d.poly([
+    (HUB_RADIUS, 0),
+    (HUB_RADIUS + TOOTH_HEIGHT, -TOOTH_BASE_WIDTH / 2),
+    (HUB_RADIUS + TOOTH_HEIGHT, TOOTH_BASE_WIDTH / 2),
+    (HUB_RADIUS, TOOTH_TOP_WIDTH / 2),
+]), GEAR_THICKNESS)
+teeth = s3d.at(tooth, on=s3d.ring(NUM_TEETH, 0), z=HUB_HEIGHT / 2)
+s3d.join(hub, teeth)
+s3d.chamfer(hub, CHAMFER_SIZE, edges="top")

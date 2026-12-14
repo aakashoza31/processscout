@@ -1,0 +1,18 @@
+import sand3d as s3d
+import math
+
+BODY_LENGTH = 5.0 - (-5.0)
+BODY_HEIGHT = 2.0 * 3.1
+BODY_DEPTH = 4.0
+CORNER_RADIUS = 1.5
+END_EDGE_RADIUS = 0.5
+HOLE_CENTER_X = 2.0
+HOLE_CENTER_Z = BODY_DEPTH / 2.0
+HOLE_RADIUS = 1.5
+HOLE_LENGTH = BODY_HEIGHT + 2.0 * CORNER_RADIUS
+BEVEL_SEGMENTS = 8
+BOOLEAN_SEGMENTS = 48
+
+body = s3d.box("Body", BODY_LENGTH, BODY_HEIGHT, BODY_DEPTH)
+s3d.fillet(body, CORNER_RADIUS, edges="all")
+s3d.hole(body, 2 * HOLE_RADIUS, on=s3d.Frame((HOLE_CENTER_X, 0, HOLE_CENTER_Z), normal=(0, 1, 0)), depth=HOLE_LENGTH)

@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 10.0
+PIVOT_RADIUS = 8.0
+PIVOT_OFFSET = 12.0
+POCKET_LENGTH = 30.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 6.0
+CSK_FLAT_DIAMETER = 4.0
+CSK_HEAD_DIAMETER = 6.0
+CSK_ANGLE = 82.0
+RIB_HEIGHT = 3.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 15.0
+CHAMFER_SIZE = 1.0
+
+arm = s3d.extrude("Arm", s3d.rect(ARM_LENGTH, ARM_WIDTH, chamfer=CHAMFER_SIZE), ARM_THICKNESS)
+pivot = s3d.at(s3d.cylinder("Pivot", PIVOT_RADIUS * 2, ARM_THICKNESS), x=-ARM_LENGTH / 2 + PIVOT_OFFSET, z=ARM_THICKNESS / 2)
+s3d.join(arm, pivot)
+top = s3d.Frame((0, 0, ARM_THICKNESS * 1.5))
+s3d.pocket(arm, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=top)
+s3d.hole(arm, CSK_FLAT_DIAMETER, csk=(CSK_HEAD_DIAMETER, CSK_ANGLE), on=top)

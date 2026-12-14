@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 30.0
+PLATE_THICKNESS = 2.0
+FLANGE_WIDTH = 2.0
+FLANGE_DEPTH = 15.0
+LENGTH = 90.0
+HOLE_RADIUS = 4.5
+HOLE_DEPTH = 25.0
+HOLE_X = 15.0
+HOLE_POSITION_1 = 78.0
+HOLE_POSITION_2 = 36.0
+ANGLED_HOLE_X = 18.27
+ANGLED_HOLE_POSITION = 12.73
+
+bracket = s3d.extrude("Bracket", s3d.poly([(0, -FLANGE_DEPTH), (FLANGE_WIDTH, -FLANGE_DEPTH), (FLANGE_WIDTH, -PLATE_THICKNESS), (PLATE_WIDTH, -PLATE_THICKNESS), (PLATE_WIDTH, 0), (0, 0)]), LENGTH)
+hole_frames = s3d.grid(1, 2, 0, HOLE_POSITION_1 - HOLE_POSITION_2, on=s3d.Frame((HOLE_X, 0, (HOLE_POSITION_1 + HOLE_POSITION_2) / 2), normal=(0, -1, 0), up=(0, 0, 1)))
+s3d.hole(bracket, HOLE_RADIUS * 2, depth=HOLE_DEPTH, on=hole_frames)
+s3d.hole(bracket, HOLE_RADIUS * 2, depth=HOLE_DEPTH, on=s3d.Frame((ANGLED_HOLE_X, 0, ANGLED_HOLE_POSITION), normal=(0, -1, 0), up=(0, 0, 1)))

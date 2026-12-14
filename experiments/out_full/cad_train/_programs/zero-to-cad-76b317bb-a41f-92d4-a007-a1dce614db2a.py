@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 40.0
+BASE_THICKNESS = 5.0
+BASE_CORNER_RADIUS = 3.0
+CLIP_LENGTH = 60.0
+CLIP_WIDTH = 20.0
+CLIP_THICKNESS = 4.0
+CLIP_HEIGHT = 12.0
+SPLIT_RING_OUTER_DIA = 30.0
+SPLIT_RING_INNER_DIA = 24.0
+SPLIT_RING_THICKNESS = 4.0
+SPLIT_GAP_WIDTH = 4.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 30.0
+CHAMFER_SIZE = 0.8
+
+base = s3d.extrude("base", s3d.rect(BASE_WIDTH, BASE_DEPTH, r=BASE_CORNER_RADIUS), BASE_THICKNESS)
+clip = s3d.extrude("clip", s3d.poly([(-CLIP_LENGTH / 2, -CLIP_WIDTH / 2), (CLIP_LENGTH / 2 - CLIP_WIDTH / 2, -CLIP_WIDTH / 2), s3d.arc(center=(CLIP_LENGTH / 2 - CLIP_WIDTH / 2, 0), r=CLIP_WIDTH / 2, start=-90, end=90), (-CLIP_LENGTH / 2, CLIP_WIDTH / 2)]), CLIP_THICKNESS, on=s3d.Frame((0, 0, BASE_THICKNESS)))
+s3d.chamfer(clip, CHAMFER_SIZE, edges="side", angle=1.0)
+s3d.pocket(clip, s3d.rect(CLIP_LENGTH * 0.6, CLIP_THICKNESS * 0.4), depth=CLIP_THICKNESS)
+ring = s3d.extrude("split ring", s3d.circle(SPLIT_RING_OUTER_DIA), SPLIT_RING_THICKNESS, on=s3d.Frame((0, 0, BASE_THICKNESS + CLIP_THICKNESS / 2)))
+s3d.hole(ring, SPLIT_RING_INNER_DIA)
+s3d.pocket(ring, s3d.rect(SPLIT_GAP_WIDTH, SPLIT_RING_OUTER_DIA), depth=SPLIT_RING_THICKNESS)
+s3d.join(base, clip, ring)

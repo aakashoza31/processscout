@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 40.0
+PLATE_THICKNESS = 5.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 30.0
+SLOT_SPACING = 8.0
+NUM_SLOTS = 5
+FILLET_RADIUS = 3.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_CLEARANCE = 5.0
+MOUNT_HOLE_CBORE_DIA = 6.5
+MOUNT_HOLE_CBORE_DEPTH = 2.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 10.0
+RIB_SPACING = 12.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+slot_tool = s3d.extrude("Slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS / 2)
+slot_frames = [s3d.Frame(((-PLATE_WIDTH / 2 + SLOT_LENGTH / 2 - y) / 2**0.5, (-PLATE_WIDTH / 2 + SLOT_LENGTH / 2 + y) / 2**0.5, PLATE_THICKNESS / 2)).turn(rz=45) for y in (-PLATE_HEIGHT / 2 + SLOT_SPACING, -PLATE_HEIGHT / 2 + 2 * SLOT_SPACING, -PLATE_HEIGHT / 2 + 3 * SLOT_SPACING, -PLATE_HEIGHT / 2 + 4 * SLOT_SPACING, -PLATE_HEIGHT / 2 + 5 * SLOT_SPACING)]
+plate = s3d.cut(plate, s3d.at(slot_tool, on=slot_frames))
+
+hole_frames = s3d.grid(3, 3, PLATE_WIDTH / 3, PLATE_HEIGHT / 3)
+s3d.hole(plate, MOUNT_HOLE_CLEARANCE, on=hole_frames)
+s3d.hole(plate, MOUNT_HOLE_CLEARANCE, on=hole_frames, cbore=(MOUNT_HOLE_CBORE_DIA, MOUNT_HOLE_CBORE_DEPTH))

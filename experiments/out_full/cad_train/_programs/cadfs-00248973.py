@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+END_WIDTH = 150
+END_HEIGHT = 150
+OFFSET_X = 350
+OFFSET_Y = 550
+LINK_LENGTH_X = 150
+LINK_LENGTH_Y = 150
+INNER_TOP_X = 300.68
+LEFT_JOIN_Y = 206.36
+DEPTH = 150
+FILLET_RADIUS = 30
+FILLET_SEGMENTS = 8
+
+outline = [(0, END_HEIGHT), (END_WIDTH, END_HEIGHT), (OFFSET_X + LINK_LENGTH_X, OFFSET_Y), (INNER_TOP_X, OFFSET_Y), (0, LEFT_JOIN_Y)]
+link = s3d.extrude("Link", s3d.poly(outline), DEPTH)
+s3d.fillet(link, FILLET_RADIUS, edges="top bottom")
+s3d.at(link, x=-(OFFSET_X + LINK_LENGTH_X) / 2, y=-OFFSET_Y / 2)

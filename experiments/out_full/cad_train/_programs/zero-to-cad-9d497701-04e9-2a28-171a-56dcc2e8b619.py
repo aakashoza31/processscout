@@ -1,0 +1,19 @@
+import sand3d as s3d
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 10.0
+SLOT_LENGTH = 50.0
+SLOT_WIDTH = 8.0
+CLEARANCE_HOLE_DIA = 6.0
+CHAMFER_DIST = 2.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_OFFSET = 10.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 15.0
+BOSS_DIA = 12.0
+BOSS_HEIGHT = 5.0
+base = s3d.box("base", ARM_LENGTH, ARM_WIDTH, ARM_THICKNESS)
+s3d.chamfer(base, CHAMFER_DIST)
+s3d.pocket(base, s3d.rect(SLOT_LENGTH, SLOT_WIDTH), depth=ARM_THICKNESS, on=base.face("top").move(x=-ARM_LENGTH / 2 + MOUNT_OFFSET + SLOT_LENGTH / 2))
+s3d.hole(base, MOUNT_HOLE_DIA, on=[base.face("top").move(x=-ARM_LENGTH / 2 + MOUNT_OFFSET), base.face("top").move(x=ARM_LENGTH / 2 - MOUNT_OFFSET)])

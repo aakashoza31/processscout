@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 127
+BLOCK_HEIGHT = 76.2
+BLOCK_DEPTH = 38.1
+HOLE_DIAMETER = 25.4
+FRONT_HOLE_DEPTH = 25.4
+SIDE_HOLE_Z = 14.1
+
+body = s3d.box("Body", BLOCK_WIDTH, BLOCK_HEIGHT, BLOCK_DEPTH)
+s3d.hole(body, HOLE_DIAMETER, depth=FRONT_HOLE_DEPTH, on=s3d.Frame((0, 0, BLOCK_DEPTH)))
+s3d.hole(body, HOLE_DIAMETER, on=s3d.Frame((BLOCK_WIDTH / 2, 0, SIDE_HOLE_Z), normal=(1, 0, 0)))

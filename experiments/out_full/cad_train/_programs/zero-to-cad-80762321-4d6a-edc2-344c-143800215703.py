@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+HEIGHT = 30.0
+THICKNESS = 6.0
+MOUNT_TAB_WIDTH = 12.0
+MOUNT_TAB_HEIGHT = 6.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 2.0
+RIB_DEPTH = 2.0
+RIB_SPACING = 8.0
+FILLET_RADIUS = 1.0
+SLOT_WIDTH = 6.0
+SLOT_HEIGHT = 10.0
+
+NUM_RIBS = int((LENGTH - 2 * RIB_SPACING) // RIB_SPACING)
+SLOT_X = LENGTH / 2 - MOUNT_TAB_WIDTH / 2
+SLOT_Y = -HEIGHT / 2 + MOUNT_TAB_HEIGHT / 2
+CUTTER_EXTRA = 1.0
+
+plate = s3d.box("Part", LENGTH, HEIGHT, THICKNESS)
+s3d.cut(plate, s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_HEIGHT, THICKNESS + 2 * CUTTER_EXTRA), x=SLOT_X, y=SLOT_Y, z=-CUTTER_EXTRA))
+rib_cutter = s3d.box("Rib recess cutter", RIB_WIDTH, RIB_HEIGHT, RIB_DEPTH + CUTTER_EXTRA)
+s3d.cut(plate, s3d.at(rib_cutter, on=s3d.grid(NUM_RIBS, 1, RIB_SPACING), z=-CUTTER_EXTRA))
+s3d.fillet(plate, FILLET_RADIUS, edges="side")

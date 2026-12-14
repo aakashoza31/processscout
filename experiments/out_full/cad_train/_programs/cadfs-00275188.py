@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+TOP_X = 284.07
+UPPER_INNER_X = 167.83
+LOWER_INNER_X = 240.61
+TOP_Z = 381
+BOTTOM_Z = -381
+EXTRUDE_DEPTH = 500
+EXTRUDE_OFFSET = 25
+
+PROFILE = [(-TOP_X, TOP_Z), (-UPPER_INNER_X, 0), (-LOWER_INNER_X, BOTTOM_Z), (LOWER_INNER_X, BOTTOM_Z), (UPPER_INNER_X, 0), (TOP_X, TOP_Z)]
+
+solid = s3d.extrude("ParametricSolid", PROFILE, EXTRUDE_DEPTH, both=True)
+s3d.transform(solid, z=TOP_Z, rx=90)

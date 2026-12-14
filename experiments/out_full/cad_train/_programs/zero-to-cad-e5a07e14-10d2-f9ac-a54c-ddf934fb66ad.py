@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 50.0
+THICKNESS = 6.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 30.0
+RIB_THICKNESS = 3.0
+RIB_ANGLE = 45.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 4.0
+HOLE_OFFSET_X = 15.0
+HOLE_OFFSET_Y = 12.0
+CHAMFER = 0.8
+
+plate = s3d.extrude("Brace", s3d.poly([(-WIDTH/2, -DEPTH/2), (WIDTH/2, -DEPTH/2), (WIDTH/2, DEPTH/2-10), (WIDTH/2-10, DEPTH/2), (-WIDTH/2+10, DEPTH/2), (-WIDTH/2, DEPTH/2-10)]), THICKNESS)
+s3d.chamfer(plate, CHAMFER, edges="bottom")
+rib = s3d.extrude("Rib", s3d.rect(RIB_WIDTH, RIB_HEIGHT), RIB_THICKNESS)
+rib = s3d.at(rib, z=THICKNESS, rz=RIB_ANGLE)
+rib2 = s3d.at(s3d.copy(rib), rz=-2*RIB_ANGLE)
+s3d.join(plate, rib, rib2)
+s3d.hole(plate, HOLE_DIAMETER, depth=HOLE_DEPTH, on=[(-WIDTH/2+HOLE_OFFSET_X, -DEPTH/2+HOLE_OFFSET_Y), (WIDTH/2-HOLE_OFFSET_X, -DEPTH/2+HOLE_OFFSET_Y), (-WIDTH/2+HOLE_OFFSET_X, DEPTH/2-HOLE_OFFSET_Y), (WIDTH/2-HOLE_OFFSET_X, DEPTH/2-HOLE_OFFSET_Y)])

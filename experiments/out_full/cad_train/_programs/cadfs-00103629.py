@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 34.925
+INNER_DIAMETER = 25.4
+RING_DEPTH = 12.7
+HOLE_DIAMETER = 3.175
+
+ring = s3d.tube("Ring", OUTER_DIAMETER, INNER_DIAMETER, RING_DEPTH)
+s3d.hole(ring, HOLE_DIAMETER, depth=OUTER_DIAMETER, on=s3d.Frame((0, -OUTER_DIAMETER / 2, RING_DEPTH / 2), normal=(0, -1, 0)))

@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 60.0
+BASE_THICKNESS = 10.0
+WALL_THICKNESS = 2.0
+RIB_RADIUS = 20.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 30.0
+HOLE_OFFSET = 10.0
+FILLET_RADIUS = 1.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 5.0
+SLOT_DEPTH = WALL_THICKNESS
+SLOT_SPACING = 15.0
+
+base = s3d.extrude("assembled", s3d.rect(OUTER_LENGTH, OUTER_WIDTH, r=FILLET_RADIUS), BASE_THICKNESS)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(3, 2, HOLE_SPACING, OUTER_WIDTH - 2 * HOLE_OFFSET))
+slot = s3d.at(s3d.box("slot", SLOT_DEPTH, SLOT_WIDTH, SLOT_LENGTH), x=OUTER_LENGTH / 2 - SLOT_DEPTH / 2)
+other_slot = s3d.transform(s3d.copy(slot), mirror="x")
+s3d.cut(base, slot, other_slot)

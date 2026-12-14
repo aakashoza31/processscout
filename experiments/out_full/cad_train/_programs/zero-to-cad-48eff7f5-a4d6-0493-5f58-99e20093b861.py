@@ -1,0 +1,16 @@
+import sand3d as s3d
+SOCKET_WIDTH = 80
+SOCKET_DEPTH = 50
+SOCKET_HEIGHT = 30
+SOCKET_WALL = 5
+SOCKET_BASE_OFFSET = 0
+SLOT_WIDTH = 10
+SLOT_DEPTH = 30
+FILLET_RADIUS = 2
+
+socket = s3d.box("Socket", SOCKET_WIDTH, SOCKET_DEPTH, SOCKET_HEIGHT)
+cavity = s3d.box("Cavity tool", SOCKET_WIDTH - 2 * SOCKET_WALL, SOCKET_DEPTH - 2 * SOCKET_WALL, SOCKET_HEIGHT + 2 * SOCKET_WALL)
+s3d.cut(socket, s3d.at(cavity, z=-SOCKET_WALL))
+slot = s3d.box("Slot tool", SLOT_WIDTH, SLOT_DEPTH, SOCKET_HEIGHT + 2 * SOCKET_WALL)
+s3d.cut(socket, s3d.at(slot, x=SOCKET_WIDTH / 2 - SOCKET_WALL + SLOT_WIDTH / 2, z=-SOCKET_WALL))
+s3d.fillet(socket, FILLET_RADIUS, edges="top")

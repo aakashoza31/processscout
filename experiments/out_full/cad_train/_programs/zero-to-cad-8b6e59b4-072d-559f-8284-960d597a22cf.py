@@ -1,0 +1,14 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+RING_THICKNESS = 5.0
+PIN_DIAMETER = 12.0
+PIN_HEIGHT = 8.0
+PIN_EMBED = 1.0
+CHAMFER_DIST = 0.3
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_RADIUS = 20.0
+ring = s3d.cylinder("Ring", OUTER_DIAMETER, RING_THICKNESS)
+s3d.chamfer(ring, CHAMFER_DIST, angle=30)
+pin = s3d.at(s3d.cylinder("Pin", PIN_DIAMETER, PIN_HEIGHT), z=RING_THICKNESS - PIN_EMBED)
+s3d.join(ring, pin)
+s3d.hole(ring, MOUNT_HOLE_DIA, on=s3d.ring(4, MOUNT_HOLE_RADIUS))

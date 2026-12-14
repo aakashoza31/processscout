@@ -1,0 +1,31 @@
+import sand3d as s3d
+import math
+
+CENTER_X = 26.37
+CENTER_Y = 66.52
+SECOND_CENTER_X = 2.0 * CENTER_X
+SECOND_CENTER_Y = 2.0 * CENTER_Y
+MAJOR_RADIUS_1 = 71.55
+MINOR_RADIUS_1 = 45.39
+MAJOR_RADIUS_2 = 38.56
+MINOR_RADIUS_2 = 26.93
+AXIS_X_1 = -0.369
+AXIS_Y_1 = -0.93
+AXIS_X_2 = -0.362
+AXIS_Y_2 = -0.932
+EXTRUSION_DEPTH = 25.4
+
+ANGLE_1 = math.degrees(math.atan2(AXIS_Y_1, AXIS_X_1))
+ANGLE_2 = math.degrees(math.atan2(AXIS_Y_2, AXIS_X_2))
+EXTENT_X_1 = math.sqrt((MAJOR_RADIUS_1 * AXIS_X_1) ** 2 + (MINOR_RADIUS_1 * AXIS_Y_1) ** 2)
+EXTENT_Y_1 = math.sqrt((MAJOR_RADIUS_1 * AXIS_Y_1) ** 2 + (MINOR_RADIUS_1 * AXIS_X_1) ** 2)
+EXTENT_X_2 = math.sqrt((MAJOR_RADIUS_2 * AXIS_X_2) ** 2 + (MINOR_RADIUS_2 * AXIS_Y_2) ** 2)
+EXTENT_Y_2 = math.sqrt((MAJOR_RADIUS_2 * AXIS_Y_2) ** 2 + (MINOR_RADIUS_2 * AXIS_X_2) ** 2)
+BOX_CENTER_X = (min(CENTER_X - EXTENT_X_1, SECOND_CENTER_X - EXTENT_X_2) + max(CENTER_X + EXTENT_X_1, SECOND_CENTER_X + EXTENT_X_2)) / 2
+BOX_CENTER_Y = (min(CENTER_Y - EXTENT_Y_1, SECOND_CENTER_Y - EXTENT_Y_2) + max(CENTER_Y + EXTENT_Y_1, SECOND_CENTER_Y + EXTENT_Y_2)) / 2
+
+first = s3d.extrude("ellipse union", s3d.ellipse(2 * MAJOR_RADIUS_1, 2 * MINOR_RADIUS_1), EXTRUSION_DEPTH)
+first = s3d.at(first, x=CENTER_X - BOX_CENTER_X, y=CENTER_Y - BOX_CENTER_Y, rz=ANGLE_1)
+second = s3d.extrude("ellipse 2", s3d.ellipse(2 * MAJOR_RADIUS_2, 2 * MINOR_RADIUS_2), EXTRUSION_DEPTH)
+second = s3d.at(second, x=SECOND_CENTER_X - BOX_CENTER_X, y=SECOND_CENTER_Y - BOX_CENTER_Y, rz=ANGLE_2)
+s3d.join(first, second)

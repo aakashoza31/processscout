@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+PLATE_LENGTH = 80
+PLATE_WIDTH = 60
+OUTER_THICKNESS = 8
+WALL_THICKNESS = 1.5
+CENTRAL_THICKNESS = 0.5
+CENTRAL_RADIUS = 20
+REDUCTION_DEPTH = WALL_THICKNESS - CENTRAL_THICKNESS
+SLOT_LENGTH = 50
+SLOT_WIDTH = 4
+SLOT_ANGLE = 45
+MOUNTING_HOLE_DIAMETER = 5
+MOUNTING_HOLE_SPACING_X = 60
+MOUNTING_HOLE_SPACING_Y = 40
+CHAMFER_DISTANCE = 1
+
+flange = s3d.extrude("Flange", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_DISTANCE), OUTER_THICKNESS)
+s3d.pocket(flange, s3d.circle(2 * CENTRAL_RADIUS), depth=REDUCTION_DEPTH, on=flange.face("top"))
+slot = s3d.at(s3d.extrude("slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), WALL_THICKNESS), z=OUTER_THICKNESS - WALL_THICKNESS)
+slots = s3d.at(s3d.copy(slot), on=s3d.ring(3, 0, start=SLOT_ANGLE))
+s3d.cut(flange, slots)
+s3d.delete(slot)
+s3d.hole(flange, MOUNTING_HOLE_DIAMETER, on=s3d.grid(2, 2, MOUNTING_HOLE_SPACING_X, MOUNTING_HOLE_SPACING_Y))

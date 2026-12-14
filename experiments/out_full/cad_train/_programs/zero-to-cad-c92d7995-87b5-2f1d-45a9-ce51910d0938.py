@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BRACKET_WIDTH = 80
+BRACKET_HEIGHT = 40
+BRACKET_THICKNESS = 6
+INNER_W = 10
+INNER_H = 20
+
+plate = s3d.box("Bracket", BRACKET_WIDTH, BRACKET_HEIGHT, BRACKET_THICKNESS)
+s3d.pocket(plate, s3d.rect(INNER_W, INNER_H), depth=BRACKET_THICKNESS)

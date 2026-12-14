@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40
+INNER_RADIUS = 30
+BODY_DEPTH = 10
+RECESS_DEPTH = 5
+OFFSET_DISTANCE = 25
+SEGMENT_COUNT = 96
+
+tray = s3d.cylinder("ParametricTray", OUTER_RADIUS * 2, BODY_DEPTH)
+s3d.hole(tray, INNER_RADIUS * 2, depth=RECESS_DEPTH)

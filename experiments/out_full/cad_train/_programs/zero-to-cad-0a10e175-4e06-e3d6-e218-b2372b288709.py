@@ -1,0 +1,19 @@
+import sand3d as s3d
+LEVER_LENGTH = 90.0
+LEVER_WIDTH = 30.0
+LEVER_THICKNESS = 15.0
+GRIP_RADIUS = 20.0
+GRIP_FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 6.0
+FILLET_RADIUS = 3.0
+CHAMFER_DISTANCE = 1.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+SLOT_WIDTH = 8.0
+SLOT_LENGTH = 30.0
+RIB_LENGTH = LEVER_LENGTH - 2 * GRIP_RADIUS - 10.0
+body = s3d.extrude("Lever", s3d.rect(LEVER_WIDTH, LEVER_LENGTH), LEVER_THICKNESS)
+s3d.hole(body, HOLE_DIAMETER, on=(0, LEVER_LENGTH / 2 - GRIP_RADIUS))
+slot = s3d.extrude("Slot cutter", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), LEVER_THICKNESS + 2 * CHAMFER_DISTANCE, both=True)
+s3d.cut(body, slot)
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="top bottom", angle=60)

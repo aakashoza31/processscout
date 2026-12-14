@@ -1,0 +1,20 @@
+import sand3d as s3d
+JAW_LENGTH = 70
+JAW_WIDTH = 30
+JAW_HEIGHT = 20
+FRONT_RADIUS = 10
+THICKNESS = 8
+FILLET_RADIUS = 2
+CHAMFER_DIST = 1
+HOLE_DIAMETER = 5
+HOLE_SPACING = 20
+HOLE_OFFSET = 25
+POCKET_DEPTH = 2
+POCKET_MARGIN = 4
+jaw = s3d.extrude("jaw", s3d.poly([(0, 0), (JAW_LENGTH-FRONT_RADIUS, 0), s3d.arc(center=(JAW_LENGTH-FRONT_RADIUS, FRONT_RADIUS), r=FRONT_RADIUS, start=-90, end=0), (JAW_LENGTH, JAW_HEIGHT), (0, JAW_HEIGHT)]), THICKNESS)
+s3d.fillet(jaw, FILLET_RADIUS, edges="all")
+s3d.hole(jaw, HOLE_DIAMETER, on=s3d.grid(3, 1, HOLE_SPACING).move(x=HOLE_OFFSET, y=JAW_HEIGHT/2))
+pocket = s3d.extrude("pocket_tool", s3d.rect(JAW_WIDTH-POCKET_MARGIN, JAW_HEIGHT-POCKET_MARGIN), POCKET_DEPTH+CHAMFER_DIST)
+pocket = s3d.at(pocket, x=JAW_LENGTH/2, y=JAW_HEIGHT/2, z=-CHAMFER_DIST)
+s3d.cut(jaw, pocket)
+jaw = s3d.transform(jaw, x=-JAW_LENGTH/2, y=-JAW_HEIGHT/2)

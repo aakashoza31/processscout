@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+PLATE_HALF_LENGTH = 15.0
+PLATE_HALF_HEIGHT = 7.5
+CORNER_RADIUS = 1.0
+PLATE_THICKNESS = 1.6
+HOLE_DIAMETER = 2.0
+HOLE_X = 13.0
+HOLE_Y = 5.5
+
+plate = s3d.extrude("rounded_plate", s3d.rect(2 * PLATE_HALF_LENGTH, 2 * PLATE_HALF_HEIGHT, r=CORNER_RADIUS), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_X, 2 * HOLE_Y))

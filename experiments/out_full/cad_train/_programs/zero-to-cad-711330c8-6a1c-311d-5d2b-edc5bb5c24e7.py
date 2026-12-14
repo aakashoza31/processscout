@@ -1,0 +1,27 @@
+import sand3d as s3d
+BLOCK_WIDTH = 50.0
+BLOCK_DEPTH = 40.0
+BLOCK_THICK = 12.0
+CYL_DIA = 24.0
+CYL_HEIGHT = 24.0
+CENTRAL_HOLE_DIA = 12.0
+CHAMFER_SIZE = 0.7
+MOUNT_HOLE_DIA = 6.0
+MOUNT_OFFSET = 10.0
+CBORE_RADIUS = 2.5
+CBORE_OUTER = 5.0
+CBORE_DEPTH = 4.0
+CORNER_PAD = 8.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 6.0
+POCKET_OFFSET = 3.0
+
+plate = s3d.box("plate", BLOCK_WIDTH, BLOCK_DEPTH, BLOCK_THICK)
+boss = s3d.at(s3d.cylinder("boss", CYL_DIA, CYL_HEIGHT), z=BLOCK_THICK)
+body = s3d.join(plate, boss)
+s3d.hole(body, CENTRAL_HOLE_DIA)
+s3d.hole(body, CBORE_RADIUS * 2, on=s3d.grid(2, 2, BLOCK_WIDTH - 2 * CORNER_PAD, BLOCK_DEPTH - 2 * CORNER_PAD), cbore=(CBORE_OUTER, CBORE_DEPTH))
+s3d.hole(body, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, BLOCK_WIDTH - 2 * MOUNT_OFFSET, BLOCK_DEPTH - 2 * MOUNT_OFFSET))
+pocket_tool = s3d.at(s3d.box("side pocket", POCKET_WIDTH, POCKET_DEPTH, POCKET_DEPTH), x=0, y=-BLOCK_DEPTH / 2 + POCKET_DEPTH / 2, z=-BLOCK_THICK / 2 + POCKET_OFFSET)
+s3d.cut(body, pocket_tool)
+s3d.chamfer(body, CHAMFER_SIZE, angle=30)

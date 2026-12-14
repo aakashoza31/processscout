@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+HALF_WIDTH = 29.337
+HALF_LENGTH = 61.849
+LEFT_INNER_X = -21.75
+RIGHT_INNER_X = 22.05
+BASE_THICKNESS = 2.413
+RAIL_DEPTH = 12.7
+
+profile = s3d.poly([
+    (-HALF_WIDTH, 0),
+    (HALF_WIDTH, 0),
+    (HALF_WIDTH, BASE_THICKNESS + RAIL_DEPTH),
+    (RIGHT_INNER_X, BASE_THICKNESS + RAIL_DEPTH),
+    (RIGHT_INNER_X, BASE_THICKNESS),
+    (LEFT_INNER_X, BASE_THICKNESS),
+    (LEFT_INNER_X, BASE_THICKNESS + RAIL_DEPTH),
+    (-HALF_WIDTH, BASE_THICKNESS + RAIL_DEPTH),
+])
+plate = s3d.extrude("Plate", profile, 2 * HALF_LENGTH, on=s3d.Frame((0, -HALF_LENGTH, 0), normal=(0, -1, 0), up=(0, 0, 1)))

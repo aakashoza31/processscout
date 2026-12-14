@@ -1,0 +1,16 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+CAP_THICKNESS = 4.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 30.0
+CHAMFER_DISTANCE = 0.7
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 20.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 2.0
+RIB_DEPTH = 2.0
+cap = s3d.cylinder("Cap", OUTER_DIAMETER, CAP_THICKNESS)
+slot = s3d.at(s3d.box("Slot cutter", SLOT_LENGTH, SLOT_WIDTH, CAP_THICKNESS + 0.1), z=-0.05)
+s3d.cut(cap, slot)
+s3d.hole(cap, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, MOUNT_HOLE_SPACING, OUTER_DIAMETER - 2))
+s3d.chamfer(cap, CHAMFER_DISTANCE, edges="all")

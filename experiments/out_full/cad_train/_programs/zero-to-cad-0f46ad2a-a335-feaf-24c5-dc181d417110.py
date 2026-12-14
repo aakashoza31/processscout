@@ -1,0 +1,28 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+BLOCK_HEIGHT = 40.0
+CENTRAL_HOLE_DIAMETER = 30.0
+BLIND_HOLE_DEPTH = 25.0
+INNER_FILLET_RADIUS = 2.0
+GROOVE_OFFSET_FROM_OUTER = 8.0
+GROOVE_WIDTH = 5.0
+GROOVE_DEPTH = 3.0
+GROOVE_Z_OFFSET = 10.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_OFFSET_RADIUS = 25.0
+RIB_WIDTH = 6.0
+RIB_LENGTH = 30.0
+RIB_HEIGHT = 8.0
+CHAMFER_DISTANCE = 1.0
+OUTER_FILLET_RADIUS = 3.0
+
+base = s3d.cylinder("Part", OUTER_DIAMETER, BLOCK_HEIGHT)
+s3d.hole(base, CENTRAL_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=base.face("top"))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, MOUNT_HOLE_OFFSET_RADIUS))
+groove_outer_radius = OUTER_DIAMETER / 2 - GROOVE_OFFSET_FROM_OUTER
+groove = s3d.tube("Groove cutter", 2 * groove_outer_radius, 2 * (groove_outer_radius - GROOVE_DEPTH), GROOVE_WIDTH)
+groove = s3d.at(groove, z=GROOVE_Z_OFFSET)
+s3d.cut(base, groove)
+rib = s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT)
+rib = s3d.at(rib, z=BLOCK_HEIGHT - RIB_HEIGHT)
+s3d.join(base, rib)

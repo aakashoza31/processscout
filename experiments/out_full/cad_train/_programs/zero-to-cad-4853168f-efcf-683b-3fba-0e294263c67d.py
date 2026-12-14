@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OVERALL_LENGTH = 80
+ARM_WIDTH = 20
+BASE_THICKNESS = 10
+RIB_HEIGHT = 8
+RIB_WIDTH = 12
+INSERT_DIAMETER = 8
+INSERT_HEAD_DIAMETER = 12
+INSERT_HEAD_HEIGHT = 4
+CHAMFER_DIST = 1
+
+L = (OVERALL_LENGTH - ARM_WIDTH) / 2
+profile = [(-ARM_WIDTH/2, -L), (ARM_WIDTH/2, -L), (ARM_WIDTH/2, -ARM_WIDTH/2), (L, -ARM_WIDTH/2), (L, ARM_WIDTH/2), (ARM_WIDTH/2, ARM_WIDTH/2), (ARM_WIDTH/2, L), (-ARM_WIDTH/2, L), (-ARM_WIDTH/2, ARM_WIDTH/2), (-L, ARM_WIDTH/2), (-L, -ARM_WIDTH/2), (-ARM_WIDTH/2, -ARM_WIDTH/2)]
+base = s3d.extrude("Base", s3d.poly(profile, chamfer=CHAMFER_DIST), BASE_THICKNESS)
+rib = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_WIDTH, OVERALL_LENGTH), RIB_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, rib)
+s3d.hole(base, INSERT_DIAMETER, on=[(L, 0), (-L, 0), (0, L), (0, -L)])
+s3d.pocket(base, s3d.circle(INSERT_HEAD_DIAMETER), depth=INSERT_HEAD_HEIGHT, on=[s3d.Frame((0, L, BASE_THICKNESS + RIB_HEIGHT)), s3d.Frame((0, -L, BASE_THICKNESS + RIB_HEIGHT))])

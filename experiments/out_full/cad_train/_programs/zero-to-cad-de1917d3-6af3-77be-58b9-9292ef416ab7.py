@@ -1,0 +1,17 @@
+import sand3d as s3d
+import math
+
+BRACKET_LENGTH = 60.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 5.0
+WALL_THICKNESS = 2.0
+CENTRAL_HOLE_DIAMETER = 20.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 30.0
+FILLET_RADIUS = 1.0
+
+part = s3d.extrude("Bracket", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH), BRACKET_THICKNESS)
+s3d.fillet(part, FILLET_RADIUS, edges="side")
+s3d.hole(part, CENTRAL_HOLE_DIAMETER)
+slots = s3d.at(s3d.extrude("slot", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), BRACKET_THICKNESS + WALL_THICKNESS), z=-WALL_THICKNESS / 2, on=s3d.ring(3, BRACKET_WIDTH / 2 - SLOT_LENGTH / 2))
+s3d.cut(part, slots)

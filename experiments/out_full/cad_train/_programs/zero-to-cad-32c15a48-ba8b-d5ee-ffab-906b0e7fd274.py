@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+INNER_RADIUS = 12.0
+BODY_LENGTH = 60.0
+SLOT_WIDTH = 8.0
+SLOT_THICKNESS = 4.0
+SLOT_DEPTH = OUTER_RADIUS - INNER_RADIUS - 2.0
+FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_OFFSET = 20.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 20.0
+RIB_SPACING = 40.0
+CHAMFER_DISTANCE = 1.0
+
+body = s3d.tube("Body", OUTER_RADIUS * 2, INNER_RADIUS * 2, BODY_LENGTH)
+s3d.fillet(body, FILLET_RADIUS, edges="top")
+slot = s3d.at(s3d.box("Radial slot", SLOT_THICKNESS, SLOT_WIDTH, SLOT_DEPTH), x=OUTER_RADIUS - SLOT_DEPTH / 2, z=BODY_LENGTH / 2 - SLOT_DEPTH / 2)
+s3d.cut(body, slot)
+s3d.hole(body, MOUNT_HOLE_DIA, on=[(-MOUNT_HOLE_OFFSET, 0), (MOUNT_HOLE_OFFSET, 0)])
+rib_frames = [s3d.Frame((-RIB_SPACING / 2, 0, BODY_LENGTH)), s3d.Frame((RIB_SPACING / 2, 0, BODY_LENGTH))]
+ribs = s3d.at(s3d.box("Top rib", RIB_THICKNESS, RIB_HEIGHT, RIB_THICKNESS), on=rib_frames)
+s3d.join(body, ribs)
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="top")

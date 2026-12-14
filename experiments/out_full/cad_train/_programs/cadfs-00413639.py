@@ -1,0 +1,24 @@
+import sand3d as s3d
+import math
+LEFT_X = -50.0
+BOTTOM_Y = 0.0
+BEND_X = 0.0
+BEND_Y = 0.0
+FAR_X = 49.08
+FAR_Y = 9.54
+UPPER_FAR_X = 47.17
+UPPER_FAR_Y = 19.36
+UPPER_BEND_X = -0.963
+UPPER_Y = 10.0
+BASE_DEPTH = 3.0
+BASE_BOTTOM = 22.0
+LETTER_HEIGHT = 0.5
+LETTER_SIZE = 5.0
+TEXT_STRING = "11 Greder"
+X_CENTER = (LEFT_X + FAR_X) / 2
+Y_CENTER = (BOTTOM_Y + UPPER_FAR_Y) / 2
+plate = s3d.extrude("Plate", s3d.poly([(LEFT_X-X_CENTER, BOTTOM_Y-Y_CENTER), (BEND_X-X_CENTER, BEND_Y-Y_CENTER), (FAR_X-X_CENTER, FAR_Y-Y_CENTER), (UPPER_FAR_X-X_CENTER, UPPER_FAR_Y-Y_CENTER), (UPPER_BEND_X-X_CENTER, UPPER_Y-Y_CENTER), (LEFT_X-X_CENTER, UPPER_Y-Y_CENTER)]), BASE_DEPTH)
+letter_angle = math.degrees(math.atan2(FAR_Y-BEND_Y, FAR_X-BEND_X))
+letter = s3d.extrude("RaisedText", s3d.text(TEXT_STRING, LETTER_SIZE), LETTER_HEIGHT)
+letter = s3d.at(letter, x=(BEND_X+FAR_X)/2-X_CENTER, y=(UPPER_Y+FAR_Y)/2-Y_CENTER, z=BASE_DEPTH-0.01, rz=letter_angle)
+s3d.join(plate, letter)

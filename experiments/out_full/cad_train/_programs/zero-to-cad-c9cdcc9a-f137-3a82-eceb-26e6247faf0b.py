@@ -1,0 +1,21 @@
+import sand3d as s3d
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 60.0
+OUTER_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+BASE_HEIGHT = 5.0
+SLOT_WIDTH = 12.0
+SLOT_HEIGHT = 20.0
+FILLET_RADIUS = 1.0
+CHAMFER_DISTANCE = 0.8
+MOUNT_HOLE_DIA = 3.0
+MOUNT_SPACING_X = 50.0
+MOUNT_SPACING_Y = 40.0
+body = s3d.box("Enclosure", OUTER_LENGTH, OUTER_WIDTH, OUTER_HEIGHT)
+cavity_depth = OUTER_HEIGHT
+cavity = s3d.at(s3d.box("Cavity", OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS, cavity_depth), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+slot = s3d.at(s3d.box("Side slot", OUTER_LENGTH + 2 * WALL_THICKNESS, SLOT_HEIGHT, SLOT_WIDTH), z=OUTER_HEIGHT / 3)
+s3d.cut(body, slot)
+s3d.hole(body, MOUNT_HOLE_DIA, depth=BASE_HEIGHT, on=s3d.grid(2, 2, MOUNT_SPACING_X, MOUNT_SPACING_Y))
+s3d.chamfer(body, CHAMFER_DISTANCE, angle=45)

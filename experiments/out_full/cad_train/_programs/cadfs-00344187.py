@@ -1,0 +1,11 @@
+import sand3d as s3d
+PLATE_WIDTH = 80
+PLATE_HEIGHT = 196
+PLATE_DEPTH = 8
+HOLE_RADIUS = 16
+HOLE_X = -20
+HOLE_Y = 78
+HOLE_CUT_DEPTH = 25
+HOLE_COUNT = 2
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_DEPTH)
+s3d.hole(plate, 2 * HOLE_RADIUS, depth=HOLE_CUT_DEPTH, on=[(-20, 78), (-20, -78)])

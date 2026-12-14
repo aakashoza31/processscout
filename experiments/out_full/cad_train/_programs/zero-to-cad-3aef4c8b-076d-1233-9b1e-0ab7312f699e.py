@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+
+TEETH_COUNT = 20
+MODULE = 2.0
+GEAR_THICKNESS = 10.0
+TOOTH_ANGULAR_FACTOR = 0.6
+BORE_DIAMETER = 10.0
+CHAMFER_SIZE = 0.5
+FILLET_RADIUS = 0.8
+
+PITCH_DIAMETER = MODULE * TEETH_COUNT
+PITCH_RADIUS = PITCH_DIAMETER / 2
+ROOT_RADIUS = PITCH_RADIUS * 0.9
+OUTER_RADIUS = PITCH_RADIUS * 1.1
+HALF_TOOTH_ANGLE = (360 / TEETH_COUNT) * TOOTH_ANGULAR_FACTOR / 2
+THETA = math.radians(HALF_TOOTH_ANGLE)
+ROOT_X = ROOT_RADIUS * math.cos(THETA)
+ROOT_Y = ROOT_RADIUS * math.sin(THETA)
+OUTER_X = OUTER_RADIUS * math.cos(THETA)
+OUTER_Y = OUTER_RADIUS * math.sin(THETA)
+
+core = s3d.extrude("Gear", s3d.circle(ROOT_RADIUS * 2), GEAR_THICKNESS)
+tooth = s3d.extrude("Tooth", s3d.poly([(ROOT_X, -ROOT_Y), (OUTER_X, -OUTER_Y), (OUTER_X, OUTER_Y), (ROOT_X, ROOT_Y)]), GEAR_THICKNESS)
+teeth = s3d.at(tooth, on=s3d.ring(TEETH_COUNT, 0))
+s3d.join(core, teeth)
+s3d.hole(core, BORE_DIAMETER)
+s3d.chamfer(core, min(CHAMFER_SIZE, FILLET_RADIUS), angle=30)

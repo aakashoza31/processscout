@@ -1,0 +1,10 @@
+import sand3d as s3d
+LENGTH = 2000.0
+WIDTH = 800.0
+HEIGHT = 700.0
+WALL_INSET = 39.0
+POCKET_DEPTH = 152.0
+OPENING_LENGTH = LENGTH - 2 * WALL_INSET
+OPENING_WIDTH = WIDTH - 2 * WALL_INSET
+tray = s3d.box("Tray", LENGTH, WIDTH, HEIGHT)
+s3d.pocket(tray, s3d.rect(OPENING_LENGTH, OPENING_WIDTH), depth=POCKET_DEPTH, on=tray.face("top"))

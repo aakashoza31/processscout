@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 60.0
+PLATE_THICKNESS = 8.0
+CHAMFER_SIZE = 0.5
+SLOT_RADIUS = 12.0
+SLOT_DEPTH = 4.0
+CENTRAL_HOLE_DIA = 20.0
+TAPPED_HOLE_DIA = 5.0
+TAPPED_HOLE_SPACING = 30.0
+TAPPED_HOLE_OFFSET_Y = 15.0
+
+plate = s3d.box("WallPlate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="all")
+s3d.pocket(plate, s3d.circle(2 * SLOT_RADIUS), depth=SLOT_DEPTH, on=plate.face("top"))
+s3d.hole(plate, CENTRAL_HOLE_DIA)
+s3d.hole(plate, TAPPED_HOLE_DIA, on=s3d.grid(2, 1, TAPPED_HOLE_SPACING).move(y=TAPPED_HOLE_OFFSET_Y))

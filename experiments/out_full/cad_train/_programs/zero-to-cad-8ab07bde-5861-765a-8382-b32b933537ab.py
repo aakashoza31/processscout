@@ -1,0 +1,24 @@
+import sand3d as s3d
+RAIL_LENGTH = 80
+RAIL_WIDTH = 30
+RAIL_HEIGHT = 20
+WALL_THICKNESS = 4
+SLOT_WIDTH = 12
+SLOT_DEPTH = 8
+FILLET_RADIUS = 3
+HOLE_DIAMETER = 5
+HOLE_SPACING = 20
+RIB_WIDTH = 6
+RIB_HEIGHT = 4
+RIB_SPACING = 10
+
+rail = s3d.extrude("Base", s3d.poly([(-RAIL_WIDTH/2, -RAIL_HEIGHT/2+2), (RAIL_WIDTH/2, -RAIL_HEIGHT/2+2), (RAIL_WIDTH/2, RAIL_HEIGHT/2+2), (SLOT_WIDTH/2, RAIL_HEIGHT/2+2), (SLOT_WIDTH/2, RAIL_HEIGHT/2-SLOT_DEPTH+2), (-SLOT_WIDTH/2, RAIL_HEIGHT/2-SLOT_DEPTH+2), (-SLOT_WIDTH/2, RAIL_HEIGHT/2+2), (-RAIL_WIDTH/2, RAIL_HEIGHT/2+2)]), RAIL_LENGTH)
+hole_frames = s3d.grid(1, 4, 0, HOLE_SPACING, on=s3d.Frame((0, -12, RAIL_LENGTH/2), normal=(0, -1, 0), up=(0, 0, 1)))
+s3d.hole(rail, HOLE_DIAMETER, depth=RAIL_HEIGHT+WALL_THICKNESS, on=hole_frames)
+rib_count = int((RAIL_WIDTH - 2*WALL_THICKNESS) // (RIB_WIDTH + RIB_SPACING))
+rib_start = -RAIL_WIDTH/2 + WALL_THICKNESS + RIB_WIDTH/2
+for i in range(rib_count):
+    rib = s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT)
+    rib = s3d.at(rib, x=rib_start+i*(RIB_WIDTH+RIB_SPACING), y=-RAIL_HEIGHT/2-RIB_HEIGHT/2+2, z=RAIL_LENGTH/2-RIB_HEIGHT/2)
+    s3d.join(rail, rib)
+s3d.chamfer(rail, 1, edges="all", angle=20)

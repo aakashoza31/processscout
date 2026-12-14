@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+PART_WIDTH = 110.0
+PART_DEPTH = 60.0
+PART_HEIGHT = 60.0
+HOLE_RADIUS = 22.5
+HOLE_SPACING = 27.5
+HOLE_DEPTH = 50.0
+HOLE_COUNT = 2
+
+body = s3d.extrude("Body", s3d.rect(PART_WIDTH, PART_DEPTH), PART_HEIGHT)
+s3d.hole(body, HOLE_RADIUS * 2, depth=HOLE_DEPTH, on=[(-HOLE_SPACING, 0), (HOLE_SPACING, 0)])

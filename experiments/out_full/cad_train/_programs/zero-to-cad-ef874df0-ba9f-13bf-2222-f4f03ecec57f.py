@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+CENTRAL_HOLE_DIA = 10.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_SPACING_X = 60.0
+MOUNT_SPACING_Y = 40.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 3.0
+RIB_FILLET = 0.5
+EDGE_OFFSET = 5.0
+CHAMFER_DIST = 0.8
+
+plate = s3d.extrude("base", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_DIST), PLATE_THICKNESS)
+s3d.hole(plate, CENTRAL_HOLE_DIA)
+s3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, MOUNT_SPACING_X, MOUNT_SPACING_Y))
+rib_profile = s3d.rect(RIB_WIDTH, RIB_HEIGHT, r=RIB_FILLET)
+rib_frames = [
+    s3d.Frame((-PLATE_LENGTH / 2 + EDGE_OFFSET + RIB_WIDTH / 2, PLATE_WIDTH / 4, PLATE_THICKNESS)),
+    s3d.Frame((-PLATE_LENGTH / 2 + EDGE_OFFSET + RIB_WIDTH / 2, -PLATE_WIDTH / 4, PLATE_THICKNESS)),
+    s3d.Frame((PLATE_LENGTH / 2 - EDGE_OFFSET - RIB_WIDTH / 2, PLATE_WIDTH / 4, PLATE_THICKNESS)),
+    s3d.Frame((PLATE_LENGTH / 2 - EDGE_OFFSET - RIB_WIDTH / 2, -PLATE_WIDTH / 4, PLATE_THICKNESS)),
+    s3d.Frame((0, PLATE_WIDTH / 2 - EDGE_OFFSET - RIB_WIDTH / 2, PLATE_THICKNESS)),
+    s3d.Frame((0, -PLATE_WIDTH / 2 + EDGE_OFFSET + RIB_WIDTH / 2, PLATE_THICKNESS)),
+    s3d.Frame((-PLATE_LENGTH / 4, 0, PLATE_THICKNESS)),
+    s3d.Frame((PLATE_LENGTH / 4, 0, PLATE_THICKNESS)),
+]
+rib = s3d.extrude("rib", rib_profile, RIB_HEIGHT)
+ribs = s3d.at(rib, on=rib_frames)
+s3d.join(plate, ribs)

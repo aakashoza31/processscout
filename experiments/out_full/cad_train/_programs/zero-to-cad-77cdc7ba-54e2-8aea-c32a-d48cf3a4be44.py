@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 5.0
+INNER_RADIUS = 8.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 5.0
+RIB_THICKNESS = 2.0
+RIB_SPACING_X = 15.0
+RIB_SPACING_Y = 12.0
+HOLE_DIAMETER = 5.0
+HOLE_COUNTERBORE_DIAMETER = 9.0
+HOLE_COUNTERBORE_DEPTH = 2.5
+HOLE_PITCH_X = 20.0
+HOLE_PITCH_Y = 20.0
+NUM_HOLES_X = 3
+NUM_HOLES_Y = 2
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 4.0
+SLOT_OFFSET = 10.0
+CHAMFER_SIZE = 0.5
+
+plate = s3d.box("ParametricPlate", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES_X, NUM_HOLES_Y, HOLE_PITCH_X, HOLE_PITCH_Y), cbore=(HOLE_COUNTERBORE_DIAMETER, HOLE_COUNTERBORE_DEPTH))
+horizontal_slot = s3d.extrude("horizontal_slot", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS + PLATE_THICKNESS)
+horizontal_slot = s3d.at(horizontal_slot, y=PLATE_DEPTH / 2 - SLOT_OFFSET, z=-PLATE_THICKNESS / 2)
+vertical_slot = s3d.extrude("vertical_slot", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS + PLATE_THICKNESS)
+vertical_slot = s3d.at(vertical_slot, rz=90, x=PLATE_WIDTH / 2 - SLOT_OFFSET, z=-PLATE_THICKNESS / 2)
+s3d.cut(plate, horizontal_slot, vertical_slot)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="all")

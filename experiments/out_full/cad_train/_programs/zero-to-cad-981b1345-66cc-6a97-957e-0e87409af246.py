@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+TOOTH_COUNT = 24
+HUB_BASE_RADIUS = 20.0
+HUB_STEP_RADIUS = 30.0
+HUB_BASE_HEIGHT = 5.0
+HUB_STEP_HEIGHT = 5.0
+TOOTH_DEPTH = 8.0
+CENTRAL_BORE_DIAMETER = 10.0
+CHAMFER_DISTANCE = 0.5
+
+PITCH_ANGLE = 2 * math.pi / TOOTH_COUNT
+TOOTH_ANGULAR_WIDTH = PITCH_ANGLE * 0.4
+OUTER_RADIUS = HUB_STEP_RADIUS + TOOTH_DEPTH
+TOOTH_WIDTH = 2 * OUTER_RADIUS * math.tan(TOOTH_ANGULAR_WIDTH / 2)
+
+base = s3d.cylinder("Gear", HUB_BASE_RADIUS * 2, HUB_BASE_HEIGHT)
+step = s3d.at(s3d.cylinder("step", HUB_STEP_RADIUS * 2, HUB_STEP_HEIGHT), z=HUB_BASE_HEIGHT)
+s3d.join(base, step)
+tooth = s3d.box("tooth", TOOTH_WIDTH, TOOTH_DEPTH, HUB_STEP_HEIGHT)
+teeth = s3d.at(tooth, on=s3d.ring(TOOTH_COUNT, HUB_STEP_RADIUS), z=HUB_BASE_HEIGHT + HUB_STEP_HEIGHT)
+s3d.join(base, teeth)
+s3d.hole(base, CENTRAL_BORE_DIAMETER)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=1)

@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+OUTER_SIZE = 50.0
+COLUMN_HEIGHT = 80.0
+WALL_THICKNESS = 5.0
+CENTRAL_HOLE_DIAMETER = 20.0
+CENTRAL_HOLE_DEPTH = 60.0
+TOP_CHAMFER = 2.0
+
+part = s3d.box("Part", OUTER_SIZE, OUTER_SIZE, COLUMN_HEIGHT)
+cavity = s3d.at(s3d.box("Cavity", OUTER_SIZE - 2 * WALL_THICKNESS, OUTER_SIZE - 2 * WALL_THICKNESS, COLUMN_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(part, cavity)
+s3d.hole(part, CENTRAL_HOLE_DIAMETER, depth=CENTRAL_HOLE_DEPTH + WALL_THICKNESS / 2, on=part.face("top"))
+s3d.chamfer(part, TOP_CHAMFER, edges="top")

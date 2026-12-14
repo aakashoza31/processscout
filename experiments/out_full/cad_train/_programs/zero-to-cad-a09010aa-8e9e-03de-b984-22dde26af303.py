@@ -1,0 +1,36 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 100.0
+BLOCK_WIDTH_TOP = 80.0
+BLOCK_WIDTH_MID = 90.0
+BLOCK_WIDTH_BOTTOM = 70.0
+BLOCK_HEIGHT_TOP = 60.0
+BLOCK_HEIGHT_MID = 80.0
+BLOCK_HEIGHT_BOTTOM = 50.0
+WALL_THICKNESS = 3.0
+PORT_RADIUS = 5.0
+PORT_LENGTH = 100.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+LOFT_STEPS = 5
+STEP_HEIGHT = BLOCK_LENGTH / LOFT_STEPS
+
+outer = s3d.loft("CoolantJacket",
+    s3d.at(s3d.rect(BLOCK_WIDTH_BOTTOM, BLOCK_HEIGHT_BOTTOM), z=0),
+    s3d.at(s3d.rect(78, 62), z=STEP_HEIGHT),
+    s3d.at(s3d.rect(86, 74), z=2 * STEP_HEIGHT),
+    s3d.at(s3d.rect(86, 76), z=3 * STEP_HEIGHT),
+    s3d.at(s3d.rect(82, 68), z=4 * STEP_HEIGHT),
+    s3d.at(s3d.rect(BLOCK_WIDTH_TOP, BLOCK_HEIGHT_TOP), z=BLOCK_LENGTH))
+inner = s3d.loft("InternalCavity",
+    s3d.at(s3d.rect(BLOCK_WIDTH_BOTTOM - 2 * WALL_THICKNESS, BLOCK_HEIGHT_BOTTOM - 2 * WALL_THICKNESS), z=WALL_THICKNESS),
+    s3d.at(s3d.rect(78 - 2 * WALL_THICKNESS, 62 - 2 * WALL_THICKNESS), z=STEP_HEIGHT + WALL_THICKNESS),
+    s3d.at(s3d.rect(86 - 2 * WALL_THICKNESS, 74 - 2 * WALL_THICKNESS), z=2 * STEP_HEIGHT + WALL_THICKNESS),
+    s3d.at(s3d.rect(86 - 2 * WALL_THICKNESS, 76 - 2 * WALL_THICKNESS), z=3 * STEP_HEIGHT + WALL_THICKNESS),
+    s3d.at(s3d.rect(82 - 2 * WALL_THICKNESS, 68 - 2 * WALL_THICKNESS), z=4 * STEP_HEIGHT + WALL_THICKNESS),
+    s3d.at(s3d.rect(BLOCK_WIDTH_TOP - 2 * WALL_THICKNESS, BLOCK_HEIGHT_TOP - 2 * WALL_THICKNESS), z=BLOCK_LENGTH + WALL_THICKNESS))
+s3d.cut(outer, inner)
+port = s3d.cylinder("port cutter", 2 * PORT_RADIUS, PORT_LENGTH + 2 * (WALL_THICKNESS + CHAMFER_DISTANCE))
+port = s3d.at(port, rx=90, y=BLOCK_WIDTH_TOP / 2 + WALL_THICKNESS / 2, z=BLOCK_LENGTH / 2)
+s3d.cut(outer, port, s3d.transform(s3d.copy(port), mirror="y"))
+s3d.chamfer(outer, CHAMFER_DISTANCE, angle=45)

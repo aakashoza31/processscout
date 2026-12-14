@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+MAIN_WIDTH = 5
+MAIN_DEPTH = 3
+MAIN_HEIGHT = 6
+FLANGE_WIDTH = 6
+FLANGE_DEPTH = 4
+LOWER_FLANGE_HEIGHT = 1
+UPPER_FLANGE_HEIGHT = 1
+
+lower = s3d.box("lower_flange", FLANGE_WIDTH, FLANGE_DEPTH, LOWER_FLANGE_HEIGHT)
+body = s3d.at(s3d.box("main_body", MAIN_WIDTH, MAIN_DEPTH, MAIN_HEIGHT), z=LOWER_FLANGE_HEIGHT)
+upper = s3d.at(s3d.box("upper_flange", FLANGE_WIDTH, FLANGE_DEPTH, UPPER_FLANGE_HEIGHT), z=LOWER_FLANGE_HEIGHT + MAIN_HEIGHT)
+s3d.join(lower, body, upper)

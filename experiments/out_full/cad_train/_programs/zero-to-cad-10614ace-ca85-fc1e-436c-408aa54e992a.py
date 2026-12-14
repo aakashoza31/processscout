@@ -1,0 +1,8 @@
+import sand3d as s3d
+SOCKET_WIDTH = 80.0
+SOCKET_DEPTH = 60.0
+SOCKET_HEIGHT = 30.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_SPACING = 30.0
+body = s3d.box("XMountSocket", SOCKET_WIDTH, SOCKET_DEPTH, SOCKET_HEIGHT)
+s3d.hole(body, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).turn(rx=90))

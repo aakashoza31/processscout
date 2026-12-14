@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_SIZE = 80.0
+PLATE_THICKNESS = 6.0
+RIB_WIDTH = 12.0
+RIB_LENGTH = 60.0
+RIB_EXTRA_HEIGHT = 2.0
+HOLE_DIAMETER = 8.0
+EDGE_CLEARANCE = 10.0
+CHAMFER_DIST = 1.0
+FILLET_RADIUS = 0.5
+TAB_WIDTH = 30.0
+TAB_DEPTH = 10.0
+TAB_HEIGHT = PLATE_THICKNESS
+
+plate = s3d.box("Part", PLATE_SIZE, PLATE_SIZE, PLATE_THICKNESS)
+rib = s3d.at(s3d.box("Rib", RIB_LENGTH, RIB_WIDTH, RIB_EXTRA_HEIGHT), z=PLATE_THICKNESS)
+s3d.chamfer(rib, CHAMFER_DIST, edges="top")
+tabs = [
+    s3d.at(s3d.box("Tab", TAB_DEPTH, TAB_WIDTH, TAB_HEIGHT), y=PLATE_SIZE / 2),
+    s3d.at(s3d.box("Tab", TAB_DEPTH, TAB_WIDTH, TAB_HEIGHT), y=-PLATE_SIZE / 2),
+    s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_DEPTH, TAB_HEIGHT), x=PLATE_SIZE / 2),
+    s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_DEPTH, TAB_HEIGHT), x=-PLATE_SIZE / 2),
+]
+s3d.join(plate, rib, tabs)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.ring(4, PLATE_SIZE / 2 - EDGE_CLEARANCE))

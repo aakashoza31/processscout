@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+LENGTH = 100.0
+WIDTH = 30.0
+THICKNESS = 12.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 40.0
+HOLE_ROWS = 3
+HOLE_COLS = 3
+HOLE_DEPTH = THICKNESS * 0.6
+CHAMFER_DIST = 1.0
+TAB_LENGTH = 10.0
+TAB_WIDTH = 6.0
+TAB_OVERLAP = THICKNESS * 0.001
+TOP_HEIGHT = THICKNESS + RIB_HEIGHT
+
+rail = s3d.box("rail", LENGTH, WIDTH, THICKNESS)
+rib = s3d.at(s3d.box("rib", LENGTH, RIB_WIDTH, RIB_HEIGHT), z=THICKNESS)
+s3d.join(rail, rib)
+s3d.hole(rail, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING, HOLE_SPACING).move(z=TOP_HEIGHT))
+s3d.chamfer(rail, CHAMFER_DIST, angle=1.0)
+left_tab = s3d.at(s3d.box("left_tab", TAB_LENGTH + TAB_OVERLAP, TAB_WIDTH, THICKNESS), x=-LENGTH / 2 - TAB_LENGTH / 2 + TAB_OVERLAP / 2)
+right_tab = s3d.at(s3d.box("right_tab", TAB_LENGTH + TAB_OVERLAP, TAB_WIDTH, THICKNESS), x=LENGTH / 2 + TAB_LENGTH / 2 - TAB_OVERLAP / 2)
+s3d.join(rail, left_tab, right_tab)

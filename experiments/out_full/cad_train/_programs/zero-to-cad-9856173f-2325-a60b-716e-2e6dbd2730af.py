@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+PLATE_SIZE = 80.0
+PLATE_THICKNESS = 5.0
+RIB_LENGTH = 60.0
+RIB_WIDTH = 12.0
+RIB_DEPTH = 2.0
+RIB_CLEARANCE = 0.2
+RIB_INNER_MARGIN = 2.0
+RIB_HEIGHT = RIB_DEPTH - RIB_CLEARANCE
+HOLE_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 12.0
+COUNTERSINK_ANGLE = 90.0
+HOLE_OFFSET = 15.0
+SIDE_RIB_LENGTH = 20.0
+SIDE_RIB_WIDTH = 5.0
+SIDE_RIB_DEPTH = 1.5
+SIDE_RIB_OFFSET = 10.0
+NOTCH_WIDTH = 30.0
+NOTCH_DEPTH = 2.0
+CHAMFER_DIST = 0.5
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_SIZE, PLATE_SIZE, chamfer=CHAMFER_DIST), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(RIB_LENGTH, RIB_WIDTH), depth=RIB_DEPTH, on=plate.face("top"))
+rib = s3d.at(s3d.extrude("CentralRib", s3d.rect(RIB_LENGTH - 2 * RIB_INNER_MARGIN, RIB_WIDTH - 2 * RIB_INNER_MARGIN), RIB_HEIGHT), z=PLATE_THICKNESS - RIB_DEPTH)
+s3d.join(plate, rib)
+side_tool = s3d.box("SideRibCutter", SIDE_RIB_LENGTH, SIDE_RIB_WIDTH, SIDE_RIB_DEPTH)
+s3d.cut(plate, s3d.at(side_tool, on=s3d.ring(2, RIB_LENGTH / 2 + SIDE_RIB_OFFSET), z=PLATE_THICKNESS - SIDE_RIB_DEPTH))
+side_tool = s3d.box("SideRibCutterCrosswise", SIDE_RIB_WIDTH, SIDE_RIB_LENGTH, SIDE_RIB_DEPTH)
+s3d.cut(plate, s3d.at(side_tool, on=s3d.ring(2, RIB_LENGTH / 2 + SIDE_RIB_OFFSET, start=90), z=PLATE_THICKNESS - SIDE_RIB_DEPTH))
+notch = s3d.at(s3d.box("NotchCutter", NOTCH_WIDTH, NOTCH_DEPTH, PLATE_THICKNESS), y=PLATE_SIZE / 2 - NOTCH_DEPTH / 2)
+s3d.cut(plate, notch)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_SIZE - 2 * HOLE_OFFSET, PLATE_SIZE - 2 * HOLE_OFFSET), csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))

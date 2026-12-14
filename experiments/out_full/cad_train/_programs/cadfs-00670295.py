@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+WIDTH = 95.56
+HEIGHT = 90.0
+DEPTH = 100.0
+DEPTH_OFFSET = 25.0
+EDGE_RADIUS = 5.0
+SLOT_LEFT = 63.06
+SLOT_RIGHT = 83.06
+SLOT_BOTTOM = 10.0
+SLOT_TOP = 80.0
+HOLE_RADIUS = 7.5
+SLOT_DEPTH = 80.0
+RECESS_DEPTH = 80.0
+SLOPE_X = 47.78
+SLOPE_RIGHT = 97.2
+SLOPE_BOTTOM = 70.0
+SLOPE_TOP = 124.7
+SIDE_CUT_DEPTH = 90.0
+
+body = s3d.box("Body", WIDTH, HEIGHT, DEPTH)
+s3d.fillet(body, EDGE_RADIUS, edges="side")
+s3d.pocket(body, s3d.rect(SLOT_RIGHT-SLOT_LEFT, SLOT_TOP-SLOT_BOTTOM), depth=SLOT_DEPTH,
+           on=s3d.Frame(((SLOT_LEFT+SLOT_RIGHT)/2-WIDTH/2, (SLOT_BOTTOM+SLOT_TOP)/2-HEIGHT/2, DEPTH)))
+s3d.hole(body, HOLE_RADIUS*2, depth=RECESS_DEPTH,
+         on=s3d.grid(2, 2, 25, 23, on=s3d.Frame((27.5-WIDTH/2,56.5-HEIGHT/2,DEPTH))))
+s3d.hole(body, HOLE_RADIUS*2, depth=RECESS_DEPTH,
+         on=[s3d.Frame((15-WIDTH/2,20-HEIGHT/2,DEPTH)), s3d.Frame((40-WIDTH/2,20-HEIGHT/2,DEPTH))])
+cut_profile = s3d.poly([(0, SLOPE_BOTTOM+DEPTH_OFFSET), (SLOPE_X,100+DEPTH_OFFSET), (SLOPE_RIGHT,SLOPE_BOTTOM+DEPTH_OFFSET), (SLOPE_RIGHT,SLOPE_TOP+DEPTH_OFFSET), (0,SLOPE_TOP+DEPTH_OFFSET)])
+cutter = s3d.extrude("Sloping cut", cut_profile, SIDE_CUT_DEPTH)
+cutter = s3d.at(cutter, x=-WIDTH/2, y=HEIGHT/2, rx=90)
+s3d.cut(body, cutter)

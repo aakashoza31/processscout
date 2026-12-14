@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+BASE_WIDTH = 60.0
+BASE_HEIGHT = 30.0
+BODY_LENGTH = 40.0
+DOVETAIL_DEPTH = 8.0
+DOVETAIL_HEIGHT = 20.0
+DOVETAIL_CUT = 12.0
+PIN_DIAMETER = 5.0
+CHAMFER_SIZE = 1.0
+
+part = s3d.box("Part", BASE_WIDTH, BASE_HEIGHT, BODY_LENGTH)
+s3d.hole(part, PIN_DIAMETER)
+s3d.chamfer(part, CHAMFER_SIZE, edges="bottom")

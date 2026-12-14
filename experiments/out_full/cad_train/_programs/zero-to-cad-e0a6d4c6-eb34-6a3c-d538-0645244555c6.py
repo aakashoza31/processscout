@@ -1,0 +1,30 @@
+import sand3d as s3d
+import math
+CAP_LENGTH = 80.0
+CAP_WIDTH = 60.0
+SHEET_THICKNESS = 2.0
+FOLD_HEIGHT = 5.0
+STUD_DIAMETER = 5.0
+STUD_HEIGHT = 8.0
+STUD_SPACING_X = 30.0
+STUD_SPACING_Y = 20.0
+CHAMFER_ANGLE = 10.0
+NOTCH_LENGTH = 20.0
+NOTCH_WIDTH = 10.0
+INNER_LENGTH = CAP_LENGTH - 2 * SHEET_THICKNESS
+INNER_WIDTH = CAP_WIDTH - 2 * SHEET_THICKNESS
+CHAMFER_SIZE = SHEET_THICKNESS * math.tan(math.radians(CHAMFER_ANGLE))
+CUTTER_EXTRA_DEPTH = SHEET_THICKNESS + FOLD_HEIGHT
+CUTTER_DEPTH = FOLD_HEIGHT + CUTTER_EXTRA_DEPTH
+NOTCH_CENTER_X = CAP_LENGTH / 2 - SHEET_THICKNESS / 2
+base = s3d.box("cap", CAP_LENGTH, CAP_WIDTH, SHEET_THICKNESS)
+rim = s3d.extrude("rim", s3d.rect(CAP_LENGTH, CAP_WIDTH), FOLD_HEIGHT)
+opening = s3d.extrude("rim opening", s3d.rect(INNER_LENGTH, INNER_WIDTH), CUTTER_DEPTH)
+s3d.at(opening, z=-SHEET_THICKNESS / 2)
+s3d.cut(rim, opening)
+s3d.join(base, rim)
+s3d.chamfer(base, CHAMFER_SIZE, angle=1.0)
+studs = s3d.at(s3d.cylinder("stud", STUD_DIAMETER, STUD_HEIGHT), on=s3d.grid(2, 2, STUD_SPACING_X, STUD_SPACING_Y))
+s3d.join(base, studs)
+notch = s3d.at(s3d.box("edge notch", NOTCH_LENGTH, NOTCH_WIDTH, CUTTER_DEPTH), x=NOTCH_CENTER_X, z=-CUTTER_EXTRA_DEPTH / 2)
+s3d.cut(base, notch)

@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 5.0
+EDGE_FILLET_RADIUS = 3.0
+EDGE_CHAMFER = 0.5
+CORNER_HOLE_RADIUS = 4.0
+CORNER_HOLE_OFFSET = 5.0
+CENTRAL_POCKET_RADIUS = 15.0
+CENTRAL_POCKET_DEPTH = 3.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 5.0
+SLOT_PITCH = 20.0
+SLOT_COUNT = 2
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, r=EDGE_FILLET_RADIUS), PLATE_THICKNESS)
+s3d.hole(plate, 2 * CORNER_HOLE_RADIUS, on=s3d.grid(2, 2, PLATE_WIDTH - 2 * CORNER_HOLE_OFFSET, PLATE_DEPTH - 2 * CORNER_HOLE_OFFSET))
+s3d.pocket(plate, s3d.circle(2 * CENTRAL_POCKET_RADIUS), depth=CENTRAL_POCKET_DEPTH, on=plate.face("top"))
+slots = s3d.extrude("slot", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS + CENTRAL_POCKET_DEPTH)
+slots = s3d.at(slots, on=s3d.grid(SLOT_COUNT, 1, SLOT_PITCH), z=0)
+s3d.cut(plate, slots)
+s3d.chamfer(plate, EDGE_CHAMFER, edges="top", angle=80)

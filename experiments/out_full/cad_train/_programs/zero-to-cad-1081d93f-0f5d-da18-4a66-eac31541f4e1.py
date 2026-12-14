@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 20.0
+WALL_THICKNESS = 5.0
+FLANGE_WIDTH = 5.0
+FLANGE_HEIGHT = 5.0
+CHAMFER_SIZE = 1.0
+RIB_SPACING = 15.0
+RIB_WIDTH = 4.0
+RIB_THICKNESS = 3.0
+
+INNER_LENGTH = OUTER_LENGTH - 2 * WALL_THICKNESS
+INNER_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+RIB_Z = OUTER_HEIGHT / 2
+RIB_Y_COUNT = int(INNER_WIDTH // RIB_SPACING) + 1
+RIB_X_COUNT = int(INNER_LENGTH // RIB_SPACING) + 1
+
+body = s3d.extrude("body", s3d.rect(OUTER_LENGTH, OUTER_WIDTH), OUTER_HEIGHT)
+inner = s3d.extrude("inner cut", s3d.rect(INNER_LENGTH, INNER_WIDTH), OUTER_HEIGHT)
+s3d.cut(body, inner)
+rib_y = s3d.at(s3d.box("rib x", INNER_LENGTH, RIB_WIDTH, RIB_THICKNESS), z=RIB_Z - RIB_THICKNESS / 2, on=s3d.grid(1, RIB_Y_COUNT, 0, RIB_SPACING))
+rib_x = s3d.at(s3d.box("rib y", RIB_WIDTH, INNER_WIDTH, RIB_THICKNESS), z=RIB_Z - RIB_THICKNESS / 2, on=s3d.grid(RIB_X_COUNT, 1, RIB_SPACING, 0))
+s3d.join(body, rib_y, rib_x)
+flange = s3d.at(s3d.box("flange", OUTER_LENGTH + 2 * FLANGE_WIDTH, OUTER_WIDTH + 2 * FLANGE_WIDTH, FLANGE_HEIGHT), z=OUTER_HEIGHT)
+s3d.join(body, flange)
+s3d.chamfer(body, CHAMFER_SIZE, edges="side")

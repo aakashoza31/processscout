@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+THICKNESS = 5.0
+HOLE_DIAMETER = 20.0
+BLIND_HOLE_DEPTH = 3.5
+COUNTERBORE_DIAMETER = 30.0
+COUNTERBORE_DEPTH = 1.0
+CHAMFER_SIZE = 0.8
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 30.0
+SLOT_DEPTH = 2.5
+SLOT_OFFSET = 25.0
+NUM_DIMPLES = 8
+DIMPLE_DIAMETER = 4.0
+DIMPLE_DEPTH = 1.2
+DIMPLE_RADIUS = 34.0
+BOSS_HEIGHT = 1.5
+BOSS_DIAMETER = 10.0
+
+part = s3d.cylinder("Part", OUTER_DIAMETER, THICKNESS)
+s3d.hole(part, HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=part.face("top"))
+s3d.hole(part, COUNTERBORE_DIAMETER, depth=COUNTERBORE_DEPTH, on=part.face("top"))
+s3d.chamfer(part, CHAMFER_SIZE)
+s3d.pocket(part, s3d.rect(SLOT_WIDTH, SLOT_LENGTH), depth=SLOT_DEPTH, on=part.face("top").move(x=SLOT_OFFSET))
+s3d.hole(part, DIMPLE_DIAMETER, depth=DIMPLE_DEPTH, on=s3d.ring(NUM_DIMPLES, DIMPLE_RADIUS).move(z=THICKNESS))
+boss = s3d.cylinder("Bottom boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.join(part, s3d.at(boss, z=-BOSS_HEIGHT))

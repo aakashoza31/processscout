@@ -1,0 +1,20 @@
+import sand3d as s3d
+import math
+
+GEAR_MODULE = 2.5
+NUM_TEETH = 20
+GEAR_HEIGHT = 30.0
+BASE_RADIUS = GEAR_MODULE * NUM_TEETH / math.pi * 0.9
+TOP_RADIUS = BASE_RADIUS * 0.5
+BORE_DIAMETER = 15.0
+BORE_RADIUS = BORE_DIAMETER / 2.0
+TOOTH_DEPTH = 4.0
+TOOTH_WIDTH = (2 * math.pi * BASE_RADIUS) / NUM_TEETH * 0.7
+KEYWAY_WIDTH = 4.0
+KEYWAY_DEPTH = 6.0
+KEYWAY_LENGTH = GEAR_HEIGHT * 0.6
+CHAMFER_DIST = 1.0
+
+body = s3d.extrude("gear_body", s3d.circle(2 * BASE_RADIUS), GEAR_HEIGHT, taper=math.degrees(math.atan((BASE_RADIUS - TOP_RADIUS) / GEAR_HEIGHT)))
+keyway = s3d.at(s3d.box("keyway_cut", KEYWAY_WIDTH, KEYWAY_DEPTH, KEYWAY_LENGTH + GEAR_HEIGHT * 0.1), x=BORE_RADIUS - KEYWAY_DEPTH / 2, z=GEAR_HEIGHT - KEYWAY_LENGTH)
+s3d.cut(body, keyway)

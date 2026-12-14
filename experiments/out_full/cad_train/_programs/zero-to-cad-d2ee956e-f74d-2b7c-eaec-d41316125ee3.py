@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80
+PLATE_WIDTH = 60
+PLATE_THICKNESS = 5
+SHELL_THICKNESS = 2
+BOSS_DIAMETER = 20
+BOSS_HEIGHT = 12
+BOSS_CHAMFER = 0.5
+BLIND_HOLE_DIAMETER = 4
+BLIND_HOLE_DEPTH = 6
+MOUNT_HOLE_DIAMETER = 6
+MOUNT_HOLE_OFFSET = 10
+RIB_WIDTH = 5
+RIB_OFFSET = 12
+SLOT_WIDTH = 10
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), PLATE_THICKNESS)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET))
+s3d.pocket(plate, s3d.slot(PLATE_LENGTH - 20, SLOT_WIDTH), depth=PLATE_THICKNESS + 2 * SHELL_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+rib_z = PLATE_THICKNESS + BOSS_HEIGHT
+long_rib = s3d.at(s3d.box("long rib", PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, RIB_WIDTH, RIB_WIDTH), z=rib_z)
+cross_rib = s3d.at(s3d.box("cross rib", RIB_WIDTH, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET, RIB_WIDTH), z=rib_z)
+s3d.join(plate, long_rib, cross_rib)
+s3d.hole(plate, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=s3d.ring(4, BOSS_DIAMETER / 4).move(z=PLATE_THICKNESS + BOSS_HEIGHT + RIB_WIDTH))
+s3d.chamfer(plate, BOSS_CHAMFER, angle=30)

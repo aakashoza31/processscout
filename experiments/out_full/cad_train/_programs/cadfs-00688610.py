@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 8.8011
+BODY_LENGTH = 124.46
+START_OFFSET = 25.4
+LARGE_BORE_RADIUS = 4.0
+LARGE_BORE_DEPTH = 7.0
+SMALL_BORE_RADIUS = 2.5
+SMALL_BORE_DEPTH = 18.0
+CROSS_BORE_RADIUS = 1.98
+CROSS_BORE_AXIS_OFFSET = 25.4
+
+body = s3d.cylinder("body", OUTER_RADIUS * 2, BODY_LENGTH)
+s3d.hole(body, LARGE_BORE_RADIUS * 2, depth=LARGE_BORE_DEPTH, on=(0, 0, BODY_LENGTH))
+s3d.hole(body, SMALL_BORE_RADIUS * 2, depth=SMALL_BORE_DEPTH)
+cross_frame = s3d.Frame((0, 0, CROSS_BORE_AXIS_OFFSET), normal=(1, 0, 0))
+s3d.hole(body, CROSS_BORE_RADIUS * 2, on=cross_frame)

@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+WIDTH = 38.39
+HEIGHT = 46.24
+EXTRUSION_DEPTH = 38.26
+EXTRUSION_OFFSET = 25
+FILLET_RADIUS = 9.36
+
+solid = s3d.box("ParametricFilletedSolid", WIDTH, HEIGHT, EXTRUSION_DEPTH)

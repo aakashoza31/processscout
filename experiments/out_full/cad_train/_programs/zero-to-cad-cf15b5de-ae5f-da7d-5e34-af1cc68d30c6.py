@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+OUTER_DIA = 80.0
+SHAFT_DIA = 30.0
+THREAD_PITCH = 2.0
+THREAD_LENGTH = 15.0
+THREAD_MAJOR_DIA = SHAFT_DIA + 3 * THREAD_PITCH
+CHAMFER_SIZE = 2.0
+KEYWAY_WIDTH = 6.0
+KEYWAY_DEPTH = 4.0
+KEYWAY_LENGTH = 12.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_SPACING = 40.0
+BASE_EXTENSION = 5.0
+RELIEF_RADIUS = 2.0
+OUTER_RADIUS = OUTER_DIA / 2.0
+SHAFT_RADIUS = SHAFT_DIA / 2.0
+THREAD_RADIUS = THREAD_MAJOR_DIA / 2.0
+COLLAR_LEN = 30.0
+HOLE_DISTANCE = OUTER_RADIUS - 5.0
+
+collar = s3d.cylinder("Collar", OUTER_DIA, COLLAR_LEN)
+s3d.fillet(collar, CHAMFER_SIZE, edges="top bottom")
+flange = s3d.at(s3d.cylinder("Base flange", OUTER_DIA * 0.6, BASE_EXTENSION), z=-BASE_EXTENSION)
+s3d.join(collar, flange)
+s3d.hole(collar, MOUNT_HOLE_DIA, depth=COLLAR_LEN + BASE_EXTENSION + 2, on=s3d.ring(2, HOLE_DISTANCE))
+s3d.pocket(collar, s3d.rect(KEYWAY_WIDTH, KEYWAY_LENGTH), depth=KEYWAY_DEPTH, on=collar.face("top"))

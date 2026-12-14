@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+WIDTH = 70.0
+DEPTH = 30.0
+THICKNESS = 10.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 50.0
+SLOT_ANGLE = 45.0
+HOLE_X_OFFSET = 20.0
+HOLE_Y_OFFSET = 0.0
+HOLE_DIAMETER = 4.0
+HOLE_CBORE_DIAMETER = 7.0
+HOLE_CBORE_DEPTH = 5.0
+CHAMFER = 1.0
+FILLET = 1.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH_RATIO = 0.5
+RIB_DEPTH_RATIO = 0.6
+
+RIB_WIDTH = WIDTH * RIB_WIDTH_RATIO
+RIB_DEPTH = DEPTH * RIB_DEPTH_RATIO
+
+base = s3d.at(s3d.extrude("Part", s3d.rect(WIDTH, DEPTH, chamfer=CHAMFER), THICKNESS), z=RIB_HEIGHT)
+s3d.fillet(base, FILLET, edges="top")
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), x=-WIDTH * 0.25)
+s3d.join(base, rib)
+slot_tool = s3d.at(s3d.extrude("Slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), THICKNESS + RIB_HEIGHT + 2.0, both=True), rz=SLOT_ANGLE, z=(THICKNESS - RIB_HEIGHT) / 2 + RIB_HEIGHT)
+s3d.cut(base, slot_tool)
+s3d.hole(base, HOLE_DIAMETER, on=(HOLE_X_OFFSET, HOLE_Y_OFFSET), cbore=(HOLE_CBORE_DIAMETER, HOLE_CBORE_DEPTH + 1.0))

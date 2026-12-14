@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_DIAMETER = 100
+PLATE_THICKNESS = 8
+MOUNTING_HOLE_DIA = 6
+MOUNTING_HOLE_OFFSET = 30
+CENTRAL_HUB_DIA = 20
+WASHER_OUTER_DIA = 12
+WASHER_INNER_DIA = 6
+WASHER_HEIGHT = 4
+PATTERN_RADIUS = 40
+NUM_WASHERS = 12
+CHAMFER_DIST = 0.5
+
+plate = s3d.extrude("plate", s3d.circle(PLATE_DIAMETER), PLATE_THICKNESS)
+slot_width = PLATE_DIAMETER * 0.4
+slot_length = PLATE_THICKNESS * 2
+slot = s3d.at(s3d.box("slot", slot_width, slot_length, PLATE_THICKNESS + 2 * PLATE_THICKNESS), z=PLATE_THICKNESS / 2 - (PLATE_THICKNESS + 2 * PLATE_THICKNESS) / 2)
+s3d.cut(plate, slot)
+s3d.hole(plate, MOUNTING_HOLE_DIA, on=s3d.grid(2, 1, 2 * MOUNTING_HOLE_OFFSET).move(z=PLATE_THICKNESS))
+s3d.hole(plate, MOUNTING_HOLE_DIA, on=s3d.grid(1, 2, 0, 2 * MOUNTING_HOLE_OFFSET).move(z=PLATE_THICKNESS))
+s3d.chamfer(plate, CHAMFER_DIST, edges="top")

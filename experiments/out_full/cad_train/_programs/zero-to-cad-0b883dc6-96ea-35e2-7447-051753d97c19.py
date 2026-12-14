@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+BOSS_RADIUS = 12
+BOSS_HEIGHT = 20
+LEG_THICKNESS = 8
+LEG_HEIGHT = 30
+HOLE_DIAMETER = 6
+HOLE_DEPTH = BOSS_HEIGHT + 2
+CHAMFER_DIST = 1
+FILLET_RADIUS = 3
+TAB_WIDTH = 6
+TAB_THICKNESS = 4
+TAB_HEIGHT = 5
+NUM_TABS = 4
+OUTER_RADIUS = BOSS_RADIUS + LEG_THICKNESS
+COUNTERBORE_RADIUS = BOSS_RADIUS + 2
+COUNTERBORE_DEPTH = 4
+CAVITY_DEPTH = LEG_HEIGHT - BOSS_HEIGHT
+TAB_CENTER_RADIUS = BOSS_RADIUS + LEG_THICKNESS / 2
+
+body = s3d.cylinder("Base", OUTER_RADIUS * 2, LEG_HEIGHT)
+cavity = s3d.at(s3d.cylinder("Central cavity", BOSS_RADIUS * 2, CAVITY_DEPTH), z=BOSS_HEIGHT)
+s3d.cut(body, cavity)
+s3d.hole(body, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.Frame((0, 0, BOSS_HEIGHT)))
+s3d.hole(body, COUNTERBORE_RADIUS * 2, depth=COUNTERBORE_DEPTH, on=s3d.Frame((0, 0, 0), normal=(0, 0, -1)))
+s3d.chamfer(body, CHAMFER_DIST, angle=25)
+tabs = s3d.at(s3d.box("Mounting tab", TAB_WIDTH, TAB_THICKNESS, TAB_HEIGHT), on=s3d.ring(NUM_TABS, TAB_CENTER_RADIUS), z=LEG_HEIGHT)
+s3d.join(body, tabs)

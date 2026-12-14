@@ -1,0 +1,17 @@
+import sand3d as s3d
+END_CENTER = 27.0
+HALF_WIDTH = 10.0
+PLATE_THICKNESS = 5.0
+EDGE_FILLET = 3.0
+HOLE_OFFSET = 19.0
+THROUGH_HOLE_DIAMETER = 5.5
+COUNTERBORE_DIAMETER = 10.5
+COUNTERBORE_DEPTH = 2.5
+ENGRAVING_DEPTH = 1.6
+ENGRAVING_SIZE = 10.0
+plate = s3d.extrude("JAN plate", s3d.slot(2 * END_CENTER + 2 * HALF_WIDTH, 2 * HALF_WIDTH), PLATE_THICKNESS)
+s3d.fillet(plate, EDGE_FILLET, edges="top bottom")
+s3d.hole(plate, THROUGH_HOLE_DIAMETER, on=s3d.grid(2, 1, 2 * HOLE_OFFSET), cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))
+letters = s3d.extrude("JAN engraving", s3d.text("JAN", ENGRAVING_SIZE), ENGRAVING_DEPTH)
+s3d.at(letters, z=PLATE_THICKNESS - ENGRAVING_DEPTH)
+s3d.cut(plate, letters)

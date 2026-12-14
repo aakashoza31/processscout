@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+STRAP_LENGTH = 80.0
+STRAP_WIDTH = 30.0
+STRAP_THICKNESS = 5.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 10.0
+SLOT_LENGTH = 20.0
+SLOT_WIDTH = 5.0
+SLOT_OFFSET = 12.0
+PILOT_HOLE_DIAMETER = 2.5
+PILOT_HOLE_POSITION = 40.0
+CHAMFER = 0.8
+UNION_OVERLAP = STRAP_THICKNESS / 1000.0
+
+strap = s3d.box("Strap", STRAP_LENGTH, STRAP_WIDTH, STRAP_THICKNESS)
+strap = s3d.at(strap, y=RIB_HEIGHT / 2)
+s3d.chamfer(strap, CHAMFER)
+slot = s3d.box("Slot tool", SLOT_LENGTH, STRAP_THICKNESS, SLOT_WIDTH)
+slot = s3d.at(slot, x=STRAP_LENGTH / 4, y=STRAP_WIDTH / 2 - STRAP_THICKNESS / 2 + RIB_HEIGHT / 2, z=STRAP_THICKNESS / 2)
+s3d.cut(strap, slot)
+s3d.hole(strap, PILOT_HOLE_DIAMETER, on=s3d.Frame((PILOT_HOLE_POSITION - STRAP_LENGTH / 2, -STRAP_WIDTH / 2 + RIB_HEIGHT / 2, STRAP_THICKNESS / 2), normal=(0, 1, 0)), depth=STRAP_WIDTH)
+def rib(x):
+    ob = s3d.box("Back rib", RIB_WIDTH, RIB_HEIGHT + UNION_OVERLAP, RIB_HEIGHT)
+    return s3d.at(ob, x=x, y=-STRAP_WIDTH / 2 + RIB_HEIGHT / 2 - RIB_HEIGHT / 2 + UNION_OVERLAP / 2, z=1)
+ribs = [rib(-STRAP_LENGTH / 2 + RIB_SPACING / 2 + i * (RIB_WIDTH + RIB_SPACING)) for i in range(5)]
+s3d.join(strap, ribs)

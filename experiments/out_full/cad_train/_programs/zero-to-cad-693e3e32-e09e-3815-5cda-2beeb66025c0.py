@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BRACKET_WIDTH = 80.0
+BRACKET_HEIGHT = 40.0
+BRACKET_THICKNESS = 5.0
+GUSSET_HEIGHT = 15.0
+GUSSET_THICKNESS = 3.0
+SEAT_DIAMETER = 20.0
+SEAT_DEPTH = 8.0
+FILLET_RADIUS = 1.0
+HOLE_DIAMETER = 6.0
+HOLE_SPACING = 30.0
+HOLE_OFFSET_Y = 10.0
+
+plate = s3d.box("bracket", BRACKET_WIDTH, BRACKET_THICKNESS, BRACKET_HEIGHT)
+seat_tool = s3d.at(s3d.cylinder("seat cutter", SEAT_DIAMETER, SEAT_DEPTH + BRACKET_THICKNESS), x=0, y=-SEAT_DEPTH / 2 + BRACKET_THICKNESS / 2, z=BRACKET_HEIGHT / 2, rx=90)
+s3d.cut(plate, seat_tool)
+holes = s3d.at(s3d.cylinder("hole cutter", HOLE_DIAMETER, 2 * BRACKET_THICKNESS), on=s3d.grid(2, 1, HOLE_SPACING), y=0, z=BRACKET_HEIGHT / 2 + HOLE_OFFSET_Y, rx=90)
+s3d.cut(plate, holes)

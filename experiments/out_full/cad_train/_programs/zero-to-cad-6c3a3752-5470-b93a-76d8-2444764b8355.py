@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 45.0
+CAP_HEIGHT = 40.0
+WALL_THICKNESS = 4.0
+RIB_HEIGHT = 8.0
+RIB_BASE_HEIGHT = 15.0
+RIB_THICKNESS = 2.0
+CHAMFER_SIZE = 1.0
+VENT_HOLE_DIAMETER = 2.0
+VENT_HOLE_ROWS = 3
+VENT_HOLE_COLS = 6
+VENT_HOLE_RADIUS = OUTER_RADIUS - WALL_THICKNESS - 5.0
+
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+RIB_OUTER_RADIUS = INNER_RADIUS + RIB_THICKNESS
+RADIAL_STEP = 6.0
+CUTTER_DEPTH = CAP_HEIGHT + 2.0 * WALL_THICKNESS
+
+outer = s3d.revolve("cap", [(0, 0), (OUTER_RADIUS - CHAMFER_SIZE, 0), (OUTER_RADIUS, CHAMFER_SIZE), (OUTER_RADIUS, CAP_HEIGHT - CHAMFER_SIZE), (OUTER_RADIUS - CHAMFER_SIZE, CAP_HEIGHT), (0, CAP_HEIGHT)])
+cavity = s3d.at(s3d.cylinder("cavity", INNER_RADIUS * 2, CAP_HEIGHT - 2.0 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(outer, cavity)
+rib_outer = s3d.at(s3d.cylinder("rib outer", RIB_OUTER_RADIUS * 2, RIB_HEIGHT), z=RIB_BASE_HEIGHT)
+rib_inner = s3d.at(s3d.cylinder("rib inner", INNER_RADIUS * 2, RIB_HEIGHT + 2.0 * WALL_THICKNESS), z=RIB_BASE_HEIGHT - WALL_THICKNESS)
+s3d.cut(rib_outer, rib_inner)
+s3d.join(outer, rib_outer)
+vent_frames = s3d.ring(VENT_HOLE_COLS, VENT_HOLE_RADIUS).offset(0)
+vent_frames = [frame for frame in vent_frames]
+for radius in [VENT_HOLE_RADIUS, VENT_HOLE_RADIUS - RADIAL_STEP, VENT_HOLE_RADIUS - 2.0 * RADIAL_STEP]:
+    frames = s3d.ring(VENT_HOLE_COLS, radius)
+    s3d.hole(outer, VENT_HOLE_DIAMETER, depth=CUTTER_DEPTH, on=frames)

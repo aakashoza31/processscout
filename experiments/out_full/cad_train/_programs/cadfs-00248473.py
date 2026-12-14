@@ -1,0 +1,20 @@
+import sand3d as s3d
+import math
+
+END_HALF_HEIGHT = 30.0
+SLANT_HALF_WIDTH = END_HALF_HEIGHT / math.sqrt(3.0)
+OUTER_HALF_WIDTH = 2.0 * SLANT_HALF_WIDTH
+PRISM_LENGTH = 1300.0
+BOSS_RADIUS = 5.0
+BOSS_DEPTH = 25.0
+
+prism = s3d.extrude("hex_prism", s3d.poly([
+    (SLANT_HALF_WIDTH, -END_HALF_HEIGHT),
+    (-SLANT_HALF_WIDTH, -END_HALF_HEIGHT),
+    (-OUTER_HALF_WIDTH, 0.0),
+    (-SLANT_HALF_WIDTH, END_HALF_HEIGHT),
+    (SLANT_HALF_WIDTH, END_HALF_HEIGHT),
+    (OUTER_HALF_WIDTH, 0.0),
+]), PRISM_LENGTH)
+boss = s3d.at(s3d.cylinder("end_boss", 2 * BOSS_RADIUS, BOSS_DEPTH), z=PRISM_LENGTH)
+s3d.join(prism, boss)

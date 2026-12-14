@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_HEIGHT = 20.0
+RAIL_WIDTH = 15.0
+SLOT_WIDTH = 6.0
+SLOT_DEPTH = RAIL_HEIGHT - 4.0
+RELIEF_WIDTH = 4.0
+RELIEF_HEIGHT = 6.0
+SET_SCREW_HOLE_DIA = 5.0
+SET_SCREW_HEAD_DIA = 9.0
+SET_SCREW_COUNTERBORE_DEPTH = 2.5
+SET_SCREW_SPACING = 30.0
+NUM_SET_SCREWS = 4
+CHAMFER_DIST = 0.5
+RIB_HEIGHT = RAIL_HEIGHT * 0.6
+RIB_THICKNESS = 2.0
+RIB_LENGTH = RAIL_LENGTH * 0.4
+
+rail = s3d.box("Rail", RAIL_WIDTH, RAIL_HEIGHT, RAIL_LENGTH)
+rail = s3d.at(rail, x=-0.5, z=RAIL_LENGTH * 0.3)
+slot = s3d.box("Slot cutter", SLOT_WIDTH, SLOT_DEPTH, RAIL_LENGTH + RAIL_WIDTH)
+s3d.cut(rail, s3d.at(slot, z=RAIL_LENGTH * 0.3 - RAIL_WIDTH / 2))
+s3d.chamfer(rail, CHAMFER_DIST, edges="side")
+face = s3d.Frame((-0.5, RAIL_HEIGHT / 2, RAIL_LENGTH * 0.9), normal=(0, 1, 0), up=(0, 0, 1))
+screw_frames = s3d.grid(1, NUM_SET_SCREWS, 0, SET_SCREW_SPACING, on=face)
+s3d.hole(rail, SET_SCREW_HOLE_DIA, depth=RAIL_HEIGHT + RAIL_WIDTH, on=screw_frames, cbore=(SET_SCREW_HEAD_DIA, SET_SCREW_COUNTERBORE_DEPTH))
+rib = s3d.box("Rib", RIB_THICKNESS, RIB_HEIGHT, RIB_LENGTH)
+rib = s3d.at(rib, x=RAIL_WIDTH / 2 - 0.5, y=RAIL_HEIGHT / 2 + (-RAIL_HEIGHT / 2 + RIB_THICKNESS / 2))
+s3d.join(rail, rib)

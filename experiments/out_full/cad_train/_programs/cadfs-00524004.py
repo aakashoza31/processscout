@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+DIAGONAL_X = 116.29
+DIAGONAL_Y = 319.5
+LEFT_X = -350.0
+SKETCH_OFFSET_X = -1.4
+SKETCH_OFFSET_Y = 2.0
+EXTRUSION_DEPTH = 480.0
+EXTRUSION_OFFSET = 25.0
+
+profile = s3d.poly([(0.0, 0.0), (DIAGONAL_X, DIAGONAL_Y), (DIAGONAL_X + SKETCH_OFFSET_X, DIAGONAL_Y + SKETCH_OFFSET_Y), (SKETCH_OFFSET_X, SKETCH_OFFSET_Y), (LEFT_X, SKETCH_OFFSET_Y), (LEFT_X, 0.0)])
+part = s3d.extrude("ParametricExtrusion", profile, EXTRUSION_DEPTH, on=s3d.Frame((EXTRUSION_OFFSET, 0, 0), normal=(1, 0, 0), up=(0, 0, 1)))

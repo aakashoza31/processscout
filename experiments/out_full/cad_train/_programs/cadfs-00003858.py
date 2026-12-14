@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+BASE_RADIUS = 7.5
+UPPER_RADIUS = 3.9
+BASE_DEPTH = 3.0
+UPPER_DEPTH = 10.0
+
+feature = s3d.revolve("feature", [(0, 0), (BASE_RADIUS, 0), (UPPER_RADIUS, BASE_DEPTH), (UPPER_RADIUS, BASE_DEPTH + UPPER_DEPTH), (0, BASE_DEPTH + UPPER_DEPTH)])

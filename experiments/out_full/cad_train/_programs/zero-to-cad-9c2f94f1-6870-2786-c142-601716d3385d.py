@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 60.0
+BLOCK_WIDTH = 40.0
+BLOCK_HEIGHT = 20.0
+WALL_THICKNESS = 5.0
+POCKET_DIAMETER = 20.0
+POCKET_DEPTH = 15.0
+CHAMFER_SIZE = 1.0
+HOLE_DIAMETER = 2.0
+HOLE_PATTERN_RADIUS = 15.0
+RIB_LENGTH = 20.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 4.0
+BOSS_DIAMETER = 10.0
+BOSS_HEIGHT = 6.0
+
+X_SHIFT = (BLOCK_LENGTH / 2 - WALL_THICKNESS / 2 + BOSS_DIAMETER / 2 - BLOCK_LENGTH / 2) / 2
+base = s3d.at(s3d.box("base", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT), x=X_SHIFT)
+s3d.hole(base, POCKET_DIAMETER - 2 * CHAMFER_SIZE, depth=BLOCK_HEIGHT / 2)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(8, HOLE_PATTERN_RADIUS).move(x=X_SHIFT))
+ribs = s3d.at(s3d.box("rib", RIB_LENGTH, RIB_WIDTH, RIB_HEIGHT), on=s3d.grid(2, 1, BLOCK_LENGTH / 2).move(x=X_SHIFT), z=BLOCK_HEIGHT)
+s3d.join(base, ribs)
+boss_x = -BLOCK_LENGTH / 2 + WALL_THICKNESS / 2 + X_SHIFT
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), x=boss_x, z=BLOCK_HEIGHT / 2)
+s3d.join(base, boss)
+s3d.hole(base, HOLE_DIAMETER * 2, on=(boss_x, 0))

@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+LEFT_X = -28.06
+RIGHT_X = 31.38
+BOTTOM_Y = -55.24
+TOP_Y = 69.22
+CORNER_RADIUS = 5.08
+OFFSET_Z = 25.4
+THICKNESS = 7.62
+
+WIDTH = RIGHT_X - LEFT_X
+HEIGHT = TOP_Y - BOTTOM_Y
+CENTER_X = (LEFT_X + RIGHT_X) / 2
+CENTER_Y = (BOTTOM_Y + TOP_Y) / 2
+
+plate = s3d.extrude("Plate", s3d.rect(WIDTH, HEIGHT, r=CORNER_RADIUS), THICKNESS)
+s3d.at(plate, x=CENTER_X, y=CENTER_Y, z=OFFSET_Z)

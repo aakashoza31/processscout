@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+TOTAL_LENGTH = 80.0
+WAVE_COUNT = 5
+AMPLITUDE = 3.0
+BASE_RADIUS = 6.0
+WALL_THICKNESS = 2.0
+WEB_RADIUS = 20.0
+CHAMFER_DIST = 0.5
+HOLE_DIA = 5.0
+NUM_PROFILE_PTS = 30
+
+web = s3d.cylinder("Web", 2 * WEB_RADIUS, TOTAL_LENGTH)
+s3d.hole(web, HOLE_DIA, on=s3d.ring(4, WEB_RADIUS))
+s3d.chamfer(web, CHAMFER_DIST, angle=30)

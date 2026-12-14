@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+CHAMFER_DIST = 0.5
+NUM_SLOTS = 5
+SLOT_WIDTH = 6.0
+SLOT_MARGIN = 8.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 4.0
+RIB_SPACING = 12.0
+NUM_RIBS = 3
+HOLE_DIAMETER = 5.0
+HOLE_MARGIN = 12.0
+
+SLOT_SPACING_TOTAL = (PLATE_WIDTH - 2 * SLOT_MARGIN - NUM_SLOTS * SLOT_WIDTH) / (NUM_SLOTS - 1)
+SLOT_HEIGHT = PLATE_LENGTH - 2 * SLOT_MARGIN
+RIB_LEN = PLATE_LENGTH - 2 * SLOT_MARGIN
+RIB_PITCH = RIB_SPACING + RIB_WIDTH
+RIB_GRID_CENTER = -PLATE_WIDTH / 2 + RIB_SPACING + (NUM_RIBS - 1) * RIB_PITCH / 2
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_LENGTH, chamfer=CHAMFER_DIST), PLATE_THICKNESS)
+slot_tool = s3d.extrude("slot cutter", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), PLATE_THICKNESS)
+slot_tools = s3d.at(slot_tool, on=s3d.grid(NUM_SLOTS, 1, SLOT_WIDTH + SLOT_SPACING_TOTAL))
+plate = s3d.cut(plate, slot_tools)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_LEN, RIB_HEIGHT), on=s3d.grid(NUM_RIBS, 1, RIB_PITCH).move(x=RIB_GRID_CENTER))
+plate = s3d.join(plate, ribs)
+plate = s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_WIDTH - 2 * HOLE_MARGIN, PLATE_LENGTH - 2 * HOLE_MARGIN))

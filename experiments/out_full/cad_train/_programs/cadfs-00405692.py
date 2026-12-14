@@ -1,0 +1,12 @@
+import sand3d as s3d
+BODY_WIDTH = 80.0
+BODY_HEIGHT = 80.0
+CORNER_RADIUS = 20.0
+BODY_HALF_LENGTH = 50.0
+LONGITUDINAL_HOLE_RADIUS = 15.0
+SIDE_HOLE_RADIUS = 12.5
+SIDE_HOLE_DEPTH = 30.0
+body = s3d.extrude("RoundedBody", s3d.rect(BODY_WIDTH, BODY_HEIGHT, r=CORNER_RADIUS), 2 * BODY_HALF_LENGTH)
+s3d.hole(body, 2 * LONGITUDINAL_HOLE_RADIUS)
+side_tool = s3d.at(s3d.cylinder("SideHoleTool", 2 * SIDE_HOLE_RADIUS, SIDE_HOLE_DEPTH), y=BODY_HEIGHT / 2 - SIDE_HOLE_DEPTH / 2, rx=90)
+s3d.cut(body, side_tool)

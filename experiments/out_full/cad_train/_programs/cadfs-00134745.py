@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BODY_WIDTH = 440
+BODY_HEIGHT = 123
+BODY_DEPTH = 364
+BOSS_RADIUS = 40
+BOSS_LENGTH = 25
+BOSS_SPACING = 160
+EXTENSION_X_MIN = -13.0
+EXTENSION_X_MAX = 196.38
+EXTENSION_Z_MIN = -34.72
+EXTENSION_Z_MAX = 34.04
+EXTENSION_DEPTH = 50
+
+body = s3d.at(s3d.box("Part", BODY_WIDTH, BODY_DEPTH, BODY_HEIGHT), y=-12.5)
+bosses = s3d.at(s3d.cylinder("bosses", BOSS_RADIUS * 2, BOSS_LENGTH), rx=90, on=s3d.grid(2, 1, BOSS_SPACING).move(y=-194.5, z=61.5))
+extension = s3d.at(s3d.box("extension", EXTENSION_X_MAX - EXTENSION_X_MIN, EXTENSION_DEPTH, EXTENSION_Z_MAX - EXTENSION_Z_MIN), x=(EXTENSION_X_MIN + EXTENSION_X_MAX) / 2, y=194.5, z=61.5 + EXTENSION_Z_MIN)
+s3d.join(body, bosses, extension)

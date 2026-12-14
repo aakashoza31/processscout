@@ -1,0 +1,38 @@
+import sand3d as s3d
+import math
+
+NUM_TEETH = 26
+MODULE = 2.0
+PRESSURE_ANGLE_DEG = 20.0
+GEAR_THICKNESS = 10.0
+HUB_DIA = 15.0
+FLANGE_EXTRA_RAD = 5.0
+FLANGE_THICKNESS = 5.0
+CHAMFER_SIZE = 0.5
+KEYWAY_WIDTH = 4.0
+KEYWAY_DEPTH = 2.0
+MOUNT_HOLE_DIA = 3.0
+
+PITCH_DIA = MODULE * NUM_TEETH
+ADDENDUM = MODULE
+DEDENDUM = 1.25 * MODULE
+OUTER_DIA = PITCH_DIA + 2 * ADDENDUM
+OUTER_RADIUS = OUTER_DIA / 2.0
+ROOT_DIA = PITCH_DIA - 2 * DEDENDUM
+ROOT_RADIUS = ROOT_DIA / 2.0
+HUB_RADIUS = HUB_DIA / 2.0
+FLANGE_OUTER_RADIUS = OUTER_RADIUS + FLANGE_EXTRA_RAD
+TOOTH_THICKNESS = math.pi * MODULE / 2.0
+HOLE_PATTERN_RADIUS = FLANGE_OUTER_RADIUS - 2.0
+
+body = s3d.tube("lower blank", OUTER_DIA, HUB_DIA, GEAR_THICKNESS)
+s3d.chamfer(body, CHAMFER_SIZE, edges="top bottom")
+flange = s3d.at(s3d.cylinder("flange", FLANGE_OUTER_RADIUS * 2, FLANGE_THICKNESS), z=GEAR_THICKNESS)
+s3d.chamfer(flange, CHAMFER_SIZE, edges="top bottom")
+s3d.join(body, flange)
+tooth = s3d.extrude("tooth", s3d.poly([(ROOT_RADIUS, 0), (OUTER_RADIUS, TOOTH_THICKNESS / 2), (OUTER_RADIUS, -TOOTH_THICKNESS / 2)]), GEAR_THICKNESS)
+teeth = s3d.at(tooth, on=s3d.ring(NUM_TEETH, 0))
+s3d.join(body, teeth)
+keyway = s3d.at(s3d.box("keyway", KEYWAY_WIDTH, GEAR_THICKNESS + 2 * FLANGE_THICKNESS, KEYWAY_DEPTH), z=0)
+s3d.cut(body, keyway)
+s3d.hole(body, MOUNT_HOLE_DIA, on=s3d.ring(4, HOLE_PATTERN_RADIUS).move(z=GEAR_THICKNESS))

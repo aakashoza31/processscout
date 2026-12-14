@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+CHANNEL_WIDTH = 80.0
+CHANNEL_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+BASE_FILLET_RADIUS = 0.8
+CHANNEL_LENGTH = 100.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 20.0
+HOLE_OFFSET_FROM_END = 10.0
+HOLE_DEPTH = WALL_THICKNESS + 1.0
+
+channel = s3d.box("Channel", CHANNEL_WIDTH, WALL_THICKNESS, CHANNEL_LENGTH)
+left_wall = s3d.at(s3d.box("Left wall", WALL_THICKNESS, CHANNEL_HEIGHT, CHANNEL_LENGTH), x=-CHANNEL_WIDTH / 2 + WALL_THICKNESS / 2, y=WALL_THICKNESS / 2)
+right_wall = s3d.at(s3d.box("Right wall", WALL_THICKNESS, CHANNEL_HEIGHT, CHANNEL_LENGTH), x=CHANNEL_WIDTH / 2 - WALL_THICKNESS / 2, y=WALL_THICKNESS / 2)
+s3d.join(channel, left_wall, right_wall)
+HOLE_COUNT = int((CHANNEL_LENGTH - 2 * HOLE_OFFSET_FROM_END) // HOLE_SPACING) + 1
+HOLE_Z_CENTER = -CHANNEL_HEIGHT / 2 + WALL_THICKNESS + 5
+right_face = s3d.Frame((CHANNEL_WIDTH / 2, WALL_THICKNESS / 2, HOLE_Z_CENTER), normal=(1, 0, 0), up=(0, 0, 1))
+hole_frames = s3d.grid(1, HOLE_COUNT, 0, HOLE_SPACING, on=right_face)
+s3d.hole(channel, HOLE_DIAMETER, depth=HOLE_DEPTH, on=hole_frames)
+s3d.fillet(channel, BASE_FILLET_RADIUS, edges="side")

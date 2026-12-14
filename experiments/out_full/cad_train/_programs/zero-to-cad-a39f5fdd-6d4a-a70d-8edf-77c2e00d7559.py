@@ -1,0 +1,32 @@
+import sand3d as s3d
+OVERALL_DIAMETER = 60
+OVERALL_HEIGHT = 30
+WALL_THICKNESS = 5
+COLLAR_HEIGHT = 15
+INNER_DIAMETER = OVERALL_DIAMETER - 2 * WALL_THICKNESS
+THREAD_PITCH = 5
+THREAD_DEPTH = 2
+VENT_PATTERN_RADIUS = OVERALL_DIAMETER / 2 - WALL_THICKNESS / 2
+VENT_HOLE_DIAMETER = 4
+VENT_COUNT = 8
+VENT_HEIGHT = OVERALL_HEIGHT / 2
+LATCH_WIDTH = 12
+LATCH_THICKNESS = 5
+LATCH_HEIGHT = 8
+LATCH_BOSS_RADIUS = LATCH_THICKNESS / 2
+LATCH_BOSS_LENGTH = LATCH_WIDTH
+CHAMFER_DIST = 1
+VENT_CUT_DEPTH = WALL_THICKNESS * 1.2
+CUTTER_EXTRA_DEPTH = 2
+housing = s3d.cylinder("Housing", OVERALL_DIAMETER, OVERALL_HEIGHT)
+housing = s3d.at(housing, x=-1.25)
+interior = s3d.cylinder("Interior", INNER_DIAMETER, OVERALL_HEIGHT - COLLAR_HEIGHT)
+interior = s3d.at(interior, x=-1.25)
+s3d.cut(housing, interior)
+vent_tool = s3d.cylinder("Vent cutter", VENT_HOLE_DIAMETER, VENT_CUT_DEPTH + CUTTER_EXTRA_DEPTH)
+vents = s3d.at(vent_tool, on=s3d.ring(VENT_COUNT, VENT_PATTERN_RADIUS).move(x=-1.25), z=VENT_HEIGHT, rx=90)
+s3d.cut(housing, vents)
+boss = s3d.cylinder("Latch boss", LATCH_THICKNESS, LATCH_BOSS_LENGTH)
+boss = s3d.at(boss, x=28.75, y=LATCH_HEIGHT, z=0)
+s3d.join(housing, boss)
+s3d.chamfer(housing, CHAMFER_DIST, edges="top")

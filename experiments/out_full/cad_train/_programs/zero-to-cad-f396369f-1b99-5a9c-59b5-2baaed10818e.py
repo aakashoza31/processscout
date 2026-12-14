@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 30.0
+PLATE_THICKNESS = 5.0
+FILLET_RADIUS = 2.0
+CHAMFER_DEPTH = 0.5
+HINGE_WIDTH = 12.0
+HINGE_DEPTH = 10.0
+HINGE_FILLET = 3.0
+RIB_WIDTH = 15.0
+RIB_HEIGHT = 3.0
+HOLE_SPACING = 30.0
+HOLE_DIAMETER = 5.0
+CBORE_DIAMETER = 8.2
+CBORE_DEPTH = 4.0
+
+base = s3d.box("Base plate", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+hinge = s3d.box("Hinge pocket", HINGE_WIDTH, HINGE_DEPTH, PLATE_THICKNESS)
+hinge = s3d.at(hinge, y=-PLATE_DEPTH / 2 + HINGE_DEPTH / 2)
+s3d.cut(base, hinge)
+s3d.chamfer(base, CHAMFER_DEPTH)
+rib = s3d.box("Raised rib", RIB_WIDTH, PLATE_DEPTH, RIB_HEIGHT)
+rib = s3d.at(rib, z=PLATE_THICKNESS)
+s3d.fillet(rib, FILLET_RADIUS)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(3, 1, HOLE_SPACING), cbore=(CBORE_DIAMETER, CBORE_DEPTH))

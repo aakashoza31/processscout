@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_HALF_LENGTH = 548.13
+PLATE_HALF_HEIGHT = 161.925
+PLATE_THICKNESS = 25.4
+LARGE_HOLE_RADIUS = 73.025
+SMALL_HOLE_RADIUS = 6.35
+LEFT_HOLE_X = -437.4
+RIGHT_HOLE_X = -272.6
+LEFT_HOLE_Y = 19.05
+RIGHT_HOLE_Y = -19.05
+RECT_HOLE_LEFT = 85.08
+RECT_HOLE_RIGHT = 193.3
+RECT_HOLE_HALF_HEIGHT = 25.4
+
+plate = s3d.box("Plate", 2 * PLATE_HALF_LENGTH, 2 * PLATE_HALF_HEIGHT, PLATE_THICKNESS)
+s3d.hole(plate, 2 * LARGE_HOLE_RADIUS, on=[(LEFT_HOLE_X, LEFT_HOLE_Y), (RIGHT_HOLE_X, RIGHT_HOLE_Y)])
+rect_hole_width = RECT_HOLE_RIGHT - RECT_HOLE_LEFT
+rect_hole_center_x = (RECT_HOLE_LEFT + RECT_HOLE_RIGHT) / 2
+rect_hole_height = 2 * RECT_HOLE_HALF_HEIGHT
+s3d.pocket(plate, s3d.rect(rect_hole_width, rect_hole_height), depth=PLATE_THICKNESS, on=s3d.Frame((rect_hole_center_x, 0, PLATE_THICKNESS)))

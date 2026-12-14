@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 70.0
+WALL_THICKNESS = 5.0
+LENGTH = 80.0
+CLEARANCE_HOLE_DIAMETER = 8.0
+CLEARANCE_HOLE_SPACING = 30.0
+KNURL_WIDTH = 3.0
+KNURL_DEPTH = 2.0
+KNURL_REPEATS = 24
+CHAMFER_DISTANCE = 0.5
+
+solid = s3d.tube("Solid", OUTER_DIAMETER, OUTER_DIAMETER - WALL_THICKNESS * 2, LENGTH)
+s3d.hole(solid, CLEARANCE_HOLE_DIAMETER, on=s3d.grid(1, 2, 0, CLEARANCE_HOLE_SPACING).move(y=OUTER_DIAMETER / 2 - WALL_THICKNESS / 2).turn(ry=90), depth=WALL_THICKNESS * 2)
+groove = s3d.at(s3d.box("groove", KNURL_DEPTH, KNURL_WIDTH, LENGTH), z=-LENGTH / 2)
+grooves = s3d.at(groove, on=s3d.ring(KNURL_REPEATS, OUTER_DIAMETER / 2 - KNURL_DEPTH / 2).turn(rz=90))
+s3d.cut(solid, grooves)
+s3d.chamfer(solid, CHAMFER_DISTANCE, edges="top")

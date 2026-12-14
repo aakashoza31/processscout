@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+HALF_WIDTH = 63.5
+WALL_HEIGHT = 42.49
+ROOF_HEIGHT = 71.61
+DEPTH = 127.0
+LEFT_OPENING_X0 = -46.43
+LEFT_OPENING_X1 = -16.13
+LEFT_OPENING_Z0 = 3.93
+LEFT_OPENING_Z1 = 33.05
+RIGHT_OPENING_X0 = 8.66
+RIGHT_OPENING_X1 = 44.07
+RIGHT_OPENING_Z0 = -35.02
+RIGHT_OPENING_Z1 = 32.26
+ROUND_HOLE_X = 13.38
+ROUND_HOLE_Z = 0.0
+ROUND_HOLE_RADIUS = 4.72
+SIDE_HOLE_Y = -9.85
+SIDE_HOLE_Z = 29.72
+SIDE_HOLE_DIAMETER = 6.35
+CUTTER_MARGIN = 2.0
+
+body = s3d.extrude("Body", s3d.poly([(-HALF_WIDTH, -WALL_HEIGHT), (HALF_WIDTH, -WALL_HEIGHT), (HALF_WIDTH, WALL_HEIGHT), (0, ROOF_HEIGHT), (-HALF_WIDTH, WALL_HEIGHT)]), DEPTH)
+body = s3d.transform(body, y=DEPTH / 2, z=WALL_HEIGHT, rx=90)
+left = s3d.extrude("LeftOpening", s3d.rect(LEFT_OPENING_X1 - LEFT_OPENING_X0, LEFT_OPENING_Z1 - LEFT_OPENING_Z0), DEPTH + 2 * CUTTER_MARGIN)
+left = s3d.transform(left, x=(LEFT_OPENING_X0 + LEFT_OPENING_X1) / 2, y=DEPTH / 2, z=(LEFT_OPENING_Z0 + LEFT_OPENING_Z1) / 2 + WALL_HEIGHT, rx=90)
+right = s3d.extrude("RightOpening", s3d.rect(RIGHT_OPENING_X1 - RIGHT_OPENING_X0, RIGHT_OPENING_Z1 - RIGHT_OPENING_Z0), DEPTH + 2 * CUTTER_MARGIN)
+right = s3d.transform(right, x=(RIGHT_OPENING_X0 + RIGHT_OPENING_X1) / 2, y=DEPTH / 2, z=(RIGHT_OPENING_Z0 + RIGHT_OPENING_Z1) / 2 + WALL_HEIGHT, rx=90)
+round_tool = s3d.cylinder("RoundOpening", 2 * ROUND_HOLE_RADIUS, DEPTH + 2 * CUTTER_MARGIN)
+round_tool = s3d.transform(round_tool, x=ROUND_HOLE_X, y=DEPTH / 2, z=ROUND_HOLE_Z + WALL_HEIGHT, rx=90)
+side_tool = s3d.cylinder("SideHole", SIDE_HOLE_DIAMETER, 2 * HALF_WIDTH + 2 * CUTTER_MARGIN)
+side_tool = s3d.transform(side_tool, x=0, y=DEPTH / 2 + SIDE_HOLE_Y, z=SIDE_HOLE_Z + WALL_HEIGHT, ry=90)
+s3d.cut(body, left, right, round_tool, side_tool)

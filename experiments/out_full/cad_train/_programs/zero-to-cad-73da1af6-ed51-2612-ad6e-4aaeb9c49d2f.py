@@ -1,0 +1,18 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80
+HUB_DIAMETER = 30
+THICKNESS = 15
+SHAFT_DIAMETER = 12
+KEY_WIDTH = 10
+KEY_DEPTH = 5
+BELT_GROOVE_DEPTH = 3
+MOUNT_HOLE_DIAMETER = 10
+MOUNT_HOLE_OFFSET = 20
+CHAMFER = 1
+base = s3d.cylinder("pulley", OUTER_DIAMETER, THICKNESS)
+s3d.hole(base, SHAFT_DIAMETER)
+keyseat = s3d.at(s3d.box("keyseat", KEY_DEPTH, KEY_WIDTH, THICKNESS), x=15 + KEY_DEPTH / 2)
+s3d.cut(base, keyseat)
+groove = s3d.at(s3d.cylinder("groove", OUTER_DIAMETER - BELT_GROOVE_DEPTH, BELT_GROOVE_DEPTH + CHAMFER), z=THICKNESS - BELT_GROOVE_DEPTH)
+s3d.cut(base, groove)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(1, 2, 0, MOUNT_HOLE_OFFSET * 2).move(y=-MOUNT_HOLE_OFFSET))

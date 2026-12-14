@@ -1,0 +1,29 @@
+import sand3d as s3d
+PLATE_LENGTH = 80
+PLATE_WIDTH = 60
+PLATE_THICKNESS = 8
+OUTER_CHAMFER = 2
+BOSS_DIAMETER = 12
+BOSS_HEIGHT = 4
+SLOT_LENGTH = 30
+SLOT_WIDTH = 6
+POCKET_LENGTH = 30
+POCKET_WIDTH = 20
+POCKET_DEPTH = 4
+POCKET_FILLET = 2
+HOLE_DIAMETER = 5
+HOLE_SPACING = 20
+HOLE_COUNT = 4
+HOLE_ROW_OFFSET_Y = -PLATE_WIDTH / 2 + 15
+TAB_LENGTH = 30
+TAB_THICKNESS = 4
+TAB_WIDTH = 10
+
+plate = s3d.at(s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), PLATE_THICKNESS), x=-TAB_LENGTH / 2)
+s3d.cut(plate, s3d.at(s3d.extrude("slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS), x=-TAB_LENGTH / 2))
+s3d.chamfer(plate, OUTER_CHAMFER, edges="side")
+pocket_tool = s3d.at(s3d.extrude("pocket cutter", s3d.rect(POCKET_LENGTH, POCKET_WIDTH, r=POCKET_FILLET), POCKET_DEPTH), x=-TAB_LENGTH / 2, z=PLATE_THICKNESS-POCKET_DEPTH)
+s3d.cut(plate, pocket_tool)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING).move(x=-TAB_LENGTH / 2, y=HOLE_ROW_OFFSET_Y))
+tab = s3d.at(s3d.box("tab", TAB_LENGTH, TAB_WIDTH, TAB_THICKNESS), x=PLATE_LENGTH / 2, z=(PLATE_THICKNESS - TAB_THICKNESS) / 2)
+s3d.join(plate, tab)

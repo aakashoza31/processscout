@@ -1,0 +1,22 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+PLATE_THICKNESS = 8.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 10.0
+RECESS_RADIUS = 20.0
+RECESS_DEPTH = 4.0
+LIP_CHAMFER = 1.5
+MOUNT_HOLE_DIA = 6.0
+MOUNT_HOLE_COUNT = 6
+MOUNT_HOLE_OFFSET = OUTER_DIAMETER / 2.0 - 10.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 2.0
+RIB_COUNT = 8
+RIB_LENGTH = OUTER_DIAMETER - 20.0
+part = s3d.cylinder("Part", OUTER_DIAMETER, PLATE_THICKNESS)
+rib = s3d.box("rib", RIB_LENGTH, RIB_WIDTH, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, MOUNT_HOLE_OFFSET))
+s3d.join(part, ribs)
+s3d.hole(part, MOUNT_HOLE_DIA, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_OFFSET))
+s3d.pocket(part, s3d.circle(RECESS_RADIUS * 2.0), depth=RECESS_DEPTH, on=part.face("top"))
+s3d.chamfer(part, LIP_CHAMFER, edges="top")

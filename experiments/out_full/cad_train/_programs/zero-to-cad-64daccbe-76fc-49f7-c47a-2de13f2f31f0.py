@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 12.0
+CENTRAL_BOSS_DIAMETER = 20.0
+CENTRAL_BOSS_HEIGHT = 8.0
+BOLT_CIRCLE_DIAMETER = 60.0
+BOLT_HOLE_DIAMETER = 4.8
+BOLT_COUNT = 6
+CHAMFER_DISTANCE = 0.8
+TAB_LENGTH = 20.0
+TAB_WIDTH = 10.0
+
+base = s3d.at(s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS), x=-2.5)
+rib = s3d.at(s3d.box("peripheral rib", BASE_LENGTH + 2 * RIB_WIDTH, BASE_WIDTH + 2 * RIB_WIDTH, RIB_HEIGHT), x=-2.5, z=BASE_THICKNESS)
+s3d.join(base, rib)
+boss = s3d.at(s3d.cylinder("central boss", CENTRAL_BOSS_DIAMETER, CENTRAL_BOSS_HEIGHT), x=-2.5, z=BASE_THICKNESS + RIB_HEIGHT)
+s3d.join(base, boss)
+tab = s3d.at(s3d.box("mounting tab", TAB_WIDTH, TAB_LENGTH, BASE_THICKNESS), x=BASE_LENGTH / 2 + TAB_WIDTH / 2 - 2.5)
+s3d.join(base, tab)
+s3d.hole(base, BOLT_HOLE_DIAMETER, depth=BASE_THICKNESS + RIB_HEIGHT + CENTRAL_BOSS_HEIGHT + BASE_THICKNESS, on=s3d.ring(BOLT_COUNT, BOLT_CIRCLE_DIAMETER / 2).move(x=-2.5))
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="side")

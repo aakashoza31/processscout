@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_OUTER_LENGTH = 70.0
+FRAME_OUTER_WIDTH = 50.0
+FRAME_INNER_LENGTH = 60.0
+FRAME_INNER_WIDTH = 40.0
+FRAME_HEIGHT = 8.0
+RIB_LENGTH = 30.0
+RIB_WIDTH = 20.0
+RIB_HEIGHT = 3.0
+HOLE_RADIUS = 2.0
+HOLE_OFFSET = 15.0
+CHAMFER_SIZE = 0.5
+RIB_FILLET = 0.3
+
+base = s3d.box("Part", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+frame = s3d.at(s3d.extrude("Frame", s3d.rect(FRAME_OUTER_LENGTH, FRAME_OUTER_WIDTH), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, frame)
+s3d.pocket(base, s3d.rect(FRAME_INNER_LENGTH, FRAME_INNER_WIDTH), depth=FRAME_HEIGHT + CHAMFER_SIZE, on=base.face("top"))
+rib = s3d.at(s3d.box("Rib", RIB_LENGTH, RIB_WIDTH, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(base, rib)
+s3d.chamfer(base, CHAMFER_SIZE, edges="side")
+s3d.hole(base, HOLE_RADIUS * 2, on=[(0, 0), (HOLE_OFFSET, 0), (-HOLE_OFFSET, 0), (0, HOLE_OFFSET), (0, -HOLE_OFFSET)])

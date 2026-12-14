@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80
+PLATE_DEPTH = 60
+PLATE_HEIGHT = 10
+SOCKET_WIDTH = 40
+SOCKET_DEPTH = 30
+SOCKET_HEIGHT = 8
+SOCKET_FILLET = 1
+SOCKET_OFFSET_X = 20
+SOCKET_OFFSET_Y = 15
+HOLE_DIAMETER = 8
+
+plate = s3d.extrude("Mounting plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH), PLATE_HEIGHT)
+socket = s3d.at(s3d.extrude("Socket cutter", s3d.rect(SOCKET_WIDTH, SOCKET_DEPTH, r=SOCKET_FILLET), SOCKET_HEIGHT), x=SOCKET_OFFSET_X, y=SOCKET_OFFSET_Y)
+plate = s3d.cut(plate, socket)
+s3d.hole(plate, HOLE_DIAMETER)

@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+HALF_LENGTH = 1485.98
+HALF_WIDTH = 20
+BASE_Z = 25
+THICKNESS = 8
+RIGHT_CUT_X = 1159.31
+LEFT_CUT_X = -1481.08
+SMALL_CUT_X = 1475.98
+SMALL_CUT_Y = 18.78
+
+profile = [
+    (-HALF_LENGTH, HALF_WIDTH),
+    (HALF_LENGTH, HALF_WIDTH),
+    (SMALL_CUT_X, SMALL_CUT_Y),
+    (RIGHT_CUT_X, -HALF_WIDTH),
+    (LEFT_CUT_X, -HALF_WIDTH),
+]
+plate = s3d.extrude("ParametricSolid", s3d.poly(profile), THICKNESS)

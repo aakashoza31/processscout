@@ -1,0 +1,20 @@
+import sand3d as s3d
+COVER_WIDTH = 80.0
+COVER_HEIGHT = 60.0
+THICKNESS = 5.0
+MARGIN = 5.0
+SLOT_WIDTH = 2.0
+SLOT_LENGTH = 25.0
+MOUNT_HOLE_DIA = 4.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 2.0
+FILLET_RADIUS = 1.0
+CHAMFER_DIST = 0.5
+base = s3d.box("Cover", COVER_WIDTH, COVER_HEIGHT, THICKNESS)
+s3d.fillet(base, FILLET_RADIUS, edges="top")
+s3d.chamfer(base, CHAMFER_DIST, edges="bottom")
+ribs = s3d.at(s3d.box("Rib", RIB_THICKNESS, COVER_HEIGHT - 2 * MARGIN, RIB_HEIGHT), on=s3d.grid(3, 1, COVER_WIDTH / 2 - MARGIN - RIB_THICKNESS / 2), z=THICKNESS)
+s3d.join(base, ribs)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, COVER_WIDTH - 2 * MARGIN, COVER_HEIGHT - 2 * MARGIN))
+slots = s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_LENGTH, THICKNESS), on=s3d.grid(4, 3, (COVER_WIDTH - 2 * MARGIN - SLOT_WIDTH) / 3, (COVER_HEIGHT - 2 * MARGIN - SLOT_LENGTH) / 2).move(x=-COVER_WIDTH / 2 + MARGIN + SLOT_WIDTH / 2, y=-COVER_HEIGHT / 2 + MARGIN + SLOT_LENGTH / 2), z=THICKNESS + RIB_HEIGHT - THICKNESS)
+s3d.cut(base, slots)

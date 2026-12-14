@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40.0
+INNER_RADIUS = 15.0
+HOUSING_HEIGHT = 30.0
+RIB_THICKNESS = 6.0
+RIB_HEIGHT = 12.0
+RIB_POSITION_Z = 8.0
+GROOVE_RADIUS = INNER_RADIUS + 2.0
+GROOVE_WIDTH = 4.0
+GROOVE_DEPTH = 2.0
+GROOVE_Z = HOUSING_HEIGHT / 2 - GROOVE_DEPTH / 2
+CHAMFER_DISTANCE = 0.8
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_RADIUS = OUTER_RADIUS - 5.0
+MOUNT_HOLE_COUNT = 6
+CUTTER_EXTRA_DEPTH = 2.0
+CUTTER_DEPTH = HOUSING_HEIGHT + CUTTER_EXTRA_DEPTH
+
+base = s3d.cylinder("housing", OUTER_RADIUS * 2, HOUSING_HEIGHT)
+rib = s3d.at(s3d.cylinder("inner_rib", (INNER_RADIUS + RIB_THICKNESS) * 2, RIB_HEIGHT), z=RIB_POSITION_Z)
+s3d.join(base, rib)
+s3d.hole(base, INNER_RADIUS * 2, depth=CUTTER_DEPTH)
+# The annular groove is cut into the upper end of the bore.
+groove = s3d.tube("groove_tool", (GROOVE_RADIUS + GROOVE_WIDTH / 2) * 2, (GROOVE_RADIUS - GROOVE_WIDTH / 2) * 2, GROOVE_DEPTH)
+groove = s3d.at(groove, z=GROOVE_Z)
+s3d.cut(base, groove)
+s3d.hole(base, MOUNT_HOLE_DIA, depth=CUTTER_DEPTH, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))

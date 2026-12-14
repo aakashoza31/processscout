@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+HEX_RADIUS = 20.0
+HEX_THICKNESS = 10.0
+CUP_OUTER_RADIUS = 30.0
+CUP_INNER_RADIUS = 25.0
+CUP_HEIGHT = 50.0
+RIB_WIDTH = 5.0
+RIB_THICKNESS = 2.0
+RIB_OFFSET = HEX_RADIUS + RIB_THICKNESS / 2
+CHAMFER_DISTANCE = 1.0
+MOUNT_HOLE_RADIUS = 3.0
+
+base = s3d.loft("loft", s3d.at(s3d.polygon(6, HEX_RADIUS * 2), z=0), s3d.at(s3d.circle(CUP_OUTER_RADIUS * 2), z=HEX_THICKNESS))
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, CUP_HEIGHT), x=RIB_OFFSET)
+s3d.join(base, rib)
+s3d.hole(base, MOUNT_HOLE_RADIUS * 2)

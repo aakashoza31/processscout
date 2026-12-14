@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 8.0
+NOTCH_WIDTH = 30.0
+NOTCH_DEPTH = 10.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 20.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+CHAMFER_DISTANCE = 1.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH), PLATE_THICKNESS)
+s3d.cut(plate, s3d.box("notch", NOTCH_WIDTH, NOTCH_DEPTH, PLATE_THICKNESS + 2 * CHAMFER_DISTANCE))
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, PLATE_THICKNESS), on=[
+    s3d.Frame((-PLATE_WIDTH / 2 + RIB_SPACING, RIB_WIDTH / 2, 0)),
+    s3d.Frame((-PLATE_WIDTH / 2 + 2 * RIB_SPACING, -RIB_WIDTH / 2, 0)),
+    s3d.Frame((PLATE_WIDTH / 2 - RIB_SPACING, RIB_WIDTH / 2, 0)),
+    s3d.Frame((PLATE_WIDTH / 2 - 2 * RIB_SPACING, -RIB_WIDTH / 2, 0)),
+])
+s3d.join(plate, ribs)
+s3d.chamfer(plate, CHAMFER_DISTANCE, angle=30)

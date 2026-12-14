@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 20.0
+BLIND_HOLE_DIAMETER = 10.0
+BLIND_HOLE_DEPTH = 12.0
+FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 15.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_SPACING = 10.0
+PIN_SLOT_WIDTH = 8.0
+PIN_SLOT_LENGTH = 40.0
+
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET))
+s3d.cut(plate, s3d.box("pin slot", PIN_SLOT_LENGTH, PIN_SLOT_WIDTH, PLATE_THICKNESS * 3))
+pockets = s3d.box("underside pockets", RIB_THICKNESS, RIB_THICKNESS, PLATE_THICKNESS + RIB_HEIGHT)
+s3d.cut(plate, s3d.at(pockets, z=-PLATE_THICKNESS, on=s3d.grid(6, 4, RIB_SPACING, RIB_SPACING).move(x=-RIB_SPACING / 2, y=-RIB_SPACING / 2)))
+boss = s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.at(boss, z=PLATE_THICKNESS)
+s3d.hole(boss, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=boss.face("top"))
+s3d.fillet(boss, FILLET_RADIUS, edges="top bottom")
+s3d.join(plate, boss)

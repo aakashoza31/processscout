@@ -1,0 +1,26 @@
+import sand3d as s3d
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 60.0
+BLOCK_THICKNESS = 20.0
+POCKET_DIAMETER = 30.0
+POCKET_DEPTH = 15.0
+FLANGE_OUTER_DIA = 50.0
+FLANGE_HEIGHT = 5.0
+HOLE_DIAMETER = 6.0
+HOLE_CIRCLE_RADIUS = 35.0
+HOLE_COUNT = 8
+RIB_WIDTH = 6.0
+RIB_THICKNESS = 4.0
+RIB_LENGTH = 40.0
+CHAMFER_SIZE = 1.0
+base = s3d.box("result", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_THICKNESS)
+s3d.hole(base, POCKET_DIAMETER, depth=POCKET_DEPTH, on=base.face("top"))
+flange = s3d.tube("flange", FLANGE_OUTER_DIA, POCKET_DIAMETER, FLANGE_HEIGHT)
+s3d.chamfer(flange, CHAMFER_SIZE, angle=20)
+s3d.at(flange, z=BLOCK_THICKNESS)
+s3d.join(base, flange)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_CIRCLE_RADIUS))
+rib = s3d.box("rib", RIB_LENGTH, RIB_WIDTH, RIB_THICKNESS)
+ribs = s3d.at(rib, x=-(BLOCK_LENGTH + RIB_LENGTH) / 2, z=BLOCK_THICKNESS / 2 - RIB_THICKNESS / 2)
+other = s3d.at(s3d.copy(rib), x=(BLOCK_LENGTH + RIB_LENGTH) / 2, z=BLOCK_THICKNESS / 2 - RIB_THICKNESS / 2)
+s3d.join(base, ribs, other)

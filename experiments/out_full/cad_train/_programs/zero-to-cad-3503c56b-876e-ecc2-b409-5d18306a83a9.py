@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80
+RING_THICKNESS = 5
+HEIGHT = 12
+POCKET_WIDTH = 4
+POCKET_DEPTH = 2
+TAP_DIAMETER = 4
+CHAMFER = 0.5
+SMALL_HOLE_DIA = 2
+HOLE_PITCH = 10
+HOLE_ROWS = 2
+HOLE_COLS = 4
+RIB_HEIGHT = 2
+RIB_WIDTH = 3
+RIB_COUNT = 6
+
+INNER_DIAMETER = OUTER_DIAMETER - 2 * RING_THICKNESS
+OUTER_RADIUS = OUTER_DIAMETER / 2
+CAVITY_HEIGHT = HEIGHT - 2 * RING_THICKNESS
+
+ring = s3d.cylinder("ring", OUTER_DIAMETER, HEIGHT)
+s3d.pocket(ring, s3d.circle(INNER_DIAMETER), depth=CAVITY_HEIGHT, on=ring.face("top").offset(-RING_THICKNESS))
+s3d.hole(ring, TAP_DIAMETER)
+pocket = s3d.at(s3d.box("pocket tool", POCKET_DEPTH, POCKET_WIDTH, HEIGHT + RING_THICKNESS), x=OUTER_RADIUS - POCKET_DEPTH / 2, z=0)
+s3d.cut(ring, pocket)
+ribs = s3d.at(s3d.box("rib", RIB_HEIGHT, RIB_WIDTH, HEIGHT), x=OUTER_RADIUS - RIB_HEIGHT / 2, z=0, on=s3d.ring(RIB_COUNT, 0, start=0))
+s3d.join(ring, ribs)
+s3d.chamfer(ring, CHAMFER, edges="side")
+s3d.hole(ring, SMALL_HOLE_DIA, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_PITCH, HOLE_PITCH))

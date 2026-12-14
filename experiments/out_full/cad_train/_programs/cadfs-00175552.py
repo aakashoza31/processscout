@@ -1,0 +1,28 @@
+import sand3d as s3d
+PLATE_LENGTH = 406.4
+PLATE_WIDTH = 50.8
+THICKNESS = 6.35
+TAB_LEFT_X = -60.33
+TAB_LEFT_INNER_X = -42.01
+TAB_RIGHT_INNER_X = 40.98
+TAB_RIGHT_X = 59.31
+TAB_END_Y = -88.9
+TAB_RADIUS = (TAB_LEFT_INNER_X - TAB_LEFT_X) / 2
+MAIN_HOLE_RADIUS = 3.4925
+END_HOLE_RADIUS = 2.2479
+END_HOLE_X = 195.2625
+END_HOLE_Y = 19.05
+
+plate = s3d.extrude("Plate", s3d.poly([
+    (-PLATE_LENGTH / 2, PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+    (TAB_RIGHT_X, -PLATE_WIDTH / 2),
+    (TAB_RIGHT_X, TAB_END_Y),
+    s3d.arc(center=(TAB_RIGHT_INNER_X, TAB_END_Y), r=TAB_RADIUS, start=0, end=-180),
+    (TAB_LEFT_INNER_X, -PLATE_WIDTH / 2),
+    (TAB_LEFT_INNER_X, TAB_END_Y),
+    s3d.arc(center=(TAB_LEFT_X, TAB_END_Y), r=TAB_RADIUS, start=0, end=-180),
+    (-PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+]), THICKNESS)
+s3d.hole(plate, MAIN_HOLE_RADIUS * 2, on=s3d.grid(5, 1, 0).move(x=0))

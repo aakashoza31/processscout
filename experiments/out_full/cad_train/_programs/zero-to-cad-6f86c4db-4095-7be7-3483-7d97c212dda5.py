@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+LEAF_LENGTH = 70.0
+LEAF_WIDTH = 30.0
+LEAF_THICKNESS = 8.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 4.0
+SLOT_WIDTH = 8.0
+SLOT_DEPTH = LEAF_WIDTH * 0.4
+SLOT_OFFSET = 20.0
+FILLET_RADIUS = 0.5
+PIN_HOLE_DIAMETER = 5.0
+TAB_DEPTH = 6.0
+TAB_HEIGHT = 5.0
+
+leaf = s3d.extrude("Leaf", s3d.poly([(-LEAF_WIDTH / 2, -LEAF_LENGTH / 2 - 2.5), (LEAF_WIDTH / 2, -LEAF_LENGTH / 2 - 2.5), (LEAF_WIDTH / 2, LEAF_LENGTH / 2 - 2.5), (LEAF_WIDTH / 2 - TAB_DEPTH, LEAF_LENGTH / 2 - 2.5), (LEAF_WIDTH / 2 - TAB_DEPTH, LEAF_LENGTH / 2 + TAB_HEIGHT - 2.5), (-LEAF_WIDTH / 2, LEAF_LENGTH / 2 + TAB_HEIGHT - 2.5)]), LEAF_THICKNESS)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, LEAF_LENGTH, RIB_HEIGHT), z=LEAF_THICKNESS)
+s3d.join(leaf, rib)
+slot = s3d.at(s3d.box("Slot cutter", SLOT_DEPTH, SLOT_WIDTH, LEAF_THICKNESS + RIB_HEIGHT), x=LEAF_WIDTH / 2 - SLOT_DEPTH / 2, y=SLOT_OFFSET + SLOT_WIDTH / 2 - 2.5)
+s3d.cut(leaf, slot)
+s3d.hole(leaf, PIN_HOLE_DIAMETER, on=s3d.Frame((0, 0, LEAF_THICKNESS / 2), normal=(0, 1, 0), up=(0, 0, 1)))
+s3d.fillet(leaf, FILLET_RADIUS, edges="side")

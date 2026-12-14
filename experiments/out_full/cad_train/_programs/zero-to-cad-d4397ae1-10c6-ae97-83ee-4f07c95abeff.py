@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+BOX_WIDTH = 30
+BOX_LENGTH = 30
+BOX_HEIGHT = 10
+HOLE_DIAMETER = 4
+CSK_DIAMETER = 8
+CSK_ANGLE = 2
+HOLE_X = 10
+HOLE_Y = 0
+
+block = s3d.box("Block", BOX_WIDTH, BOX_LENGTH, BOX_HEIGHT)
+s3d.hole(block, HOLE_DIAMETER, on=(HOLE_X, HOLE_Y), csk=(CSK_DIAMETER, CSK_ANGLE))

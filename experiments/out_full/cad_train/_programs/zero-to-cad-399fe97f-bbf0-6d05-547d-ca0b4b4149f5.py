@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80.0
+JAW_WIDTH = 30.0
+JAW_THICKNESS = 8.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+SET_SCREW_DIAMETER = 4.0
+SET_SCREW_HEAD_DIAMETER = 7.0
+SET_SCREW_HEAD_DEPTH = 2.5
+CHAMFER_DIST = 0.2
+FILLET_RADIUS = 0.5
+SLOT_LENGTH = 25.0
+SLOT_WIDTH = 4.0
+MOUNT_HOLE_DIA = 5.0
+
+jaw = s3d.extrude("Jaw", s3d.rect(JAW_LENGTH, JAW_WIDTH), JAW_THICKNESS)
+s3d.hole(jaw, MOUNT_HOLE_DIA, on=(0, JAW_WIDTH / 2 - 10))
+s3d.pocket(jaw, s3d.slot(SLOT_LENGTH, SLOT_WIDTH), depth=JAW_THICKNESS, on=jaw.face("top"))
+s3d.hole(jaw, SET_SCREW_DIAMETER, on=(0, -JAW_WIDTH / 2 + 12))
+s3d.hole(jaw, SET_SCREW_DIAMETER, cbore=(SET_SCREW_HEAD_DIAMETER, SET_SCREW_HEAD_DEPTH), on=jaw.face("top").move(y=-JAW_WIDTH / 2 + 12))
+s3d.chamfer(jaw, CHAMFER_DIST, angle=15)

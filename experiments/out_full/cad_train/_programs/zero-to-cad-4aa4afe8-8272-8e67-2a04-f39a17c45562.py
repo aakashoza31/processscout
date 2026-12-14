@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 20
+KNOB_HEIGHT = 15
+INNER_HOLE_RADIUS = 5
+RIB_WIDTH = 2
+RIB_THICKNESS = 2
+CHAMFER_DIST = 0.5
+MOUNT_HOLE_DIA = 2
+MOUNT_HOLE_OFFSET = OUTER_RADIUS - 2
+SUPPORT_RADIUS = INNER_HOLE_RADIUS / 2
+SUPPORT_HEIGHT = KNOB_HEIGHT / 2
+
+knob = s3d.extrude("Knob", s3d.circle(2 * OUTER_RADIUS), KNOB_HEIGHT - CHAMFER_DIST)
+top_bevel = s3d.extrude("top bevel", s3d.circle(2 * (OUTER_RADIUS - CHAMFER_DIST)), CHAMFER_DIST, taper=45)
+s3d.at(top_bevel, z=KNOB_HEIGHT - CHAMFER_DIST)
+s3d.join(knob, top_bevel)

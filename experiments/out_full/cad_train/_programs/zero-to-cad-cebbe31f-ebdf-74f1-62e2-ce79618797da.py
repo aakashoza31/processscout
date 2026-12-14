@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+LENGTH = 80
+WIDTH = 40
+THICKNESS = 10
+TRI_BASE = 20
+TRI_HEIGHT = 5
+V_GROOVE_WIDTH = 30
+V_GROOVE_DEPTH = 4
+V_GROOVE_ANGLE = 60
+INSERT_DIAMETER = 5
+INSERT_DEPTH = 12
+HOLE_DIAMETER = 6
+HOLE_SPACING = 40
+CHAMFER_DIST = 1
+
+base = s3d.extrude("base", s3d.poly([(-LENGTH / 2, -WIDTH / 2), (LENGTH / 2, -WIDTH / 2), (LENGTH / 2, WIDTH / 2 - TRI_HEIGHT), (LENGTH / 2 - TRI_BASE, WIDTH / 2), (-LENGTH / 2 + TRI_BASE, WIDTH / 2), (-LENGTH / 2, WIDTH / 2 - TRI_HEIGHT)]), THICKNESS)
+slot = s3d.extrude("slot_cutter", s3d.rect(V_GROOVE_DEPTH * 2, V_GROOVE_WIDTH, chamfer=CHAMFER_DIST), THICKNESS + THICKNESS / 5)
+slot = s3d.at(slot, z=-THICKNESS / 10)
+s3d.cut(base, slot)

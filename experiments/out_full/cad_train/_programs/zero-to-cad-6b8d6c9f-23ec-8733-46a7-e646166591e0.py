@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+LINK_LENGTH = 70.0
+LINK_WIDTH = 30.0
+LINK_HEIGHT = 20.0
+WALL_THICKNESS = 3.0
+HOLE_DIA = 6.0
+CHAMFER_DIST = 1.0
+CUT_WIDTH = 8.0
+CUT_HEIGHT = 12.0
+RIB_WIDTH = 12.0
+RIB_HEIGHT = 6.0
+RIB_THICKNESS = WALL_THICKNESS - 0.5
+RIB_OFFSET_Z = 0.0
+
+body = s3d.box("Link", LINK_WIDTH, LINK_HEIGHT, LINK_LENGTH)
+cavity = s3d.box("Cavity", LINK_WIDTH - 2 * WALL_THICKNESS, LINK_HEIGHT - 2 * WALL_THICKNESS, LINK_LENGTH - 2 * WALL_THICKNESS)
+s3d.cut(body, s3d.at(cavity, z=WALL_THICKNESS))
+opening = s3d.at(s3d.box("Opening", LINK_WIDTH + WALL_THICKNESS, CUT_WIDTH, CUT_HEIGHT), z=LINK_LENGTH / 2)
+s3d.cut(body, opening)
+rib_y = -(LINK_HEIGHT / 2 - WALL_THICKNESS) + RIB_THICKNESS / 2
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), y=rib_y, z=LINK_LENGTH / 2 + RIB_OFFSET_Z)
+s3d.join(body, rib)
+s3d.chamfer(body, CHAMFER_DIST, angle=1.0)

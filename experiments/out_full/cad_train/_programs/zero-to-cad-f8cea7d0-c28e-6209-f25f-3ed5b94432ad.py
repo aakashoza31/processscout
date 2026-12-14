@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+LEG_LENGTH = 80.0
+LEG_WIDTH = 20.0
+THICKNESS = 8.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET_ALONG = 30.0
+HOLE_OFFSET_PERP = 10.0
+CHAMFER_DIST = 2.0
+GUSSET_LENGTH = 30.0
+
+leg1 = s3d.box("leg1", LEG_WIDTH, LEG_LENGTH, THICKNESS)
+leg2 = s3d.box("leg2", LEG_LENGTH, LEG_WIDTH, THICKNESS)
+s3d.join(leg1, leg2)
+gusset = s3d.extrude("gusset", s3d.poly([(-LEG_WIDTH / 2, -LEG_WIDTH / 2), ( -LEG_WIDTH / 2 + GUSSET_LENGTH, -LEG_WIDTH / 2), (-LEG_WIDTH / 2, -LEG_WIDTH / 2 + GUSSET_LENGTH)]), THICKNESS)
+s3d.join(leg1, gusset)
+s3d.hole(leg1, HOLE_DIAMETER, on=[(LEG_WIDTH / 2, HOLE_OFFSET_ALONG), (LEG_WIDTH / 2, HOLE_OFFSET_ALONG + HOLE_OFFSET_PERP)])
+s3d.chamfer(leg1, CHAMFER_DIST, angle=30)

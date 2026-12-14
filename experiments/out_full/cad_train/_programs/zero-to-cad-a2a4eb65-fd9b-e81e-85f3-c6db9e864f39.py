@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+FLANGE_HEIGHT = 5.0
+FLANGE_EXTENSION = 10.0
+RIB_THICKNESS = 1.5
+RIB_SPACING = 12.0
+FILLET_RADIUS = 1.0
+CHAMFER_DISTANCE = 0.5
+MOUNT_HOLE_DIAMETER = 3.0
+MOUNT_HOLE_GRID_X = 2
+MOUNT_HOLE_GRID_Y = 2
+MOUNT_HOLE_SPACING_X = 20.0
+MOUNT_HOLE_SPACING_Y = 30.0
+
+body = s3d.box("enclosure", OUTER_LENGTH, OUTER_WIDTH, OUTER_HEIGHT)
+s3d.pocket(body, s3d.rect(OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS), depth=OUTER_HEIGHT, on=body.face("bottom"))
+s3d.fillet(body, FILLET_RADIUS, edges="side")
+flange = s3d.at(s3d.box("flange", OUTER_LENGTH + 2 * FLANGE_EXTENSION, OUTER_WIDTH + 2 * FLANGE_EXTENSION, FLANGE_HEIGHT), z=OUTER_HEIGHT)
+s3d.join(body, flange)
+rib_count = int((OUTER_LENGTH - 2 * WALL_THICKNESS) // RIB_SPACING) + 1
+rib_spacing_actual = (OUTER_LENGTH - 2 * WALL_THICKNESS) / (rib_count - 1)
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS), on=s3d.grid(rib_count, 1, rib_spacing_actual).move(y=-OUTER_WIDTH / 2 - RIB_THICKNESS / 2), z=WALL_THICKNESS)
+s3d.join(body, ribs)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, depth=FLANGE_HEIGHT + WALL_THICKNESS, on=s3d.grid(MOUNT_HOLE_GRID_X, MOUNT_HOLE_GRID_Y, MOUNT_HOLE_SPACING_X, MOUNT_HOLE_SPACING_Y).move(z=OUTER_HEIGHT))
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="top")

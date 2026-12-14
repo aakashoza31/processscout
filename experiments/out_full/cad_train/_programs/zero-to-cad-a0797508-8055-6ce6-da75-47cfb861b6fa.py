@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80
+PLATE_WIDTH = 60
+PLATE_THICKNESS = 8
+POCKET_LENGTH = 40
+POCKET_WIDTH = 30
+POCKET_DEPTH = 4
+FILLET_RADIUS = 2
+HOLE_DIAMETER = 6
+CSK_ANGLE = 60
+CSK_DEPTH = 2
+HOLE_OFFSET_X = 20
+HOLE_OFFSET_Y = 15
+RIB_THICKNESS = 2
+RIB_HEIGHT = 3
+RIB_OFFSET = 5
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(POCKET_LENGTH, POCKET_WIDTH, r=FILLET_RADIUS), depth=POCKET_DEPTH, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))
+rib_long = s3d.at(s3d.extrude("rib_long", s3d.rect(PLATE_LENGTH - 2 * RIB_OFFSET, RIB_THICKNESS), RIB_HEIGHT), y=PLATE_WIDTH / 2 - RIB_OFFSET - RIB_THICKNESS / 2, z=PLATE_THICKNESS)
+rib_short = s3d.at(s3d.extrude("rib_short", s3d.rect(RIB_THICKNESS, PLATE_WIDTH - 2 * RIB_OFFSET), RIB_HEIGHT), x=PLATE_LENGTH / 2 - RIB_OFFSET - RIB_THICKNESS / 2, z=PLATE_THICKNESS)
+s3d.join(plate, rib_long, rib_short)

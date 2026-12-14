@@ -1,0 +1,26 @@
+import sand3d as s3d
+PAN_LENGTH = 80.0
+PAN_WIDTH = 50.0
+PAN_THICKNESS = 10.0
+WALL_THICKNESS = 2.0
+SUMP_LENGTH = 60.0
+SUMP_WIDTH = 30.0
+SUMP_DEPTH = 6.0
+DRILL_HOLE_DIAMETER = 6.0
+DRAIN_HOLE_OFFSET_X = -PAN_LENGTH / 2 + 15.0
+DRAIN_HOLE_OFFSET_Y = 0.0
+CHAMFER_SIZE = 0.5
+TAB_WIDTH = 10.0
+TAB_LENGTH = 20.0
+TAB_HEIGHT = 2.0
+CUTTER_EXTRA = 2.0
+
+part = s3d.box("Pan", PAN_LENGTH, PAN_WIDTH, PAN_THICKNESS)
+sump = s3d.box("Sump cutter", SUMP_LENGTH, SUMP_WIDTH, SUMP_DEPTH + CUTTER_EXTRA)
+sump = s3d.at(sump, x=-PAN_LENGTH / 2 + 10 + SUMP_LENGTH / 2, z=PAN_THICKNESS - SUMP_DEPTH)
+part = s3d.cut(part, sump)
+tab = s3d.box("Mounting tab", TAB_WIDTH, TAB_LENGTH, TAB_HEIGHT)
+tab = s3d.at(tab, x=PAN_LENGTH / 2 - 5, z=PAN_THICKNESS)
+part = s3d.join(part, tab)
+s3d.hole(part, DRILL_HOLE_DIAMETER, on=(DRAIN_HOLE_OFFSET_X + SUMP_LENGTH / 2, DRAIN_HOLE_OFFSET_Y))
+s3d.chamfer(part, CHAMFER_SIZE, edges="side", angle=89.0)

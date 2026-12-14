@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+X_LEFT = -34.26
+X_RIGHT = 43.54
+Y_BOTTOM = -70.49
+Y_TOP = 87.61
+PLATE_WIDTH = X_RIGHT - X_LEFT
+PLATE_LENGTH = Y_TOP - Y_BOTTOM
+PLATE_THICKNESS = 7.1
+CORNER_RADIUS = 10.0
+EDGE_FILLET_RADIUS = 3.5
+HOLE_X = -22.26
+HOLE_Z = 3.5
+HOLE_RADIUS = 2.0
+CUT_DEPTH = 25.0
+ADDED_DEPTH = 10.0
+POCKET_DEPTH = CUT_DEPTH - ADDED_DEPTH
+RIM_CHAMFER = 0.3
+X_CENTER = (X_LEFT + X_RIGHT) / 2
+Y_CENTER = (Y_BOTTOM + Y_TOP) / 2
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_LENGTH, r=CORNER_RADIUS), PLATE_THICKNESS)
+s3d.fillet(plate, EDGE_FILLET_RADIUS, edges="top bottom")
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.Frame((HOLE_X - X_CENTER, Y_TOP - POCKET_DEPTH / 2 - Y_CENTER, HOLE_Z), normal=(0, 1, 0), up=(0, 0, 1)), depth=POCKET_DEPTH)
+s3d.chamfer(plate, RIM_CHAMFER, edges="hole.rim")

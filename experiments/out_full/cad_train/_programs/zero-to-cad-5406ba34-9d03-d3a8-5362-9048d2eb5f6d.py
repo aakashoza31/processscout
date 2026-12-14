@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+TOTAL_LENGTH = 80.0
+CHANNEL_WIDTH = 30.0
+LEG_HEIGHT = 50.0
+WALL_THICKNESS = 5.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 20.0
+OUTER_FILLET_RADIUS = 1.0
+RIB_FILLET_RADIUS = 0.5
+RIB_OVERLAP = 0.5
+
+channel = s3d.extrude("channel", s3d.poly([(0, 0), (CHANNEL_WIDTH, 0), (CHANNEL_WIDTH, WALL_THICKNESS), (WALL_THICKNESS, WALL_THICKNESS), (WALL_THICKNESS, LEG_HEIGHT), (0, LEG_HEIGHT)]), TOTAL_LENGTH)
+rib_center_x = -RIB_THICKNESS / 2 + RIB_OVERLAP
+rib = s3d.at(s3d.extrude("rib", s3d.rect(RIB_THICKNESS, RIB_HEIGHT), TOTAL_LENGTH), x=rib_center_x, y=WALL_THICKNESS + RIB_HEIGHT / 2)
+s3d.join(channel, rib)
+s3d.chamfer(channel, OUTER_FILLET_RADIUS, angle=30)
+s3d.chamfer(channel, RIB_FILLET_RADIUS, angle=30)

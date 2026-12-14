@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+HALF_WIDTH = 305
+PLATE_WIDTH = 2 * HALF_WIDTH
+PLATE_THICKNESS = 18
+WALL_HEIGHT = 610
+
+base = s3d.box("BasePlate", PLATE_WIDTH, PLATE_WIDTH, PLATE_THICKNESS)
+wall = s3d.at(s3d.box("VerticalPlate", PLATE_WIDTH, PLATE_THICKNESS, WALL_HEIGHT), y=HALF_WIDTH - PLATE_THICKNESS / 2)
+s3d.join(base, wall)

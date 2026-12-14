@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_HEIGHT = 10.0
+FRAME_THICKNESS = 5.0
+HOLE_DIAMETER = 4.0
+HOLE_MARGIN = 10.0
+CHAMFER_SIZE = 0.5
+POCKET_WIDTH = BASE_LENGTH - 4 * FRAME_THICKNESS
+POCKET_DEPTH = 3.0
+
+outer = s3d.extrude("Raised_Frame_Plate", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_SIZE), BASE_THICKNESS + FRAME_HEIGHT)
+opening = s3d.at(s3d.extrude("Frame_Opening", s3d.rect(BASE_LENGTH - 2 * FRAME_THICKNESS, BASE_WIDTH - 2 * FRAME_THICKNESS, chamfer=CHAMFER_SIZE), FRAME_HEIGHT + BASE_THICKNESS), z=BASE_THICKNESS)
+s3d.cut(outer, opening)
+hole_x = BASE_LENGTH / 2 - FRAME_THICKNESS - HOLE_MARGIN
+hole_y = BASE_WIDTH / 2 - FRAME_THICKNESS - HOLE_MARGIN
+s3d.hole(outer, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * hole_x, 2 * hole_y))
+pocket_tool = s3d.at(s3d.extrude("Pocket_Cutter", s3d.rect(POCKET_WIDTH, POCKET_WIDTH), BASE_THICKNESS + FRAME_HEIGHT), z=BASE_THICKNESS + FRAME_HEIGHT - POCKET_DEPTH)
+s3d.cut(outer, pocket_tool)

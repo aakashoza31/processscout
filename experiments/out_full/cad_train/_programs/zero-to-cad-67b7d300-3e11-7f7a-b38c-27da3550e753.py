@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_DEPTH = 60.0
+OUTER_HEIGHT = 30.0
+WALL_THICKNESS = 4.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 8.0
+BOSS_RECESS_DEPTH = 12.0
+HOLE_DIAMETER = 6.0
+HOLE_PATTERN_RADIUS = 25.0
+HOLE_COUNT = 5
+LOWER_FILLET_RADIUS = 1.5
+TOP_CHAMFER = 2.0
+
+socket = s3d.box("Socket", OUTER_WIDTH, OUTER_DEPTH, OUTER_HEIGHT)
+cavity = s3d.at(s3d.box("Cavity", OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_DEPTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - TOP_CHAMFER), z=TOP_CHAMFER)
+s3d.cut(socket, cavity)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=TOP_CHAMFER)
+s3d.join(socket, boss)
+s3d.hole(socket, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_PATTERN_RADIUS))
+s3d.fillet(socket, LOWER_FILLET_RADIUS, edges="bottom")

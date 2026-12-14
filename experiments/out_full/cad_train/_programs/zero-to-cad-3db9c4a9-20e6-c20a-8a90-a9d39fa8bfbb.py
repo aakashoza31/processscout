@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+FLANGE_WIDTH = 100.0
+FLANGE_HEIGHT = 40.0
+OVERALL_DEPTH = 50.0
+WALL_THICKNESS = 5.0
+CHAMFER_SIZE = 2.0
+
+outer = s3d.extrude("flange_shell", s3d.rect(FLANGE_WIDTH, FLANGE_HEIGHT, chamfer=CHAMFER_SIZE), OVERALL_DEPTH)
+inner = s3d.at(s3d.extrude("cavity", s3d.rect(FLANGE_WIDTH - 2 * WALL_THICKNESS, FLANGE_HEIGHT - 2 * WALL_THICKNESS, chamfer=CHAMFER_SIZE), OVERALL_DEPTH - WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(outer, inner)

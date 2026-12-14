@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+WIDTH = 20.0
+THICKNESS = 6.0
+CHAMFER = 0.8
+EDGE_MARGIN = 8.0
+NOTCH_WIDTH = 6.0
+NOTCH_DEPTH = 2.0
+SLOT_WIDTH = 4.0
+SLOT_HEIGHT = 10.0
+SLOT_SPACING = 12.0
+SLOT_COUNT = 5
+MOUNT_DIAMETER = 4.5
+HEAD_DIAMETER = 8.6
+COUNTERSINK_ANGLE = 90
+
+bar = s3d.extrude("CableManagementBar", s3d.rect(LENGTH, WIDTH), THICKNESS)
+s3d.chamfer(bar, CHAMFER, angle=30)
+s3d.cut(bar, s3d.at(s3d.extrude("slot cutter", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), THICKNESS + 2 * CHAMFER), on=s3d.grid(SLOT_COUNT, 1, SLOT_SPACING).move(x=-LENGTH / 2 + EDGE_MARGIN)))
+s3d.hole(bar, HEAD_DIAMETER, on=[(-LENGTH / 2 + EDGE_MARGIN, 0), (LENGTH / 2 - EDGE_MARGIN, 0)])

@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 427.0375
+OUTER_HEIGHT = 422.275
+PLATE_THICKNESS = 19.05
+EXTRUDE_OFFSET = 25.4
+BORDER = 50.8
+POCKET_DEPTH = 4.7625
+
+plate = s3d.box("Plate", OUTER_WIDTH, OUTER_HEIGHT, PLATE_THICKNESS)
+plate = s3d.at(plate, z=EXTRUDE_OFFSET)
+pocket = s3d.at(s3d.extrude("Pocket tool", s3d.rect(OUTER_WIDTH - 2 * BORDER, OUTER_HEIGHT - 2 * BORDER), POCKET_DEPTH), z=EXTRUDE_OFFSET + PLATE_THICKNESS - POCKET_DEPTH)
+s3d.cut(plate, pocket)

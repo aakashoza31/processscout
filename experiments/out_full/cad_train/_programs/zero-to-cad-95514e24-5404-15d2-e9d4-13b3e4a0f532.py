@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+CASE_WIDTH = 80.0
+CASE_HEIGHT = 50.0
+CASE_DEPTH = 30.0
+WALL_THICKNESS = 2.0
+BOTTOM_THICKNESS = 2.0
+CHAMFER_SIZE = 1.0
+VENT_SLOT_WIDTH = 2.0
+VENT_SLOT_HEIGHT = 10.0
+VENT_ROWS = 3
+VENT_SPACING = 12.0
+RIB_WIDTH = CASE_WIDTH
+RIB_DEPTH = 4.0
+RIB_HEIGHT = 5.0
+
+case = s3d.box("Case", CASE_WIDTH, CASE_HEIGHT, CASE_DEPTH)
+cavity = s3d.at(s3d.box("Cavity", CASE_WIDTH - 2 * WALL_THICKNESS, CASE_HEIGHT - 2 * WALL_THICKNESS, CASE_DEPTH - BOTTOM_THICKNESS), z=BOTTOM_THICKNESS)
+s3d.cut(case, cavity)
+vents = s3d.at(s3d.box("Vent cutter", VENT_SLOT_WIDTH, CASE_HEIGHT + 2 * WALL_THICKNESS, VENT_SLOT_HEIGHT), z=CASE_DEPTH / 2)
+s3d.cut(case, s3d.at(vents, on=s3d.grid(VENT_ROWS, 1, VENT_SPACING)))
+rib = s3d.at(s3d.box("Internal rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), z=BOTTOM_THICKNESS)
+s3d.join(case, rib)
+s3d.chamfer(case, CHAMFER_SIZE, edges="side")

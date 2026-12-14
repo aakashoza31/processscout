@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+SQUARE_SIDE = 50.8
+BASE_DEPTH = 25.4
+CYLINDER_RADIUS = 19.05
+CYLINDER_DEPTH = 25.4
+TRIANGLE_HALF_HEIGHT = 11.43
+TRIANGLE_HALF_WIDTH = 11.34
+TRIANGLE_DEPTH = 25.4
+
+base = s3d.box("SquareBase", SQUARE_SIDE, SQUARE_SIDE, BASE_DEPTH)
+cylinder = s3d.at(s3d.cylinder("Cylinder", 2 * CYLINDER_RADIUS, CYLINDER_DEPTH), z=BASE_DEPTH)
+triangle = s3d.extrude("TrianglePrism", s3d.poly([(0, TRIANGLE_HALF_HEIGHT), (-TRIANGLE_HALF_WIDTH, -TRIANGLE_HALF_HEIGHT), (TRIANGLE_HALF_WIDTH, -TRIANGLE_HALF_HEIGHT)]), TRIANGLE_DEPTH)
+triangle = s3d.at(triangle, z=BASE_DEPTH + CYLINDER_DEPTH)
+s3d.join(base, cylinder, triangle)

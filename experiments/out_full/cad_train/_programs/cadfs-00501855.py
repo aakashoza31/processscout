@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 30.0
+BLOCK_WIDTH = 15.0
+BLOCK_DEPTH = 40.0
+LARGE_HOLE_DIAMETER = 14.0
+SMALL_HOLE_DIAMETER = 5.0
+SMALL_HOLE_SPACING = 22.0
+
+body = s3d.box("Body", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_DEPTH)
+s3d.hole(body, LARGE_HOLE_DIAMETER, on=s3d.Frame((0, 0, BLOCK_DEPTH / 2), normal=(0, 1, 0)), depth=BLOCK_WIDTH + 2)
+s3d.hole(body, SMALL_HOLE_DIAMETER, on=s3d.grid(2, 1, SMALL_HOLE_SPACING).move(z=BLOCK_DEPTH / 2), depth=BLOCK_DEPTH + 2)

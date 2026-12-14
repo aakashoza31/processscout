@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 100
+PLATE_DEPTH = 80
+PLATE_THICKNESS = 6
+STEP_OUTER_WIDTH = 70
+STEP_OUTER_DEPTH = 50
+STEP_OUTER_HEIGHT = 2
+STEP_INNER_WIDTH = 40
+STEP_INNER_DEPTH = 30
+STEP_INNER_HEIGHT = 4
+RADIAL_RADIUS = 30
+RADIAL_HOLE_RADIUS = 3
+RADIAL_SLOT_WIDTH = 5
+RADIAL_SLOT_LENGTH = 12
+NUM_RADIAL = 8
+CHAMFER_SIZE = 0.8
+BASE_CORNER_RADIUS = 2
+CUTTER_EXTRA_DEPTH = STEP_INNER_HEIGHT
+
+plate = s3d.extrude("Base Plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, r=BASE_CORNER_RADIUS), PLATE_THICKNESS)
+outer_cutter = s3d.at(s3d.box("Outer Step Cutter", STEP_OUTER_WIDTH, STEP_OUTER_DEPTH, STEP_OUTER_HEIGHT), z=PLATE_THICKNESS / 2 - STEP_OUTER_HEIGHT)
+s3d.cut(plate, outer_cutter)
+inner_cutter_height = STEP_INNER_HEIGHT + CUTTER_EXTRA_DEPTH
+inner_cutter = s3d.at(s3d.box("Inner Step Cutter", STEP_INNER_WIDTH, STEP_INNER_DEPTH, inner_cutter_height), z=PLATE_THICKNESS / 2 - inner_cutter_height)
+s3d.cut(plate, inner_cutter)
+s3d.hole(plate, RADIAL_HOLE_RADIUS * 2, on=s3d.ring(NUM_RADIAL, RADIAL_RADIUS))
+slots = s3d.at(s3d.box("Radial Slot Cutter", RADIAL_SLOT_LENGTH, RADIAL_SLOT_WIDTH, PLATE_THICKNESS * 2), on=s3d.ring(NUM_RADIAL, RADIAL_RADIUS))
+s3d.cut(plate, slots)
+s3d.chamfer(plate, CHAMFER_SIZE, angle=45)

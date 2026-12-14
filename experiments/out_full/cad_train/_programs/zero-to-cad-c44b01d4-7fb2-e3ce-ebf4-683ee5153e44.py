@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 60.0
+BLOCK_DEPTH = 60.0
+BLOCK_HEIGHT = 20.0
+CORNER_RADIUS = 3.0
+RIB_LENGTH = 30.0
+RIB_THICKNESS = 12.0
+HOLE_DIAMETER = 6.0
+COUNTERSINK_DIAMETER = 10.0
+COUNTERSINK_DEPTH = 4.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 20.0
+CHAMFER_SIZE = 1.0
+RIB_OFFSET = BLOCK_WIDTH / 2 + RIB_LENGTH / 2
+
+base = s3d.extrude("Assembly", s3d.rect(BLOCK_WIDTH, BLOCK_DEPTH, r=CORNER_RADIUS), BLOCK_HEIGHT)
+ribs = [
+    s3d.at(s3d.box("rib east", RIB_LENGTH, RIB_THICKNESS, BLOCK_HEIGHT), x=RIB_OFFSET),
+    s3d.at(s3d.box("rib west", RIB_LENGTH, RIB_THICKNESS, BLOCK_HEIGHT), x=-RIB_OFFSET),
+    s3d.at(s3d.box("rib north", RIB_THICKNESS, RIB_LENGTH, BLOCK_HEIGHT), y=RIB_OFFSET),
+    s3d.at(s3d.box("rib south", RIB_THICKNESS, RIB_LENGTH, BLOCK_HEIGHT), y=-RIB_OFFSET),
+]
+s3d.join(base, ribs)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y), csk=(COUNTERSINK_DIAMETER, 90))
+s3d.chamfer(base, CHAMFER_SIZE, edges="top bottom")

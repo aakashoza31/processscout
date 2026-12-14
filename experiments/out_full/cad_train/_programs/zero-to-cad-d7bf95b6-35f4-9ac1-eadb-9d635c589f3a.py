@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 50.0
+BASE_THICKNESS = 6.0
+RIB_HEIGHT = 30.0
+RIB_WIDTH = 8.0
+RIB_THICKNESS = 4.0
+HOLE_DIAMETER = 6.0
+HOLE_CLEARANCE = 1.0
+HOLE_OFFSET_Y = 15.0
+FILLET_RADIUS = 2.0
+RIB_CHAMFER = 0.8
+
+bracket_profile = s3d.poly([(0, 0), (BASE_LENGTH, 0), (BASE_LENGTH, BASE_THICKNESS), (RIB_WIDTH, BASE_THICKNESS), (RIB_WIDTH, RIB_HEIGHT), (0, RIB_HEIGHT)])
+bracket = s3d.extrude("Bracket", bracket_profile, BASE_WIDTH)
+rib = s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT)
+rib = s3d.at(rib, x=BASE_LENGTH / 2, y=-RIB_THICKNESS / 2, z=BASE_WIDTH / 2 - RIB_HEIGHT / 2)
+s3d.join(bracket, rib)

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+LEG_THICKNESS = 8.0
+VERTICAL_LENGTH = 80.0
+HORIZONTAL_LENGTH = 70.0
+POCKET_WIDTH = 5.0
+POCKET_LENGTH = 30.0
+POCKET_DEPTH = 5.0
+RIB_HEIGHT = 12.0
+RIB_WIDTH = 6.0
+RIB_THICKNESS = 4.0
+HOLE_DIAMETER = 6.0
+CHAMFER_DISTANCE = 0.5
+
+vertical = s3d.at(s3d.box("vertical", LEG_THICKNESS, VERTICAL_LENGTH, LEG_THICKNESS), x=-HORIZONTAL_LENGTH / 2 + LEG_THICKNESS / 2, y=0)
+horizontal = s3d.at(s3d.box("horizontal", HORIZONTAL_LENGTH, LEG_THICKNESS, LEG_THICKNESS), x=0, y=-VERTICAL_LENGTH / 2 + LEG_THICKNESS / 2)
+base = s3d.join(vertical, horizontal)
+pocket = s3d.at(s3d.box("pocket", POCKET_WIDTH, POCKET_LENGTH, POCKET_DEPTH), x=-HORIZONTAL_LENGTH / 2 + POCKET_WIDTH / 2, y=VERTICAL_LENGTH / 2 - POCKET_LENGTH / 2, z=-1)
+s3d.cut(base, pocket)
+rib = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_HEIGHT, RIB_WIDTH), x=-HORIZONTAL_LENGTH / 2 + LEG_THICKNESS + RIB_THICKNESS / 2, y=0, z=1)
+base = s3d.join(base, rib)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)

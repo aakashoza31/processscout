@@ -1,0 +1,34 @@
+import sand3d as s3d
+
+LEFT_X = -35.29
+RIGHT_X = 45.39
+TOP_Y = 92.17
+SHOULDER_Y = -28.3
+RIGHT_SHOULDER_Y = -28.31
+TIP_X = 5.04
+TIP_Y = -63.13
+EXTRUSION_OFFSET = 25.4
+THICKNESS = 40.64
+WINDOW_LEFT = -23.79
+WINDOW_RIGHT = 34.41
+WINDOW_BOTTOM = -7.7
+WINDOW_TOP = 76.98
+HOLE_RADIUS = 11.938
+HOLE_Y = 31.18
+HOLE_Z = 19.39
+
+X_CENTRE = (LEFT_X + RIGHT_X) / 2
+Y_CENTRE = (TOP_Y + TIP_Y) / 2
+profile = s3d.poly([
+    (RIGHT_X - X_CENTRE, RIGHT_SHOULDER_Y - Y_CENTRE),
+    (TIP_X - X_CENTRE, TIP_Y - Y_CENTRE),
+    (LEFT_X - X_CENTRE, SHOULDER_Y - Y_CENTRE),
+    (LEFT_X - X_CENTRE, TOP_Y - Y_CENTRE),
+    (RIGHT_X - X_CENTRE, TOP_Y - Y_CENTRE),
+])
+body = s3d.extrude("Part", profile, THICKNESS)
+s3d.pocket(body, s3d.rect(WINDOW_RIGHT - WINDOW_LEFT, WINDOW_TOP - WINDOW_BOTTOM), depth=THICKNESS + 2,
+           on=s3d.Frame(((WINDOW_LEFT + WINDOW_RIGHT) / 2 - X_CENTRE, (WINDOW_BOTTOM + WINDOW_TOP) / 2 - Y_CENTRE, THICKNESS)))
+s3d.hole(body, HOLE_RADIUS * 2,
+         on=s3d.Frame((0, HOLE_Y - Y_CENTRE, HOLE_Z - EXTRUSION_OFFSET), normal=(1, 0, 0), up=(0, 0, 1)),
+         depth=RIGHT_X - LEFT_X + 2)

@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 60.0
+BLOCK_HEIGHT = 30.0
+WALL_THICKNESS = 4.0
+RIB_THICKNESS = 6.0
+RIB_WIDTH = 30.0
+RIB_HEIGHT = 20.0
+BOLT_SHANK_DIA = 8.0
+BOLT_HEAD_DIA = 14.0
+BOLT_HEAD_DEPTH = 5.0
+FILLET_RADIUS = 2.0
+
+outer = s3d.box("outer", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+s3d.fillet(outer, FILLET_RADIUS, edges="all")
+cavity = s3d.at(s3d.box("cavity", BLOCK_LENGTH - 2 * WALL_THICKNESS, BLOCK_WIDTH - 2 * WALL_THICKNESS, BLOCK_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(outer, cavity)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), y=-BLOCK_WIDTH / 2 + WALL_THICKNESS + RIB_THICKNESS / 2, z=WALL_THICKNESS)
+s3d.join(outer, rib)
+s3d.hole(outer, BOLT_SHANK_DIA, cbore=(BOLT_HEAD_DIA, BOLT_HEAD_DEPTH), on=(0, 0))

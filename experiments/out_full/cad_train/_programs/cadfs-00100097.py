@@ -1,0 +1,38 @@
+import sand3d as s3d
+
+BODY_WIDTH = 88.9
+CENTRAL_HALF_WIDTH = 12.7
+SLOT_HALF_WIDTH = 6.35
+CUT_DEPTH = 31.75
+TOP_RIGHT_END = 48.19
+TOP_BOTTOM_END = 56.54
+TOP_LEFT_END = 62.36
+TOP_TOP_END = 65.89
+BOTTOM_RIGHT_END = 56.23
+BOTTOM_TOP_END = 56.23
+BOTTOM_LEFT_END = 56.23
+BOTTOM_BOTTOM_END = 56.23
+FRONT_RIGHT_END = 52.44
+FRONT_LEFT_END = 63.91
+BACK_RIGHT_END = 51.86
+BACK_LEFT_END = 52.49
+
+body_half = BODY_WIDTH / 2
+part = s3d.box("Part", BODY_WIDTH, BODY_WIDTH, BODY_WIDTH)
+
+top_right = s3d.at(s3d.box("TopRight", TOP_RIGHT_END - CENTRAL_HALF_WIDTH, 2 * SLOT_HALF_WIDTH, CUT_DEPTH), x=(TOP_RIGHT_END + CENTRAL_HALF_WIDTH) / 2, z=BODY_WIDTH - CUT_DEPTH)
+top_bottom = s3d.at(s3d.box("TopBottom", 2 * SLOT_HALF_WIDTH, TOP_BOTTOM_END - CENTRAL_HALF_WIDTH, CUT_DEPTH), y=-(TOP_BOTTOM_END + CENTRAL_HALF_WIDTH) / 2, z=BODY_WIDTH - CUT_DEPTH)
+top_left = s3d.at(s3d.box("TopLeft", TOP_LEFT_END - CENTRAL_HALF_WIDTH, 2 * SLOT_HALF_WIDTH, CUT_DEPTH), x=-(TOP_LEFT_END + CENTRAL_HALF_WIDTH) / 2, z=BODY_WIDTH - CUT_DEPTH)
+top_top = s3d.at(s3d.box("TopTop", 2 * SLOT_HALF_WIDTH, TOP_TOP_END - CENTRAL_HALF_WIDTH, CUT_DEPTH), y=(TOP_TOP_END + CENTRAL_HALF_WIDTH) / 2, z=BODY_WIDTH - CUT_DEPTH)
+
+bottom_right = s3d.at(s3d.box("BottomRight", BOTTOM_RIGHT_END - CENTRAL_HALF_WIDTH, 2 * SLOT_HALF_WIDTH, CUT_DEPTH), x=(BOTTOM_RIGHT_END + CENTRAL_HALF_WIDTH) / 2)
+bottom_top = s3d.at(s3d.box("BottomTop", 2 * SLOT_HALF_WIDTH, BOTTOM_TOP_END - CENTRAL_HALF_WIDTH, CUT_DEPTH), y=(BOTTOM_TOP_END + CENTRAL_HALF_WIDTH) / 2)
+bottom_left = s3d.at(s3d.box("BottomLeft", BOTTOM_LEFT_END - CENTRAL_HALF_WIDTH, 2 * SLOT_HALF_WIDTH, CUT_DEPTH), x=-(BOTTOM_LEFT_END + CENTRAL_HALF_WIDTH) / 2)
+bottom_bottom = s3d.at(s3d.box("BottomBottom", 2 * SLOT_HALF_WIDTH, BOTTOM_BOTTOM_END - CENTRAL_HALF_WIDTH, CUT_DEPTH), y=-(BOTTOM_BOTTOM_END + CENTRAL_HALF_WIDTH) / 2)
+
+front_right = s3d.at(s3d.box("FrontRight", FRONT_RIGHT_END - CENTRAL_HALF_WIDTH, CUT_DEPTH, 2 * SLOT_HALF_WIDTH), x=(FRONT_RIGHT_END + CENTRAL_HALF_WIDTH) / 2, y=body_half - CUT_DEPTH / 2, z=body_half - SLOT_HALF_WIDTH)
+front_left = s3d.at(s3d.box("FrontLeft", FRONT_LEFT_END - CENTRAL_HALF_WIDTH, CUT_DEPTH, 2 * SLOT_HALF_WIDTH), x=-(FRONT_LEFT_END + CENTRAL_HALF_WIDTH) / 2, y=body_half - CUT_DEPTH / 2, z=body_half - SLOT_HALF_WIDTH)
+back_right = s3d.at(s3d.box("BackRight", BACK_RIGHT_END - CENTRAL_HALF_WIDTH, CUT_DEPTH, 2 * SLOT_HALF_WIDTH), x=(BACK_RIGHT_END + CENTRAL_HALF_WIDTH) / 2, y=-body_half + CUT_DEPTH / 2, z=body_half - SLOT_HALF_WIDTH)
+back_left = s3d.at(s3d.box("BackLeft", BACK_LEFT_END - CENTRAL_HALF_WIDTH, CUT_DEPTH, 2 * SLOT_HALF_WIDTH), x=-(BACK_LEFT_END + CENTRAL_HALF_WIDTH) / 2, y=-body_half + CUT_DEPTH / 2, z=body_half - SLOT_HALF_WIDTH)
+
+s3d.cut(part, top_right, top_bottom, top_left, top_top, bottom_right, bottom_top, bottom_left, bottom_bottom, front_right, front_left, back_right, back_left)

@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 59.8
+CENTER_HOLE_RADIUS = 24.33
+BOLT_HOLE_RADIUS = 6.81
+BOLT_CIRCLE_RADIUS = 44.66
+THICKNESS = 25.4
+BOLT_HOLE_COUNT = 8
+SEGMENT_COUNT = 128
+
+part = s3d.cylinder("Flanged ring", 2 * OUTER_RADIUS, THICKNESS)
+s3d.hole(part, 2 * CENTER_HOLE_RADIUS)
+s3d.hole(part, 2 * BOLT_HOLE_RADIUS, on=s3d.ring(BOLT_HOLE_COUNT, BOLT_CIRCLE_RADIUS, start=90))
+s3d.at(part, z=-THICKNESS / 2)

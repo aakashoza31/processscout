@@ -1,0 +1,14 @@
+import sand3d as s3d
+import math
+
+LEVER_LENGTH = 80
+MAX_RADIUS = 15
+NOSE_RADIUS = 8
+CHAMFER_SIZE = 1
+
+ARC_CENTER_X = (NOSE_RADIUS ** 2 - MAX_RADIUS ** 2 + (LEVER_LENGTH / 2) ** 2) / (2 * (NOSE_RADIUS - MAX_RADIUS))
+ARC_RADIUS = math.sqrt((NOSE_RADIUS - ARC_CENTER_X) ** 2 + (LEVER_LENGTH / 2) ** 2)
+ARC_ANGLE = math.degrees(math.asin((LEVER_LENGTH / 2 - CHAMFER_SIZE) / ARC_RADIUS))
+
+profile = s3d.poly([(0, 0), (NOSE_RADIUS - CHAMFER_SIZE, 0), (NOSE_RADIUS, CHAMFER_SIZE), s3d.arc(center=(ARC_CENTER_X, LEVER_LENGTH / 2), r=ARC_RADIUS, start=-ARC_ANGLE, end=ARC_ANGLE), (NOSE_RADIUS, LEVER_LENGTH - CHAMFER_SIZE), (NOSE_RADIUS - CHAMFER_SIZE, LEVER_LENGTH), (0, LEVER_LENGTH)])
+lever = s3d.revolve("Lever", profile)

@@ -1,0 +1,16 @@
+import sand3d as s3d
+WIDTH = 600
+HEIGHT = 1000
+THICKNESS = 15
+OUTER_CORNER_RADIUS = 30
+OUTER_EDGE_RADIUS = 5
+BORDER = 30
+POCKET_WIDTH = WIDTH - 2 * BORDER
+POCKET_HEIGHT = HEIGHT - 2 * BORDER
+POCKET_DEPTH = 10
+POCKET_CORNER_RADIUS = 5
+OFFSET = 25
+plate = s3d.extrude("Plate", s3d.rect(WIDTH, HEIGHT, r=OUTER_CORNER_RADIUS), THICKNESS)
+s3d.at(plate, z=OFFSET)
+s3d.pocket(plate, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT, r=POCKET_CORNER_RADIUS), depth=POCKET_DEPTH, on=plate.face("top"))
+s3d.fillet(plate, OUTER_EDGE_RADIUS, edges="top bottom")

@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+PART_WIDTH = 12.0
+PART_DEPTH = 13.0
+BASE_THICKNESS = 1.6
+WALL_HEIGHT = 12.0
+WALL_THICKNESS = 0.6
+STEP_WIDTH = 9.4 - 2.6
+STEP_DEPTH = 8.0 - 5.0
+STEP_HEIGHT = 2.6
+
+base = s3d.box("base", PART_WIDTH, PART_DEPTH, BASE_THICKNESS)
+wall = s3d.at(s3d.box("wall", PART_WIDTH, WALL_THICKNESS, WALL_HEIGHT), y=PART_DEPTH / 2 - WALL_THICKNESS / 2)
+s3d.join(base, wall)
+step = s3d.at(s3d.box("step", STEP_WIDTH, STEP_DEPTH, STEP_HEIGHT), z=BASE_THICKNESS)

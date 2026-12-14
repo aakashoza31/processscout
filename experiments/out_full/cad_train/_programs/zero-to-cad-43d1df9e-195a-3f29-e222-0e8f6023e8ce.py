@@ -1,0 +1,39 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 60.0
+HEIGHT = 20.0
+SHELL_THICKNESS = 2.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 12.0
+BOLT_HOLE_DIA = 4.0
+BOLT_CIRCLE_DIA = 50.0
+BOLT_HOLE_COUNT = 4
+LENS_HOLE_DIA = 30.0
+CAMERA_SLOT_WIDTH = 40.0
+CAMERA_SLOT_HEIGHT = 12.0
+CHAMFER_DIST = 1.0
+
+INNER_W = WIDTH - 2 * SHELL_THICKNESS - 2 * RIB_SPACING
+INNER_D = DEPTH - 2 * SHELL_THICKNESS - 2 * RIB_SPACING
+RIB_HEIGHT_ACTUAL = HEIGHT - 2 * SHELL_THICKNESS - 2
+RIB_Z = SHELL_THICKNESS + 1
+NOTCH_WIDTH = WIDTH * 0.2
+NOTCH_DEPTH = DEPTH * 0.15
+NOTCH_Y = DEPTH / 2 + DEPTH * 0.075
+LENS_Y = -DEPTH / 2 + LENS_HOLE_DIA
+SLOT_Y = -DEPTH / 2 + CAMERA_SLOT_HEIGHT / 2 + 2
+
+base = s3d.extrude("Base", s3d.rect(WIDTH, DEPTH, chamfer=CHAMFER_DIST), HEIGHT)
+lens = s3d.at(s3d.cylinder("LensCut", LENS_HOLE_DIA, HEIGHT + SHELL_THICKNESS), y=LENS_Y, z=HEIGHT / 2)
+s3d.cut(base, lens)
+slot = s3d.at(s3d.box("CameraSlot", CAMERA_SLOT_WIDTH, CAMERA_SLOT_HEIGHT, HEIGHT + SHELL_THICKNESS), y=SLOT_Y, z=HEIGHT / 2)
+s3d.cut(base, slot)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT_ACTUAL), z=RIB_Z)
+rib_copies = s3d.grid(3, 2, RIB_SPACING, RIB_SPACING).move(x=-4, y=-2)
+ribs = s3d.at(ribs, on=rib_copies)
+s3d.join(base, ribs)
+core = s3d.at(s3d.box("CorePlate", INNER_W, INNER_D, RIB_HEIGHT_ACTUAL), z=RIB_Z)
+s3d.join(base, core)
+s3d.hole(base, BOLT_HOLE_DIA, depth=HEIGHT + 2 * SHELL_THICKNESS, on=s3d.ring(BOLT_HOLE_COUNT, BOLT_CIRCLE_DIA / 2))

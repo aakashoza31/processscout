@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60.0
+CAP_HEIGHT = 30.0
+WALL_THICKNESS = 4.0
+INNER_DIAMETER = OUTER_DIAMETER - 2 * WALL_THICKNESS
+SET_SCREW_HOLE_DIAMETER = 5.0
+COUNTERBORE_DIAMETER = 10.0
+COUNTERBORE_DEPTH = 5.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 0.5
+EMBOSS_RADIUS = 12.0
+EMBOSS_DEPTH = 1.0
+BOSS_RADIUS = INNER_DIAMETER / 4
+BOSS_HEIGHT = WALL_THICKNESS
+LIP_EXTRA = 2.0
+LIP_HEIGHT = 2.0
+OUTER_RADIUS = OUTER_DIAMETER / 2
+INNER_RADIUS = INNER_DIAMETER / 2
+LIP_RADIUS = OUTER_RADIUS + LIP_EXTRA
+TOTAL_HEIGHT = CAP_HEIGHT + LIP_HEIGHT
+
+wall = s3d.at(s3d.extrude("cap wall", s3d.circle(OUTER_DIAMETER), CAP_HEIGHT), z=BOSS_HEIGHT)
+s3d.hole(wall, INNER_DIAMETER, depth=CAP_HEIGHT)
+roof = s3d.at(s3d.extrude("lip roof", s3d.circle(2 * LIP_RADIUS), LIP_HEIGHT), z=BOSS_HEIGHT + CAP_HEIGHT)
+s3d.join(wall, roof)
+s3d.chamfer(wall, CHAMFER_DISTANCE, edges="top", angle=45)
+s3d.hole(wall, SET_SCREW_HOLE_DIAMETER, depth=TOTAL_HEIGHT + WALL_THICKNESS, on=wall.face("top"))
+s3d.pocket(wall, s3d.circle(COUNTERBORE_DIAMETER), depth=COUNTERBORE_DEPTH, on=wall.face("top"))
+emboss = s3d.at(s3d.extrude("emboss", s3d.polygon(5, EMBOSS_RADIUS), EMBOSS_DEPTH), y=OUTER_DIAMETER / 4, z=BOSS_HEIGHT + TOTAL_HEIGHT - EMBOSS_DEPTH)
+s3d.join(wall, emboss)
+boss = s3d.at(s3d.cylinder("underside boss", BOSS_RADIUS * 2, BOSS_HEIGHT))
+s3d.join(wall, boss)

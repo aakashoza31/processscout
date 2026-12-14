@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+WIDTH = 965.2
+HEIGHT = 806.45
+THICKNESS = 19.05
+NOTCH_WIDTH = 12.7
+NOTCH_DEPTH = 6.35
+THROUGH_DEPTH = 25.4
+
+plate = s3d.extrude("Plate", s3d.poly([
+    (0, 0),
+    (WIDTH, 0),
+    (WIDTH, HEIGHT - NOTCH_WIDTH),
+    (WIDTH - NOTCH_DEPTH, HEIGHT - NOTCH_WIDTH),
+    (WIDTH - NOTCH_DEPTH, HEIGHT),
+    (WIDTH - THROUGH_DEPTH, HEIGHT),
+    (WIDTH - THROUGH_DEPTH, HEIGHT - NOTCH_DEPTH),
+    (NOTCH_WIDTH, HEIGHT - NOTCH_DEPTH),
+    (NOTCH_WIDTH, HEIGHT),
+    (0, HEIGHT),
+]), THICKNESS)
+s3d.transform(plate, x=-WIDTH / 2, y=-HEIGHT / 2)

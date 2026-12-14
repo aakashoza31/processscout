@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+BASE_SIZE = 80.0
+BASE_THICKNESS = 10.0
+CHAMFER_LEN = 5.0
+EDGE_CHAMFER = 2.0
+RIB_WIDTH = 30.0
+RIB_HEIGHT = 8.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 8.0
+HOLE_SPACING = 30.0
+
+base = s3d.extrude("base", s3d.rect(BASE_SIZE, BASE_SIZE, chamfer=CHAMFER_LEN), BASE_THICKNESS)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_WIDTH, RIB_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(2, 2, HOLE_SPACING, HOLE_SPACING).move(z=BASE_THICKNESS + RIB_HEIGHT))

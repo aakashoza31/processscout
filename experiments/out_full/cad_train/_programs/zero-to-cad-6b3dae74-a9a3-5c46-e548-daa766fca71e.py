@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+WIDTH = 70.0
+DEPTH = 30.0
+HEIGHT = 12.0
+POCKET_WIDTH = 40.0
+POCKET_DEPTH = 20.0
+POCKET_HEIGHT = 6.0
+CHAMFER = 0.5
+HOLE_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 6.0
+COUNTERSINK_ANGLE = 82
+HOLE1_X = -20.0
+HOLE2_X = 20.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 8.0
+RIB_DEPTH = 30.0
+
+base = s3d.box("Base", WIDTH, DEPTH, HEIGHT)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), x=WIDTH / 2 - RIB_WIDTH / 2, z=HEIGHT)
+s3d.join(base, rib)
+pocket_tool = s3d.at(s3d.box("Pocket cutter", POCKET_WIDTH, POCKET_DEPTH, POCKET_HEIGHT), x=WIDTH / 2 - RIB_WIDTH / 2, z=HEIGHT + RIB_HEIGHT - POCKET_HEIGHT)
+s3d.cut(base, pocket_tool)
+s3d.hole(base, HOLE_DIAMETER, csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE), on=[(HOLE1_X, 0), (HOLE2_X, 0)])
+s3d.chamfer(base, CHAMFER)

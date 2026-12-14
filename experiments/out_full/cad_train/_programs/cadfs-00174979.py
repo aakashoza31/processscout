@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+BODY_WIDTH = 101.45
+BODY_DEPTH = 50.16
+BODY_HEIGHT = 22.86
+RECESS_WIDTH = 88.0
+RECESS_HEIGHT = 12.89
+RECESS_DEPTH = 44.45
+RECESS_Z_BOTTOM = 5.75
+RECESS_Z_TOP = 18.64
+
+body = s3d.box("Body", BODY_WIDTH, BODY_DEPTH, BODY_HEIGHT)
+front = s3d.Frame((0, -BODY_DEPTH / 2, (RECESS_Z_BOTTOM + RECESS_Z_TOP) / 2), normal=(0, -1, 0), up=(0, 0, 1))
+s3d.pocket(body, s3d.rect(RECESS_WIDTH, RECESS_HEIGHT), depth=RECESS_DEPTH, on=front)

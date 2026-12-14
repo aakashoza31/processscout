@@ -1,0 +1,25 @@
+import sand3d as s3d
+BRACKET_WIDTH = 80.0
+BRACKET_HEIGHT = 50.0
+BRACKET_THICKNESS = 8.0
+SLOT_WIDTH = 12.0
+SLOT_MARGIN = 5.0
+RIB_BASE = 30.0
+RIB_THICKNESS = 6.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 15.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+
+base = s3d.box("Bracket", BRACKET_WIDTH, BRACKET_HEIGHT, BRACKET_THICKNESS)
+slot_x = -BRACKET_WIDTH / 2 + SLOT_MARGIN + SLOT_WIDTH / 2
+slot_height = BRACKET_HEIGHT - 2 * SLOT_MARGIN
+slot = s3d.at(s3d.box("slot", SLOT_WIDTH, slot_height, BRACKET_THICKNESS + RIB_THICKNESS + 2 * FILLET_RADIUS), x=slot_x, z=-FILLET_RADIUS)
+s3d.cut(base, slot)
+rib_x = -BRACKET_WIDTH / 2 + SLOT_MARGIN + SLOT_WIDTH + RIB_BASE / 2
+rib = s3d.extrude("rib", s3d.polygon(3, RIB_BASE), RIB_THICKNESS)
+rib = s3d.at(rib, x=rib_x, z=BRACKET_THICKNESS)
+s3d.join(base, rib)
+hole_x = -BRACKET_WIDTH / 2 + SLOT_MARGIN + SLOT_WIDTH / 2
+hole_y = -(BRACKET_HEIGHT / 2 - SLOT_MARGIN - HOLE_SPACING)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(3, 1, HOLE_SPACING).move(x=hole_x, y=hole_y))

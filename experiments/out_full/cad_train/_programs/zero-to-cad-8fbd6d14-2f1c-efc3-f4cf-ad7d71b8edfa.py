@@ -1,0 +1,19 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 45.0
+GEAR_THICKNESS = 15.0
+BEARING_SEAT_RADIUS = 20.0
+BEARING_SEAT_DEPTH = 5.0
+FILLET_RADIUS = 0.5
+TOOTH_COUNT = 30
+TOOTH_HEIGHT = 5.0
+TOOTH_WIDTH = (2 * math.pi * OUTER_RADIUS) / TOOTH_COUNT * 0.7
+CUTTER_EXTRA_DEPTH = FILLET_RADIUS * 2
+
+gear = s3d.cylinder("Gear", OUTER_RADIUS * 2, GEAR_THICKNESS)
+s3d.hole(gear, BEARING_SEAT_RADIUS * 2, depth=BEARING_SEAT_DEPTH, on=gear.face("bottom"))
+s3d.chamfer(gear, FILLET_RADIUS)
+slot = s3d.box("tooth slot", TOOTH_WIDTH, TOOTH_HEIGHT, GEAR_THICKNESS + CUTTER_EXTRA_DEPTH)
+slots = s3d.at(slot, on=s3d.ring(TOOTH_COUNT, OUTER_RADIUS + TOOTH_HEIGHT / 2))
+s3d.cut(gear, slots)

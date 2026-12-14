@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+TOP_HEIGHT = 55.75
+UPPER_WIDTH = 15.64
+SHOULDER_HEIGHT = 41.71
+LOWER_WIDTH = 45.01
+EXTRUSION_DEPTH = 25.4
+
+profile = s3d.poly([
+    (LOWER_WIDTH / 2, -TOP_HEIGHT / 2),
+    (LOWER_WIDTH / 2, TOP_HEIGHT / 2),
+    (LOWER_WIDTH / 2 - UPPER_WIDTH, TOP_HEIGHT / 2),
+    (LOWER_WIDTH / 2 - UPPER_WIDTH, SHOULDER_HEIGHT - TOP_HEIGHT / 2),
+    (-LOWER_WIDTH / 2, -TOP_HEIGHT / 2),
+])
+part = s3d.extrude("ExtrudedProfile", profile, EXTRUSION_DEPTH)

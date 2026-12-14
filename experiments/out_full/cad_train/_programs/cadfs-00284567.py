@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 31.25
+CENTRAL_HOLE_RADIUS = 3.05
+OFFSET_HOLE_RADIUS = 2.0
+OFFSET_HOLE_X = 7.5
+THICKNESS = 4.0
+
+plate = s3d.cylinder("Plate", OUTER_RADIUS * 2, THICKNESS)
+s3d.hole(plate, CENTRAL_HOLE_RADIUS * 2)
+s3d.hole(plate, OFFSET_HOLE_RADIUS * 2, on=(OFFSET_HOLE_X, 0))

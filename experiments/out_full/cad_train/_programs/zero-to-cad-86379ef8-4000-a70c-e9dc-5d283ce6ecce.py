@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80
+OUTER_DEPTH = 60
+OUTER_HEIGHT = 30
+OUTER_CORNER_CHAMFER = 2
+WALL_THICKNESS = 2
+CAVITY_WIDTH = 70
+CAVITY_DEPTH = 50
+CAVITY_HEIGHT = 20
+RIB_WIDTH = 10
+RIB_DEPTH = 55
+RIB_HEIGHT = 25
+RIB_SPACING = 40
+SLOT_WIDTH = 30
+SLOT_HEIGHT = 5
+SLOT_LENGTH = 20
+
+body = s3d.extrude("SocketOuter", s3d.rect(OUTER_WIDTH, OUTER_DEPTH, chamfer=OUTER_CORNER_CHAMFER), OUTER_HEIGHT)
+cavity = s3d.at(s3d.box("CavityTool", CAVITY_WIDTH, CAVITY_DEPTH, CAVITY_HEIGHT), z=CAVITY_HEIGHT / 2 + WALL_THICKNESS)
+s3d.cut(body, cavity)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), on=s3d.grid(2, 1, RIB_SPACING))
+s3d.join(body, ribs)
+slot = s3d.at(s3d.box("SlotTool", SLOT_HEIGHT, SLOT_WIDTH, SLOT_LENGTH), x=OUTER_DEPTH / 2 - WALL_THICKNESS / 2)
+s3d.cut(body, slot)

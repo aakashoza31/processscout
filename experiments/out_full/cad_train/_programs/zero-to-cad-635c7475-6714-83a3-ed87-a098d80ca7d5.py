@@ -1,0 +1,22 @@
+import sand3d as s3d
+OUTER_RADIUS = 40.0
+INNER_HOLE_RADIUS = 10.0
+FLANGE_RADIUS = 30.0
+BODY_HEIGHT = 30.0
+FLANGE_HEIGHT = 8.0
+FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_MARGIN = 12.0
+RELIEF_DEPTH = 5.0
+RELIEF_WIDTH = 15.0
+RELIEF_HEIGHT = 10.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 12.0
+RIB_COUNT = 4
+ring = s3d.extrude("Ring", s3d.circle(OUTER_RADIUS * 2), FLANGE_HEIGHT)
+s3d.hole(ring, FLANGE_RADIUS * 2)
+s3d.fillet(ring, FILLET_RADIUS, edges="all")
+s3d.hole(ring, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, 2 * (OUTER_RADIUS - MOUNT_MARGIN), 2 * (OUTER_RADIUS - MOUNT_MARGIN)))
+rib_tool = s3d.box("Rib", RIB_THICKNESS, RIB_HEIGHT, RIB_THICKNESS)
+ribs = s3d.at(rib_tool, on=[s3d.Frame((OUTER_RADIUS - RIB_THICKNESS / 2, 0, 0)), s3d.Frame((0, OUTER_RADIUS - RIB_THICKNESS / 2, 0)), s3d.Frame((-(OUTER_RADIUS - RIB_THICKNESS / 2), 0, 0)), s3d.Frame((0, -(OUTER_RADIUS - RIB_THICKNESS / 2), 0))], z=FLANGE_HEIGHT)
+s3d.join(ring, ribs)

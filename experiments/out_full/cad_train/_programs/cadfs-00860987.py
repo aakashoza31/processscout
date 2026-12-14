@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+
+BODY_RADIUS = 19.05
+BODY_HEIGHT = 25.4
+WALL_THICKNESS = 1.27
+FLANGE_THICKNESS = 2.54
+FLANGE_OUTER_RADIUS = 21.59
+FLANGE_LEFT_EXTENT = 27.94
+FLANGE_HOLE_X = -23.495
+FLANGE_HOLE_RADIUS = 2.54
+BOTTOM_BOSS_RADIUS = 1.27
+BOTTOM_BOSS_HEIGHT = 7.62
+
+INNER_RADIUS = BODY_RADIUS - WALL_THICKNESS
+INNER_BOTTOM_Z = WALL_THICKNESS
+flange = s3d.cylinder("flange", FLANGE_OUTER_RADIUS * 2, FLANGE_THICKNESS)
+tab = s3d.at(s3d.cylinder("flange tab", (FLANGE_LEFT_EXTENT - 21.59) * 2, FLANGE_THICKNESS), x=-21.59)
+s3d.join(flange, tab)
+s3d.hole(flange, BODY_RADIUS * 2, depth=FLANGE_THICKNESS)
+s3d.hole(flange, FLANGE_HOLE_RADIUS * 2, depth=FLANGE_THICKNESS, on=(FLANGE_HOLE_X, 0))
+
+cup = s3d.cylinder("cup", BODY_RADIUS * 2, BODY_HEIGHT)
+s3d.hole(cup, INNER_RADIUS * 2, depth=BODY_HEIGHT - INNER_BOTTOM_Z, on=(0, 0, INNER_BOTTOM_Z))
+s3d.join(cup, flange)
+boss = s3d.at(s3d.cylinder("bottom boss", BOTTOM_BOSS_RADIUS * 2, BOTTOM_BOSS_HEIGHT), z=INNER_BOTTOM_Z)
+s3d.join(cup, boss)

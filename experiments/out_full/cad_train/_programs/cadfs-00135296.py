@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 31.75
+BORE_RADIUS = 14.3002
+BOLT_CIRCLE_RADIUS = 23.8125
+BOLT_HOLE_RADIUS = 4.0005
+THICKNESS = 6.35
+FEATURE_COUNT = 6
+SLOT_CENTER_RADIUS = 21.5
+SLOT_RADIAL_LENGTH = 7.8
+SLOT_WIDTH = 4.2
+SLOT_CORNER_RADIUS = 0.6
+
+plate = s3d.cylinder("Flanged plate", OUTER_RADIUS * 2, THICKNESS)
+s3d.hole(plate, BORE_RADIUS * 2)
+s3d.hole(plate, BOLT_HOLE_RADIUS * 2, on=s3d.ring(FEATURE_COUNT, BOLT_CIRCLE_RADIUS, start=90))
+slot_profile = s3d.rect(SLOT_RADIAL_LENGTH, SLOT_WIDTH, r=SLOT_CORNER_RADIUS)
+slot_frames = s3d.ring(FEATURE_COUNT, SLOT_CENTER_RADIUS, start=60).move(z=THICKNESS)
+s3d.pocket(plate, slot_profile, depth=THICKNESS, on=slot_frames)

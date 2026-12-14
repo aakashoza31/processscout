@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 1500.0
+PLATE_LENGTH = 2200.0
+PLATE_THICKNESS = 100.0
+TUBE_OUTER_RADIUS = 60.0
+TUBE_INNER_RADIUS = 30.0
+EXTRUDE_OFFSET = 25.0
+
+plate = s3d.at(s3d.box("Plate", PLATE_WIDTH, PLATE_LENGTH, PLATE_THICKNESS), x=0, y=-46.584, z=35)
+rolled_edge = s3d.at(s3d.tube("RolledEdge", 2 * TUBE_OUTER_RADIUS, 2 * TUBE_INNER_RADIUS, PLATE_WIDTH + 2 * EXTRUDE_OFFSET), x=-(PLATE_WIDTH + 2 * EXTRUDE_OFFSET) / 2, y=1086.584, z=60, ry=90)
+s3d.join(plate, rolled_edge)

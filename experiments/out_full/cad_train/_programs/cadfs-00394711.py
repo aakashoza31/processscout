@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+HALF_WIDTH = 50
+BOTTOM_OFFSET = 130
+EXTRUSION_DEPTH = 6
+ARC_RADIUS = HALF_WIDTH
+ARC_CENTER_Y = 0
+BOTTOM_Y = ARC_CENTER_Y - BOTTOM_OFFSET
+
+profile = s3d.poly([(-HALF_WIDTH, ARC_CENTER_Y), (-HALF_WIDTH, BOTTOM_Y), (HALF_WIDTH, BOTTOM_Y), (HALF_WIDTH, ARC_CENTER_Y), s3d.arc(center=(0, ARC_CENTER_Y), r=ARC_RADIUS, start=0, end=180)])
+shape = s3d.extrude("ExtrudedProfile", profile, EXTRUSION_DEPTH)

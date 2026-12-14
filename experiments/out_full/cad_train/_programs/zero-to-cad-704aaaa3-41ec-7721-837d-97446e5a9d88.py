@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 40.0
+THICKNESS = 8.0
+SPLIT_WIDTH = 4.0
+CENTRAL_HOLE_DIAMETER = 12.0
+MOUNTING_HOLE_DIAMETER = 3.0
+MOUNTING_HOLE_OFFSET = 20.0
+FILLET_RADIUS = 2.0
+SPLIT_EDGE_FILLET = 0.5
+MOUNT_COUNT = 4
+
+ring = s3d.extrude("Ring", s3d.circle(OUTER_DIAMETER), THICKNESS)
+s3d.hole(ring, INNER_DIAMETER)
+s3d.hole(ring, MOUNTING_HOLE_DIAMETER, on=s3d.ring(MOUNT_COUNT, OUTER_DIAMETER / 2 - MOUNTING_HOLE_OFFSET))
+split = s3d.box("Split cutter", SPLIT_WIDTH, OUTER_DIAMETER * 2, THICKNESS / 2)
+s3d.fillet(split, SPLIT_EDGE_FILLET)
+s3d.at(split, z=-THICKNESS / 4)
+s3d.cut(ring, split)
+s3d.fillet(ring, FILLET_RADIUS, edges="top")

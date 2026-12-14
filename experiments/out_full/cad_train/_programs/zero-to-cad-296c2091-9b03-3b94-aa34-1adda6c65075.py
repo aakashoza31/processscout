@@ -1,0 +1,20 @@
+import sand3d as s3d
+import math
+HEX_OUTER_RADIUS = 30.0
+HEX_THICKNESS = 10.0
+SHELL_WALL_THICKNESS = 5.0
+SOCKET_RECESS_DEPTH = 7.0
+CHAMFER_SIZE = 1.0
+INNER_RADIUS = HEX_OUTER_RADIUS - SHELL_WALL_THICKNESS
+ARC_X = HEX_OUTER_RADIUS * math.cos(math.radians(60))
+ARC_Y = HEX_OUTER_RADIUS * math.sin(math.radians(60))
+ARC_PEAK_Y = HEX_OUTER_RADIUS * 1.2
+ARC_CENTER_Y = (ARC_PEAK_Y * ARC_PEAK_Y - (ARC_X * ARC_X + ARC_Y * ARC_Y)) / (2 * (ARC_PEAK_Y - ARC_Y))
+ARC_RADIUS = ARC_PEAK_Y - ARC_CENTER_Y
+ARC_ANGLE = math.degrees(math.atan2(ARC_Y - ARC_CENTER_Y, ARC_X))
+PROFILE = s3d.poly([(HEX_OUTER_RADIUS, 0), (ARC_X, ARC_Y), s3d.arc(center=(0, ARC_CENTER_Y), r=ARC_RADIUS, start=ARC_ANGLE, end=180-ARC_ANGLE), (-ARC_X, ARC_Y), (-HEX_OUTER_RADIUS, 0), (-ARC_X, -ARC_Y), (ARC_X, -ARC_Y)])
+BODY = s3d.extrude("Housing", PROFILE, HEX_THICKNESS)
+SOCKET = s3d.at(s3d.extrude("Socket cutter", s3d.polygon(6, INNER_RADIUS * 2), SOCKET_RECESS_DEPTH + CHAMFER_SIZE), z=HEX_THICKNESS-SOCKET_RECESS_DEPTH)
+s3d.cut(BODY, SOCKET)
+s3d.transform(BODY, y=-5.01)
+s3d.chamfer(BODY, CHAMFER_SIZE, edges="side")

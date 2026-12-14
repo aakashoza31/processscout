@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+CASE_LENGTH = 80.0
+CASE_WIDTH = 60.0
+CASE_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+BOTTOM_FILLET_RADIUS = 3.0
+CAVITY_LENGTH = 70.0
+CAVITY_WIDTH = 50.0
+CAVITY_DEPTH = 20.0
+MOUNT_HOLE_DIAMETER = 3.0
+MOUNT_HOLE_OFFSET_Y = 15.0
+MOUNT_HOLE_OFFSET_Z = 5.0
+BOSS_DIAMETER = 6.0
+BOSS_HEIGHT = 10.0
+THREAD_HOLE_DIAMETER = 4.5
+TOP_RECESS_DEPTH = 2.0
+
+case = s3d.box("case", CASE_LENGTH, CASE_WIDTH, CASE_HEIGHT)
+s3d.fillet(case, BOTTOM_FILLET_RADIUS, edges="bottom")
+cavity = s3d.at(s3d.box("cavity", CAVITY_LENGTH, CAVITY_WIDTH, CAVITY_DEPTH + WALL_THICKNESS), z=CASE_HEIGHT - CAVITY_DEPTH)
+s3d.cut(case, cavity)
+s3d.hole(case, MOUNT_HOLE_DIAMETER, depth=CASE_LENGTH + WALL_THICKNESS * 2, on=s3d.grid(1, 2, 0, CAVITY_WIDTH - 2 * MOUNT_HOLE_OFFSET_Y).move(y=0, z=MOUNT_HOLE_OFFSET_Z).turn(ry=90))
+boss_x = -CAVITY_LENGTH / 2 + WALL_THICKNESS + BOSS_DIAMETER / 2
+boss_y = CAVITY_WIDTH / 2 - WALL_THICKNESS - BOSS_DIAMETER / 2
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), x=boss_x, y=boss_y, z=-BOSS_HEIGHT)
+s3d.join(case, boss)
+thread_hole = s3d.at(s3d.cylinder("thread hole tool", THREAD_HOLE_DIAMETER, BOSS_HEIGHT + WALL_THICKNESS), x=boss_x, y=boss_y, z=-BOSS_HEIGHT)
+s3d.cut(case, thread_hole)

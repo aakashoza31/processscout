@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+CAP_OUTER_DIAMETER = 80.0
+CAP_WALL_THICKNESS = 5.0
+CAP_HEIGHT = 30.0
+SLOT_WIDTH = 15.0
+SLOT_HEIGHT = 10.0
+BOLT_HOLE_DIAMETER = 8.0
+COUNTERSINK_DIAMETER = 12.0
+COUNTERSINK_ANGLE = 82.0
+FILLET_RADIUS = 2.0
+RIB_WIDTH = 12.0
+RIB_HEIGHT = 4.0
+RIB_DEPTH = 4.0
+
+cap = s3d.cylinder("Cap", CAP_OUTER_DIAMETER, CAP_HEIGHT)
+s3d.fillet(cap, FILLET_RADIUS, edges="top bottom")
+rib = s3d.at(s3d.box("Reinforcement rib", RIB_DEPTH, RIB_HEIGHT, RIB_WIDTH), x=CAP_OUTER_DIAMETER / 2 + RIB_DEPTH / 2, z=(CAP_HEIGHT - RIB_WIDTH) / 2)
+s3d.join(cap, rib)
+cavity = s3d.cylinder("Inner cavity", CAP_OUTER_DIAMETER - 2 * CAP_WALL_THICKNESS, CAP_HEIGHT)
+s3d.cut(cap, cavity)

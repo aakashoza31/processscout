@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+GEAR_OUTER_DIAMETER = 60.0
+GEAR_THICKNESS = 12.0
+NUM_TEETH = 18
+BASE_RADIUS = GEAR_OUTER_DIAMETER / 2 - 2.0
+TOOTH_HEIGHT = 2.0
+TOOTH_DEPTH = 0.8
+TOOTH_WIDTH = (3.14 * GEAR_OUTER_DIAMETER) / (2 * NUM_TEETH) * 0.8
+FILLET_RADIUS = 0.5
+BORE_DIAMETER = 10.0
+
+gear = s3d.cylinder("gear", BASE_RADIUS * 2, GEAR_THICKNESS)
+tooth = s3d.extrude("tooth", s3d.poly([(-TOOTH_DEPTH, -TOOTH_WIDTH / 2), (TOOTH_HEIGHT, 0), (-TOOTH_DEPTH, TOOTH_WIDTH / 2)]), GEAR_THICKNESS)
+teeth = s3d.at(tooth, on=s3d.ring(NUM_TEETH, BASE_RADIUS))
+s3d.join(gear, teeth)
+s3d.hole(gear, BORE_DIAMETER)

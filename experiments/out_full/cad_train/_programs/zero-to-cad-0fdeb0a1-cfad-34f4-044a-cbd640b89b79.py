@@ -1,0 +1,19 @@
+import sand3d as s3d
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 30.0
+BRACKET_THICKNESS = 6.0
+RIB_EXTRA = 8.0
+RIB_WIDTH = 4.0
+RIB_SPACING = 5.0
+NUM_RIBS = 3
+SLOT_WIDTH = 2.0
+SLOT_LENGTH = 20.0
+SLOT_SPACING = 6.0
+NUM_SLOTS = 4
+SLOT_OFFSET = 8.0
+
+bracket = s3d.box("Bracket", BRACKET_LENGTH, BRACKET_WIDTH, BRACKET_THICKNESS)
+rib = s3d.box("rib", RIB_WIDTH, BRACKET_WIDTH - 2 * SLOT_OFFSET, RIB_EXTRA)
+ribs = s3d.at(rib, on=s3d.grid(NUM_RIBS, 1, RIB_SPACING))
+ribs = s3d.at(ribs, z=BRACKET_THICKNESS)
+s3d.join(bracket, ribs)

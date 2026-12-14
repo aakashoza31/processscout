@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+
+HOUSING_WIDTH = 80.0
+HOUSING_DEPTH = 50.0
+HOUSING_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+FLANGE_HEIGHT = 10.0
+FLANGE_EXTENSION = 5.0
+PCB_WIDTH = 60.0
+PCB_DEPTH = 40.0
+PCB_CLEARANCE = 1.0
+HOLE_DIAMETER = 3.0
+COUNTERSINK_DIAMETER = 5.5
+COUNTERSINK_ANGLE = 82
+CHAMFER_DIST = 0.5
+
+housing = s3d.at(s3d.box("housing", HOUSING_WIDTH, HOUSING_DEPTH, HOUSING_HEIGHT), x=5, y=5)
+inner_void = s3d.at(s3d.box("inner void", HOUSING_WIDTH - 2 * WALL_THICKNESS, HOUSING_DEPTH - 2 * WALL_THICKNESS, HOUSING_HEIGHT), x=7, y=7, z=WALL_THICKNESS)
+s3d.cut(housing, inner_void)
+flange = s3d.box("flange", HOUSING_WIDTH + 2 * FLANGE_EXTENSION, HOUSING_DEPTH + 2 * FLANGE_EXTENSION, FLANGE_HEIGHT)
+s3d.at(flange, z=HOUSING_HEIGHT)
+s3d.join(housing, flange)
+recess = s3d.at(s3d.box("PCB recess", PCB_WIDTH, PCB_DEPTH, FLANGE_HEIGHT - PCB_CLEARANCE), x=15, y=10, z=HOUSING_HEIGHT + PCB_CLEARANCE)
+s3d.cut(housing, recess)
+s3d.hole(housing, HOLE_DIAMETER, on=s3d.grid(2, 2, PCB_WIDTH, PCB_DEPTH).move(z=HOUSING_HEIGHT + FLANGE_HEIGHT), csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))
+s3d.chamfer(housing, CHAMFER_DIST, edges="all", angle=30)

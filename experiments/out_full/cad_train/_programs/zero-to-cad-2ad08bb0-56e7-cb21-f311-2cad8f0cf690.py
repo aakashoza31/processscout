@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+HINGE_LENGTH = 80.0
+HINGE_WIDTH = 8.0
+HINGE_HEIGHT = 12.0
+PIN_DIAMETER = 6.0
+PIN_LENGTH = 60.0
+STOP_LENGTH = 10.0
+STOP_HEIGHT = 4.0
+HOLE_DIAMETER = 3.0
+HOLE_SPACING = 12.0
+HOLES_PER_SIDE = 4
+HOLE_OFFSET_FROM_CENTER = 20.0
+CHAMFER = 0.8
+
+hinge = s3d.box("Hinge", HINGE_LENGTH, HINGE_WIDTH, HINGE_HEIGHT)
+pin = s3d.at(s3d.cylinder("Pin", PIN_DIAMETER, PIN_LENGTH), x=-PIN_LENGTH / 2, y=HINGE_WIDTH / 2, z=HINGE_HEIGHT / 2, ry=90)
+s3d.join(hinge, pin)
+stop = s3d.at(s3d.box("Stop tab", STOP_LENGTH, HINGE_WIDTH, STOP_HEIGHT), x=HINGE_LENGTH / 2 - STOP_LENGTH / 2, z=HINGE_HEIGHT / 2 + STOP_HEIGHT / 2)
+s3d.join(hinge, stop)
+hole_z = HINGE_HEIGHT / 2 - HOLE_OFFSET_FROM_CENTER + (HOLES_PER_SIDE - 1) * HOLE_SPACING / 2
+s3d.hole(hinge, HOLE_DIAMETER, on=[(0, 0, hole_z)], depth=HINGE_LENGTH + 2 * CHAMFER)
+s3d.chamfer(hinge, CHAMFER, angle=30)

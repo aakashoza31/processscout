@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BASE_WIDTH = 50
+BASE_HEIGHT = 30
+ARM_WIDTH = 40
+ARM_HEIGHT = 20
+ARM_OFFSET = 20
+THICKNESS = 5
+FILLET_RADIUS = 1
+
+part = s3d.extrude("Part", s3d.poly([
+    (-BASE_WIDTH / 2, -BASE_HEIGHT / 2),
+    (BASE_WIDTH / 2, -BASE_HEIGHT / 2),
+    (BASE_WIDTH / 2, -ARM_HEIGHT / 2),
+    (BASE_WIDTH / 2 + ARM_OFFSET + ARM_WIDTH / 2, -ARM_HEIGHT / 2),
+    (BASE_WIDTH / 2 + ARM_OFFSET + ARM_WIDTH / 2, ARM_HEIGHT / 2),
+    (BASE_WIDTH / 2, ARM_HEIGHT / 2),
+    (BASE_WIDTH / 2, BASE_HEIGHT / 2),
+    (-BASE_WIDTH / 2, BASE_HEIGHT / 2),
+]), THICKNESS)
+s3d.fillet(part, FILLET_RADIUS, edges="top")

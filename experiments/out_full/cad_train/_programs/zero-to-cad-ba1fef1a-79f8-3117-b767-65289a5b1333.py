@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 30
+OVERALL_HEIGHT = 15
+WALL_THICKNESS = 2
+TOTAL_LENGTH = 80
+HOLE_DIAMETER = 4
+HOLE_SPACING = 20
+HOLE_EDGE_MARGIN = 5
+RIB_WIDTH = 3
+RIB_HEIGHT = 8
+RIB_DEPTH = WALL_THICKNESS / 2
+CHAMFER_SIZE = 0.5
+
+channel = s3d.extrude("U channel", s3d.poly([(-OVERALL_WIDTH / 2, 0), (OVERALL_WIDTH / 2, 0), (OVERALL_WIDTH / 2, OVERALL_HEIGHT), (OVERALL_WIDTH / 2 - WALL_THICKNESS, OVERALL_HEIGHT), (OVERALL_WIDTH / 2 - WALL_THICKNESS, WALL_THICKNESS), (-OVERALL_WIDTH / 2 + WALL_THICKNESS, WALL_THICKNESS), (-OVERALL_WIDTH / 2 + WALL_THICKNESS, OVERALL_HEIGHT), (-OVERALL_WIDTH / 2, OVERALL_HEIGHT)]), TOTAL_LENGTH)
+s3d.chamfer(channel, CHAMFER_SIZE, edges="side", angle=45)
+
+rib = s3d.box("rib", RIB_DEPTH, RIB_HEIGHT, RIB_WIDTH)
+rib = s3d.at(rib, x=OVERALL_WIDTH / 2 + RIB_DEPTH / 2, y=WALL_THICKNESS + (OVERALL_HEIGHT - WALL_THICKNESS) / 2)
+other_rib = s3d.transform(s3d.copy(rib), mirror="x")
+s3d.join(channel, rib, other_rib)
+
+holes = s3d.ring(4, 0)
+s3d.hole(channel, HOLE_DIAMETER, on=[s3d.Frame((0, WALL_THICKNESS + (OVERALL_HEIGHT - WALL_THICKNESS) / 2, z), normal=(1, 0, 0), up=(0, 1, 0)) for z in (5, 28.33, 51.67, 75)])

@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+SOCKET_WIDTH = 60.0
+SOCKET_DEPTH = 40.0
+SOCKET_HEIGHT = 20.0
+CAVITY_WIDTH = 50.0
+CAVITY_DEPTH = 30.0
+CAVITY_HEIGHT = 12.0
+BOSS_RADIUS = 5.0
+BOSS_HEIGHT = 5.0
+BLIND_HOLE_RADIUS = 2.5
+BLIND_HOLE_DEPTH = 8.0
+BLIND_HOLE_SPACING = 30.0
+OUTER_CHAMFER = 1.0
+
+socket = s3d.extrude("socket_block", s3d.rect(SOCKET_WIDTH, SOCKET_DEPTH, chamfer=OUTER_CHAMFER), SOCKET_HEIGHT)
+s3d.pocket(socket, s3d.rect(CAVITY_WIDTH, CAVITY_DEPTH), depth=CAVITY_HEIGHT, on=socket.face("top"))
+boss = s3d.at(s3d.cylinder("central_boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=SOCKET_HEIGHT - CAVITY_HEIGHT)
+s3d.join(socket, boss)
+s3d.hole(socket, 2 * BLIND_HOLE_RADIUS, depth=BLIND_HOLE_DEPTH, on=s3d.grid(2, 1, BLIND_HOLE_SPACING).move(z=SOCKET_HEIGHT))

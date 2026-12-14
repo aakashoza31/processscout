@@ -1,0 +1,39 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+WALL_THICKNESS = 3.0
+HEIGHT = 70.0
+RIB_HEIGHT = 15.0
+RIB_THICKNESS = 5.0
+VENT_HOLE_DIAMETER = 4.0
+VENT_COUNT = 8
+VENT_Z = HEIGHT / 2.0
+CHAMFER_DISTANCE = 0.8
+TAB_WIDTH = 12.0
+TAB_HEIGHT = 6.0
+TAB_THICKNESS = 2.0
+SCREW_HOLE_DIAMETER = 3.0
+
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+RIB_RADIUS = INNER_RADIUS + RIB_THICKNESS / 2.0
+HOLE_CENTER_X = OUTER_RADIUS + TAB_THICKNESS / 2.0
+HOLE_CENTER_Z = HEIGHT - TAB_HEIGHT / 2.0
+CUTTER_EXTRA_DEPTH = 0.1
+VENT_CUT_DEPTH = WALL_THICKNESS + CUTTER_EXTRA_DEPTH
+SCREW_CUT_DEPTH = TAB_THICKNESS + WALL_THICKNESS + CUTTER_EXTRA_DEPTH
+VENT_PATTERN_RADIUS = OUTER_RADIUS - WALL_THICKNESS / 2.0
+
+part = s3d.cylinder("Part", 2 * OUTER_RADIUS, HEIGHT)
+inner = s3d.cylinder("Inner cutter", 2 * INNER_RADIUS, HEIGHT + 2.0)
+part = s3d.cut(part, s3d.at(inner, z=-1.0))
+rib = s3d.at(s3d.cylinder("Rib", 2 * RIB_RADIUS, RIB_HEIGHT), z=WALL_THICKNESS)
+part = s3d.join(part, rib)
+tab = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_THICKNESS, TAB_HEIGHT), x=OUTER_RADIUS, z=HEIGHT - TAB_HEIGHT)
+part = s3d.join(part, tab)
+vent_tool = s3d.cylinder("Vent cutter", VENT_HOLE_DIAMETER, VENT_CUT_DEPTH)
+vents = s3d.at(vent_tool, z=VENT_Z - VENT_CUT_DEPTH, on=s3d.ring(VENT_COUNT, VENT_PATTERN_RADIUS))
+part = s3d.cut(part, vents)
+screw_tool = s3d.cylinder("Screw cutter", SCREW_HOLE_DIAMETER, SCREW_CUT_DEPTH)
+screw_tool = s3d.at(screw_tool, x=HOLE_CENTER_X, z=HOLE_CENTER_Z - SCREW_CUT_DEPTH)
+part = s3d.cut(part, screw_tool)
+s3d.chamfer(part, CHAMFER_DISTANCE, edges="bottom", angle=30.0)

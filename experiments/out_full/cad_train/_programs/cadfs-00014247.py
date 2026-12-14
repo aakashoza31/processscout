@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+HALF_WIDTH = 12.5
+SIDE_HEIGHT = 3.0
+ARC_MID_HEIGHT = 4.59
+EXTRUSION_DEPTH = 25.0
+SAGITTA = ARC_MID_HEIGHT - SIDE_HEIGHT
+ARC_RADIUS = (HALF_WIDTH**2 + SAGITTA**2) / (2 * SAGITTA)
+ARC_CENTER_HEIGHT = ARC_MID_HEIGHT - ARC_RADIUS
+START_ANGLE = math.degrees(math.atan2(SIDE_HEIGHT - ARC_CENTER_HEIGHT, HALF_WIDTH))
+END_ANGLE = 180 - START_ANGLE
+
+profile = s3d.poly([
+    (-HALF_WIDTH, 0),
+    (HALF_WIDTH, 0),
+    (HALF_WIDTH, SIDE_HEIGHT),
+    s3d.arc(center=(0, ARC_CENTER_HEIGHT), r=ARC_RADIUS, start=START_ANGLE, end=END_ANGLE),
+    (-HALF_WIDTH, SIDE_HEIGHT),
+])
+part = s3d.extrude("ExtrudedProfile", profile, EXTRUSION_DEPTH)
+s3d.at(part, z=EXTRUSION_DEPTH / 2)

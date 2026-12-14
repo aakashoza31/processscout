@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+SHEET_WIDTH = 80.0
+SHEET_HEIGHT = 60.0
+SHEET_THICKNESS = 4.0
+CORNER_CHAMFER = 2.0
+VENT_RADIUS = 5.0
+TAB_WIDTH = 15.0
+TAB_HEIGHT = 25.0
+HINGE_GAP = 2.0
+HINGE_WIDTH = 12.0
+VENT_CUTTER_DEPTH = SHEET_THICKNESS + 2.0
+
+base = s3d.box("Base", SHEET_WIDTH, SHEET_HEIGHT, SHEET_THICKNESS)
+s3d.chamfer(base, CORNER_CHAMFER, edges="top")
+s3d.hole(base, 2 * VENT_RADIUS)
+tab = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_HEIGHT, SHEET_THICKNESS), x=SHEET_WIDTH / 2 + TAB_WIDTH / 2, z=-SHEET_THICKNESS / 2)
+s3d.join(base, tab)
+hinge = s3d.at(s3d.box("Hinge cutter", HINGE_GAP, HINGE_WIDTH, SHEET_THICKNESS), x=SHEET_WIDTH / 2 - HINGE_GAP / 2, z=SHEET_THICKNESS - SHEET_THICKNESS / 2)
+s3d.cut(base, hinge)

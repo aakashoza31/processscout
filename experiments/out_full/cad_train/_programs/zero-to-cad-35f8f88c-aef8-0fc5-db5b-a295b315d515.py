@@ -1,0 +1,26 @@
+import sand3d as s3d
+OUTER_RADIUS = 45.0
+INNER_RADIUS = 30.0
+THICKNESS_OUTER = 8.0
+THICKNESS_INNER = 12.0
+RIB_HEIGHT = 6.0
+RIB_WIDTH = 10.0
+RIB_THICKNESS = 4.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 15.0
+SLOT_OFFSET = 5.0
+HOLE_DIAMETER = 5.0
+COUNTERBORE_DIAMETER = 10.0
+COUNTERBORE_DEPTH = 3.0
+PATTERN_RADIUS = 28.0
+NUM_HOLES = 8
+
+flange = s3d.cylinder("Flange", 2 * OUTER_RADIUS, THICKNESS_OUTER)
+inner = s3d.cylinder("inner", 2 * INNER_RADIUS, THICKNESS_INNER)
+s3d.join(flange, inner)
+rib = s3d.extrude("rib", s3d.poly([(0, 0), (-RIB_THICKNESS, RIB_HEIGHT/2), (0, RIB_HEIGHT)]), RIB_WIDTH)
+rib = s3d.transform(rib, x=OUTER_RADIUS, y=-RIB_WIDTH, rx=90)
+s3d.join(flange, rib)
+slot = s3d.at(s3d.box("slot", SLOT_LENGTH, SLOT_WIDTH, THICKNESS_OUTER), x=OUTER_RADIUS-SLOT_OFFSET, z=THICKNESS_OUTER/2)
+s3d.cut(flange, slot)
+s3d.hole(flange, HOLE_DIAMETER, depth=THICKNESS_INNER, on=s3d.ring(NUM_HOLES, PATTERN_RADIUS), cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))

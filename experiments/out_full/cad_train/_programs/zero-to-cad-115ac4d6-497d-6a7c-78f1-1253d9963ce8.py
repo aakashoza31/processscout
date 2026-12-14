@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+KNOB_TOTAL_HEIGHT = 70.0
+BASE_THICKNESS = 8.0
+BASE_RADIUS = 30.0
+TOP_RADIUS = 20.0
+CONICAL_HEIGHT = KNOB_TOTAL_HEIGHT - BASE_THICKNESS
+KEYWAY_WIDTH = 12.0
+KEYWAY_DEPTH = 5.0
+KEYWAY_CENTER_Z = BASE_THICKNESS + CONICAL_HEIGHT / 2.0
+KEYWAY_LENGTH = 25.0
+BASE_CHAMFER = 1.5
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 40.0
+SHAFT_HOLE_DIAMETER = 8.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = BASE_THICKNESS
+POCKET_WIDTH = 30.0
+POCKET_DEPTH = 20.0
+POCKET_HEIGHT = 5.0
+SLOT_WIDTH = 2.0
+SLOT_HEIGHT = 10.0
+SLOT_DEPTH = 2.0
+
+body = s3d.at(s3d.cylinder("knob base", 2 * BASE_RADIUS, BASE_THICKNESS), x=-1)
+upper = s3d.at(s3d.cone("tapered body", 2 * BASE_RADIUS, CONICAL_HEIGHT, d2=2 * TOP_RADIUS), x=-1, z=BASE_THICKNESS)
+s3d.join(body, upper)
+s3d.chamfer(body, BASE_CHAMFER, edges="all", angle=30)
+rib = s3d.at(s3d.box("reinforcement rib", RIB_THICKNESS, RIB_HEIGHT, RIB_THICKNESS), x=BASE_RADIUS - 1, y=0, z=0)
+s3d.join(body, rib)
+s3d.hole(body, SHAFT_HOLE_DIAMETER, on=s3d.Frame((-1, 0, 0)))
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(x=-1))
+s3d.pocket(body, s3d.rect(POCKET_WIDTH, POCKET_DEPTH), depth=KNOB_TOTAL_HEIGHT - POCKET_HEIGHT / 2, on=body.face("top").move(x=-1))

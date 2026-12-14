@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 80.0
+PLATE_THICKNESS = 6.0
+RIB_WIDTH = 5.0
+RIB_LENGTH = 12.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 15.0
+RIB_COUNT_X = 4
+RIB_COUNT_Y = 4
+HOLE_DIAMETER = 8.0
+HOLE_CIRCLE_RADIUS = 30.0
+SLOT_LENGTH = 40.0
+SLOT_WIDTH = 6.0
+SLOT_OFFSET_X = PLATE_WIDTH / 2 - 5.0
+CHAMFER_SIZE = 0.8
+EDGE_FILLET_RADIUS = 3.0
+
+part = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, r=EDGE_FILLET_RADIUS), PLATE_THICKNESS)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), on=s3d.grid(RIB_COUNT_X, RIB_COUNT_Y, RIB_SPACING, RIB_SPACING), z=-RIB_HEIGHT)
+s3d.join(part, ribs)
+s3d.hole(part, HOLE_DIAMETER, on=s3d.ring(6, HOLE_CIRCLE_RADIUS, start=0, angle=30))
+slot = s3d.extrude("Slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS + RIB_HEIGHT + 2)
+s3d.cut(part, s3d.at(slot, x=SLOT_OFFSET_X, z=-RIB_HEIGHT-1))
+s3d.chamfer(part, CHAMFER_SIZE, angle=89)

@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+SOCKET_WIDTH = 20.0
+SOCKET_DEPTH = 30.0
+SOCKET_HEIGHT = 6.0
+PLATE_THICKNESS = 8.0
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 50.0
+
+plate = s3d.box("result", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+cavity = s3d.at(s3d.box("socket cutter", SOCKET_WIDTH, SOCKET_DEPTH, SOCKET_HEIGHT + SOCKET_HEIGHT / 10), z=-(PLATE_THICKNESS / 2 - SOCKET_HEIGHT / 2) - (SOCKET_HEIGHT / 10) / 2)
+s3d.cut(plate, cavity)

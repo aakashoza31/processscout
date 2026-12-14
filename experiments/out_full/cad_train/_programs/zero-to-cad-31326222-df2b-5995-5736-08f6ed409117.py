@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80
+BASE_DEPTH = 30
+BASE_THICKNESS = 4
+RING_OUTER_RADIUS = 22.5
+RING_INNER_RADIUS = 17.5
+RING_HEIGHT = 6
+
+base = s3d.box("base_plate", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS)
+ring = s3d.tube("ring", 2 * RING_OUTER_RADIUS, 2 * RING_INNER_RADIUS, RING_HEIGHT)
+s3d.join(base, ring)

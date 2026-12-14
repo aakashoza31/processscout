@@ -1,0 +1,22 @@
+import sand3d as s3d
+LEG_LENGTH = 80.0
+LEG_WIDTH = 20.0
+THICKNESS = 10.0
+BOSS_RADIUS = 8.0
+BOSS_HEIGHT = 12.0
+SET_SCREW_DIAMETER = 4.0
+SET_SCREW_HEAD_DIAMETER = 7.0
+SET_SCREW_HEAD_HEIGHT = 2.0
+CHAMFER_SIZE = 1.0
+CROSS_CENTER = LEG_WIDTH / 2
+BOSS_STRAIGHT_HEIGHT = BOSS_HEIGHT - CHAMFER_SIZE
+BOSS_TOP_RADIUS = BOSS_RADIUS - CHAMFER_SIZE
+base = s3d.extrude("cross base", s3d.rect(LEG_LENGTH, LEG_WIDTH), THICKNESS)
+other_arm = s3d.extrude("other arm", s3d.rect(LEG_WIDTH, LEG_LENGTH), THICKNESS)
+s3d.join(base, other_arm)
+boss = s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_STRAIGHT_HEIGHT)
+boss = s3d.at(boss, x=CROSS_CENTER, y=CROSS_CENTER)
+top = s3d.cone("boss chamfer", BOSS_RADIUS * 2, CHAMFER_SIZE, d2=BOSS_TOP_RADIUS * 2)
+top = s3d.at(top, x=CROSS_CENTER, y=CROSS_CENTER, z=BOSS_STRAIGHT_HEIGHT)
+s3d.join(base, boss, top)
+s3d.hole(base, SET_SCREW_DIAMETER, on=base.face("bottom").move(x=CROSS_CENTER, y=CROSS_CENTER), cbore=(SET_SCREW_HEAD_DIAMETER, SET_SCREW_HEAD_HEIGHT))

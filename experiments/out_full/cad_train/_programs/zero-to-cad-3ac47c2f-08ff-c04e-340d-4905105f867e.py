@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+HUB_DIAMETER = 30.0
+PULLEY_THICKNESS = 12.0
+HUB_EXTRA_HEIGHT = 8.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 5.0
+BOSS_OFFSET = 20.0
+GROOVE_FILLET_RADIUS = 0.8
+BOSS_FILLET_RADIUS = 0.5
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 40.0
+
+base = s3d.cylinder("Pulley", OUTER_DIAMETER, PULLEY_THICKNESS)
+hub = s3d.at(s3d.cylinder("Hub", HUB_DIAMETER, HUB_EXTRA_HEIGHT), z=PULLEY_THICKNESS)
+hub = s3d.fillet(hub, GROOVE_FILLET_RADIUS, edges="top")
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), x=BOSS_OFFSET, z=PULLEY_THICKNESS + HUB_EXTRA_HEIGHT)
+boss = s3d.fillet(boss, BOSS_FILLET_RADIUS, edges="top")
+s3d.join(base, hub, boss)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING))

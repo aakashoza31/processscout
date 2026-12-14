@@ -1,0 +1,30 @@
+import sand3d as s3d
+import math
+OUTER_RADIUS = 45.0
+WALL_THICKNESS = 3.0
+SHELL_HEIGHT = 20.0
+GASKET_SEAT_RADIUS = 25.0
+GASKET_SEAT_DEPTH = 4.0
+MOUNT_HOLE_DIAMETER = 10.0
+COUNTERSINK_DIAMETER = 14.0
+COUNTERSINK_ANGLE = 82.0
+MOUNT_HOLE_OFFSET = 30.0
+RIB_HEIGHT = 5.0
+RIB_WIDTH = 4.0
+RIB_SPACING_ANGLE = 30.0
+VENT_SLOT_WIDTH = 3.0
+VENT_SLOT_HEIGHT = 8.0
+VENT_SLOTS_PER_SIDE = 5
+CHAMFER_DISTANCE = 0.5
+
+inner_radius = OUTER_RADIUS - WALL_THICKNESS
+interior_height = SHELL_HEIGHT - 2 * WALL_THICKNESS
+body = s3d.cylinder("body", 2 * OUTER_RADIUS, SHELL_HEIGHT)
+interior = s3d.at(s3d.cylinder("interior", 2 * inner_radius, interior_height), z=WALL_THICKNESS)
+s3d.cut(body, interior)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, depth=2 * WALL_THICKNESS, csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE), on=s3d.Frame((MOUNT_HOLE_OFFSET, 0, SHELL_HEIGHT)))
+ribs = s3d.at(s3d.box("rib", RIB_HEIGHT, RIB_WIDTH, SHELL_HEIGHT), on=s3d.ring(12, inner_radius + RIB_HEIGHT / 2))
+s3d.join(body, ribs)
+vents = s3d.at(s3d.box("vent slot", VENT_SLOT_WIDTH, VENT_SLOT_HEIGHT, SHELL_HEIGHT / 2 + WALL_THICKNESS), z=SHELL_HEIGHT - (SHELL_HEIGHT / 2 + WALL_THICKNESS) / 2, on=s3d.grid(VENT_SLOTS_PER_SIDE, 1, VENT_SLOT_WIDTH * 2))
+s3d.cut(body, vents)
+s3d.chamfer(body, CHAMFER_DISTANCE, angle=20)

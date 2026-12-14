@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+LENGTH = 240
+WIDTH = 80
+HEIGHT = 36
+RECESS_LENGTH = 220
+RECESS_WIDTH = 60
+FLOOR_THICKNESS = 4
+RECESS_DEPTH = HEIGHT - FLOOR_THICKNESS
+
+body = s3d.box("Tray", LENGTH, WIDTH, HEIGHT)
+cavity = s3d.at(s3d.box("recess tool", RECESS_LENGTH, RECESS_WIDTH, RECESS_DEPTH), z=FLOOR_THICKNESS)
+s3d.cut(body, cavity)

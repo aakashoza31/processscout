@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+CHAMFER_DISTANCE = 3.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 12.0
+BEARING_SEAT_DIAMETER = 24.0
+BEARING_SEAT_DEPTH = 4.0
+MOUNTING_HOLE_DIAMETER = 6.0
+MOUNTING_HOLE_OFFSET_X = 30.0
+MOUNTING_HOLE_OFFSET_Y = 20.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_SPACING = 12.0
+FILLET_RADIUS = 1.5
+SLOT_LENGTH = PLATE_LENGTH * 0.6
+SLOT_WIDTH = PLATE_WIDTH * 0.2
+
+base = s3d.extrude("BasePlate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_DISTANCE), PLATE_THICKNESS)
+s3d.at(base, z=RIB_HEIGHT)
+slot_tool = s3d.at(s3d.extrude("CenterSlotTool", s3d.rect(SLOT_LENGTH, SLOT_WIDTH, chamfer=CHAMFER_DISTANCE), PLATE_THICKNESS + RIB_HEIGHT + BEARING_SEAT_DEPTH), z=0)
+s3d.cut(base, slot_tool)
+s3d.hole(base, MOUNTING_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * MOUNTING_HOLE_OFFSET_X, 2 * MOUNTING_HOLE_OFFSET_Y))
+s3d.hole(base, BEARING_SEAT_DIAMETER, depth=BEARING_SEAT_DEPTH, on=base.face("bottom"))
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=RIB_HEIGHT)
+s3d.fillet(boss, FILLET_RADIUS, edges="top")
+s3d.join(base, boss)
+
+def rib(y):
+    piece = s3d.extrude("UndersideRib", s3d.rect(PLATE_LENGTH - 2 * RIB_SPACING, RIB_THICKNESS), RIB_HEIGHT)
+    return s3d.at(piece, y=y)
+
+s3d.join(base, [rib(-PLATE_WIDTH / 2 + RIB_SPACING), rib(-PLATE_WIDTH / 2 + 2 * RIB_SPACING), rib(-PLATE_WIDTH / 2 + 3 * RIB_SPACING)])

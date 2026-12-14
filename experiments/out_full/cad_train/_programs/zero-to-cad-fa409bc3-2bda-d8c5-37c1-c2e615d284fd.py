@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+COVER_RADIUS = 40.0
+COVER_HEIGHT = 30.0
+WALL_THICKNESS = 3.0
+CHAMFER_SIZE = 0.8
+CLEARANCE_HOLE_DIAMETER = 5.0
+CLEARANCE_HOLE_Z_OFFSET = 20.0
+SNAP_LATCH_WIDTH = 12.0
+SNAP_LATCH_HEIGHT = 6.0
+SNAP_LATCH_DEPTH = 4.0
+SNAP_LATCH_CENTER_Z = 15.0
+RIB_WIDTH = 8.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 12.0
+RIB_OFFSET_Z = 10.0
+
+cover = s3d.cylinder("Cover", 2 * COVER_RADIUS, COVER_HEIGHT)
+cavity = s3d.at(s3d.cylinder("Cavity", 2 * (COVER_RADIUS - WALL_THICKNESS), COVER_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(cover, cavity)
+s3d.chamfer(cover, CHAMFER_SIZE, edges="top", angle=30)
+rib = s3d.at(s3d.box("Bottom rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(cover, rib)
+side = s3d.Frame((0, 0, 0), normal=(1, 0, 0), up=(0, 0, 1))
+s3d.hole(cover, CLEARANCE_HOLE_DIAMETER, depth=2 * COVER_RADIUS + WALL_THICKNESS, on=side.move(y=CLEARANCE_HOLE_Z_OFFSET, z=COVER_HEIGHT / 2))
+pocket = s3d.at(s3d.box("Snap latch pocket", SNAP_LATCH_DEPTH, SNAP_LATCH_WIDTH, SNAP_LATCH_HEIGHT), x=COVER_RADIUS - SNAP_LATCH_DEPTH / 2, y=SNAP_LATCH_CENTER_Z, z=SNAP_LATCH_CENTER_Z - SNAP_LATCH_HEIGHT / 2)
+s3d.cut(cover, pocket)

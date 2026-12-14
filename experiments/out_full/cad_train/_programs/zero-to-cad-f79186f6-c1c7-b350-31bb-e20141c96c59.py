@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_HEIGHT = 60.0
+INNER_WIDTH = 70.0
+INNER_HEIGHT = 50.0
+RIB_OFFSET = 10.0
+SLOT_CENTER_X = 0.0
+SLOT_CENTER_Y = 0.0
+SLOT_WIDTH = 10.0
+SLOT_HEIGHT = 5.0
+THICKNESS = 8.0
+EDGE_CHAMFER = 0.5
+BOLT_HOLE_DIA = 4.5
+BOLT_HEAD_DIA = 8.6
+BOLT_HEAD_ANGLE = 90
+BOLT_HEAD_DEPTH = 4.0
+HOLE_COUNT_X = 3
+HOLE_COUNT_Y = 2
+HOLE_PITCH = 15.0
+
+panel = s3d.at(s3d.box("WallMountFrame", OUTER_WIDTH, OUTER_HEIGHT, THICKNESS), y=-RIB_OFFSET / 4)
+rib = s3d.at(s3d.box("Rib", INNER_WIDTH, INNER_HEIGHT, THICKNESS), y=RIB_OFFSET - RIB_OFFSET / 4)
+s3d.join(panel, rib)
+s3d.pocket(panel, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=THICKNESS, on=s3d.Frame((SLOT_CENTER_X, SLOT_CENTER_Y - RIB_OFFSET / 4, THICKNESS)))
+front = s3d.Frame((0, OUTER_HEIGHT / 2 + RIB_OFFSET / 4, THICKNESS / 2), normal=(0, 1, 0), up=(0, 0, 1))
+frames = s3d.grid(HOLE_COUNT_X, HOLE_COUNT_Y, HOLE_PITCH, HOLE_PITCH, on=front)
+s3d.hole(panel, BOLT_HOLE_DIA, on=frames, csk=(BOLT_HEAD_DIA, BOLT_HEAD_ANGLE))
+s3d.chamfer(panel, EDGE_CHAMFER, edges="top")

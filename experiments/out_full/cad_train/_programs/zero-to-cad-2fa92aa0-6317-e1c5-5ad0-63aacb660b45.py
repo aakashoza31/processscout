@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60
+CAP_WALL_THICKNESS = 5
+INNER_DIAMETER = OUTER_DIAMETER - 2 * CAP_WALL_THICKNESS
+CAP_THICKNESS = 5
+FLANGE_OUTER_DIAMETER = 80
+FLANGE_THICKNESS = 8
+HOLE_DIAMETER = 5
+HOLE_SPACING = 30
+HOLE_DEPTH = CAP_THICKNESS + FLANGE_THICKNESS - 2
+CHAMFER_SIZE = 1
+RIB_WIDTH = 2
+RIB_HEIGHT = 12
+RIB_THICKNESS = 3
+RIB_RADIUS = FLANGE_OUTER_DIAMETER / 2 - RIB_WIDTH
+SLOT_WIDTH = 15
+SLOT_LENGTH = OUTER_DIAMETER
+
+cap = s3d.extrude("cap", s3d.circle(OUTER_DIAMETER), CAP_THICKNESS)
+s3d.hole(cap, INNER_DIAMETER, depth=CAP_THICKNESS)
+flange = s3d.at(s3d.cylinder("flange", FLANGE_OUTER_DIAMETER, FLANGE_THICKNESS), z=CAP_THICKNESS)
+s3d.join(flange, cap)
+slot = s3d.at(s3d.box("slot cutter", SLOT_LENGTH + 2 * CHAMFER_SIZE, SLOT_WIDTH, CAP_THICKNESS / 2 + CHAMFER_SIZE), z=0)
+s3d.cut(flange, slot)
+rib = s3d.box("rib template", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS)
+ribs = [s3d.at(s3d.copy(rib), x=RIB_RADIUS, z=CAP_THICKNESS), s3d.at(s3d.copy(rib), x=-RIB_RADIUS, z=CAP_THICKNESS), s3d.at(s3d.copy(rib), y=RIB_RADIUS, z=CAP_THICKNESS), s3d.at(s3d.copy(rib), y=-RIB_RADIUS, z=CAP_THICKNESS), s3d.at(s3d.copy(rib), x=RIB_RADIUS / 2, y=RIB_RADIUS / 2, z=CAP_THICKNESS), s3d.at(s3d.copy(rib), x=-RIB_RADIUS / 2, y=-RIB_RADIUS / 2, z=CAP_THICKNESS)]
+s3d.delete(rib)
+s3d.join(flange, ribs)
+s3d.hole(flange, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(2, 2, HOLE_SPACING, HOLE_SPACING).move(z=CAP_THICKNESS + FLANGE_THICKNESS))
+s3d.chamfer(flange, CHAMFER_SIZE, edges="top")

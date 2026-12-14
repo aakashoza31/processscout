@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 80.0
+BLOCK_HEIGHT = 60.0
+BLOCK_THICKNESS = 10.0
+RECESS_WIDTH = 40.0
+RECESS_DEPTH = 4.0
+SLOT_WIDTH = 8.0
+SLOT_LENGTH = 20.0
+SLOT_SPACING = 12.0
+NUM_SLOTS = 3
+BLIND_HOLE_DIAMETER = 6.0
+BLIND_HOLE_DEPTH = 6.0
+FRONT_FILLET_RADIUS = 2.0
+
+block = s3d.extrude("Block", s3d.poly([(-BLOCK_WIDTH / 2, -BLOCK_HEIGHT / 2), (BLOCK_WIDTH / 2, -BLOCK_HEIGHT / 2), (BLOCK_WIDTH / 2, BLOCK_HEIGHT / 2), (RECESS_WIDTH / 2, BLOCK_HEIGHT / 2), (RECESS_WIDTH / 2, BLOCK_HEIGHT / 2 - RECESS_DEPTH), (-RECESS_WIDTH / 2, BLOCK_HEIGHT / 2 - RECESS_DEPTH), (-RECESS_WIDTH / 2, BLOCK_HEIGHT / 2), (-BLOCK_WIDTH / 2, BLOCK_HEIGHT / 2)]), BLOCK_THICKNESS)
+s3d.fillet(block, FRONT_FILLET_RADIUS, edges="top")
+slot_total_length = SLOT_LENGTH + (NUM_SLOTS - 1) * SLOT_SPACING
+slot_center_y = -BLOCK_HEIGHT / 2 + SLOT_SPACING + (NUM_SLOTS - 1) * SLOT_SPACING / 2
+slot_tool = s3d.at(s3d.extrude("SlotCut", s3d.rect(SLOT_WIDTH, slot_total_length), BLOCK_THICKNESS + 2), y=slot_center_y, z=-1)
+s3d.cut(block, slot_tool)

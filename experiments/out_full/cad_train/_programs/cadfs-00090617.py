@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 160
+OVERALL_HEIGHT = 75
+OVERALL_THICKNESS = 10
+RECESS_WIDTH = 70
+RECESS_HEIGHT = 35
+RECESS_DEPTH = 5
+
+plate = s3d.box("stepped_plate", OVERALL_WIDTH, OVERALL_HEIGHT, OVERALL_THICKNESS)
+s3d.pocket(plate, s3d.rect(RECESS_WIDTH, RECESS_HEIGHT), depth=RECESS_DEPTH, on=plate.face("top"))

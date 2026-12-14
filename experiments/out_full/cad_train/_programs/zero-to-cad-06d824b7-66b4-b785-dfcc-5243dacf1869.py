@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+KNOB_HEIGHT = 60.0
+WALL_THICKNESS = 2.0
+LED_RADIUS = 10.0
+LED_DEPTH = 5.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 40.0
+FILLET_RADIUS = 3.0
+BASE_WIDTH = 20.0
+BASE_THICKNESS = 4.0
+
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+CAVITY_HEIGHT = KNOB_HEIGHT - 2 * WALL_THICKNESS
+SLOT_DEPTH = WALL_THICKNESS + 0.1
+CUTTER_EXTRA = 1.0
+
+body = s3d.cylinder("Knob", 2 * OUTER_RADIUS, KNOB_HEIGHT)
+s3d.at(body, z=BASE_THICKNESS)
+cavity = s3d.at(s3d.cylinder("Cavity", 2 * INNER_RADIUS, CAVITY_HEIGHT), z=BASE_THICKNESS + WALL_THICKNESS)
+s3d.cut(body, cavity)
+base = s3d.box("Base flange", BASE_WIDTH, BASE_WIDTH, BASE_THICKNESS)
+s3d.join(body, base)
+led_cutter = s3d.at(s3d.cylinder("LED cutter", 2 * LED_RADIUS, LED_DEPTH + CUTTER_EXTRA), z=BASE_THICKNESS + KNOB_HEIGHT - LED_DEPTH / 2 - CUTTER_EXTRA / 2)
+s3d.cut(body, led_cutter)
+slot_cutter = s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_LENGTH, SLOT_DEPTH + CUTTER_EXTRA), z=BASE_THICKNESS + KNOB_HEIGHT - (SLOT_DEPTH + CUTTER_EXTRA) / 2)
+s3d.cut(body, slot_cutter)

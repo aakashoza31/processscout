@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+CLIP_WIDTH = 80.0
+CLIP_HEIGHT = 30.0
+CLIP_THICKNESS = 6.0
+CENTRAL_HOLE_DIAMETER = 20.0
+FILLET_RADIUS = 1.0
+CHAMFER_DISTANCE = 0.8
+
+clip = s3d.extrude("clip", s3d.rect(CLIP_WIDTH, CLIP_HEIGHT, r=FILLET_RADIUS), CLIP_THICKNESS)
+s3d.hole(clip, CENTRAL_HOLE_DIAMETER)
+s3d.chamfer(clip, CHAMFER_DISTANCE, edges="bottom", angle=45)

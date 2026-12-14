@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+FLANGE_LENGTH = 80.0
+FLANGE_WIDTH = 50.0
+FLANGE_THICKNESS = 10.0
+BOSS_DIAMETER = 12.0
+RIB_HEIGHT = 15.0
+RIB_THICKNESS = 6.0
+HOLE_DIAMETER = 8.0
+HOLE_DEPTH = 6.0
+HOLE_POSITION_X = 0.0
+HOLE_POSITION_Y = 20.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 30.0
+NUM_MOUNT_HOLES = 4
+CHAMFER_DISTANCE = 1.0
+
+flange = s3d.box("flange", FLANGE_LENGTH, FLANGE_WIDTH, FLANGE_THICKNESS)
+rib_profile = s3d.poly([(0, 0), (RIB_THICKNESS, 0), (0, RIB_HEIGHT)])
+rib = s3d.extrude("rib", rib_profile, RIB_THICKNESS, on=s3d.Frame((0, FLANGE_WIDTH / 2, 0), normal=(0, 1, 0), up=(0, 0, 1)))
+s3d.join(flange, rib)
+s3d.chamfer(flange, CHAMFER_DISTANCE, edges="side", angle=5)
+s3d.hole(flange, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.Frame((HOLE_POSITION_X, HOLE_POSITION_Y, FLANGE_THICKNESS)))
+s3d.hole(flange, MOUNT_HOLE_DIAMETER, on=s3d.grid(NUM_MOUNT_HOLES, 1, MOUNT_HOLE_SPACING))

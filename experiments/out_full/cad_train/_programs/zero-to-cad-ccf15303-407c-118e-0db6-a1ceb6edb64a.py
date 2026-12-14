@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BASE_DIAMETER = 80.0
+BASE_HEIGHT = 10.0
+TOP_DIAMETER = 60.0
+CASE_HEIGHT = 70.0
+NUM_INTERMEDIATE = 4
+VENT_SLOT_WIDTH = 5.0
+VENT_SLOT_HEIGHT = 15.0
+VENT_SLOT_COUNT = 12
+CHAMFER_SIZE = 1.0
+
+case = s3d.loft("LoftedCase",
+    s3d.at(s3d.polygon(6, BASE_DIAMETER), z=0, rz=30),
+    s3d.at(s3d.circle(BASE_DIAMETER * 5 / 6 + TOP_DIAMETER / 6), z=CASE_HEIGHT / (NUM_INTERMEDIATE + 1)),
+    s3d.at(s3d.circle(BASE_DIAMETER * 4 / 6 + TOP_DIAMETER * 2 / 6), z=CASE_HEIGHT * 2 / (NUM_INTERMEDIATE + 1)),
+    s3d.at(s3d.circle(BASE_DIAMETER * 3 / 6 + TOP_DIAMETER * 3 / 6), z=CASE_HEIGHT * 3 / (NUM_INTERMEDIATE + 1)),
+    s3d.at(s3d.circle(BASE_DIAMETER * 2 / 6 + TOP_DIAMETER * 4 / 6), z=CASE_HEIGHT * 4 / (NUM_INTERMEDIATE + 1)),
+    s3d.at(s3d.circle(BASE_DIAMETER * 1 / 6 + TOP_DIAMETER * 5 / 6), z=CASE_HEIGHT * 5 / (NUM_INTERMEDIATE + 1)),
+    s3d.at(s3d.circle(TOP_DIAMETER), z=CASE_HEIGHT * 6 / (NUM_INTERMEDIATE + 1)))

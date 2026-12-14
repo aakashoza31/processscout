@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+PART_WIDTH = 381.0
+PART_HEIGHT = 381.0
+PART_THICKNESS = 88.9
+EXTRUDE_OFFSET = 25.4
+HOLE_RADIUS = 19.05
+
+part = s3d.box("Part", PART_WIDTH, PART_HEIGHT, PART_THICKNESS)
+s3d.hole(part, 2 * HOLE_RADIUS, on=[(-78.3, 12.7), (38.1, -38.1)])

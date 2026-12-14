@@ -1,0 +1,13 @@
+import sand3d as s3d
+SHEET_THICK = 2.0
+LEG_LENGTH = 70.0
+LEG_WIDTH = 30.0
+RIB_WIDTH = 15.0
+RIB_HEIGHT = 20.0
+RIB_THICK = SHEET_THICK
+HOLE_DIA = 5.0
+HOLE_SPACING = 20.0
+NUM_HOLES = 3
+CHAMFER = 1.0
+leg1 = s3d.at(s3d.extrude("leg1", s3d.rect(LEG_WIDTH, LEG_LENGTH, chamfer=CHAMFER), SHEET_THICK), x=LEG_LENGTH * 0.5 + LEG_LENGTH * 0.5 - LEG_LENGTH * 0.5)
+leg2 = s3d.at(s3d.extrude("leg2", s3d.rect(LEG_LENGTH, LEG_WIDTH), SHEET_THICK), x=-LEG_LENGTH + LEG_LENGTH * 0.5)

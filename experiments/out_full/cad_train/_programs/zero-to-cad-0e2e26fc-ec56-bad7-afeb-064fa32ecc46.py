@@ -1,0 +1,23 @@
+import sand3d as s3d
+PLATE_WIDTH = 100
+PLATE_LENGTH = 80
+PLATE_THICKNESS = 6
+EDGE_BEVEL = 1
+HOLE_DIAMETER = 6
+HOLE_PITCH_X = 20
+HOLE_PITCH_Y = 20
+HOLES_X = 4
+HOLES_Y = 3
+SLOT_LENGTH = 70
+SLOT_RADIUS = 2
+RIB_SPACING = 20
+RIB_WIDTH = 4
+RIB_DEPTH = 2
+POCKET_DEPTH = 2
+POCKET_WIDTH = 30
+POCKET_HEIGHT = 20
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_LENGTH, chamfer=EDGE_BEVEL), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLES_X, HOLES_Y, HOLE_PITCH_X, HOLE_PITCH_Y))
+slot_tool = s3d.at(s3d.extrude("Slot cutter", s3d.slot(SLOT_LENGTH, SLOT_RADIUS), PLATE_THICKNESS + 2), z=-1)
+s3d.cut(plate, slot_tool)
+s3d.pocket(plate, s3d.rect(RIB_WIDTH, RIB_DEPTH), depth=RIB_DEPTH, on=s3d.grid(int(PLATE_WIDTH/RIB_SPACING), int(PLATE_LENGTH/RIB_SPACING), RIB_SPACING, RIB_SPACING, on=s3d.Frame((0, 0, 0), normal=(0, 0, -1))))

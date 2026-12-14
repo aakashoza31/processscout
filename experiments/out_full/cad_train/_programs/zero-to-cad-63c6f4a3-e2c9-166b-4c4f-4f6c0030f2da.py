@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 50.0
+PLATE_THICKNESS = 6.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 6.0
+SLOT_LENGTH = 60.0
+SLOT_WIDTH = 10.0
+HOLE_DIAMETER = 8.0
+HOLE_OFFSET_Y = 15.0
+CHAMFER_DISTANCE = 2.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_PATTERN_SPACING = 20.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), PLATE_THICKNESS)
+slot_tool = s3d.extrude("Slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS + RIB_HEIGHT + CHAMFER_DISTANCE, on=s3d.Frame((0, 0, -CHAMFER_DISTANCE)))
+s3d.cut(plate, slot_tool)
+ribs = s3d.at(s3d.extrude("Ribs", s3d.rect(RIB_WIDTH, PLATE_WIDTH), RIB_HEIGHT), on=s3d.grid(2, 1, PLATE_LENGTH - RIB_WIDTH), z=PLATE_THICKNESS)
+s3d.join(plate, ribs)
+s3d.hole(plate, HOLE_DIAMETER, on=(0, HOLE_OFFSET_Y))
+s3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, MOUNT_PATTERN_SPACING, MOUNT_PATTERN_SPACING))

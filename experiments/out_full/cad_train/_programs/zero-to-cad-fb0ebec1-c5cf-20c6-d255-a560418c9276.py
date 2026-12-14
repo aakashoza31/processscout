@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 45.0
+THICKNESS = 5.0
+BOSS_RADIUS = 10.0
+BOSS_HEIGHT = 8.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 20.0
+SLOT_DEPTH = 3.0
+SLOT_OFFSET = OUTER_RADIUS - SLOT_WIDTH / 2 - 5.0
+FILLET_RADIUS = 3.0
+
+disc = s3d.cylinder("Disc", 2 * OUTER_RADIUS, THICKNESS)
+boss = s3d.at(s3d.cylinder("Boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), y=-BOSS_HEIGHT / 2, rx=90, z=THICKNESS)
+s3d.join(disc, boss)

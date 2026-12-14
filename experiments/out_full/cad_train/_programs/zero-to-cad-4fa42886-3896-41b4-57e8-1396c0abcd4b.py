@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_LENGTH = 60.0
+BASE_THICKNESS = 5.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 10.0
+RIB_SPACING = 12.0
+RIB_COUNT = 4
+MOUNT_HEIGHT = 40.0
+BOTTOM_WIDTH = 30.0
+BOTTOM_DEPTH = 20.0
+TOP_RADIUS = 12.0
+BOLT_HOLE_DIAMETER = 5.0
+BOLT_OFFSET_X = 25.0
+BOLT_OFFSET_Y = 18.0
+CHAMFER_DISTANCE = 0.8
+
+base = s3d.box("Part", BASE_WIDTH, BASE_LENGTH, BASE_THICKNESS)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, BASE_LENGTH, RIB_HEIGHT), on=s3d.grid(RIB_COUNT, 1, RIB_SPACING), z=BASE_THICKNESS / 2)
+s3d.join(base, ribs)
+mount = s3d.loft("Mount", s3d.at(s3d.rect(BOTTOM_WIDTH, BOTTOM_DEPTH), z=BASE_THICKNESS + BASE_THICKNESS / 2), s3d.at(s3d.circle(TOP_RADIUS * 2), z=BASE_THICKNESS + BASE_THICKNESS / 2 + MOUNT_HEIGHT))
+s3d.chamfer(mount, CHAMFER_DISTANCE, edges="all", angle=30)
+s3d.join(base, mount)
+s3d.hole(base, BOLT_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * BOLT_OFFSET_X, 2 * BOLT_OFFSET_Y))

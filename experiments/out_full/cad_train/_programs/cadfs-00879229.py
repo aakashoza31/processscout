@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+HALF_WIDTH = 44.5
+TOP_Y = 1205
+BOTTOM_Y = -1115
+LEFT_ARC_UPPER_Y = -436
+LEFT_ARC_LOWER_Y = -466
+ARC_MID_X = -39.5
+ARC_MID_Y = -451
+PLATE_DEPTH = 19
+HOLE_CENTER_X = -38
+HOLE_CENTER_Y = -340
+HOLE_DIAMETER = 45
+
+plate = s3d.extrude("plate", s3d.poly([
+    (-HALF_WIDTH, BOTTOM_Y - 45),
+    (HALF_WIDTH, BOTTOM_Y - 45),
+    (HALF_WIDTH, TOP_Y - 45),
+    (-HALF_WIDTH, TOP_Y - 45),
+    (-HALF_WIDTH, LEFT_ARC_UPPER_Y - 45),
+    s3d.arc(through=(ARC_MID_X, ARC_MID_Y - 45), to=(-HALF_WIDTH, LEFT_ARC_LOWER_Y - 45)),
+]), PLATE_DEPTH)
+s3d.hole(plate, HOLE_DIAMETER, on=(-38, HOLE_CENTER_Y - 45))

@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_HEIGHT = 8.0
+FRAME_THICKNESS = 2.0
+HEXAGON_DIAMETER = 30.0
+CHAMFER_DISTANCE = 0.8
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 30.0
+
+plate = s3d.extrude("Plate", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_DISTANCE), BASE_THICKNESS + FRAME_HEIGHT)
+hex_tool = s3d.extrude("Hex opening tool", s3d.polygon(6, HEXAGON_DIAMETER), BASE_THICKNESS + FRAME_HEIGHT)
+s3d.chamfer(hex_tool, CHAMFER_DISTANCE, edges="side")
+s3d.cut(plate, hex_tool)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(3, 2, HOLE_SPACING_X, HOLE_SPACING_Y), depth=BASE_THICKNESS + FRAME_HEIGHT)

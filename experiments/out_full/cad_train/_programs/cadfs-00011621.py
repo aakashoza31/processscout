@@ -1,0 +1,15 @@
+import sand3d as s3d
+PLATE_WIDTH = 304.8
+PLATE_DEPTH = PLATE_WIDTH
+PLATE_THICKNESS = 12.7
+HOLE_RADIUS = 4.7625
+EDGE_OFFSET = 12.7
+HOLE_PITCH = 25.4
+HOLE_COLUMNS = 3
+HOLE_ROWS = 6
+CUTTER_MARGIN = PLATE_THICKNESS
+
+plate = s3d.extrude("PerforatedPlate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH), PLATE_THICKNESS)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(HOLE_COLUMNS, 2, HOLE_PITCH, HOLE_PITCH).move(y=-127))
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(2, 1, 2 * HOLE_PITCH).move(x=-114.3, y=-76.2))
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(HOLE_COLUMNS, 2, HOLE_PITCH, HOLE_PITCH).move(y=-25.4))

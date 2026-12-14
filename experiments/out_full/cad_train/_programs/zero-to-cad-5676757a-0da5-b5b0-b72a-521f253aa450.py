@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+PLATE_THICKNESS = 5.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 10.0
+SHAFT_HOLE_DIAMETER = 10.0
+VENT_SLOT_LENGTH = 15.0
+VENT_SLOT_WIDTH = 5.0
+VENT_SLOT_COUNT = 8
+VENT_SLOT_RADIUS = (OUTER_DIAMETER / 2 + BOSS_DIAMETER / 2) / 2
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 2.0
+RIB_LENGTH = BOSS_DIAMETER + 10.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_RADIUS = (BOSS_DIAMETER / 2 + OUTER_DIAMETER / 2) / 2
+
+base = s3d.cylinder("base", OUTER_DIAMETER, PLATE_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(base, boss)
+s3d.hole(base, SHAFT_HOLE_DIAMETER)
+vent_tool = s3d.extrude("vent slot", s3d.slot(VENT_SLOT_LENGTH, VENT_SLOT_WIDTH), PLATE_THICKNESS + BOSS_HEIGHT * 2)
+s3d.cut(base, s3d.at(vent_tool, on=s3d.ring(VENT_SLOT_COUNT, VENT_SLOT_RADIUS).move(z=-BOSS_HEIGHT)))
+rib = s3d.extrude("rib", s3d.rect(RIB_LENGTH, RIB_WIDTH), RIB_HEIGHT)
+s3d.join(base, s3d.at(rib, z=0), s3d.at(s3d.copy(rib), rz=90, z=0))

@@ -1,0 +1,43 @@
+import sand3d as s3d
+
+HALF_WIDTH = 50.0
+BOTTOM_Y = -30.0
+SHOULDER_Y = 30.0
+RIDGE_Y = 33.71
+RIDGE_HALF_WIDTH = 10.0
+SHOULDER_INNER_X = 13.35
+BODY_DEPTH = 100.0
+RECESS_REACH = 44.0
+RECESS_HALF_WIDTH = 9.0
+RECESS_DEPTH = 50.0
+
+section = s3d.poly([
+    (-HALF_WIDTH, BOTTOM_Y),
+    ( HALF_WIDTH, BOTTOM_Y),
+    ( HALF_WIDTH, SHOULDER_Y),
+    ( SHOULDER_INNER_X, SHOULDER_Y),
+    ( RIDGE_HALF_WIDTH, RIDGE_Y),
+    (-RIDGE_HALF_WIDTH, RIDGE_Y),
+    (-SHOULDER_INNER_X, SHOULDER_Y),
+    (-HALF_WIDTH, SHOULDER_Y),
+])
+body = s3d.extrude("Body", section, BODY_DEPTH, both=True)
+cross_body = s3d.at(s3d.copy(body), ry=90)
+s3d.join(body, cross_body)
+recess = s3d.poly([
+    (-RECESS_REACH, -RECESS_HALF_WIDTH),
+    (-RECESS_HALF_WIDTH, -RECESS_HALF_WIDTH),
+    (-RECESS_HALF_WIDTH, -RECESS_REACH),
+    ( RECESS_HALF_WIDTH, -RECESS_REACH),
+    ( RECESS_HALF_WIDTH, -RECESS_HALF_WIDTH),
+    ( RECESS_REACH, -RECESS_HALF_WIDTH),
+    ( RECESS_REACH, RECESS_HALF_WIDTH),
+    ( RECESS_HALF_WIDTH, RECESS_HALF_WIDTH),
+    ( RECESS_HALF_WIDTH, RECESS_REACH),
+    (-RECESS_HALF_WIDTH, RECESS_REACH),
+    (-RECESS_HALF_WIDTH, RECESS_HALF_WIDTH),
+    (-RECESS_REACH, RECESS_HALF_WIDTH),
+])
+cutter = s3d.at(s3d.extrude("Recess cutter", recess, RECESS_DEPTH, both=True), rx=90, y=RIDGE_Y-RECESS_DEPTH/2)
+s3d.cut(body, cutter)
+s3d.at(body, z=BODY_DEPTH/2)

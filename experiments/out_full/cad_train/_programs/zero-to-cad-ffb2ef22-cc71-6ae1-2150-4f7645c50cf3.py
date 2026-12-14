@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 50.0
+PANEL_THICKNESS = 5.0
+HOLE_DIAMETER = 15.0
+HOLE_SPACING = 5.0
+CHAMFER_DISTANCE = 0.5
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 8.0
+RIB_DEPTH = 2.0
+NOTCH_WIDTH = 20.0
+NOTCH_DEPTH = 5.0
+HOLE_COUNT = 6
+
+panel = s3d.extrude("panel", s3d.poly([
+    (-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, PANEL_HEIGHT / 2 - NOTCH_DEPTH),
+    (PANEL_WIDTH / 2 - NOTCH_WIDTH / 2, PANEL_HEIGHT / 2 - NOTCH_DEPTH),
+    (PANEL_WIDTH / 2 - NOTCH_WIDTH / 2, PANEL_HEIGHT / 2),
+    (-PANEL_WIDTH / 2 + NOTCH_WIDTH / 2, PANEL_HEIGHT / 2),
+    (-PANEL_WIDTH / 2 + NOTCH_WIDTH / 2, PANEL_HEIGHT / 2 - NOTCH_DEPTH),
+    (-PANEL_WIDTH / 2, PANEL_HEIGHT / 2 - NOTCH_DEPTH),
+]), PANEL_THICKNESS)
+s3d.hole(panel, HOLE_DIAMETER, on=s3d.grid(1, HOLE_COUNT, 0, HOLE_SPACING).move(y=-((HOLE_COUNT - 1) * HOLE_SPACING) / 2))
+rib_x = -PANEL_WIDTH / 4 + RIB_WIDTH / 2 + 5
+rib = s3d.box("rib pocket", RIB_WIDTH, RIB_HEIGHT, RIB_DEPTH)
+s3d.cut(panel,
+    s3d.at(s3d.copy(rib), x=rib_x),
+    s3d.at(rib, x=rib_x + PANEL_WIDTH / 2 - RIB_WIDTH - 10))
+s3d.chamfer(panel, CHAMFER_DISTANCE, edges="top")

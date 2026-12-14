@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 80.0
+THICKNESS = 8.0
+SHOULDER_RADIUS = 2.0
+MOUNT_HOLE_DIAMETER = 10.0
+STAR_POINTS = 12
+STAR_INNER_RADIUS = 15.0
+STAR_OUTER_RADIUS = 35.0
+STAR_INNER_WIDTH = 4.0
+STAR_OUTER_WIDTH = 10.0
+CHAMFER_SIZE = 1.0
+TAB_WIDTH = 12.0
+TAB_HEIGHT = 6.0
+TAB_OFFSET = 20.0
+
+plate = s3d.cylinder("Parametric plate", OUTER_DIAMETER, THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="top bottom", angle=30)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER)
+slot = s3d.extrude("radial slot", s3d.poly([ (STAR_INNER_RADIUS, -STAR_INNER_WIDTH / 2), (STAR_OUTER_RADIUS, -STAR_OUTER_WIDTH / 2), (STAR_OUTER_RADIUS, STAR_OUTER_WIDTH / 2), (STAR_INNER_RADIUS, STAR_INNER_WIDTH / 2) ]), THICKNESS)
+slots = s3d.at(slot, on=s3d.ring(STAR_POINTS, 0, angle=360))
+s3d.cut(plate, slots)

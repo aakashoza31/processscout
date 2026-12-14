@@ -1,0 +1,23 @@
+import sand3d as s3d
+GEAR_OUTER_DIAMETER = 80.0
+GEAR_THICKNESS = 15.0
+TOOTH_COUNT = 30
+TOOTH_WIDTH = 4.0
+TOOTH_HEIGHT = 5.0
+CENTRAL_HOLE_DIAMETER = 20.0
+CENTRAL_HOLE_DEPTH = 10.0
+VENT_SLOT_WIDTH = 2.0
+VENT_SLOT_LENGTH = 20.0
+VENT_ROWS = 3
+VENT_COLUMNS = 6
+VENT_SPACING = 12.0
+BEVEL_DEPTH = 0.8
+
+g = s3d.cylinder("Gear", GEAR_OUTER_DIAMETER, GEAR_THICKNESS)
+tooth = s3d.extrude("tooth", s3d.rect(TOOTH_WIDTH, TOOTH_HEIGHT), GEAR_THICKNESS)
+teeth = s3d.at(tooth, on=s3d.ring(TOOTH_COUNT, GEAR_OUTER_DIAMETER / 2 - TOOTH_HEIGHT / 2))
+s3d.join(g, teeth)
+vent = s3d.extrude("vent", s3d.rect(VENT_SLOT_WIDTH, VENT_SLOT_LENGTH), GEAR_THICKNESS + 2)
+vents = s3d.at(vent, on=s3d.grid(VENT_COLUMNS, VENT_ROWS, VENT_SPACING, VENT_SPACING))
+s3d.cut(g, vents)
+s3d.hole(g, CENTRAL_HOLE_DIAMETER, depth=CENTRAL_HOLE_DEPTH, on=g.face("bottom"))

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PITCH_DIAMETER = 80.0
+NUM_TEETH = 30
+TOOTH_HEIGHT = 6.0
+BODY_THICKNESS = 10.0
+FILLET_RADIUS = 0.5
+CHAMFER_DISTANCE = 0.8
+HUB_DIAMETER = 30.0
+HUB_LENGTH = 12.0
+TAPER_RATIO = 0.6
+POCKET_WIDTH = 12.0
+POCKET_DEPTH = 4.0
+
+BASE_RADIUS = PITCH_DIAMETER / 2 - TOOTH_HEIGHT
+OUTER_RADIUS = PITCH_DIAMETER / 2
+
+gear = s3d.extrude("gear", s3d.polygon(NUM_TEETH, OUTER_RADIUS * 2), BODY_THICKNESS)
+hub = s3d.cone("hub", HUB_DIAMETER, HUB_LENGTH, d2=HUB_DIAMETER * TAPER_RATIO)
+s3d.join(gear, hub)
+s3d.pocket(gear, s3d.rect(POCKET_WIDTH, POCKET_DEPTH), depth=POCKET_DEPTH + 1.0, on=gear.face("top").offset(-0.2))
+s3d.chamfer(gear, CHAMFER_DISTANCE, edges="side")

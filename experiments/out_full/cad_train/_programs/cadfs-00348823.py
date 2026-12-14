@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 90.0
+PLATE_DEPTH = PLATE_WIDTH
+PLATE_THICKNESS = 5.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH), PLATE_THICKNESS)

@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+CST_LENGTH = 25
+FLANGE_THICKNESS = 6.35
+FLANGE_RADIUS = 9.525
+BAR_HALF_WIDTH = 2.05
+BAR_HALF_HEIGHT = 1.275
+
+BAR_WIDTH = 2 * BAR_HALF_WIDTH
+BAR_HEIGHT = 2 * BAR_HALF_HEIGHT
+FLANGE_DIAMETER = 2 * FLANGE_RADIUS
+
+part = s3d.box("bar", BAR_WIDTH, BAR_HEIGHT, CST_LENGTH)
+flanges = s3d.cylinder("flange", FLANGE_DIAMETER, FLANGE_THICKNESS)
+top_flange = s3d.at(s3d.copy(flanges), z=CST_LENGTH - FLANGE_THICKNESS)
+s3d.join(part, flanges, top_flange)

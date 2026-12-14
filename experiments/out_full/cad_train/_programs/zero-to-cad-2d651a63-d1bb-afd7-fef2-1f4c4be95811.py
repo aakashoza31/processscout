@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 60.0
+PLATE_THICKNESS = 5.0
+CORNER_RADIUS = 5.0
+POCKET_DIAMETER = 30.0
+POCKET_DEPTH = 2.5
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 8.0
+RIB_OFFSET = 10.0
+TAP_HOLE_CLEARANCE = 4.5
+COUNTERBORE_DIAMETER = 7.0
+COUNTERBORE_DEPTH = 2.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 20.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+EDGE_CHAMFER = 1.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, chamfer=EDGE_CHAMFER), PLATE_THICKNESS)
+plate = s3d.at(plate, z=RIB_HEIGHT)
+s3d.pocket(plate, s3d.circle(POCKET_DIAMETER), depth=POCKET_DEPTH, on=plate.face("bottom"))
+long_rib = s3d.at(s3d.box("Long rib", RIB_THICKNESS, PLATE_HEIGHT - 2 * RIB_OFFSET, RIB_HEIGHT), x=-PLATE_WIDTH / 2 + RIB_OFFSET, z=0)
+cross_rib = s3d.at(s3d.box("Cross rib", PLATE_WIDTH - 2 * RIB_OFFSET, RIB_THICKNESS, RIB_HEIGHT), y=-PLATE_HEIGHT / 2 + RIB_OFFSET, z=0)
+s3d.join(plate, long_rib, cross_rib)

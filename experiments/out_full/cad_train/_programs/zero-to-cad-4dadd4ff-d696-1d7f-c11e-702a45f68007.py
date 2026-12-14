@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+PLATE_THICKNESS = 5.0
+BLIND_HOLE_DIAMETER = 30.0
+BLIND_HOLE_DEPTH = 4.0
+RIB_COUNT = 12
+RIB_WIDTH = 4.0
+RIB_THICKNESS = 1.0
+RIB_HEIGHT = 2.0
+RIB_CLEARANCE = 0.5
+CHAMFER_SIZE = 0.3
+
+RADIUS_OFFSET = OUTER_DIAMETER / 2 - RIB_WIDTH / 2 - RIB_CLEARANCE
+
+plate = s3d.cylinder("Plate", OUTER_DIAMETER, PLATE_THICKNESS)
+s3d.hole(plate, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH)
+rib_profile = s3d.rect(RIB_WIDTH, RIB_THICKNESS, chamfer=CHAMFER_SIZE)
+rib = s3d.extrude("Rib", rib_profile, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, RADIUS_OFFSET), z=PLATE_THICKNESS)
+s3d.join(plate, ribs)

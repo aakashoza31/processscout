@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+HALF_WIDTH = 50
+BLOCK_WIDTH = 2 * HALF_WIDTH
+BLOCK_DEPTH = 2 * HALF_WIDTH
+BORE_RADIUS = 37.5
+BLOCK_HEIGHT = 50
+BORE_DEPTH = 25
+BORE_FLOOR = BLOCK_HEIGHT - BORE_DEPTH
+
+block = s3d.extrude("Block", s3d.rect(BLOCK_WIDTH, BLOCK_DEPTH), BLOCK_HEIGHT)
+s3d.hole(block, 2 * BORE_RADIUS, depth=BORE_DEPTH, on=block.face("top"))

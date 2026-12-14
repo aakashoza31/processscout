@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+RAIL_THICKNESS = 10.0
+RAIL_HEIGHT = 60.0
+RAIL_LENGTH = 30.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 40.0
+SLOT_ANGLE = 45.0
+NUM_SLOTS = 4
+SLOT_SPACING = RAIL_LENGTH / (NUM_SLOTS + 1)
+FILLET_RADIUS = 1.0
+
+rail = s3d.extrude("Rail", s3d.poly([(0, 0), (0, RAIL_HEIGHT), (RAIL_THICKNESS, RAIL_HEIGHT), (RAIL_THICKNESS, RAIL_HEIGHT - 10), (RAIL_THICKNESS + 5, RAIL_HEIGHT - 10), (RAIL_THICKNESS + 5, RAIL_HEIGHT - 20), (RAIL_THICKNESS, RAIL_HEIGHT - 20), (RAIL_THICKNESS, 0)]), RAIL_LENGTH)
+rail = s3d.at(rail, x=-7.5, y=0, z=0, rx=90)
+rail = s3d.at(rail, y=15)
+cutters = s3d.at(s3d.box("SlotCutter", SLOT_WIDTH, SLOT_LENGTH, RAIL_THICKNESS + 2), x=-7.5, z=RAIL_HEIGHT / 2, rz=SLOT_ANGLE, on=s3d.grid(1, NUM_SLOTS, 0, SLOT_SPACING).move(y=-RAIL_LENGTH / 2))
+s3d.cut(rail, cutters)

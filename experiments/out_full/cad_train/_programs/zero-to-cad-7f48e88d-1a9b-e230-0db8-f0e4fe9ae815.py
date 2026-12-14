@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+OVERALL_LENGTH = 80
+ARM_WIDTH = 20
+ARM_THICKNESS = 12
+TAPER_RATIO = 0.4
+TAPER_LENGTH = 30
+TAPER_WIDTH = ARM_WIDTH * TAPER_RATIO
+SET_SCREW_OFFSET = 20
+SET_SCREW_HEAD_DIA = 6
+SET_SCREW_DIA = 3
+SET_SCREW_DEPTH = 8
+MOUNT_HOLE_DIA = 4
+MOUNT_HOLE_SPACING = 30
+RIB_HEIGHT = 5
+RIB_THICKNESS = 4
+RIB_WIDTH = 6
+RIB_SPACING = 15
+RIB_START_OFFSET = 10
+CHAMFER_DIST = 0.5
+
+arm = s3d.extrude("Arm", s3d.poly([(-ARM_WIDTH / 2, 0), (ARM_WIDTH / 2, 0), (TAPER_WIDTH / 2, -OVERALL_LENGTH), (-TAPER_WIDTH / 2, -OVERALL_LENGTH)]), ARM_THICKNESS, both=True)
+arm = s3d.at(arm, y=OVERALL_LENGTH / 2, z=ARM_THICKNESS / 2)
+s3d.hole(arm, SET_SCREW_DIA, on=s3d.Frame((0, OVERALL_LENGTH / 2 - SET_SCREW_OFFSET, ARM_THICKNESS / 2), (1, 0, 0), (0, 0, 1)))
+s3d.hole(arm, SET_SCREW_HEAD_DIA, depth=SET_SCREW_DEPTH, on=s3d.Frame((ARM_WIDTH / 2, OVERALL_LENGTH / 2 - SET_SCREW_OFFSET, ARM_THICKNESS / 2), (1, 0, 0), (0, 0, 1)))
+
+def rib(y):
+    return s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), y=y, z=ARM_THICKNESS)
+
+s3d.join(arm, rib(30), rib(15), rib(0), rib(-15))
+s3d.chamfer(arm, CHAMFER_DIST, edges="side", angle=30)

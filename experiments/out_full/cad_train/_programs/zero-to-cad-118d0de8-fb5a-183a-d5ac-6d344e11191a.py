@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 100.0
+PANEL_HEIGHT = 60.0
+PANEL_THICKNESS = 5.0
+HOLE_DIAMETER = 4.5
+HOLE_SPACING = 8.0
+HOLE_COUNT = 10
+HOLE_DEPTH = 3.5
+CHAMFER_SIZE = 1.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 15.0
+NOTCH_WIDTH = 20.0
+NOTCH_HEIGHT = 10.0
+SIDE_ARC_OFFSET = 5.0
+
+panel = s3d.extrude("Panel", s3d.poly([
+    (-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -NOTCH_HEIGHT / 2),
+    s3d.arc(center=(PANEL_WIDTH / 2, 0), r=SIDE_ARC_OFFSET, start=-90, end=90),
+    (PANEL_WIDTH / 2, PANEL_HEIGHT / 2),
+    (-PANEL_WIDTH / 2, PANEL_HEIGHT / 2),
+    (-PANEL_WIDTH / 2, NOTCH_HEIGHT / 2),
+    s3d.arc(through=(-PANEL_WIDTH / 2 + SIDE_ARC_OFFSET, 0), to=(-PANEL_WIDTH / 2, -NOTCH_HEIGHT / 2)),
+]), PANEL_THICKNESS)
+panel = s3d.at(panel, x=-SIDE_ARC_OFFSET / 2)
+s3d.hole(panel, HOLE_DIAMETER, depth=HOLE_DEPTH,
+         on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING))
+s3d.chamfer(panel, CHAMFER_SIZE, angle=1.0)

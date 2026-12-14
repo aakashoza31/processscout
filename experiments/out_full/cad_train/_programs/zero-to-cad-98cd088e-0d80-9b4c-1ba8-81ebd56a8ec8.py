@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 60.0
+PANEL_THICKNESS = 10.0
+CUTOUT_WIDTH = 30.0
+CUTOUT_HEIGHT = 15.0
+CUTOUT_OFFSET_X = 20.0
+CUTOUT_OFFSET_Y = 15.0
+CUTOUT_CHAMFER = 1.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET_X = 10.0
+MOUNT_HOLE_OFFSET_Y = 10.0
+OUTER_CHAMFER = 0.8
+
+panel = s3d.extrude("WallMountPanel", s3d.rect(PANEL_WIDTH, PANEL_HEIGHT, chamfer=OUTER_CHAMFER), PANEL_THICKNESS)
+cut_center_x = CUTOUT_OFFSET_X - PANEL_WIDTH / 2 + CUTOUT_WIDTH / 2
+cut_center_y = CUTOUT_OFFSET_Y - PANEL_HEIGHT / 2 + CUTOUT_HEIGHT / 2
+cutout = s3d.extrude("cutout tool", s3d.rect(CUTOUT_WIDTH, CUTOUT_HEIGHT, chamfer=CUTOUT_CHAMFER), PANEL_THICKNESS * 1.5)
+cutout = s3d.at(cutout, x=cut_center_x, y=cut_center_y, z=-PANEL_THICKNESS / 4)
+panel = s3d.cut(panel, cutout)
+panel = s3d.hole(panel, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PANEL_WIDTH - 2 * MOUNT_HOLE_OFFSET_X, PANEL_HEIGHT - 2 * MOUNT_HOLE_OFFSET_Y))

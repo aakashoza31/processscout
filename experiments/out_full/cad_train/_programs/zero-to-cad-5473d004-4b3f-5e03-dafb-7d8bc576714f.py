@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 10.0
+GROOVE_WIDTH = 10.0
+GROOVE_DEPTH = 5.0
+FILLET_RADIUS = 2.0
+CHAMFER_DIST = 0.5
+
+arm = s3d.extrude("CrossArm", s3d.poly([(-ARM_WIDTH / 2, -ARM_LENGTH / 2), (ARM_WIDTH / 2, -ARM_LENGTH / 2), (ARM_WIDTH / 2, -ARM_WIDTH / 2), (ARM_LENGTH / 2, -ARM_WIDTH / 2), (ARM_LENGTH / 2, ARM_WIDTH / 2), (ARM_WIDTH / 2, ARM_WIDTH / 2), (ARM_WIDTH / 2, ARM_LENGTH / 2), (-ARM_WIDTH / 2, ARM_LENGTH / 2), (-ARM_WIDTH / 2, ARM_WIDTH / 2), (-ARM_LENGTH / 2, ARM_WIDTH / 2), (-ARM_LENGTH / 2, -ARM_WIDTH / 2), (-ARM_WIDTH / 2, -ARM_WIDTH / 2)], fillet=FILLET_RADIUS), ARM_THICKNESS)
+s3d.pocket(arm, s3d.rect(GROOVE_WIDTH, ARM_THICKNESS), depth=GROOVE_DEPTH, on=arm.face("top"))
+s3d.chamfer(arm, CHAMFER_DIST, angle=45)

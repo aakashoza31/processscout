@@ -1,0 +1,21 @@
+import sand3d as s3d
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 50.0
+PLATE_THICKNESS = 5.0
+FILLET_RADIUS = 1.0
+CHAMFER_SIZE = 0.5
+CENTRAL_HOLE_DIAMETER = 20.0
+POCKET_DEPTH = 2.0
+SLOT_LENGTH = 30.0
+SLOT_RADIUS = 2.0
+SLOT_SPACING = 15.0
+TAB_WIDTH = 10.0
+TAB_HEIGHT = 8.0
+
+plate = s3d.extrude("plate", s3d.poly([(-PLATE_WIDTH/2, -PLATE_DEPTH/2), (PLATE_WIDTH/2, -PLATE_DEPTH/2), (PLATE_WIDTH/2, PLATE_DEPTH/2-TAB_HEIGHT), (PLATE_WIDTH/2+TAB_WIDTH, PLATE_DEPTH/2), (PLATE_WIDTH/2, PLATE_DEPTH/2), (-PLATE_WIDTH/2, PLATE_DEPTH/2)]), PLATE_THICKNESS)
+s3d.fillet(plate, FILLET_RADIUS, edges="side")
+s3d.hole(plate, CENTRAL_HOLE_DIAMETER)
+slot_tool = s3d.extrude("slot cutter", s3d.slot(SLOT_LENGTH, SLOT_RADIUS), PLATE_THICKNESS + POCKET_DEPTH)
+s3d.cut(plate, s3d.at(slot_tool, on=s3d.grid(5, 1, SLOT_SPACING).turn(rz=90)))
+s3d.chamfer(plate, CHAMFER_SIZE, angle=40)
+s3d.transform(plate, x=-2.769, y=0, z=0)

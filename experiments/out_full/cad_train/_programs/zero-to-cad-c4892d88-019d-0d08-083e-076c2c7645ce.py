@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+WHEEL_DIAMETER = 80.0
+WHEEL_WIDTH = 15.0
+TOOTH_HEIGHT = 5.0
+TOOTH_BASE_WIDTH = 8.0
+TOOTH_TIP_WIDTH = 4.0
+TOOTH_DEPTH = 4.0
+NUM_TEETH = 20
+BORE_DIAMETER = 20.0
+KEYWAY_WIDTH = 5.0
+KEYWAY_DEPTH = 3.0
+CHAMFER_SIZE = 0.5
+
+wheel = s3d.cylinder("wheel", WHEEL_DIAMETER, WHEEL_WIDTH)
+s3d.hole(wheel, BORE_DIAMETER)
+keyway = s3d.box("keyway cutter", KEYWAY_DEPTH, WHEEL_WIDTH, KEYWAY_WIDTH)
+keyway = s3d.at(keyway, x=BORE_DIAMETER / 2 + KEYWAY_DEPTH / 2 + KEYWAY_DEPTH / 2, z=-KEYWAY_WIDTH / 2)
+s3d.cut(wheel, keyway)

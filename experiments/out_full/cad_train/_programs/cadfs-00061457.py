@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 100.0
+BLOCK_DEPTH = BLOCK_WIDTH
+BLOCK_HEIGHT = 100.0
+CHAMFER_WIDTH = 5.0
+ENGRAVING_DEPTH = 5.0
+LETTER_SIZE = 70.0
+
+body = s3d.box("ChamferedBlock", BLOCK_WIDTH, BLOCK_DEPTH, BLOCK_HEIGHT)
+s3d.chamfer(body, CHAMFER_WIDTH)
+s3d.pocket(body, s3d.text("E", LETTER_SIZE), depth=ENGRAVING_DEPTH)

@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+TEETH_COUNT = 22
+CONE_ANGLE_DEG = 45
+BASE_RADIUS = 20.0
+HEIGHT = BASE_RADIUS
+HUB_RADIUS = 8.0
+HUB_HEIGHT = 5.0
+TOOTH_CUTTER_RADIUS = 0.8
+TOOTH_DEPTH = 1.0
+SET_SCREW_COUNT = 4
+SET_SCREW_DIAMETER = 3.0
+SET_SCREW_RADIUS = SET_SCREW_DIAMETER / 2
+SET_SCREW_CIRCLE_RADIUS = HUB_RADIUS / 2
+CHAMFER_DIST = 0.5
+MESH_SEGMENT_COUNT = 96
+CUTTER_EXTRA_DEPTH = HEIGHT
+SCREW_HOLE_DEPTH = HUB_HEIGHT + 5
+
+gear = s3d.cone("Gear", 0, HEIGHT, d2=BASE_RADIUS * 2)
+hub = s3d.cylinder("Hub", HUB_RADIUS * 2, HUB_HEIGHT)
+s3d.chamfer(hub, CHAMFER_DIST, edges="top bottom")
+hub = s3d.at(hub, z=0)
+s3d.join(gear, hub)
+cutters = s3d.at(s3d.cylinder("Tooth cutter", TOOTH_CUTTER_RADIUS * 2, HEIGHT + CUTTER_EXTRA_DEPTH), on=s3d.ring(TEETH_COUNT, BASE_RADIUS - TOOTH_DEPTH), z=-HEIGHT / 2)
+s3d.cut(gear, cutters)
+screws = s3d.at(s3d.cylinder("Screw cutter", SET_SCREW_DIAMETER, SCREW_HOLE_DEPTH), on=s3d.ring(SET_SCREW_COUNT, SET_SCREW_CIRCLE_RADIUS))
+s3d.cut(gear, screws)

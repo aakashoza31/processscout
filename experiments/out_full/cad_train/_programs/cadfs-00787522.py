@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+WIDTH = 56
+HEIGHT = 138
+THICKNESS = 3.0
+SLOT_WIDTH = 35
+SLOT_HEIGHT = 30
+CORNER_RADIUS = 1.5
+HALF_WIDTH = WIDTH / 2
+HALF_HEIGHT = HEIGHT / 2
+INNER_X = 25
+SIDE_X = HALF_WIDTH
+END_X = 10
+END_Y = HALF_HEIGHT
+BODY_Y = HALF_HEIGHT - THICKNESS
+SIDE_TOP = 16.5
+SIDE_UPPER = 6.5
+SIDE_LOWER = -6.5
+SIDE_BOTTOM = -16.5
+SLOT_Y = 41
+
+plate = s3d.extrude("Plate", s3d.poly([(-INNER_X, BODY_Y), (-END_X, BODY_Y), (-END_X, END_Y), (5, END_Y), (5, BODY_Y), (INNER_X, BODY_Y), (INNER_X, SIDE_TOP), (SIDE_X, SIDE_TOP), (SIDE_X, SIDE_UPPER), (INNER_X, SIDE_UPPER), (INNER_X, SIDE_LOWER), (SIDE_X, SIDE_LOWER), (SIDE_X, SIDE_BOTTOM), (INNER_X, SIDE_BOTTOM), (INNER_X, -BODY_Y), (5, -BODY_Y), (5, -END_Y), (-END_X, -END_Y), (-END_X, -BODY_Y), (-INNER_X, -BODY_Y), (-INNER_X, SIDE_BOTTOM), (-SIDE_X, SIDE_BOTTOM), (-SIDE_X, SIDE_LOWER), (-INNER_X, SIDE_LOWER), (-INNER_X, SIDE_UPPER), (-SIDE_X, SIDE_UPPER), (-SIDE_X, SIDE_TOP), (-INNER_X, SIDE_TOP)]), THICKNESS)
+cutter = s3d.extrude("Slot cutter", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT, r=CORNER_RADIUS), THICKNESS + 2)
+cutter = s3d.at(cutter, x=0, y=0, z=-1)
+cutters = s3d.at(cutter, on=[s3d.Frame((0, SLOT_Y, 0)), s3d.Frame((0, -SLOT_Y, 0))])
+plate = s3d.cut(plate, cutters)

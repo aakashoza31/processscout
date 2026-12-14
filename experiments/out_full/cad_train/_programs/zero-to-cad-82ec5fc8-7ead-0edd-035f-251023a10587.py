@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+SPACER_WIDTH = 50.0
+SPACER_DEPTH = 20.0
+SPACER_HEIGHT = 70.0
+NOTCH_WIDTH = 15.0
+NOTCH_HEIGHT = 10.0
+NOTCH_DEPTH = 5.0
+RIB_WIDTH = 5.0
+RIB_SPACING = 12.0
+RIB_THICKNESS = 5.0
+RIB_HEIGHT = 30.0
+HOLE_DIAMETER = 10.0
+HOLE_DEPTH = 40.0
+BASE_FILLET_RADIUS = 3.0
+EDGE_CHAMFER = 1.0
+
+rib_count = int((SPACER_WIDTH - RIB_SPACING) // RIB_SPACING) + 1
+base = s3d.box("Spacer", SPACER_WIDTH, SPACER_DEPTH, SPACER_HEIGHT)
+s3d.fillet(base, BASE_FILLET_RADIUS, edges="bottom")
+notch = s3d.at(s3d.box("Notch", NOTCH_WIDTH, NOTCH_DEPTH + SPACER_DEPTH + RIB_HEIGHT, NOTCH_HEIGHT), y=SPACER_DEPTH / 2 - NOTCH_DEPTH / 2 + (SPACER_DEPTH + RIB_HEIGHT) / 2, z=SPACER_HEIGHT - NOTCH_HEIGHT)
+s3d.cut(base, notch)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), y=SPACER_DEPTH / 2 + RIB_THICKNESS / 2)
+s3d.join(base, s3d.at(ribs, on=s3d.grid(rib_count, 1, RIB_SPACING)))
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=(0, 0, SPACER_HEIGHT))
+s3d.chamfer(base, EDGE_CHAMFER, edges="side")

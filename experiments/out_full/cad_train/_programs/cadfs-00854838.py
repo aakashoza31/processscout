@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+PART_WIDTH = 49.0
+PART_HEIGHT = 30.0
+PART_DEPTH = 20.0
+HOLE_RADIUS = 2.25
+HOLE_EDGE_OFFSET = 10.5
+HOLE_SPACING = 30.0
+
+part = s3d.box("Part", PART_WIDTH, PART_DEPTH, PART_HEIGHT)
+s3d.hole(part, HOLE_RADIUS * 2, on=s3d.grid(2, 1, HOLE_SPACING).move(x=-PART_WIDTH / 2 + HOLE_EDGE_OFFSET).turn(rx=90))

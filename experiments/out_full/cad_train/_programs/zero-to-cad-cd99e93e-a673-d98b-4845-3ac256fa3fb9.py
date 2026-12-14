@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BASE_WIDTH = 70
+BASE_HEIGHT = 30
+BASE_THICKNESS = 5
+WALL_THICKNESS = 0.8
+KNOB_WIDTH = 40
+KNOB_DEPTH = 20
+KNOB_HEIGHT = 8
+CHAMFER_DIST = 1.5
+FILLET_RADIUS = 1.0
+SLIDE_SLOT_WIDTH = 3
+SLIDE_SLOT_LENGTH = 20
+MOUNT_HOLE_DIA = 4
+MOUNT_HOLE_OFFSET = 12
+
+base = s3d.extrude("Base", s3d.rect(BASE_WIDTH, BASE_HEIGHT, r=FILLET_RADIUS), BASE_THICKNESS)
+knob = s3d.extrude("Knob", s3d.rect(KNOB_WIDTH, KNOB_DEPTH, r=FILLET_RADIUS), KNOB_HEIGHT, taper=CHAMFER_DIST / KNOB_HEIGHT)
+knob = s3d.at(knob, z=BASE_THICKNESS)
+s3d.join(base, knob)
+slot = s3d.box("Slide slot tool", SLIDE_SLOT_WIDTH, SLIDE_SLOT_LENGTH, BASE_THICKNESS)
+slot = s3d.at(slot, x=BASE_WIDTH / 2 - WALL_THICKNESS / 2, z=0)
+s3d.cut(base, slot)
+s3d.hole(base, MOUNT_HOLE_DIA, on=(0, -BASE_HEIGHT / 2 + MOUNT_HOLE_OFFSET))

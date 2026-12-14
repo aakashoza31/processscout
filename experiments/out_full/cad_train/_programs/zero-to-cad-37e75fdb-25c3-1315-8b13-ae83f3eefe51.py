@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80
+ARM_WIDTH = 20
+ARM_THICKNESS = 10
+RIB_WIDTH = 3
+RIB_HEIGHT = 1.5
+RIB_SPACING = 8
+RIB_DEPTH = 2
+PIVOT_DIAMETER = 5
+PIVOT_OFFSET = 10
+MOUNT_HOLE_DIAMETER = 4
+MOUNT_HOLE_OFFSET = 70
+CHAMFER_DISTANCE = 0.5
+FILLET_RADIUS = 0.8
+
+rib_count = int((ARM_LENGTH - 2 * RIB_SPACING) / RIB_SPACING) + 1
+arm = s3d.extrude("arm", s3d.rect(ARM_LENGTH, ARM_WIDTH), ARM_THICKNESS)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), on=s3d.grid(rib_count, 1, RIB_SPACING).move(y=ARM_WIDTH / 2 + RIB_DEPTH / 2, z=ARM_THICKNESS / 2 - RIB_HEIGHT / 2))
+s3d.join(arm, ribs)
+s3d.chamfer(arm, CHAMFER_DISTANCE, edges="all")
+s3d.hole(arm, PIVOT_DIAMETER, on=(-ARM_LENGTH / 2 + PIVOT_OFFSET, 0))
+s3d.hole(arm, MOUNT_HOLE_DIAMETER, on=(-ARM_LENGTH / 2 + MOUNT_HOLE_OFFSET, 0))
+s3d.fillet(arm, FILLET_RADIUS, edges="top")

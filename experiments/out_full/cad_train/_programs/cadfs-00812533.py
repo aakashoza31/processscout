@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BODY_WIDTH = 100.0
+BODY_DEPTH = 80.0
+BODY_HEIGHT = 25.0
+HOLE_RADIUS = 15.0
+NOTCH_Y_START = -50.46
+NOTCH_Y_END = -3.07
+NOTCH_Z_BOTTOM = 6.04
+NOTCH_Z_TOP = 19.28
+
+body = s3d.box("Body", BODY_WIDTH, BODY_DEPTH, BODY_HEIGHT)
+s3d.hole(body, HOLE_RADIUS * 2)
+relief = s3d.at(s3d.box("Side relief", BODY_WIDTH + 2.0, NOTCH_Y_END - NOTCH_Y_START, NOTCH_Z_TOP - NOTCH_Z_BOTTOM), y=(NOTCH_Y_START + NOTCH_Y_END) / 2.0, z=NOTCH_Z_BOTTOM)
+s3d.cut(body, relief)

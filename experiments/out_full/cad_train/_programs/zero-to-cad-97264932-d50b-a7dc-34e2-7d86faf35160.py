@@ -1,0 +1,28 @@
+import sand3d as s3d
+LENGTH = 80.0
+HEIGHT = 40.0
+FLANGE_WIDTH = 30.0
+WEB_THICKNESS = 5.0
+FLANGE_THICKNESS = 6.0
+CHAMFER_SIZE = 1.0
+KEYWAY_WIDTH = 8.0
+KEYWAY_DEPTH = 4.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 10.0
+RIB_THICKNESS = 2.0
+
+profile = s3d.poly([
+    (-FLANGE_WIDTH / 2 + 1, -HEIGHT / 2),
+    (-FLANGE_WIDTH / 2 + WEB_THICKNESS + 1, -HEIGHT / 2),
+    (-FLANGE_WIDTH / 2 + WEB_THICKNESS + 1, -FLANGE_THICKNESS / 2),
+    (FLANGE_WIDTH / 2 + 1, -FLANGE_THICKNESS / 2),
+    (FLANGE_WIDTH / 2 + 1, FLANGE_THICKNESS / 2),
+    (-FLANGE_WIDTH / 2 + WEB_THICKNESS + 1, FLANGE_THICKNESS / 2),
+    (-FLANGE_WIDTH / 2 + WEB_THICKNESS + 1, HEIGHT / 2),
+    (-FLANGE_WIDTH / 2 + 1, HEIGHT / 2),
+], chamfer=CHAMFER_SIZE)
+beam = s3d.extrude("HalfIBeam", profile, LENGTH)
+s3d.at(beam, z=5.0)
+rib = s3d.box("WebRib", RIB_THICKNESS, RIB_WIDTH, RIB_HEIGHT)
+s3d.at(rib, x=-15.0, y=WEB_THICKNESS / 2)
+s3d.join(beam, rib)

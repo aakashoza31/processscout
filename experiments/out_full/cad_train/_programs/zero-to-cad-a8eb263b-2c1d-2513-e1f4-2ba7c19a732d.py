@@ -1,0 +1,23 @@
+import sand3d as s3d
+OUTER_DIAMETER = 40.0
+SPACER_HEIGHT = 20.0
+BEARING_SEAT_DIAMETER = 22.0
+BEARING_SEAT_DEPTH = 5.0
+FLANGE_DIAMETER = 38.0
+FLANGE_THICKNESS = 4.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 12.0
+SLOT_DEPTH = 8.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 20.0
+CHAMFER_SIZE = 1.0
+body = s3d.at(s3d.cylinder("Spacer", OUTER_DIAMETER, SPACER_HEIGHT), z=FLANGE_THICKNESS)
+upper = s3d.at(s3d.cylinder("upper flange", FLANGE_DIAMETER, FLANGE_THICKNESS), z=SPACER_HEIGHT + FLANGE_THICKNESS)
+lower = s3d.cylinder("lower flange", FLANGE_DIAMETER, FLANGE_THICKNESS)
+s3d.join(body, upper, lower)
+s3d.hole(body, BEARING_SEAT_DIAMETER, depth=BEARING_SEAT_DEPTH, on=s3d.Frame((0, 0, SPACER_HEIGHT + 2 * FLANGE_THICKNESS)))
+s3d.hole(body, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING))
+slot = s3d.box("side slot", SLOT_WIDTH, SLOT_DEPTH, SLOT_LENGTH)
+slot = s3d.at(slot, y=OUTER_DIAMETER / 2 - SLOT_WIDTH / 2, z=SPACER_HEIGHT / 2 + SLOT_LENGTH / 2)
+s3d.cut(body, slot)
+s3d.chamfer(body, CHAMFER_SIZE, edges="top")

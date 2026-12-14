@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+LEFT_WIDTH = 14.0
+RIGHT_WIDTH = 11.8
+UPPER_DEPTH = 4.0
+LOWER_DEPTH = 6.2
+STEP_DEPTH = 2.2
+EXTRUSION_LENGTH = 1970.0
+
+profile = s3d.poly([(0, 0), (0, -UPPER_DEPTH), (RIGHT_WIDTH, -UPPER_DEPTH), (RIGHT_WIDTH, -LOWER_DEPTH), (-STEP_DEPTH, -LOWER_DEPTH), (-STEP_DEPTH, -STEP_DEPTH), (-LEFT_WIDTH, -STEP_DEPTH), (-LEFT_WIDTH, 0)])
+part = s3d.extrude("ExtrudedProfile", profile, EXTRUSION_LENGTH, both=True)
+s3d.at(part, z=EXTRUSION_LENGTH / 2)

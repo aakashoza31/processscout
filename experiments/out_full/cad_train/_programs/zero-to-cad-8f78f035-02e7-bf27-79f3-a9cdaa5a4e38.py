@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 6.0
+EDGE_CHAMFER = 1.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 15.0
+HOLE_RADIUS = 3.0
+HOLE_PATTERN_RADIUS = 20.0
+HOLE_PATTERN_COUNT = 8
+T_SLOT_WIDTH = 8.0
+SLOT_CUT_DEPTH = PLATE_THICKNESS * 0.6
+SLOT_GROOVE_LENGTH = PLATE_DEPTH * 0.9
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH), PLATE_THICKNESS)
+rib = s3d.extrude("rib", s3d.rect(RIB_WIDTH, PLATE_DEPTH), RIB_HEIGHT)
+ribs = s3d.at(rib, on=[s3d.Frame((-32.5, 0, PLATE_THICKNESS)), s3d.Frame((-17.5, 0, PLATE_THICKNESS)), s3d.Frame((11.5, 0, PLATE_THICKNESS)), s3d.Frame((26.5, 0, PLATE_THICKNESS))])
+s3d.join(plate, ribs)
+s3d.hole(plate, HOLE_RADIUS * 2, on=s3d.ring(HOLE_PATTERN_COUNT, HOLE_PATTERN_RADIUS))
+s3d.chamfer(plate, EDGE_CHAMFER, edges="side")

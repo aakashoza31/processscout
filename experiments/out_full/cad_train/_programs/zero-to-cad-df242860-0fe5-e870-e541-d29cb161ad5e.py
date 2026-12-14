@@ -1,0 +1,38 @@
+import sand3d as s3d
+
+BRACKET_WIDTH = 60
+BRACKET_HEIGHT = 40
+BRACKET_THICKNESS = 8
+EAR_LENGTH = 30
+EAR_WIDTH = 35
+RIB_WIDTH = 4
+RIB_HEIGHT = 4
+RIB_SPACING = 5
+DOWEL_HOLE_DIAMETER = 6
+SLOT_WIDTH = 12
+SLOT_HEIGHT = 4
+CHAMFER_SIZE = 1
+
+bracket = s3d.extrude("bracket", s3d.poly([
+    (-BRACKET_WIDTH / 2, -BRACKET_HEIGHT / 2),
+    (-SLOT_WIDTH / 2, -BRACKET_HEIGHT / 2),
+    (-SLOT_WIDTH / 2, -BRACKET_HEIGHT / 2 - SLOT_HEIGHT),
+    (SLOT_WIDTH / 2, -BRACKET_HEIGHT / 2 - SLOT_HEIGHT),
+    (SLOT_WIDTH / 2, -BRACKET_HEIGHT / 2),
+    (BRACKET_WIDTH / 2, -BRACKET_HEIGHT / 2),
+    (BRACKET_WIDTH / 2, -EAR_WIDTH / 2),
+    (BRACKET_WIDTH / 2 + EAR_LENGTH, -EAR_WIDTH / 2),
+    (BRACKET_WIDTH / 2 + EAR_LENGTH, EAR_WIDTH / 2),
+    (BRACKET_WIDTH / 2, EAR_WIDTH / 2),
+    (BRACKET_WIDTH / 2, BRACKET_HEIGHT / 2),
+    (-BRACKET_WIDTH / 2, BRACKET_HEIGHT / 2),
+], chamfer=CHAMFER_SIZE), BRACKET_THICKNESS)
+rib = s3d.extrude("rib", s3d.rect(RIB_WIDTH, EAR_WIDTH, chamfer=CHAMFER_SIZE), RIB_HEIGHT)
+rib_count = int((EAR_LENGTH - 2 * RIB_SPACING) // (RIB_WIDTH + RIB_SPACING))
+ribs = s3d.at(rib, x=BRACKET_WIDTH / 2 + RIB_SPACING + RIB_WIDTH / 2, z=BRACKET_THICKNESS / 2 + RIB_HEIGHT / 2)
+if rib_count == 2:
+    second = s3d.at(s3d.copy(rib), x=BRACKET_WIDTH / 2 + RIB_SPACING + RIB_WIDTH / 2 + RIB_WIDTH + RIB_SPACING, z=BRACKET_THICKNESS / 2 + RIB_HEIGHT / 2)
+    s3d.join(bracket, ribs, second)
+else:
+    s3d.join(bracket, ribs)
+s3d.hole(bracket, DOWEL_HOLE_DIAMETER, on=(BRACKET_WIDTH / 2 + EAR_LENGTH / 2, 0))

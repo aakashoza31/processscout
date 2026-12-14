@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+WIDTH = 60.0
+HEIGHT = 40.0
+BASE_THICK = 8.0
+SHOULDER_WIDTH = 20.0
+SHOULDER_EXTRA = 4.0
+SHOULDER_OFFSET_X = 18.0
+
+base = s3d.box("base", WIDTH, HEIGHT, BASE_THICK)
+shoulder = s3d.at(s3d.box("shoulder", SHOULDER_WIDTH, HEIGHT, SHOULDER_EXTRA), x=SHOULDER_OFFSET_X, z=BASE_THICK - SHOULDER_EXTRA / 2)
+s3d.join(base, shoulder)

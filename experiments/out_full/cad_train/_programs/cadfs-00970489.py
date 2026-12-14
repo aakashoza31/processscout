@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+LARGE_CENTER_X = -116.66
+LARGE_CENTER_Y = 6.21
+LARGE_RADIUS = 30.97
+SMALL_CENTER_X = -131.35
+SMALL_CENTER_Y = -21.06
+SMALL_RADIUS = 8.22
+EXTRUDE_DEPTH = 25
+
+Y_MIN = min(LARGE_CENTER_Y - LARGE_RADIUS, SMALL_CENTER_Y - SMALL_RADIUS)
+Y_MAX = max(LARGE_CENTER_Y + LARGE_RADIUS, SMALL_CENTER_Y + SMALL_RADIUS)
+Y_CENTER = (Y_MIN + Y_MAX) / 2
+large = s3d.extrude("Large circle", s3d.circle(LARGE_RADIUS * 2), EXTRUDE_DEPTH)
+small = s3d.extrude("Small circle", s3d.circle(SMALL_RADIUS * 2), EXTRUDE_DEPTH)
+large = s3d.at(large, x=0, y=LARGE_CENTER_Y - Y_CENTER)
+small = s3d.at(small, x=SMALL_CENTER_X - LARGE_CENTER_X, y=SMALL_CENTER_Y - Y_CENTER)
+s3d.join(large, small)

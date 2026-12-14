@@ -1,0 +1,9 @@
+import sand3d as s3d
+OUTER_HALF_WIDTH = 7.05
+OUTER_CORNER_RADIUS = 4.0
+INNER_HALF_WIDTH = 4.09
+INNER_CORNER_RADIUS = 1.0
+DEPTH = 13.1
+outer = s3d.extrude("outer", s3d.rect(2 * OUTER_HALF_WIDTH, 2 * OUTER_HALF_WIDTH, r=OUTER_CORNER_RADIUS), DEPTH)
+inner = s3d.extrude("inner", s3d.rect(2 * INNER_HALF_WIDTH, 2 * INNER_HALF_WIDTH, r=INNER_CORNER_RADIUS), DEPTH)
+s3d.cut(outer, inner)

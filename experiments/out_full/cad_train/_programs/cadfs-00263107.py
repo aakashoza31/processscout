@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 450
+PLATE_LENGTH = 500
+PLATE_THICKNESS = 10
+SLOT_WIDTH = 10
+SLOT_LENGTH = 200
+SLOT_CENTER_X = -30
+SLOT_CENTER_Y = 0
+CUT_DEPTH = 25
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_LENGTH), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(SLOT_WIDTH, SLOT_LENGTH), depth=CUT_DEPTH, on=plate.face("top").move(x=SLOT_CENTER_X, y=SLOT_CENTER_Y))

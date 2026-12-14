@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+
+BASE_WIDTH = 60.0
+BASE_DEPTH = 30.0
+BASE_HEIGHT = 5.0
+KNOB_RADIUS = 15.0
+KNOB_HEIGHT = 20.0
+TAPER_ANGLE = 5.0
+GUIDE_HOLE_DIAMETER = 4.0
+EDGE_FILLET_RADIUS = 0.6
+FILLET_RADIUS = 1.5
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 4.0
+RIB_OFFSET = 10.0
+
+KNOB_TOP_RADIUS = KNOB_RADIUS - KNOB_HEIGHT * math.tan(math.radians(TAPER_ANGLE))
+RIB_TOTAL_HEIGHT = BASE_HEIGHT + KNOB_HEIGHT
+
+base = s3d.extrude("Base", s3d.rect(BASE_WIDTH, BASE_DEPTH, r=FILLET_RADIUS), BASE_HEIGHT)
+knob = s3d.at(s3d.cone("TaperedKnob", 2 * KNOB_RADIUS, KNOB_HEIGHT, d2=2 * KNOB_TOP_RADIUS), z=BASE_HEIGHT)
+s3d.fillet(knob, EDGE_FILLET_RADIUS, edges="top")
+s3d.join(base, knob)
+s3d.hole(base, GUIDE_HOLE_DIAMETER)
+rib = s3d.at(s3d.box("SideRib", RIB_THICKNESS, RIB_HEIGHT, RIB_TOTAL_HEIGHT), x=RIB_OFFSET, y=-(BASE_DEPTH / 2 + RIB_THICKNESS / 2), z=BASE_HEIGHT)
+s3d.join(base, rib)

@@ -1,0 +1,15 @@
+import sand3d as s3d
+SMALL_BORE_RADIUS = 1.0
+NOSE_RADIUS = 10.0
+CONE_END_X = 19.0
+CONE_END_RADIUS = 2.5
+RIM_RADIUS = 4.12
+RIM_END_X = 20.0
+FILLET_RADIUS = 1.0
+HOLE_X_1 = 1.75
+HOLE_X_2 = 16.45
+HOLE_RADIUS = 0.5
+HOLE_LENGTH = 25.0
+body = s3d.revolve("RevolvedBody", [(SMALL_BORE_RADIUS, 0), (NOSE_RADIUS, 0), (CONE_END_RADIUS, CONE_END_X), (RIM_RADIUS, CONE_END_X), (RIM_RADIUS, RIM_END_X), (SMALL_BORE_RADIUS, RIM_END_X)])
+body = s3d.transform(body, x=-RIM_END_X / 2, z=9.845, ry=90)
+s3d.soften(body, FILLET_RADIUS / 2, angle=25)

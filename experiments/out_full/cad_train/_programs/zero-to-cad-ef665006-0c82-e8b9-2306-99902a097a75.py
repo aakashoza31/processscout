@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+LEAF_LENGTH = 80.0
+LEAF_WIDTH = 30.0
+THICKNESS = 5.0
+RECESS_LENGTH = 40.0
+RECESS_WIDTH = 20.0
+RECESS_DEPTH = 1.0
+HOLE_DIAMETER = 10.0
+CHAMFER_DISTANCE = 0.5
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_OFFSET = 5.0
+BEND_RELIEF_WIDTH = 8.0
+RIB_HEIGHT = 1.0
+RIB_END_MARGIN = 10.0
+
+leaf = s3d.box("leaf", LEAF_LENGTH, LEAF_WIDTH, THICKNESS)
+s3d.pocket(leaf, s3d.rect(RECESS_LENGTH, RECESS_WIDTH), depth=RECESS_DEPTH, on=leaf.face("top"))
+s3d.hole(leaf, HOLE_DIAMETER)
+s3d.hole(leaf, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, LEAF_LENGTH - 2 * MOUNT_HOLE_OFFSET, LEAF_WIDTH / 2))
+s3d.cut(leaf, s3d.at(s3d.box("relief", BEND_RELIEF_WIDTH, LEAF_WIDTH + 2.0, THICKNESS), x=-LEAF_LENGTH / 2 + BEND_RELIEF_WIDTH / 2), s3d.at(s3d.box("relief", BEND_RELIEF_WIDTH, LEAF_WIDTH + 2.0, THICKNESS), x=LEAF_LENGTH / 2 - BEND_RELIEF_WIDTH / 2))
+rib = s3d.box("rib", LEAF_LENGTH - RIB_END_MARGIN, 5.0, RIB_HEIGHT)
+s3d.join(leaf, rib)
+s3d.chamfer(leaf, CHAMFER_DISTANCE, angle=45.0)

@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+CLAMP_WIDTH = 80.0
+CLAMP_LENGTH = 40.0
+MATERIAL_THICKNESS = 4.0
+CENTRAL_SLOT_WIDTH = 10.0
+CENTRAL_SLOT_LENGTH = 30.0
+SIDE_TAB_WIDTH = 6.0
+SIDE_TAB_HEIGHT = 20.0
+SPRING_TAB_THICKNESS = 2.0
+MOUNTING_HOLE_DIAMETER = 3.0
+MOUNTING_HOLE_OFFSET = 8.0
+CHAMFER_OUTER = 0.5
+CHAMFER_EDGES = 0.8
+
+plate = s3d.at(s3d.extrude("Clamp", s3d.rect(CLAMP_WIDTH, CLAMP_LENGTH), MATERIAL_THICKNESS), x=-3)
+tab = s3d.at(s3d.box("Side tab", SIDE_TAB_WIDTH, SIDE_TAB_HEIGHT, MATERIAL_THICKNESS), x=40)
+s3d.join(plate, tab)
+s3d.pocket(plate, s3d.rect(CENTRAL_SLOT_LENGTH, CENTRAL_SLOT_WIDTH), depth=MATERIAL_THICKNESS, on=s3d.Frame((-3, 0, MATERIAL_THICKNESS)))
+spring_cut = s3d.at(s3d.box("Spring cut", SPRING_TAB_THICKNESS, SIDE_TAB_HEIGHT, MATERIAL_THICKNESS), x=42, z=0)
+s3d.cut(plate, spring_cut)
+s3d.chamfer(plate, CHAMFER_OUTER, edges="side")
+s3d.chamfer(plate, CHAMFER_EDGES, edges="top bottom")

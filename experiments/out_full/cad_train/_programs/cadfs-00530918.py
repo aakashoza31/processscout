@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+HALF_STRAIGHT = 3300
+HALF_OUTER = 4300
+CORNER_RADIUS = HALF_OUTER - HALF_STRAIGHT
+EXTRUDE_DEPTH = 1000
+OFFSET_DISTANCE = 25
+
+part = s3d.extrude("RoundedExtrusion", s3d.rect(2 * HALF_OUTER, 2 * HALF_OUTER, r=CORNER_RADIUS), EXTRUDE_DEPTH)
+s3d.at(part, z=0)

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BRACKET_WIDTH = 80.0
+BRACKET_HEIGHT = 60.0
+BRACKET_THICKNESS = 8.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 40.0
+RIB_THICKNESS = 4.0
+RIB_SPACING = 15.0
+RIB_COLUMNS = 3
+TOP_FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 20.0
+HOLE_ROWS = 3
+HOLE_COLS = 2
+
+bracket = s3d.box("Bracket", BRACKET_WIDTH, BRACKET_THICKNESS, BRACKET_HEIGHT)
+rib = s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.grid(RIB_COLUMNS, 1, RIB_SPACING).move(y=BRACKET_THICKNESS / 2 + RIB_THICKNESS / 2))
+s3d.join(bracket, ribs)
+hole_frames = s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).turn(rx=90)
+s3d.hole(bracket, HOLE_DIAMETER, on=hole_frames)
+s3d.fillet(bracket, TOP_FILLET_RADIUS, edges="top")

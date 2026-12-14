@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 20
+INNER_RADIUS = 8
+KNOB_HEIGHT = 30
+LIMIT_STOP_HEIGHT = 5
+LIMIT_STOP_RADIUS = 2
+SPRING_POCKET_RADIUS = 3
+SPRING_POCKET_DEPTH = 6
+SPRING_POCKET_OFFSET = 12
+FILLET_RADIUS = 2
+
+base = s3d.cylinder("base", OUTER_RADIUS * 2, KNOB_HEIGHT)
+stop = s3d.at(s3d.cylinder("limit_stop", LIMIT_STOP_RADIUS * 2, LIMIT_STOP_HEIGHT), x=INNER_RADIUS - LIMIT_STOP_RADIUS / 2)
+s3d.join(base, stop)
+s3d.hole(base, INNER_RADIUS * 2)
+pocket_tool = s3d.at(s3d.cylinder("spring pocket", SPRING_POCKET_RADIUS * 2, SPRING_POCKET_DEPTH), x=SPRING_POCKET_OFFSET, z=KNOB_HEIGHT - SPRING_POCKET_DEPTH)
+s3d.cut(base, pocket_tool)

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+HOUSING_WIDTH = 70
+HOUSING_HEIGHT = 40
+HOUSING_LENGTH = 30
+WALL_THICKNESS = 4
+INNER_BORE_DIA = 20
+BOSS_HEX_SIDE = 12
+BOSS_HEIGHT = 12
+FILLET_RADIUS = 2
+CHAMFER_SIZE = 1.5
+CLEARANCE_HOLE_DIA = 8
+MOUNT_HOLE_DIA = 5
+MOUNT_HOLE_OFFSET = 15
+RIB_THICKNESS = 4
+RIB_HEIGHT = 20
+RIB_SPACING = 20
+
+housing = s3d.extrude("housing", s3d.rect(HOUSING_WIDTH, HOUSING_HEIGHT, chamfer=CHAMFER_SIZE), HOUSING_LENGTH)
+s3d.hole(housing, INNER_BORE_DIA)
+boss = s3d.extrude("boss", s3d.polygon(6, BOSS_HEX_SIDE * 2), BOSS_HEIGHT)
+boss = s3d.at(boss, rz=30, z=HOUSING_LENGTH)
+s3d.hole(boss, CLEARANCE_HOLE_DIA)
+s3d.fillet(boss, FILLET_RADIUS, edges="side")

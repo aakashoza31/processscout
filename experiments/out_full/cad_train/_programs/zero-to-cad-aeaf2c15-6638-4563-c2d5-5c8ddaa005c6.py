@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 50.0
+BASE_HEIGHT = 20.0
+STEP_LENGTH = 40.0
+STEP_WIDTH = 30.0
+STEP_HEIGHT = 10.0
+GROOVE_RADIUS = 12.0
+GROOVE_DEPTH = 5.0
+GROOVE_FILLET = 3.0
+BEARING_SEAT_RADIUS = 8.0
+BEARING_SEAT_DEPTH = 6.0
+HOLE_DIAMETER = 5.0
+HOLE_PATTERN_RADIUS = 20.0
+HOLE_COUNT = 6
+SIDE_RIB_WIDTH = 5.0
+SIDE_RIB_HEIGHT = 8.0
+SIDE_RIB_OFFSET = 2.0
+OUTER_FILLET = 1.5
+
+base = s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_HEIGHT)
+step = s3d.at(s3d.box("step", STEP_LENGTH, STEP_WIDTH, STEP_HEIGHT), z=BASE_HEIGHT)
+s3d.join(base, step)
+rib = s3d.box("rib", SIDE_RIB_WIDTH, STEP_WIDTH, SIDE_RIB_HEIGHT)
+ribs = s3d.at(rib, x=-(BASE_LENGTH / 2 - SIDE_RIB_OFFSET - SIDE_RIB_WIDTH / 2), z=0)
+ribs = s3d.join(ribs, s3d.at(s3d.copy(rib), x=BASE_LENGTH / 2 - SIDE_RIB_OFFSET - SIDE_RIB_WIDTH / 2, z=0))
+s3d.join(base, ribs)
+top = s3d.Frame((0, 0, BASE_HEIGHT + STEP_HEIGHT))
+s3d.pocket(base, s3d.circle(GROOVE_RADIUS * 2), depth=GROOVE_DEPTH, on=top)
+s3d.pocket(base, s3d.circle(BEARING_SEAT_RADIUS * 2), depth=BEARING_SEAT_DEPTH, on=top)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_PATTERN_RADIUS))

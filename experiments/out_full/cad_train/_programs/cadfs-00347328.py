@@ -1,0 +1,7 @@
+import sand3d as s3d
+MAJOR_RADIUS = 11.0
+RADIAL_RADIUS = 1.5
+AXIAL_RADIUS = 0.75
+SCALLOP_DEPTH = 0.28
+ring = s3d.revolve("Scalloped elliptical ring", s3d.spline([(MAJOR_RADIUS + RADIAL_RADIUS + SCALLOP_DEPTH, 0), (MAJOR_RADIUS, AXIAL_RADIUS), (MAJOR_RADIUS - RADIAL_RADIUS - SCALLOP_DEPTH, 0), (MAJOR_RADIUS, -AXIAL_RADIUS)], closed=True))
+s3d.at(ring, z=AXIAL_RADIUS)

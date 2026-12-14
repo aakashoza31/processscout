@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+SPACER_WIDTH = 40.0
+SPACER_DEPTH = 30.0
+SPACER_THICKNESS = 6.0
+SHOULDER_WIDTH = 60.0
+SHOULDER_DEPTH = 30.0
+SHOULDER_HEIGHT = 8.0
+HOLE_DIAMETER = 8.0
+HOLE_DEPTH = 10.0
+SLOT_WIDTH = 6.0
+SLOT_HEIGHT = 6.0
+SLOT_OFFSET = 5.0
+RIB_WIDTH = 8.0
+RIB_HEIGHT = 4.0
+RIB_OFFSET = 10.0
+CHAMFER = 0.5
+
+base = s3d.box("base", SPACER_WIDTH, SPACER_DEPTH, SPACER_THICKNESS)
+s3d.hole(base, SLOT_HEIGHT, depth=SPACER_THICKNESS, on=[(-SPACER_WIDTH / 2 + SLOT_OFFSET, 0, 0), (SPACER_WIDTH / 2 - SLOT_OFFSET, 0, 0)])
+shoulder = s3d.at(s3d.box("shoulder", SHOULDER_WIDTH, SHOULDER_DEPTH, SHOULDER_HEIGHT), z=SPACER_THICKNESS)
+s3d.join(base, shoulder)
+rib_length = SPACER_DEPTH - 2 * RIB_OFFSET
+rib_y = -SPACER_DEPTH / 2 + RIB_OFFSET
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, rib_length, RIB_HEIGHT), y=rib_y, z=SPACER_THICKNESS)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=(0, 0, SPACER_THICKNESS + SHOULDER_HEIGHT))
+s3d.chamfer(base, CHAMFER, edges="all", angle=1.0)

@@ -1,0 +1,39 @@
+import sand3d as s3d
+
+LEFT_X = -45.82
+RIGHT_X = 63.18
+BAR_BOTTOM = 7.09
+BAR_TOP = 11.09
+FIN_LEFT_A = -9.82
+FIN_LEFT_B = -5.82
+FIN_RIGHT_A = 26.18
+FIN_RIGHT_B = 30.18
+FIN_BOTTOM = -16.41
+FIN_TOP = 38.59
+EXTRUSION_DEPTH = 60.0
+EXTRUSION_OFFSET = 25.0
+
+profile = s3d.poly([
+    (LEFT_X, BAR_BOTTOM),
+    (FIN_LEFT_A, BAR_BOTTOM),
+    (FIN_LEFT_A, FIN_BOTTOM),
+    (FIN_LEFT_B, FIN_BOTTOM),
+    (FIN_LEFT_B, BAR_BOTTOM),
+    (FIN_RIGHT_A, BAR_BOTTOM),
+    (FIN_RIGHT_A, FIN_BOTTOM),
+    (FIN_RIGHT_B, FIN_BOTTOM),
+    (FIN_RIGHT_B, BAR_BOTTOM),
+    (RIGHT_X, BAR_BOTTOM),
+    (RIGHT_X, BAR_TOP),
+    (FIN_RIGHT_B, BAR_TOP),
+    (FIN_RIGHT_B, FIN_TOP),
+    (FIN_RIGHT_A, FIN_TOP),
+    (FIN_RIGHT_A, BAR_TOP),
+    (FIN_LEFT_B, BAR_TOP),
+    (FIN_LEFT_B, FIN_TOP),
+    (FIN_LEFT_A, FIN_TOP),
+    (FIN_LEFT_A, BAR_TOP),
+    (LEFT_X, BAR_TOP),
+])
+part = s3d.extrude("ParametricExtrusion", profile, EXTRUSION_DEPTH)
+s3d.at(part, z=0)

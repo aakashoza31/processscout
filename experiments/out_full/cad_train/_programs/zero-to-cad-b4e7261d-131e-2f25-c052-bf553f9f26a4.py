@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+WALL_THICKNESS = 5.0
+HEIGHT = 30.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 20.0
+RIB_COUNT = 8
+HOLE_DIAMETER = 4.0
+HOLE_DEPTH = 10.0
+HOLE_PATTERN_RADIUS = 25.0
+CENTRAL_HOLE_DIAMETER = 6.0
+CHAMFER_LENGTH = 1.0
+
+body = s3d.cylinder("Body", OUTER_DIAMETER, HEIGHT)
+cavity = s3d.at(s3d.cylinder("Cavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, HEIGHT - WALL_THICKNESS), z=WALL_THICKNESS / 2)
+s3d.cut(body, cavity)
+rib = s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_HEIGHT, RIB_HEIGHT), z=(HEIGHT-RIB_HEIGHT)/2)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, OUTER_DIAMETER/2 - WALL_THICKNESS - RIB_THICKNESS/2))
+s3d.join(body, ribs)
+top = s3d.Frame((0, 0, HEIGHT), normal=(0, 0, -1))
+s3d.hole(body, CENTRAL_HOLE_DIAMETER, depth=HOLE_DEPTH, on=top)
+s3d.hole(body, HOLE_DIAMETER, depth=HOLE_DEPTH, cbore=(HOLE_DIAMETER + 2*CHAMFER_LENGTH, CHAMFER_LENGTH), on=s3d.ring(6, HOLE_PATTERN_RADIUS, start=30, on=top))

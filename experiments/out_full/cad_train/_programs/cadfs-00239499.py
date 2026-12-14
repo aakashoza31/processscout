@@ -1,0 +1,12 @@
+import sand3d as s3d
+OUTER_DIAMETER = 57.3024
+BODY_DEPTH = 166.116
+CUT_WIDTH = 18.0594
+CUT_HEIGHT = 15.9512
+CUT_DEPTH_SYMMETRIC = 25.4
+CUT_DEPTH_OPPOSITE = 60.706
+body = s3d.cylinder("Body", OUTER_DIAMETER, BODY_DEPTH)
+cutter_width = CUT_DEPTH_OPPOSITE + CUT_DEPTH_SYMMETRIC / 2
+cutter_x = (CUT_DEPTH_OPPOSITE - CUT_DEPTH_SYMMETRIC / 2) / 2
+cutter = s3d.at(s3d.box("Cut", cutter_width, CUT_WIDTH, CUT_HEIGHT), x=cutter_x, y=CUT_WIDTH / 2, z=BODY_DEPTH / 2 + CUT_HEIGHT / 2)
+s3d.cut(body, cutter)

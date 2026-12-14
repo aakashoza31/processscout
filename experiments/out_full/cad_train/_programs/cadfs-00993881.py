@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 42.5
+RECESS_RADIUS = 25
+SMALL_HOLE_RADIUS = 1.5
+SMALL_HOLE_OFFSET = 39.94
+BASE_Z = 25
+HEIGHT = 25
+RECESS_DEPTH = 5
+
+body = s3d.cylinder("Body", 2 * OUTER_RADIUS, HEIGHT)
+s3d.hole(body, 2 * RECESS_RADIUS, depth=RECESS_DEPTH, on=(0, 0, HEIGHT))
+s3d.hole(body, 2 * SMALL_HOLE_RADIUS, on=(0, SMALL_HOLE_OFFSET))

@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+CORNER_LEN = 50
+CORNER_WID = 30
+WALL_THK = 3
+FLANGE_LEN = 10
+DEPTH = 20
+RIB_LEN = 15
+RIB_THK = 2
+SET_SCREW_DIA = 4
+SET_SCREW_DEPTH = 12
+CHAMFER_SIZE = 0.5
+
+profile = s3d.poly([
+    (-CORNER_LEN / 2, -CORNER_WID / 2),
+    (CORNER_LEN / 2, -CORNER_WID / 2),
+    (CORNER_LEN / 2, -CORNER_WID / 2 + WALL_THK),
+    (-CORNER_LEN / 2 + WALL_THK + RIB_LEN, -CORNER_WID / 2 + WALL_THK),
+    (-CORNER_LEN / 2 + WALL_THK + RIB_LEN, -CORNER_WID / 2 + WALL_THK + RIB_THK),
+    (-CORNER_LEN / 2 + WALL_THK + FLANGE_LEN, -CORNER_WID / 2 + WALL_THK + RIB_THK),
+    (-CORNER_LEN / 2 + WALL_THK + FLANGE_LEN, -CORNER_WID / 2 + WALL_THK + FLANGE_LEN),
+    (-CORNER_LEN / 2 + WALL_THK, -CORNER_WID / 2 + WALL_THK + FLANGE_LEN),
+    (-CORNER_LEN / 2 + WALL_THK, CORNER_WID / 2),
+    (-CORNER_LEN / 2, CORNER_WID / 2),
+])
+part = s3d.extrude("Part", profile, DEPTH)
+s3d.chamfer(part, CHAMFER_SIZE, edges="side")
+s3d.hole(part, SET_SCREW_DIA, depth=SET_SCREW_DEPTH, on=s3d.Frame((-(CORNER_LEN / 2) + WALL_THK + FLANGE_LEN / 2, CORNER_WID / 2, DEPTH / 2), normal=(0, 1, 0)))

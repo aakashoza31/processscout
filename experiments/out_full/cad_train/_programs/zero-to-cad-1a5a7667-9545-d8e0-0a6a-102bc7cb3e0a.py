@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 80.0
+RAIL_WIDTH = 20.0
+RAIL_HEIGHT = 10.0
+TROUGH_WIDTH = 10.0
+TROUGH_DEPTH = 2.0
+FILLET_RADIUS = 0.8
+MOUNT_HOLE_DIAMETER = 4.0
+
+rail = s3d.extrude("Rail", s3d.poly([
+    (-RAIL_WIDTH / 2, RAIL_HEIGHT / 2),
+    (RAIL_WIDTH / 2, RAIL_HEIGHT / 2),
+    (RAIL_WIDTH / 2, -RAIL_HEIGHT / 2 + FILLET_RADIUS),
+    s3d.arc(center=(RAIL_WIDTH / 2 - FILLET_RADIUS, -RAIL_HEIGHT / 2 + FILLET_RADIUS), r=FILLET_RADIUS, start=0, end=-90),
+    (TROUGH_WIDTH / 2, -RAIL_HEIGHT / 2),
+    (TROUGH_WIDTH / 2, -RAIL_HEIGHT / 2 + TROUGH_DEPTH),
+    (-TROUGH_WIDTH / 2, -RAIL_HEIGHT / 2 + TROUGH_DEPTH),
+    (-TROUGH_WIDTH / 2, -RAIL_HEIGHT / 2),
+    (-RAIL_WIDTH / 2 + FILLET_RADIUS, -RAIL_HEIGHT / 2),
+    s3d.arc(center=(-RAIL_WIDTH / 2 + FILLET_RADIUS, -RAIL_HEIGHT / 2 + FILLET_RADIUS), r=FILLET_RADIUS, start=-90, end=-180),
+]), RAIL_LENGTH, on=s3d.Frame((-RAIL_LENGTH / 2, 0, RAIL_HEIGHT / 2), normal=(1, 0, 0), up=(0, 0, 1)))
+s3d.hole(rail, MOUNT_HOLE_DIAMETER, on=s3d.Frame((0, 0, RAIL_HEIGHT / 2), normal=(0, 1, 0)))

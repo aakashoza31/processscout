@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+HOUSING_WIDTH = 60
+HOUSING_HEIGHT = 40
+HOUSING_LENGTH = 80
+WALL_THICKNESS = 5
+SHOULDER_RADIUS = 3
+CHAMFER_DISTANCE = 1
+
+housing = s3d.extrude("housing", s3d.rect(HOUSING_WIDTH, HOUSING_HEIGHT, r=SHOULDER_RADIUS), HOUSING_LENGTH)
+bore = s3d.extrude("bore", s3d.rect(HOUSING_WIDTH - 2 * WALL_THICKNESS, HOUSING_HEIGHT - 2 * WALL_THICKNESS, r=SHOULDER_RADIUS), HOUSING_LENGTH)
+s3d.cut(housing, bore)
+s3d.chamfer(housing, CHAMFER_DISTANCE, edges="top bottom")

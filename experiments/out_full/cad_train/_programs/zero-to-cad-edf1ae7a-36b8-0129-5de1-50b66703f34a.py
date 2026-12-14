@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+BEARING_OUTER_DIA = 30.0
+BEARING_HEIGHT = 6.0
+HOLE_DIA = 5.0
+HOLE_OFFSET_X = 30.0
+HOLE_OFFSET_Y = 20.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 4.0
+CHAMFER_DIST = 1.0
+FILLET_RADIUS = 1.5
+
+plate = s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.hole(plate, BEARING_OUTER_DIA, depth=BEARING_HEIGHT, on=(0, 0, PLATE_THICKNESS))
+s3d.hole(plate, HOLE_DIA, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))
+long_rib = s3d.at(s3d.box("First rib", PLATE_LENGTH - 2 * RIB_THICKNESS, RIB_THICKNESS, RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, long_rib)
+cross_rib = s3d.at(s3d.box("Second rib", RIB_THICKNESS, PLATE_WIDTH - 2 * RIB_THICKNESS, RIB_HEIGHT), z=PLATE_THICKNESS + RIB_HEIGHT)
+s3d.join(plate, cross_rib)
+s3d.chamfer(plate, CHAMFER_DIST, edges="side", angle=89.0)

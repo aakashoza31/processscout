@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 30.0
+BASE_THICKNESS = 8.0
+WALL_THICKNESS = 2.0
+CHAMFER_DIST = 1.0
+EYELET_DIAMETER = 15.0
+EYELET_REINF_WIDTH = 5.0
+EYELET_OFFSET = 10.0
+REINFORCEMENT_THICKNESS = BASE_THICKNESS
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 20.0
+NUM_HOLES = 4
+HOLE_CENTER_OFFSET_Y = BRACKET_WIDTH / 2 - 8.0
+HINGE_PIN_DIAMETER = 6.0
+
+eye_center_x = BRACKET_LENGTH / 2 - EYELET_OFFSET
+base = s3d.box("Bracket", BRACKET_LENGTH, BRACKET_WIDTH, BASE_THICKNESS)
+cavity = s3d.at(s3d.box("Cavity", BRACKET_LENGTH - 2 * WALL_THICKNESS, BRACKET_WIDTH - 2 * WALL_THICKNESS, BASE_THICKNESS - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(base, cavity)
+reinforcement_radius = EYELET_DIAMETER / 2 + EYELET_REINF_WIDTH
+reinforcement = s3d.at(s3d.cylinder("Eyelet reinforcement", reinforcement_radius * 2, REINFORCEMENT_THICKNESS), x=eye_center_x)
+s3d.join(base, reinforcement)
+s3d.hole(base, EYELET_DIAMETER, on=(eye_center_x, 0))
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES, 1, HOLE_SPACING).move(x=-BRACKET_LENGTH / 2 + HOLE_SPACING, y=HOLE_CENTER_OFFSET_Y))
+s3d.chamfer(base, CHAMFER_DIST, edges="top bottom")

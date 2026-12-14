@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+BODY_WIDTH = 30.0
+BODY_HEIGHT = 20.0
+BODY_LENGTH = 50.0
+INTERMEDIATE_SCALE = 0.8
+TIP_LENGTH = 30.0
+TIP_RADIUS = 12.0
+
+loft = s3d.loft("Loft",
+    s3d.at(s3d.rect(BODY_WIDTH, BODY_HEIGHT), z=0),
+    s3d.at(s3d.rect(BODY_WIDTH * INTERMEDIATE_SCALE, BODY_HEIGHT * INTERMEDIATE_SCALE), z=BODY_LENGTH),
+    s3d.at(s3d.circle(TIP_RADIUS * 2), z=BODY_LENGTH + TIP_LENGTH))

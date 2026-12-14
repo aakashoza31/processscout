@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100
+RAIL_WIDTH = 30
+RAIL_HEIGHT = 15
+FILLET_RADIUS = 2
+CENTRAL_HOLE_DIA = 4
+CENTRAL_HOLE_DEPTH = 8
+MOUNT_HOLE_DIA = 3
+MOUNT_CBORE_DIA = 5
+MOUNT_CBORE_DEPTH = 1.5
+MOUNT_HOLE_DEPTH = RAIL_HEIGHT - FILLET_RADIUS - 2
+SLOT_WIDTH = 6
+SLOT_DEPTH = 3
+RIB_WIDTH = RAIL_WIDTH - 4
+RIB_THICKNESS = 2
+RIB_HEIGHT = 4
+
+rail = s3d.box("Rail", RAIL_WIDTH, RAIL_HEIGHT, RAIL_LENGTH)
+s3d.fillet(rail, FILLET_RADIUS, edges="bottom")
+s3d.hole(rail, CENTRAL_HOLE_DIA, depth=CENTRAL_HOLE_DEPTH, on=s3d.Frame((0, 0, RAIL_LENGTH)))
+mounts = s3d.ring(2, RAIL_WIDTH / 3, start=0, angle=180, on=s3d.Frame((0, 0, RAIL_LENGTH)))
+s3d.hole(rail, MOUNT_HOLE_DIA, depth=MOUNT_HOLE_DEPTH, cbore=(MOUNT_CBORE_DIA, MOUNT_CBORE_DEPTH), on=mounts)
+s3d.pocket(rail, s3d.rect(SLOT_WIDTH, RAIL_HEIGHT - 2 * FILLET_RADIUS), depth=SLOT_DEPTH, on=s3d.Frame((0, 0, RAIL_LENGTH)))
+rib = s3d.at(s3d.box("TopRib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), z=RAIL_LENGTH)
+s3d.join(rail, rib)

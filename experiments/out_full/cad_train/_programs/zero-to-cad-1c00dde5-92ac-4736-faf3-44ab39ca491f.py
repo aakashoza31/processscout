@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 15.0
+SHELL_THICKNESS = 2.0
+GROOVE_WIDTH = 30.0
+GROOVE_DEPTH = 3.0
+GROOVE_LENGTH = 60.0
+CHAMFER_DISTANCE = 0.5
+CUTAWAY_WIDTH = 40.0
+CUTAWAY_HEIGHT = 20.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 30.0
+
+cutter_extra = SHELL_THICKNESS + 1.0
+plate = s3d.box("SquarePlate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(GROOVE_LENGTH, GROOVE_WIDTH), depth=GROOVE_DEPTH)
+cavity = s3d.box("Shell cavity", PLATE_LENGTH - 2 * SHELL_THICKNESS, PLATE_WIDTH - 2 * SHELL_THICKNESS, PLATE_THICKNESS - 2 * SHELL_THICKNESS)
+s3d.cut(plate, s3d.at(cavity, z=SHELL_THICKNESS))
+cutaway = s3d.box("Cutaway cutter", CUTAWAY_WIDTH, PLATE_THICKNESS + cutter_extra, CUTAWAY_HEIGHT)
+s3d.cut(plate, s3d.at(cutaway, x=-CUTAWAY_WIDTH / 2, y=PLATE_WIDTH / 2 - (PLATE_THICKNESS + cutter_extra) / 2, z=0))
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, MOUNT_HOLE_SPACING, MOUNT_HOLE_SPACING))
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="side", angle=30)

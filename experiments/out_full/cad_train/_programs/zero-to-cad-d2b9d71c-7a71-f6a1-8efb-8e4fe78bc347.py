@@ -1,0 +1,39 @@
+import sand3d as s3d
+
+BEAM_LENGTH = 80.0
+BEAM_HEIGHT = 40.0
+BEAM_WIDTH = 20.0
+FLANGE_THICKNESS = 4.0
+WEB_THICKNESS = 3.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 5.0
+SLOT_WIDTH = 6.0
+SLOT_DEPTH = 2.0
+RIB_HEIGHT = 10.0
+RIB_THICKNESS = 2.0
+
+beam = s3d.extrude("IBeam", s3d.poly([
+    (-BEAM_WIDTH / 2, -BEAM_HEIGHT / 2),
+    (-WEB_THICKNESS / 2, -BEAM_HEIGHT / 2),
+    (-WEB_THICKNESS / 2, -FLANGE_THICKNESS / 2),
+    (WEB_THICKNESS / 2, -FLANGE_THICKNESS / 2),
+    (BEAM_WIDTH / 2, -FLANGE_THICKNESS / 2),
+    (BEAM_WIDTH / 2, FLANGE_THICKNESS / 2),
+    (WEB_THICKNESS / 2, FLANGE_THICKNESS / 2),
+    (WEB_THICKNESS / 2, BEAM_HEIGHT / 2),
+    (-WEB_THICKNESS / 2, BEAM_HEIGHT / 2),
+    (-WEB_THICKNESS / 2, FLANGE_THICKNESS / 2),
+    (-BEAM_WIDTH / 2, FLANGE_THICKNESS / 2),
+]), BEAM_LENGTH)
+beam = s3d.at(beam, rx=90)
+beam = s3d.at(beam, y=BEAM_LENGTH / 2, z=BEAM_HEIGHT / 2)
+s3d.hole(beam, HOLE_DIAMETER, depth=BEAM_WIDTH + BEAM_LENGTH,
+         on=[s3d.Frame((0, 0, FLANGE_THICKNESS / 2), normal=(1, 0, 0)),
+             s3d.Frame((0, 0, BEAM_HEIGHT - FLANGE_THICKNESS / 2), normal=(1, 0, 0))])
+slot = s3d.box("slot", SLOT_WIDTH, FLANGE_THICKNESS + CHAMFER_DISTANCE, SLOT_DEPTH)
+slot = s3d.at(slot, x=0, y=-BEAM_LENGTH / 2 + (FLANGE_THICKNESS + CHAMFER_DISTANCE) / 2,
+              z=FLANGE_THICKNESS / 2)
+s3d.cut(beam, slot)
+rib = s3d.box("rib", RIB_THICKNESS, FLANGE_THICKNESS, RIB_HEIGHT)
+rib = s3d.at(rib, x=0, y=-BEAM_LENGTH / 2 + FLANGE_THICKNESS / 2, z=BEAM_HEIGHT / 4)
+s3d.join(beam, rib)

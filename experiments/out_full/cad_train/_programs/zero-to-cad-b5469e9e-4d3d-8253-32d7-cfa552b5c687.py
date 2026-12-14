@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+OVERALL_DIAMETER = 80.0
+LID_THICKNESS = 8.0
+SKIRT_HEIGHT = 12.0
+SKIRT_THICKNESS = 4.0
+RIB_WIDTH = 4.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 6.0
+RIB_COUNT = 12
+HOLE_DIAMETER = 3.0
+HOLE_CLEARANCE = 5.0
+HOLE_GRID_ROWS = 4
+HOLE_GRID_COLS = 4
+HOLE_SPACING = 12.0
+CHAMFER_DIST = 0.5
+
+BASE_RADIUS = OVERALL_DIAMETER / 2 - SKIRT_THICKNESS
+OUTER_RADIUS = OVERALL_DIAMETER / 2
+RIB_RADIUS = OVERALL_DIAMETER / 2 + RIB_THICKNESS / 2
+BOOLEAN_EXTRA_DEPTH = LID_THICKNESS + SKIRT_HEIGHT + RIB_HEIGHT
+
+base = s3d.cylinder("base", BASE_RADIUS * 2, LID_THICKNESS)
+skirt_outer = s3d.cylinder("skirt outer", OUTER_RADIUS * 2, SKIRT_HEIGHT)
+skirt_inner = s3d.cylinder("skirt inner", BASE_RADIUS * 2, SKIRT_HEIGHT)
+skirt = s3d.cut(skirt_outer, skirt_inner)
+s3d.join(base, skirt)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), z=LID_THICKNESS)
+ribs = s3d.at(ribs, on=s3d.ring(RIB_COUNT, RIB_RADIUS))
+s3d.join(base, ribs)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(HOLE_GRID_COLS, HOLE_GRID_ROWS, HOLE_SPACING, HOLE_SPACING))
+s3d.chamfer(base, CHAMFER_DIST, angle=30)

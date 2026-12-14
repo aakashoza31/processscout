@@ -1,0 +1,28 @@
+import sand3d as s3d
+OUTER_HALF_X = 30
+OUTER_HALF_Y = 27
+INNER_HALF_X = 27
+INNER_HALF_Y = 24
+BASE_THICKNESS = 3
+RIM_HEIGHT = 3
+LARGE_HOLE_X = 18
+LARGE_HOLE_Y = 15
+LARGE_HOLE_RADIUS = 2.5
+LARGE_HOLE_DEPTH = 2
+SMALL_HOLE_X = 23
+SMALL_HOLE_Y = 20
+SMALL_HOLE_RADIUS = 1.5
+OUTER_X = 2 * OUTER_HALF_X
+OUTER_Y = 2 * OUTER_HALF_Y
+INNER_X = 2 * INNER_HALF_X
+INNER_Y = 2 * INNER_HALF_Y
+RIM_Z = BASE_THICKNESS + RIM_HEIGHT
+part = s3d.box("Part", OUTER_X, OUTER_Y, BASE_THICKNESS)
+rim = s3d.box("Rim", OUTER_X, OUTER_Y, RIM_HEIGHT)
+rim = s3d.at(rim, z=BASE_THICKNESS)
+opening = s3d.box("Rim opening", INNER_X, INNER_Y, RIM_Z)
+opening = s3d.at(opening, z=BASE_THICKNESS)
+rim = s3d.cut(rim, opening)
+s3d.join(part, rim)
+s3d.hole(part, 2 * LARGE_HOLE_RADIUS, depth=LARGE_HOLE_DEPTH, on=s3d.grid(2, 2, 2 * LARGE_HOLE_X, 2 * LARGE_HOLE_Y))
+s3d.hole(part, 2 * SMALL_HOLE_RADIUS, on=s3d.grid(2, 2, 2 * SMALL_HOLE_X, 2 * SMALL_HOLE_Y))

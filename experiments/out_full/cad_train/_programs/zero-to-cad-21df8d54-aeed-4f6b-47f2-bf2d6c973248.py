@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60
+WALL_THICKNESS = 5
+CAP_LENGTH = 30
+FLANGE_THICKNESS = 4
+FLANGE_DIAMETER = 45
+SET_SCREW_DIAMETER = 4
+SET_SCREW_COUNTERBORE_DIAMETER = 8
+SET_SCREW_COUNTERBORE_DEPTH = 6
+SET_SCREW_Z = CAP_LENGTH - 10
+SET_SCREW_CENTER_RADIUS = OUTER_DIAMETER / 2 - WALL_THICKNESS / 2
+
+cap = s3d.cylinder("cap", OUTER_DIAMETER, CAP_LENGTH)
+lower_cavity = s3d.cylinder("lower cavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, CAP_LENGTH - FLANGE_THICKNESS)
+cap = s3d.cut(cap, lower_cavity)
+upper_cavity = s3d.at(s3d.cylinder("upper cavity", FLANGE_DIAMETER, FLANGE_THICKNESS), z=CAP_LENGTH - FLANGE_THICKNESS)
+cap = s3d.cut(cap, upper_cavity)
+s3d.hole(cap, SET_SCREW_DIAMETER, on=s3d.Frame((0, SET_SCREW_CENTER_RADIUS, SET_SCREW_Z), normal=(1, 0, 0)))

@@ -1,0 +1,20 @@
+import sand3d as s3d
+import math
+
+FLANGE_WIDTH = 80.0
+FLANGE_LENGTH = 80.0
+FLANGE_THICKNESS = 10.0
+TAPER_ANGLE = 5.0
+INNER_CUT_WIDTH = 40.0
+INNER_CUT_LENGTH = 24.0
+FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 8.0
+HOLE_PATTERN_RADIUS = 25.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 5.0
+
+flange = s3d.extrude("Flange", s3d.rect(FLANGE_WIDTH, FLANGE_LENGTH), FLANGE_THICKNESS, taper=TAPER_ANGLE)
+s3d.pocket(flange, s3d.rect(INNER_CUT_WIDTH, INNER_CUT_LENGTH, r=FILLET_RADIUS), depth=FLANGE_THICKNESS)
+s3d.hole(flange, HOLE_DIAMETER, on=s3d.ring(3, HOLE_PATTERN_RADIUS, start=0, angle=360))
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=FLANGE_THICKNESS)
+s3d.join(flange, boss)

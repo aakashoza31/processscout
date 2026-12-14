@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+HALF_LENGTH = 482.6
+BAR_WIDTH = 25.4
+EXTRUSION_DEPTH = 6.35
+
+bar = s3d.box("MirroredBar", 2 * HALF_LENGTH, BAR_WIDTH, EXTRUSION_DEPTH)

@@ -1,0 +1,37 @@
+import sand3d as s3d
+
+BOX_WIDTH = 80
+BOX_DEPTH = 50
+HEIGHT = 60
+WALL_THICKNESS = 4
+BASE_FILLET = 5
+VENT_DIA = 12
+VENT_Z_OFFSET = 30
+VENT_Y_OFFSET = 0
+SENSOR_HOLE_DIA = 8
+SENSOR_OFFSET_X = 20
+SENSOR_OFFSET_Y = 0
+RIB_WIDTH = 6
+RIB_HEIGHT = 10
+RIB_DEPTH = 2
+RIB_COUNT = 4
+MOUNT_HOLE_DIA = 4
+MOUNT_SPACING = 30
+MOUNT_OFFSET = 20
+
+INNER_WIDTH = BOX_WIDTH - 2 * WALL_THICKNESS
+INNER_DEPTH = BOX_DEPTH - 2 * WALL_THICKNESS
+ROOF_THICKNESS = WALL_THICKNESS
+CUTTER_DEPTH = WALL_THICKNESS * 2
+TOP_HOLE_DIA = min(BOX_WIDTH, BOX_DEPTH) * 0.98
+
+housing = s3d.box("housing", BOX_WIDTH, BOX_DEPTH, HEIGHT)
+s3d.fillet(housing, BASE_FILLET, edges="bottom")
+interior = s3d.at(s3d.box("interior", INNER_WIDTH, INNER_DEPTH, HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(housing, interior)
+s3d.hole(housing, TOP_HOLE_DIA, on=housing.face("top"), depth=CUTTER_DEPTH)
+s3d.hole(housing, VENT_DIA, on=s3d.Frame((BOX_WIDTH / 2, VENT_Y_OFFSET, VENT_Z_OFFSET), normal=(1, 0, 0)), depth=CUTTER_DEPTH)
+s3d.hole(housing, SENSOR_HOLE_DIA, on=s3d.Frame((BOX_WIDTH / 2, SENSOR_OFFSET_X, SENSOR_OFFSET_Y), normal=(1, 0, 0)), depth=CUTTER_DEPTH)
+ribs = s3d.at(s3d.box("rib", RIB_DEPTH, RIB_WIDTH, RIB_HEIGHT), on=s3d.grid(1, RIB_COUNT, BOX_DEPTH / (RIB_COUNT + 1), on=s3d.Frame((BOX_WIDTH / 2 - RIB_DEPTH / 2, 0, WALL_THICKNESS))))
+s3d.join(housing, ribs)
+s3d.hole(housing, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_SPACING, 0).move(y=MOUNT_OFFSET), depth=WALL_THICKNESS * 2)

@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+SIDE_LENGTH = 41.92
+FIRST_DEPTH = 10
+SECOND_DEPTH = 20.68
+TOTAL_DEPTH = FIRST_DEPTH + SECOND_DEPTH
+
+part = s3d.extrude("ExtrudedSquare", s3d.rect(SIDE_LENGTH, SIDE_LENGTH), TOTAL_DEPTH)

@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+CENTRAL_POCKET_LENGTH = 30.0
+CENTRAL_POCKET_WIDTH = 20.0
+CENTRAL_POCKET_DEPTH = 2.0
+SIDE_NOTCH_LENGTH = 10.0
+SIDE_NOTCH_WIDTH = 5.0
+SIDE_NOTCH_DEPTH = 3.0
+T_FRAME_HEIGHT = 15.0
+T_BEAM_WIDTH = 40.0
+T_BEAM_THICKNESS = 8.0
+T_STEM_WIDTH = 8.0
+HOLE_DIAMETER = 4.0
+HOLE_DEPTH = BASE_THICKNESS + T_FRAME_HEIGHT
+CHAMFER_SIZE = 0.5
+
+part = s3d.extrude("Part", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_THICKNESS)
+s3d.pocket(part, s3d.rect(CENTRAL_POCKET_LENGTH, CENTRAL_POCKET_WIDTH), depth=CENTRAL_POCKET_DEPTH)
+notches = s3d.extrude("notches", s3d.rect(SIDE_NOTCH_LENGTH, SIDE_NOTCH_WIDTH), SIDE_NOTCH_DEPTH)
+s3d.at(notches, x=-BASE_LENGTH / 2 + SIDE_NOTCH_LENGTH / 2, z=BASE_THICKNESS - SIDE_NOTCH_DEPTH)
+s3d.cut(part, notches, s3d.transform(s3d.copy(notches), x=BASE_LENGTH - SIDE_NOTCH_LENGTH))
+stem = s3d.at(s3d.box("Stem", T_STEM_WIDTH, T_STEM_WIDTH, T_FRAME_HEIGHT), z=BASE_THICKNESS)
+beam = s3d.at(s3d.box("Beam", T_BEAM_WIDTH, T_BEAM_THICKNESS, T_FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(part, stem, beam)
+s3d.chamfer(part, CHAMFER_SIZE, edges="side")
+holes = [(-30.0, -20.0), (-10.0, -20.0), (10.0, -20.0), (30.0, -20.0), (-30.0, 0.0), (-10.0, 0.0), (10.0, 0.0), (30.0, 0.0), (-20.0, 20.0), (20.0, 20.0)]
+s3d.hole(part, HOLE_DIAMETER, on=holes, depth=HOLE_DEPTH)

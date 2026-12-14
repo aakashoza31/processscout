@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BODY_LENGTH = 192.0
+BODY_WIDTH = 82.0
+BODY_HEIGHT = 69.0
+HOLE_DIAMETER = 25.3
+HOLE_X_SPACING = 36.46
+HOLE_Y = -13.95
+POCKET_LENGTH = 88.67
+POCKET_WIDTH = 69.0
+POCKET_DEPTH = 55.0
+
+part = s3d.box("Part", BODY_LENGTH, BODY_WIDTH, BODY_HEIGHT)
+s3d.hole(part, HOLE_DIAMETER, on=[(21.8, HOLE_Y), (21.8 + HOLE_X_SPACING, HOLE_Y)])
+s3d.pocket(part, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=part.face("top").move(x=44.33))

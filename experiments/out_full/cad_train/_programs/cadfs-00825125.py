@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+HALF_WIDTH = 6.2738
+HALF_LENGTH = 11.3284
+FLANGE_HALF_LENGTH = 16.2052
+BASE_HEIGHT = 22.4282
+FLANGE_THICKNESS = 2.4765
+BOSS_RADIUS = 6.2738
+BOSS_CENTER_Y = 5.0546
+BOSS_HEIGHT = 4.2672
+STEM_RADIUS = 3.3909
+STEM_HEIGHT = 5.334
+HANDLE_HALF_WIDTH = 1.905
+HANDLE_TOP_ARC_Y = 20.9804
+HANDLE_BOTTOM_ARC_Y = -10.8712
+HANDLE_THICKNESS = 1.4732
+
+base = s3d.extrude("base", s3d.rect(2 * HALF_WIDTH, 2 * HALF_LENGTH), BASE_HEIGHT)
+flange = s3d.extrude("flange", s3d.rect(2 * HALF_WIDTH, 2 * FLANGE_HALF_LENGTH), FLANGE_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), y=BOSS_CENTER_Y, z=BASE_HEIGHT)
+stem = s3d.at(s3d.cylinder("stem", 2 * STEM_RADIUS, STEM_HEIGHT), y=BOSS_CENTER_Y, z=BASE_HEIGHT + BOSS_HEIGHT)
+handle_profile = s3d.poly([
+    s3d.arc(center=(0, HANDLE_TOP_ARC_Y), r=HANDLE_HALF_WIDTH, start=0, end=180),
+    (-HANDLE_HALF_WIDTH, HANDLE_BOTTOM_ARC_Y),
+    s3d.arc(center=(0, HANDLE_BOTTOM_ARC_Y), r=HANDLE_HALF_WIDTH, start=180, end=360),
+    (HANDLE_HALF_WIDTH, HANDLE_TOP_ARC_Y),
+])
+handle = s3d.at(s3d.extrude("handle", handle_profile, HANDLE_THICKNESS), z=BASE_HEIGHT + BOSS_HEIGHT + STEM_HEIGHT)
+s3d.join(base, flange, boss, stem, handle)

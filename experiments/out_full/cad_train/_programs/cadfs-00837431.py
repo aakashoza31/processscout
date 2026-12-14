@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+RADIUS = 3.9
+DEPTH = 5.8
+TOP_CHAMFER = 0.5
+BOTTOM_CHAMFER = 0.2
+SEGMENT_COUNT = 96
+
+body = s3d.revolve("ChamferedCylinder", [(0, 0), (RADIUS - BOTTOM_CHAMFER, 0), (RADIUS, BOTTOM_CHAMFER), (RADIUS, DEPTH - TOP_CHAMFER), (RADIUS - TOP_CHAMFER, DEPTH), (0, DEPTH)])

@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 30.0
+COLLAR_HEIGHT = 15.0
+WALL_THICKNESS = (OUTER_DIAMETER - INNER_DIAMETER) / 2.0
+SLOT_WIDTH = 8.0
+SLOT_DEPTH = WALL_THICKNESS * 0.85
+CHAMFER_DISTANCE = 1.0
+SET_SCREW_DIAMETER = 5.0
+SET_SCREW_DEPTH = COLLAR_HEIGHT * 0.4
+
+collar = s3d.cylinder("Collar", OUTER_DIAMETER, COLLAR_HEIGHT)
+s3d.hole(collar, INNER_DIAMETER, depth=COLLAR_HEIGHT)
+slot = s3d.box("Slot cutter", SLOT_WIDTH, COLLAR_HEIGHT, SLOT_DEPTH + 2.0)
+slot = s3d.at(slot, x=OUTER_DIAMETER / 2.0 - SLOT_DEPTH / 2.0, z=0)
+s3d.cut(collar, s3d.at(slot, on=s3d.ring(3, 0).turn()))

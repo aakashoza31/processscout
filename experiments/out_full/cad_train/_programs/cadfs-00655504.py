@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+X_LEFT = -41.8
+X_RIGHT = 17.4
+Y_BOTTOM = -24.82
+Y_TOP = 23.78
+EXTRUSION_OFFSET = 25.4
+EXTRUSION_DEPTH = 36.068
+FILLET_RADIUS = 5.08
+
+X_LENGTH = X_RIGHT - X_LEFT
+Y_LENGTH = Y_TOP - Y_BOTTOM
+X_CENTER = (X_LEFT + X_RIGHT) / 2
+Y_CENTER = (Y_BOTTOM + Y_TOP) / 2
+ARC_CENTER_Y = Y_BOTTOM + FILLET_RADIUS
+ARC_CENTER_Z = EXTRUSION_DEPTH - FILLET_RADIUS
+
+section = s3d.poly([
+    (Y_BOTTOM - Y_CENTER, 0),
+    (Y_TOP - Y_CENTER, 0),
+    (Y_TOP - Y_CENTER, EXTRUSION_DEPTH),
+    (ARC_CENTER_Y - Y_CENTER, EXTRUSION_DEPTH),
+    s3d.arc(center=(ARC_CENTER_Y - Y_CENTER, ARC_CENTER_Z), r=FILLET_RADIUS, start=90, end=180),
+    (Y_BOTTOM - Y_CENTER, FILLET_RADIUS),
+])
+part = s3d.extrude("FilletedExtrusion", section, X_LENGTH,
+                   on=s3d.Frame((-X_LENGTH / 2, 0, 0), normal=(1, 0, 0), up=(0, 0, 1)))

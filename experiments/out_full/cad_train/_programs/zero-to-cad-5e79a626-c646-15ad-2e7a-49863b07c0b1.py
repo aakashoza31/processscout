@@ -1,0 +1,28 @@
+import sand3d as s3d
+OUTER_RADIUS = 30.0
+HOUSING_HEIGHT = 50.0
+WALL_THICKNESS = 2.0
+OPENING_RADIUS = 15.0
+OPENING_DEPTH = WALL_THICKNESS + 0.5
+CHAMFER_DISTANCE = 0.5
+RIB_WIDTH = 4.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 8.0
+RIB_COUNT = 8
+MOUNTING_HOLE_DIAMETER = 4.0
+MOUNTING_HOLE_COUNT = 6
+MOUNTING_HOLE_Z = HOUSING_HEIGHT / 2
+RIB_CENTER_RADIUS = OUTER_RADIUS - WALL_THICKNESS / 2 + RIB_WIDTH / 2
+HOLE_DEPTH = WALL_THICKNESS + 2
+housing = s3d.cylinder("housing", OUTER_RADIUS * 2, HOUSING_HEIGHT)
+cavity = s3d.at(s3d.cylinder("cavity", (OUTER_RADIUS - WALL_THICKNESS) * 2, HOUSING_HEIGHT - WALL_THICKNESS * 2), z=WALL_THICKNESS)
+s3d.cut(housing, cavity)
+opening = s3d.at(s3d.cylinder("opening", OPENING_RADIUS * 2, OPENING_DEPTH), z=HOUSING_HEIGHT - WALL_THICKNESS)
+s3d.cut(housing, opening)
+s3d.chamfer(housing, CHAMFER_DISTANCE, angle=20)
+def rib(angle):
+    part = s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT)
+    return s3d.at(part, x=RIB_CENTER_RADIUS, z=HOUSING_HEIGHT / 2 - RIB_HEIGHT / 2, on=s3d.Frame().turn(rz=angle))
+ribs = [rib(i * 360 / RIB_COUNT) for i in range(RIB_COUNT)]
+s3d.join(housing, ribs)
+s3d.hole(housing, MOUNTING_HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.ring(MOUNTING_HOLE_COUNT, OUTER_RADIUS - WALL_THICKNESS / 2).offset(MOUNTING_HOLE_Z))

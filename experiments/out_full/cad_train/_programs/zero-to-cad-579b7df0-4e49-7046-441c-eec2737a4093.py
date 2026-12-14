@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40.0
+BLOCK_HEIGHT = 30.0
+WALL_THICKNESS = 4.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 8.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 6.0
+NUM_HOLES = 6
+CHAMFER_SIZE = 1.0
+TAB_WIDTH = 12.0
+TAB_LENGTH = 30.0
+TAB_THICKNESS = 4.0
+
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+HOLE_RING_RADIUS = INNER_RADIUS - 5.0
+TAB_POS = OUTER_RADIUS + WALL_THICKNESS + TAB_THICKNESS / 2
+CAVITY_DEPTH = BLOCK_HEIGHT - 2 * WALL_THICKNESS
+RIB_BASE = BLOCK_HEIGHT - RIB_HEIGHT
+TAB_BASE = BLOCK_HEIGHT - TAB_THICKNESS / 2
+
+base = s3d.cylinder("shell", 2 * OUTER_RADIUS, BLOCK_HEIGHT)
+cavity = s3d.at(s3d.cylinder("cavity", 2 * INNER_RADIUS, CAVITY_DEPTH), z=WALL_THICKNESS)
+s3d.cut(base, cavity)
+rib = s3d.at(s3d.tube("annular rib", 2 * (OUTER_RADIUS + RIB_THICKNESS), 2 * OUTER_RADIUS, RIB_HEIGHT), z=RIB_BASE)
+s3d.join(base, rib)
+tabs = s3d.at(s3d.box("tab", TAB_WIDTH, TAB_LENGTH, TAB_THICKNESS), x=TAB_POS, z=TAB_BASE)
+other_tab = s3d.transform(s3d.copy(tabs), mirror="x")
+s3d.join(base, tabs, other_tab)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.ring(NUM_HOLES, HOLE_RING_RADIUS).move(z=BLOCK_HEIGHT))
+s3d.chamfer(base, CHAMFER_SIZE, angle=30)

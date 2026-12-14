@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+NUM_CORRUGATIONS = 6
+INNER_R = 12.0
+BASE_OUTER_R = 20.0
+DELTA = 4.0
+SEGMENT_COUNT = NUM_CORRUGATIONS * 2
+SEG_H = LENGTH / SEGMENT_COUNT
+
+s3d.revolve("CorrugatedTube", [
+    (INNER_R, 0),
+    (BASE_OUTER_R + DELTA, 0),
+    (BASE_OUTER_R - DELTA, SEG_H),
+    (BASE_OUTER_R + DELTA, SEG_H * 2),
+    (BASE_OUTER_R - DELTA, SEG_H * 3),
+    (BASE_OUTER_R + DELTA, SEG_H * 4),
+    (BASE_OUTER_R - DELTA, SEG_H * 5),
+    (BASE_OUTER_R + DELTA, SEG_H * 6),
+    (BASE_OUTER_R - DELTA, SEG_H * 7),
+    (BASE_OUTER_R + DELTA, SEG_H * 8),
+    (BASE_OUTER_R - DELTA, SEG_H * 9),
+    (BASE_OUTER_R + DELTA, SEG_H * 10),
+    (BASE_OUTER_R - DELTA, SEG_H * 11),
+    (BASE_OUTER_R + DELTA, LENGTH),
+    (INNER_R, LENGTH),
+])

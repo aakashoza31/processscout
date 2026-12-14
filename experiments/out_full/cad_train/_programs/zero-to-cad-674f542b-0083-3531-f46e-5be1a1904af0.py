@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 80.0
+BASE_THICKNESS = 6.0
+FRAME_OUTER = 70.0
+FRAME_INNER = 40.0
+FRAME_HEIGHT = 8.0
+HOLE_DIAMETER = 5.0
+PERIMETER_FILLET = 2.0
+HOLE_SPACING = 12.0
+HOLE_COUNT_PER_AXIS = 3
+
+plate = s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+s3d.fillet(plate, PERIMETER_FILLET, edges="side")
+frame = s3d.at(s3d.extrude("frame", s3d.rect(FRAME_OUTER, FRAME_OUTER), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(plate, frame)
+s3d.pocket(plate, s3d.rect(FRAME_INNER, FRAME_INNER), depth=FRAME_HEIGHT, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT_PER_AXIS, HOLE_COUNT_PER_AXIS, HOLE_SPACING, HOLE_SPACING))

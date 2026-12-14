@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+LENGTH = 40.0
+OUTER_RADIUS = 50.0
+INNER_FRONT_RADIUS = 37.0
+INNER_BACK_RADIUS = 26.0
+LIP_LENGTH = 1.0
+ARC_MID_X = 20.26
+ARC_MID_RADIUS = 34.2
+HOLE_OFFSET = 43.0
+HOLE_RADIUS = 3.5
+HOLE_DEPTH = 25.0
+SLOT_WIDTH = 3.0
+SLOT_DEPTH = 25.0
+SLOT_ANGLE = 30.0
+
+profile = s3d.poly([(OUTER_RADIUS, 0), (OUTER_RADIUS, LENGTH), (INNER_BACK_RADIUS, LENGTH), (INNER_BACK_RADIUS, LENGTH - LIP_LENGTH), s3d.arc(through=(ARC_MID_RADIUS, ARC_MID_X), to=(INNER_FRONT_RADIUS, 0))])
+body = s3d.revolve("Ring", profile)
+body = s3d.at(body, ry=90, z=OUTER_RADIUS)
+s3d.hole(body, HOLE_RADIUS * 2, depth=HOLE_DEPTH, on=s3d.Frame((HOLE_DEPTH / 2, HOLE_OFFSET, OUTER_RADIUS), normal=(1, 0, 0)))
+slot = s3d.box("AngledSplit", SLOT_DEPTH, 120, SLOT_WIDTH)
+slot = s3d.at(slot, x=LENGTH - SLOT_DEPTH, z=OUTER_RADIUS, rx=SLOT_ANGLE)
+s3d.cut(body, slot)

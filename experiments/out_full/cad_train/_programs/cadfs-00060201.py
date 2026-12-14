@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+HALF_SIDE = 1066.8
+SIDE_LENGTH = 2 * HALF_SIDE
+EXTRUSION_DEPTH = 25.4
+HALF_DEPTH = EXTRUSION_DEPTH / 2
+
+prism = s3d.extrude("ExtrudedRectangle", s3d.rect(SIDE_LENGTH, SIDE_LENGTH), EXTRUSION_DEPTH)

@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+GEAR_HEIGHT = 50.0
+SMALL_RADIUS = 10.0
+LARGE_RADIUS = 30.0
+HUB_RADIUS = 12.0
+HUB_HEIGHT = 8.0
+TOOTH_COUNT = 20
+TOOTH_WIDTH = 2.5
+TOOTH_DEPTH = 5.0
+CHAMFER_DISTANCE = 0.5
+
+gear_body = s3d.cone("gear_body", 2 * (LARGE_RADIUS - TOOTH_WIDTH / 2) + 1, GEAR_HEIGHT, d2=2 * SMALL_RADIUS)
+hub = s3d.at(s3d.cylinder("hub", 2 * HUB_RADIUS, HUB_HEIGHT), z=GEAR_HEIGHT)
+s3d.chamfer(hub, CHAMFER_DISTANCE)

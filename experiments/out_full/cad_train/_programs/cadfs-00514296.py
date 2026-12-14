@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 25
+CENTER_HOLE_RADIUS = 2.5
+SIDE_HOLE_RADIUS = 1.6
+SIDE_HOLE_OFFSET = 15
+THICKNESS = 2
+EXTRUSION_OFFSET = 25
+
+plate = s3d.extrude("ExtrudedCircularPlate", s3d.circle(2 * OUTER_RADIUS), THICKNESS)
+s3d.hole(plate, 2 * CENTER_HOLE_RADIUS)
+s3d.hole(plate, 2 * SIDE_HOLE_RADIUS, on=[(-SIDE_HOLE_OFFSET, 0), (SIDE_HOLE_OFFSET, 0)])

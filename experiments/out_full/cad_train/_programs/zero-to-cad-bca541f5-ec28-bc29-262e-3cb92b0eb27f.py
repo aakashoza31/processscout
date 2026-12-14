@@ -1,0 +1,19 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80
+BASE_HEIGHT = 20
+WALL_THICKNESS = 3
+CAVITY_RADIUS = 20
+CAVITY_HEIGHT = 15
+RIB_OFFSET = 5
+RIB_HEIGHT = 5
+CHAMFER_SIZE = 1
+MOUNT_HOLE_DIA = 5
+MOUNT_HOLE_RADIUS = OUTER_DIAMETER / 2 - WALL_THICKNESS - 5
+base = s3d.cylinder("Base", OUTER_DIAMETER, BASE_HEIGHT)
+s3d.chamfer(base, CHAMFER_SIZE, edges="top")
+s3d.cut(base, s3d.at(s3d.cylinder("Inner void", OUTER_DIAMETER - 2 * WALL_THICKNESS, BASE_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS))
+s3d.cut(base, s3d.cylinder("Central cavity", 2 * CAVITY_RADIUS, CAVITY_HEIGHT))
+rib = s3d.tube("Rib", OUTER_DIAMETER + RIB_OFFSET, OUTER_DIAMETER - RIB_OFFSET, RIB_HEIGHT)
+rib = s3d.at(rib, z=BASE_HEIGHT / 2 - RIB_HEIGHT / 2)
+s3d.join(base, rib)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.ring(4, MOUNT_HOLE_RADIUS))

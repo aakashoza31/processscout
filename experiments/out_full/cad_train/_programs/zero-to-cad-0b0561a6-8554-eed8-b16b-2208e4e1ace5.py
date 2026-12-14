@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 10.0
+TAPER_LENGTH = 20.0
+TAPER_WIDTH_END = 15.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 6.0
+SLOT_SPACING = 20.0
+SET_SCREW_DIA = 4.0
+SET_SCREW_HEAD_DIA = 8.0
+SET_SCREW_HEAD_DEPTH = 3.0
+CHAMFER_DIST = 1.0
+RIB_WIDTH = 6.0
+RIB_LENGTH = 12.0
+RIB_HEIGHT = 5.0
+RIB_OFFSET = 10.0
+
+arm = s3d.extrude("Arm", s3d.poly([(-ARM_LENGTH / 2, -ARM_WIDTH / 2), (ARM_LENGTH / 2 - TAPER_LENGTH, -ARM_WIDTH / 2), (ARM_LENGTH / 2, -TAPER_WIDTH_END / 2), (ARM_LENGTH / 2, TAPER_WIDTH_END / 2), (ARM_LENGTH / 2 - TAPER_LENGTH, ARM_WIDTH / 2), (-ARM_LENGTH / 2, ARM_WIDTH / 2)]), ARM_THICKNESS)
+slots = s3d.extrude("Slot tool", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), ARM_THICKNESS + 2.0)
+s3d.cut(arm, s3d.at(slots, on=s3d.grid(2, 1, SLOT_SPACING).move(x=0, z=-1)))
+s3d.hole(arm, SET_SCREW_DIA, on=(-ARM_LENGTH / 2 + 10, 0), cbore=(SET_SCREW_HEAD_DIA, SET_SCREW_HEAD_DEPTH))
+rib_z = ARM_THICKNESS - RIB_HEIGHT / 2
+rib_a = s3d.at(s3d.box("RibA", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), x=ARM_LENGTH / 2 - RIB_OFFSET - ARM_LENGTH / 2, z=rib_z)
+rib_b = s3d.at(s3d.box("RibB", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), x=ARM_LENGTH / 2 + RIB_OFFSET - ARM_LENGTH / 2, z=rib_z)
+s3d.join(arm, rib_a, rib_b)
+s3d.chamfer(arm, CHAMFER_DIST, edges="top")

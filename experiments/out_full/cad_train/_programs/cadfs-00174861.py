@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+HALF_LENGTH = 82.5
+HALF_WIDTH = 22.5
+END_CENTER = 65.0
+END_RADIUS = 22.5
+PLATE_THICKNESS = 1.0
+LARGE_HOLE_RADIUS = 5.0
+SMALL_HOLE_RADIUS = 1.2
+
+plate = s3d.extrude("Plate", s3d.slot(2 * (END_CENTER + END_RADIUS), 2 * END_RADIUS), PLATE_THICKNESS)
+s3d.hole(plate, 2 * LARGE_HOLE_RADIUS, on=(-END_CENTER, 0))
+s3d.hole(plate, 2 * SMALL_HOLE_RADIUS, on=(END_CENTER, 0))

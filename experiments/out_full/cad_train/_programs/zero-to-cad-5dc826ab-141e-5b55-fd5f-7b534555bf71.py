@@ -1,0 +1,26 @@
+import sand3d as s3d
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+RECESS_DEPTH = 20.0
+RECESS_MARGIN = 4.0
+FRONT_GROOVE_WIDTH = 6.0
+FRONT_GROOVE_DEPTH = 2.0
+FRONT_GROOVE_HEIGHT = 10.0
+LID_HEIGHT = 5.0
+HINGE_WIDTH = 2.0
+HINGE_THICKNESS = 1.0
+SNAP_LIP_HEIGHT = 2.5
+SNAP_LIP_THICKNESS = 1.0
+FRONT_FILLET_RADIUS = 3.0
+CHAMFER_DISTANCE = 0.5
+
+inner_length = OUTER_LENGTH - 2 * WALL_THICKNESS
+inner_width = OUTER_WIDTH - 2 * WALL_THICKNESS
+base = s3d.box("enclosure", OUTER_LENGTH, OUTER_WIDTH, OUTER_HEIGHT)
+cavity = s3d.at(s3d.box("cavity tool", inner_length, inner_width, OUTER_HEIGHT), z=0)
+s3d.cut(base, cavity)
+lid = s3d.at(s3d.box("lid", OUTER_LENGTH, OUTER_WIDTH, LID_HEIGHT), z=OUTER_HEIGHT - LID_HEIGHT)
+s3d.join(base, lid)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)

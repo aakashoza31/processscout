@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 90.0
+INNER_DIAMETER = 30.0
+HUB_DIAMETER = 50.0
+HUB_HEIGHT = 8.0
+WASHER_THICKNESS = 2.0
+SHELL_THICKNESS = 1.5
+FILLET_RADIUS = 1.0
+MOUNTING_HOLE_DIA = 4.0
+MOUNTING_HOLE_COUNT = 4
+MOUNTING_HOLE_RADIUS = 35.0
+NOTCH_WIDTH = 10.0
+NOTCH_HEIGHT = 5.0
+
+washer = s3d.extrude("washer", s3d.circle(OUTER_DIAMETER), WASHER_THICKNESS)
+s3d.hole(washer, INNER_DIAMETER)
+notch = s3d.at(s3d.box("notch", NOTCH_WIDTH, NOTCH_HEIGHT, WASHER_THICKNESS), x=OUTER_DIAMETER / 2 - NOTCH_WIDTH / 2)
+s3d.cut(washer, notch)
+hub = s3d.at(s3d.cylinder("hub", HUB_DIAMETER, HUB_HEIGHT), z=WASHER_THICKNESS)
+s3d.join(washer, hub)
+s3d.hole(washer, MOUNTING_HOLE_DIA, on=s3d.ring(MOUNTING_HOLE_COUNT, MOUNTING_HOLE_RADIUS))
+s3d.soften(washer, FILLET_RADIUS, angle=30)

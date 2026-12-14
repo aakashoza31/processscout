@@ -1,0 +1,25 @@
+import sand3d as s3d
+HOUSING_LENGTH = 80.0
+OUTER_DIAMETER = 60.0
+WALL_THICKNESS = 4.0
+GUIDE_DIAMETER = 12.0
+GUIDE_LENGTH = 40.0
+SPLIT_GAP_WIDTH = 2.0
+SPLIT_GAP_DEPTH = 6.0
+PORT_DIAMETER = 20.0
+PORT_OFFSET = 15.0
+FLANGE_THICKNESS = 8.0
+FLANGE_WIDTH = 30.0
+HOLE_DIAMETER = 5.0
+HOLE_PITCH = 20.0
+CHAMFER_DIST = 1.0
+
+housing = s3d.at(s3d.cylinder("Housing", OUTER_DIAMETER, HOUSING_LENGTH), z=0)
+s3d.hole(housing, OUTER_DIAMETER - 2 * WALL_THICKNESS)
+guide = s3d.at(s3d.cylinder("Piston guide", GUIDE_DIAMETER, GUIDE_LENGTH), z=HOUSING_LENGTH - GUIDE_LENGTH)
+s3d.join(housing, guide)
+slot = s3d.at(s3d.box("Split gap", SPLIT_GAP_WIDTH, HOUSING_LENGTH, SPLIT_GAP_DEPTH), x=OUTER_DIAMETER / 2 - WALL_THICKNESS - SPLIT_GAP_DEPTH / 2, y=-HOUSING_LENGTH / 2, z=HOUSING_LENGTH / 2 - SPLIT_GAP_DEPTH / 2)
+s3d.cut(housing, slot)
+flange = s3d.at(s3d.box("Port flange", FLANGE_WIDTH, OUTER_DIAMETER, FLANGE_THICKNESS), z=HOUSING_LENGTH)
+s3d.join(housing, flange)
+s3d.chamfer(housing, CHAMFER_DIST, edges="side")

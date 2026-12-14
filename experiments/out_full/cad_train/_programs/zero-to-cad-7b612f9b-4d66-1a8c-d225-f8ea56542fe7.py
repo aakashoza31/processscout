@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OVERALL_LENGTH = 80
+OVERALL_HEIGHT = 30
+THICKNESS = 10
+SLOT_WIDTH = 12
+SLOT_LONG = OVERALL_LENGTH * 0.6
+FILLET_RADIUS = 2
+CHAMFER_DIST = 1
+MOUNT_HOLE_DIAMETER = 5
+MOUNT_HOLE_EDGE = 5
+RIB_WIDTH = 8
+RIB_THICKNESS = 2
+
+base = s3d.extrude("Result", s3d.rect(OVERALL_LENGTH, OVERALL_HEIGHT, r=FILLET_RADIUS), THICKNESS)
+s3d.pocket(base, s3d.rect(SLOT_LONG, SLOT_WIDTH), depth=THICKNESS)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, OVERALL_LENGTH - 2 * MOUNT_HOLE_EDGE, OVERALL_HEIGHT - 2 * MOUNT_HOLE_EDGE))
+rib_length = OVERALL_HEIGHT - 2 * MOUNT_HOLE_EDGE
+rib = s3d.extrude("Rib", s3d.rect(RIB_WIDTH, rib_length), RIB_THICKNESS)
+rib = s3d.chamfer(rib, CHAMFER_DIST, edges="top")
+rib = s3d.at(rib, z=THICKNESS)
+s3d.join(base, rib)

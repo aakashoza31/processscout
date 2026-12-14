@@ -1,0 +1,25 @@
+import sand3d as s3d
+OUTER_RADIUS = 51.83
+WALL_THICKNESS = 5
+SHELL_HEIGHT = 70
+SHELL_BASE_Z = 25
+PLATE_X_MIN = 4.55
+PLATE_X_MAX = 104.78
+PLATE_Y_MIN = -40.15
+PLATE_Y_MAX = 39.68
+PLATE_THICKNESS = 15
+PLATE_BASE_Z = 25
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+PLATE_LENGTH_X = PLATE_X_MAX - PLATE_X_MIN
+PLATE_LENGTH_Y = PLATE_Y_MAX - PLATE_Y_MIN
+PLATE_CENTER_X = (PLATE_X_MIN + PLATE_X_MAX) / 2
+PLATE_CENTER_Y = (PLATE_Y_MIN + PLATE_Y_MAX) / 2
+BOX_CENTER_X = (PLATE_X_MAX - OUTER_RADIUS) / 2
+shell = s3d.cylinder("Hollow cylinder", 2 * OUTER_RADIUS, SHELL_HEIGHT)
+inner = s3d.cylinder("Interior cutter", 2 * INNER_RADIUS, SHELL_HEIGHT)
+inner = s3d.at(inner, z=WALL_THICKNESS)
+s3d.cut(shell, inner)
+shell = s3d.at(shell, x=-BOX_CENTER_X)
+plate = s3d.box("Rectangular plate", PLATE_LENGTH_X, PLATE_LENGTH_Y, PLATE_THICKNESS)
+plate = s3d.at(plate, x=PLATE_CENTER_X - BOX_CENTER_X, y=PLATE_CENTER_Y, z=0)
+s3d.join(shell, plate)

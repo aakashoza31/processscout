@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+WIDTH = 70.0
+DEPTH = 50.0
+THICKNESS = 5.0
+CHAMFER = 2.0
+MARGIN = 5.0
+RIB_HEIGHT = 6.0
+RIB_WIDTH = 30.0
+RIB_DEPTH = 20.0
+HOLE_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 8.0
+COUNTERSINK_DEPTH = 3.0
+
+plate = s3d.box("Part", WIDTH, DEPTH, THICKNESS)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), z=THICKNESS)
+s3d.join(plate, rib)
+s3d.chamfer(plate, CHAMFER)
+s3d.hole(plate, HOLE_DIAMETER, cbore=(COUNTERSINK_DIAMETER, COUNTERSINK_DEPTH), on=s3d.grid(2, 2, WIDTH - 2 * MARGIN, DEPTH - 2 * MARGIN))

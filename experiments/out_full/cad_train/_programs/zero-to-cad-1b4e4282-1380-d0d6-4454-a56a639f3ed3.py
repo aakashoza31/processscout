@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 40.0
+THICKNESS = 8.0
+RIB_RADIAL = 3.0
+RIB_TANGENTIAL = 5.0
+RIB_HEIGHT_VERT = 2.0
+RIB_COUNT = 12
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = THICKNESS * 0.6
+HOLE_PATTERN_RADIUS = 30.0
+HOLE_COUNT = 6
+FILLET_DISTANCE = 0.4
+
+result = s3d.extrude("flanged_ring", s3d.circle(OUTER_DIAMETER), THICKNESS)
+s3d.hole(result, INNER_DIAMETER)
+s3d.soften(result, FILLET_DISTANCE, angle=30)
+rib = s3d.at(s3d.box("rib", RIB_RADIAL, RIB_TANGENTIAL, RIB_HEIGHT_VERT), z=THICKNESS - RIB_HEIGHT_VERT / 2)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, OUTER_DIAMETER / 2 - RIB_RADIAL / 2))
+s3d.join(result, ribs)
+holes = s3d.ring(HOLE_COUNT, HOLE_PATTERN_RADIUS).move(z=THICKNESS - HOLE_DEPTH)
+s3d.hole(result, HOLE_DIAMETER, depth=HOLE_DEPTH, on=holes)

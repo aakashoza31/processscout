@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 450
+RECESS_DIAMETER = 350
+HOLE_DIAMETER = 100
+OVERALL_DEPTH = 100
+RECESS_DEPTH = 25
+
+wheel = s3d.tube("wheel", OUTER_DIAMETER, HOLE_DIAMETER, OVERALL_DEPTH)
+s3d.pocket(wheel, s3d.circle(RECESS_DIAMETER), depth=RECESS_DEPTH, on=wheel.face("top"))

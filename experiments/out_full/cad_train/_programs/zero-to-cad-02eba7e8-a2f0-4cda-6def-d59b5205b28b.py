@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+GEAR_TEETH = 26
+MODULE = 3.0
+PITCH_DIAMETER = GEAR_TEETH * MODULE
+GEAR_OUTER_RADIUS = PITCH_DIAMETER / 2 + 2.0
+GEAR_ROOT_RADIUS = PITCH_DIAMETER / 2 - 2.5
+HUB_RADIUS = 15.0
+STEP_RADIUS = 25.0
+HUB_HEIGHT = 5.0
+STEP_HEIGHT = 5.0
+GEAR_THICKNESS = 10.0
+CHAMFER_SIZE = 0.5
+HOLE_DIAMETER = 4.0
+HOLE_PATTERN_COUNT = 4
+HOLE_PATTERN_RADIUS = 12.0
+
+base = s3d.cylinder("Hub", 2 * HUB_RADIUS, HUB_HEIGHT)
+step = s3d.at(s3d.cylinder("Step", 2 * STEP_RADIUS, STEP_HEIGHT), z=HUB_HEIGHT)
+s3d.join(base, step)
+disc = s3d.at(s3d.cylinder("GearDisc", 2 * GEAR_OUTER_RADIUS, GEAR_THICKNESS), z=HUB_HEIGHT + STEP_HEIGHT)
+s3d.chamfer(disc, CHAMFER_SIZE, edges="top bottom")
+s3d.join(base, disc)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_PATTERN_COUNT, HOLE_PATTERN_RADIUS), depth=HUB_HEIGHT + STEP_HEIGHT)

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+FLANGE_DIAMETER = 80.0
+STEP_DIAMETER = 60.0
+BASE_THICKNESS = 8.0
+STEP_HEIGHT = 5.0
+CHAMFER_DISTANCE = 0.8
+M6_CLEARANCE = 6.8
+HOLE_COUNT = 8
+HOLE_PITCH_RADIUS = STEP_DIAMETER / 2 - 10.0
+RIB_WIDTH = 5.0
+RIB_DEPTH = 2.0
+RIB_LENGTH = FLANGE_DIAMETER * 0.6
+CLEARANCE = CHAMFER_DISTANCE
+CUTTER_DEPTH = BASE_THICKNESS + STEP_HEIGHT + RIB_DEPTH + 2 * CLEARANCE
+
+base = s3d.extrude("flanged_step_plate", s3d.circle(FLANGE_DIAMETER), BASE_THICKNESS)
+step = s3d.at(s3d.extrude("step", s3d.circle(STEP_DIAMETER), STEP_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, step)
+s3d.chamfer(base, CHAMFER_DISTANCE)
+s3d.hole(base, M6_CLEARANCE, depth=CUTTER_DEPTH, on=s3d.ring(HOLE_COUNT, HOLE_PITCH_RADIUS))
+rib_x = s3d.at(s3d.box("rib_x", RIB_LENGTH, RIB_WIDTH, RIB_DEPTH), z=-RIB_DEPTH)
+rib_y = s3d.at(s3d.box("rib_y", RIB_LENGTH, RIB_WIDTH, RIB_DEPTH), z=-RIB_DEPTH, rz=90)
+s3d.join(base, rib_x, rib_y)

@@ -1,0 +1,8 @@
+import sand3d as s3d
+OUTER_HALF_WIDTH = 70
+INNER_HALF_WIDTH = 35
+OVERALL_LENGTH = 1840
+END_BAR_DEPTH = 20
+SOLID_DEPTH = 20
+frame = s3d.extrude("ParametricFrame", s3d.rect(2 * OUTER_HALF_WIDTH, OVERALL_LENGTH), SOLID_DEPTH)
+s3d.pocket(frame, s3d.rect(2 * INNER_HALF_WIDTH, OVERALL_LENGTH - 2 * END_BAR_DEPTH), depth=SOLID_DEPTH)

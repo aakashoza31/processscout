@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+BASE_WIDTH = 90.0
+BASE_LENGTH = 70.0
+BASE_THICKNESS = 2.0
+TOP_WIDTH = 80.0
+TOP_LENGTH = 60.0
+LOFT_HEIGHT = 20.0
+CHAMFER_DISTANCE = 0.5
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 5.0
+RIB_OFFSET = 5.0
+CENTRAL_POCKET_WIDTH = 30.0
+CENTRAL_POCKET_LENGTH = 20.0
+CENTRAL_POCKET_DEPTH = 8.0
+BLIND_HOLE_DIAMETER = 5.0
+BLIND_HOLE_DEPTH = 8.0
+HOLE_ROWS = 3
+HOLE_COLUMNS = 4
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 20.0
+
+body = s3d.at(s3d.box("Base plate", BASE_WIDTH, BASE_LENGTH, BASE_THICKNESS), x=-5)
+lower = s3d.at(s3d.rect(BASE_WIDTH, BASE_LENGTH, chamfer=CHAMFER_DISTANCE), x=-5, z=BASE_THICKNESS)
+upper = s3d.at(s3d.rect(TOP_WIDTH, TOP_LENGTH, chamfer=CHAMFER_DISTANCE), x=-5, z=BASE_THICKNESS + LOFT_HEIGHT)
+taper = s3d.loft("Tapered body", lower, upper)
+s3d.join(body, taper)
+rib = s3d.at(s3d.box("Side rib", RIB_WIDTH, TOP_LENGTH, RIB_HEIGHT), x=BASE_WIDTH / 2 + RIB_OFFSET - 5, z=1)
+s3d.join(body, rib)
+s3d.pocket(body, s3d.rect(CENTRAL_POCKET_WIDTH, CENTRAL_POCKET_LENGTH), depth=CENTRAL_POCKET_DEPTH, on=body.face("top").move(x=-5))
+s3d.hole(body, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=s3d.grid(HOLE_COLUMNS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=-5))

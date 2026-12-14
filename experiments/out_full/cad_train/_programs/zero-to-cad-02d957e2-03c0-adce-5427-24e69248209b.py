@@ -1,0 +1,42 @@
+import sand3d as s3d
+
+HOUSING_LENGTH = 80.0
+HOUSING_WIDTH = 60.0
+HOUSING_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+BASE_PLATFORM_THICKNESS = 3.0
+VENT_AREA_LENGTH = 40.0
+VENT_AREA_WIDTH = 30.0
+VENT_SPACING_X = 5.0
+VENT_SPACING_Y = 5.0
+VENT_PATTERN_COLS = 8
+VENT_PATTERN_ROWS = 4
+VENT_HOLE_DIA = 2.0
+LATCH_WIDTH = 30.0
+LATCH_HEIGHT = 10.0
+LATCH_THICKNESS = 4.0
+FILLET_RADIUS = 1.5
+
+housing = s3d.box("housing", HOUSING_LENGTH, HOUSING_WIDTH, HOUSING_HEIGHT)
+cavity = s3d.at(
+    s3d.extrude("cavity", s3d.rect(HOUSING_LENGTH - 2 * WALL_THICKNESS, HOUSING_WIDTH - 2 * WALL_THICKNESS), HOUSING_HEIGHT - BASE_PLATFORM_THICKNESS + WALL_THICKNESS),
+    z=BASE_PLATFORM_THICKNESS,
+)
+s3d.cut(housing, cavity)
+
+vent_frames = s3d.grid(
+    VENT_PATTERN_COLS,
+    VENT_PATTERN_ROWS,
+    VENT_SPACING_X,
+    VENT_SPACING_Y,
+    on=s3d.Frame((0, 0, HOUSING_HEIGHT / 2), normal=(0, 1, 0), up=(0, 0, 1)),
+)
+s3d.hole(housing, VENT_HOLE_DIA, on=vent_frames)
+
+latch = s3d.at(
+    s3d.extrude("latch", s3d.rect(LATCH_WIDTH, LATCH_HEIGHT, r=FILLET_RADIUS), LATCH_THICKNESS),
+    y=-HOUSING_WIDTH / 2,
+    z=HOUSING_HEIGHT / 2,
+    rx=90,
+)
+s3d.join(housing, latch)

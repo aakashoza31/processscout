@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_HEIGHT = 8.0
+RIB_WIDTH = 30.0
+RIB_DEPTH = 20.0
+RIB_HEIGHT = 6.0
+HOLE_DIAMETER = 3.0
+COUNTERSINK_DIAMETER = 5.0
+COUNTERSINK_DEPTH = 2.0
+HOLE_SPACING = 12.0
+HOLE_COUNT = 6
+CHAMFER_SIZE = 0.5
+FILLET_RADIUS = 0.8
+OVERLAP = 0.5
+
+plate = s3d.extrude("base", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_SIZE), BASE_THICKNESS)
+frame = s3d.at(s3d.box("frame", BASE_LENGTH, BASE_WIDTH, FRAME_HEIGHT), z=BASE_THICKNESS - OVERLAP)
+s3d.join(plate, frame)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), z=BASE_THICKNESS + FRAME_HEIGHT - OVERLAP)
+s3d.fillet(rib, FILLET_RADIUS, edges="side")
+s3d.join(plate, rib)
+hole_frames = s3d.grid(HOLE_COUNT, 1, HOLE_SPACING)
+s3d.hole(plate, HOLE_DIAMETER, on=hole_frames)

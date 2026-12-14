@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+OVERALL_LENGTH = 31.0
+OVERALL_WIDTH = 14.0
+THICKNESS = 4.0
+CENTER_HOLE_DIAMETER = 5.2
+SIDE_HOLE_DIAMETER = 3.4
+SIDE_HOLE_OFFSET = 11.0
+CHAMFER_WIDTH = 0.4
+
+plate = s3d.extrude("part", s3d.slot(OVERALL_LENGTH, OVERALL_WIDTH), THICKNESS)
+s3d.hole(plate, CENTER_HOLE_DIAMETER)
+s3d.hole(plate, SIDE_HOLE_DIAMETER, on=[(-SIDE_HOLE_OFFSET, 0), (SIDE_HOLE_OFFSET, 0)])
+s3d.chamfer(plate, CHAMFER_WIDTH, edges="top bottom", angle=45)

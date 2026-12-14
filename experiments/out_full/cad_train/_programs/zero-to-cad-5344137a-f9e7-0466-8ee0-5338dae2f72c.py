@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+GEAR_DIAMETER = 80.0
+GEAR_THICKNESS = 12.0
+TOOTH_COUNT = 24
+TOOTH_WIDTH = 4.0
+TOOTH_RADIAL_EXTENSION = 8.0
+CENTRAL_HOLE_DIAMETER = 2.0
+PIN_DIAMETER = 6.0
+PIN_HEIGHT = 5.0
+PIN_SLOT_WIDTH = 2.0
+PIN_SLOT_LENGTH = 10.0
+CHAMFER_DISTANCE = 0.8
+PIN_OVERLAP = 1.0
+
+gear = s3d.cylinder("Gear", GEAR_DIAMETER, GEAR_THICKNESS)
+s3d.hole(gear, CENTRAL_HOLE_DIAMETER)
+pin_bottom = GEAR_THICKNESS - PIN_OVERLAP
+pin = s3d.at(s3d.cylinder("LockPin", PIN_DIAMETER, PIN_HEIGHT), z=pin_bottom)
+slot = s3d.at(s3d.box("slot", PIN_SLOT_LENGTH, PIN_SLOT_WIDTH, PIN_HEIGHT + 2 * CHAMFER_DISTANCE), x=PIN_DIAMETER / 2, z=pin_bottom - CHAMFER_DISTANCE)
+s3d.cut(pin, slot)
+s3d.join(gear, pin)

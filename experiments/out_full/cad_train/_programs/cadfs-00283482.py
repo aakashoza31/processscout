@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+LENGTH = 130.0
+WIDTH = 35.0
+THICKNESS = 8.0
+LEFT_RADIUS = 17.5
+RIGHT_RADIUS = 5.0
+HOLE_RADIUS = 12.5
+GROOVE_COUNT = 5
+GROOVE_PITCH = 19.0
+FIRST_GROOVE_X = 42.0
+GROOVE_RADIUS = 4.5
+GROOVE_START_Y = 5.0
+GROOVE_END_Y = WIDTH - GROOVE_START_Y
+
+base = s3d.extrude("Rounded base", s3d.poly([
+    (LEFT_RADIUS - LENGTH / 2, -WIDTH / 2),
+    (LENGTH - RIGHT_RADIUS - LENGTH / 2, -WIDTH / 2),
+    s3d.arc(center=(LENGTH - RIGHT_RADIUS - LENGTH / 2, RIGHT_RADIUS - WIDTH / 2), r=RIGHT_RADIUS, start=-90, end=0),
+    (LENGTH - LENGTH / 2, RIGHT_RADIUS - WIDTH / 2),
+    (LEFT_RADIUS - LENGTH / 2, WIDTH / 2),
+    s3d.arc(center=(LEFT_RADIUS - LENGTH / 2, LEFT_RADIUS - WIDTH / 2), r=LEFT_RADIUS, start=90, end=270),
+]), THICKNESS)
+s3d.hole(base, HOLE_RADIUS * 2, on=(LEFT_RADIUS - LENGTH / 2, 0))
+groove = s3d.at(s3d.cylinder("groove cutter", GROOVE_RADIUS * 2, GROOVE_END_Y - GROOVE_START_Y), x=FIRST_GROOVE_X - LENGTH / 2 + (GROOVE_COUNT - 1) * GROOVE_PITCH / 2, z=THICKNESS, rx=90)
+s3d.cut(base, s3d.at(groove, on=s3d.grid(GROOVE_COUNT, 1, GROOVE_PITCH)))

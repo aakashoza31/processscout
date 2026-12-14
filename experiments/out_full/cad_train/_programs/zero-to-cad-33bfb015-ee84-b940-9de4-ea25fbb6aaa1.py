@@ -1,0 +1,18 @@
+import sand3d as s3d
+OUTER_RADIUS = 45.0
+INNER_RADIUS = 20.0
+BLOCK_HEIGHT = 30.0
+OFFSET = 10.0
+OFFSET_BORE_RADIUS = 12.0
+CLEARANCE_HOLE_DIA = 5.0
+RIM_FILLET_RADIUS = 3.0
+SLOT_WIDTH = 8.0
+SLOT_HEIGHT = BLOCK_HEIGHT * 0.6
+SLOT_DEPTH = (OUTER_RADIUS - INNER_RADIUS) * 0.4
+body = s3d.tube("Body", OUTER_RADIUS * 2, INNER_RADIUS * 2, BLOCK_HEIGHT)
+s3d.fillet(body, RIM_FILLET_RADIUS, edges="top bottom")
+s3d.hole(body, OFFSET_BORE_RADIUS * 2, on=(OFFSET, 0))
+s3d.hole(body, CLEARANCE_HOLE_DIA, on=s3d.ring(4, (OUTER_RADIUS + INNER_RADIUS) / 2))
+slot = s3d.box("Slot", SLOT_DEPTH, BLOCK_HEIGHT + 2, SLOT_WIDTH)
+slot = s3d.at(slot, x=INNER_RADIUS + SLOT_DEPTH / 2, y=-(BLOCK_HEIGHT + 2) / 2, z=BLOCK_HEIGHT / 2)
+s3d.cut(body, slot)

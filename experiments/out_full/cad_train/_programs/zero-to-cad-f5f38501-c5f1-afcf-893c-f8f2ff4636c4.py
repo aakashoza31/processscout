@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_HEIGHT = 50.0
+BASE_THICKNESS = 5.0
+OPENING_WIDTH = 60.0
+OPENING_HEIGHT = 30.0
+RIM_HEIGHT = 2.0
+RIM_THICKNESS = 4.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 8.0
+CHAMFER_DISTANCE = 1.0
+INNER_FILLET_RADIUS = 1.5
+
+part = s3d.extrude("frame", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT), BASE_THICKNESS)
+s3d.pocket(part, s3d.rect(OPENING_WIDTH, OPENING_HEIGHT), depth=BASE_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), y=OPENING_HEIGHT / 2 + RIM_THICKNESS / 2, z=BASE_THICKNESS)
+s3d.join(part, boss)
+s3d.fillet(part, INNER_FILLET_RADIUS, edges="boss.top")
+s3d.chamfer(part, CHAMFER_DISTANCE, edges="frame.side")

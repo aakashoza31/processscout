@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 65.0
+PLATE_DEPTH = 15.0
+CENTER_HOLE_RADIUS = 10.0
+CENTER_COUNTERBORE_RADIUS = 18.25
+CENTER_COUNTERBORE_DEPTH = 4.2
+CORNER_HOLE_RADIUS = 5.0
+CORNER_OFFSET = 18.74
+LOWER_HOLE_Y = -22.5
+LOWER_HOLE_X = 10.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_WIDTH, PLATE_DEPTH)
+s3d.hole(plate, 2 * CENTER_HOLE_RADIUS, cbore=(2 * CENTER_COUNTERBORE_RADIUS, CENTER_COUNTERBORE_DEPTH))
+corner_frames = s3d.grid(2, 2, 2 * CORNER_OFFSET, 2 * CORNER_OFFSET)
+s3d.hole(plate, 2 * CORNER_HOLE_RADIUS, on=corner_frames)
+lower_frames = s3d.grid(2, 1, 2 * LOWER_HOLE_X).move(y=LOWER_HOLE_Y)
+s3d.hole(plate, 2 * CORNER_HOLE_RADIUS, on=lower_frames)

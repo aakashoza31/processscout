@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+WALL_THICKNESS = 2.0
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+HEIGHT = 40.0
+TAB_WIDTH = 5.0
+TAB_HEIGHT = 8.0
+TAB_DEPTH = 4.0
+TAB_SPACING_ANGLE = 30
+NUM_TABS = int(360 / TAB_SPACING_ANGLE)
+
+shell = s3d.tube("shell", OUTER_RADIUS * 2, INNER_RADIUS * 2, HEIGHT)
+tab = s3d.box("tab", TAB_WIDTH, TAB_DEPTH, TAB_HEIGHT)
+tabs = s3d.at(tab, y=TAB_DEPTH / 2, z=HEIGHT / 2 - TAB_HEIGHT / 2, on=s3d.ring(NUM_TABS, OUTER_RADIUS))
+s3d.join(shell, tabs)

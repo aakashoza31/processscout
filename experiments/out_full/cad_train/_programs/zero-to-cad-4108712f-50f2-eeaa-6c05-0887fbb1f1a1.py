@@ -1,0 +1,21 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 30.0
+PLATE_THICKNESS = 8.0
+SPLIT_WIDTH = 6.0
+SPLIT_MARGIN = 4.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 2.0
+RIB_THICKNESS = 3.0
+RIB_COUNT = 8
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_OFFSET = 10.0
+FILLET_RADIUS = 0.5
+plate = s3d.cylinder("Plate", OUTER_DIAMETER, PLATE_THICKNESS)
+s3d.hole(plate, INNER_DIAMETER)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, OUTER_DIAMETER / 2 - MOUNT_HOLE_OFFSET, start=0, angle=360))
+s3d.cut(plate, s3d.at(s3d.box("Split slot", SPLIT_WIDTH, PLATE_THICKNESS, PLATE_THICKNESS + 2), x=OUTER_DIAMETER / 2 - SPLIT_WIDTH / 2 - SPLIT_MARGIN, z=-1))
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=s3d.ring(RIB_COUNT, INNER_DIAMETER / 2 + RIB_THICKNESS / 2))
+s3d.transform(ribs, z=0)
+s3d.join(plate, ribs)
+s3d.fillet(plate, FILLET_RADIUS, edges="top")

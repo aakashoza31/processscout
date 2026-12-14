@@ -1,0 +1,21 @@
+import sand3d as s3d
+JAW_LENGTH = 80.0
+JAW_WIDTH = 30.0
+JAW_THICKNESS = 10.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 0.5
+POCKET_LENGTH = 60.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 8.0
+M3_HOLE_DIAMETER = 3.0
+MOUNT_SPACING_X = 20.0
+MOUNT_SPACING_Y = 15.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 5.0
+ROWS = 2
+COLS = 3
+jaw = s3d.extrude("Jaw", s3d.rect(JAW_LENGTH, JAW_WIDTH, r=FILLET_RADIUS), JAW_THICKNESS)
+pocket_tool = s3d.extrude("PocketCutter", s3d.rect(POCKET_LENGTH, POCKET_WIDTH), JAW_THICKNESS)
+s3d.cut(jaw, pocket_tool)
+rib = s3d.at(s3d.box("BackRib", JAW_LENGTH, RIB_WIDTH, RIB_HEIGHT), y=-JAW_WIDTH/2 + RIB_WIDTH/2, z=JAW_THICKNESS)
+s3d.join(jaw, rib)

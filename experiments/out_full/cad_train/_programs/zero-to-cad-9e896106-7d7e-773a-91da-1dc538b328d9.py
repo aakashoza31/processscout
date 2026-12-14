@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 10.0
+HOLE_DIAMETER = 6.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 8.0
+RELIEF_RADIUS = 6.0
+CHAMFER_DISTANCE = 2.0
+RIB_THICKNESS = 2.0
+RIB_WIDTH = 30.0
+RIB_LENGTH = 15.0
+POCKET_DEPTH = 5.0
+POCKET_WIDTH = 12.0
+POCKET_LENGTH = 20.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_DISTANCE)
+tab = s3d.at(s3d.extrude("tab", s3d.rect(TAB_WIDTH, TAB_HEIGHT), PLATE_THICKNESS), z=PLATE_THICKNESS)
+rib = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, RIB_LENGTH), RIB_THICKNESS), z=2 * PLATE_THICKNESS)
+s3d.join(plate, tab, rib)
+s3d.hole(plate, 2 * RELIEF_RADIUS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(3, 1, PLATE_LENGTH / 4))

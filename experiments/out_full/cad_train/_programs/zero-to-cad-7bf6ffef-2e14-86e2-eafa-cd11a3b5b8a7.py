@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 80.0
+BASE_THICKNESS = 10.0
+STEP_BORDER = 5.0
+STEP_HEIGHT = 5.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 6.0
+SLOT_DEPTH = BASE_THICKNESS
+HOLE_DIAMETER = 7.0
+HOLE_DEPTH = BASE_THICKNESS - 2.0
+HOLE_OFFSET = 12.0
+CHAMFER_DISTANCE = 1.0
+
+plate = s3d.extrude("Result", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_DISTANCE), BASE_THICKNESS)
+step = s3d.at(s3d.extrude("Step cutter", s3d.rect(BASE_LENGTH - 2 * STEP_BORDER, BASE_WIDTH - 2 * STEP_BORDER), STEP_HEIGHT + CHAMFER_DISTANCE), z=BASE_THICKNESS - STEP_HEIGHT)
+plate = s3d.cut(plate, step)
+
+slot_tool = s3d.at(s3d.box("Slot cutter", SLOT_DEPTH + CHAMFER_DISTANCE, SLOT_LENGTH, SLOT_WIDTH), x=BASE_LENGTH / 2 - SLOT_DEPTH / 2 + CHAMFER_DISTANCE / 2, z=(BASE_THICKNESS - SLOT_WIDTH) / 2)
+plate = s3d.cut(plate, slot_tool)
+slot_tool = s3d.at(s3d.box("Slot cutter", SLOT_LENGTH, SLOT_DEPTH + CHAMFER_DISTANCE, SLOT_WIDTH), y=BASE_WIDTH / 2 - SLOT_DEPTH / 2 + CHAMFER_DISTANCE / 2, z=(BASE_THICKNESS - SLOT_WIDTH) / 2)
+plate = s3d.cut(plate, slot_tool)
+slot_tool = s3d.at(s3d.box("Slot cutter", SLOT_DEPTH + CHAMFER_DISTANCE, SLOT_LENGTH, SLOT_WIDTH), x=-BASE_LENGTH / 2 + SLOT_DEPTH / 2 - CHAMFER_DISTANCE / 2, z=(BASE_THICKNESS - SLOT_WIDTH) / 2)
+plate = s3d.cut(plate, slot_tool)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET, 2 * HOLE_OFFSET), depth=HOLE_DEPTH)

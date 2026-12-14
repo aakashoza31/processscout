@@ -1,0 +1,46 @@
+import sand3d as s3d
+
+HOUSING_OUTER_RADIUS = 30.0
+HOUSING_INNER_RADIUS = 20.0
+HOUSING_HEIGHT = 40.0
+HUB_OUTER_RADIUS = 18.0
+HUB_INNER_RADIUS = 10.0
+HUB_LENGTH = 30.0
+BOLT_HOLE_DIAMETER = 8.0
+BOLT_HOLE_OFFSET = HOUSING_OUTER_RADIUS - 5.0
+SPLINE_COUNT = 12
+SPLINE_WIDTH = 2.0
+FILLET_RADIUS = 1.5
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 4.0
+RIB_POSITION_Z = 20.0
+BEARING_SEAT_RADIUS = HUB_INNER_RADIUS - 2.0
+BEARING_SEAT_HEIGHT = 5.0
+SLOT_DEPTH_FACTOR = 0.7
+RADIAL_GAP = HOUSING_INNER_RADIUS - HUB_OUTER_RADIUS
+SLOT_DEPTH = (HUB_OUTER_RADIUS - HOUSING_INNER_RADIUS) * SLOT_DEPTH_FACTOR
+CUTTER_EXTRA_DEPTH = 2.0
+
+housing = s3d.tube("housing", HOUSING_OUTER_RADIUS * 2, HOUSING_INNER_RADIUS * 2, HOUSING_HEIGHT)
+rib = s3d.tube("rib", 2 * (HOUSING_INNER_RADIUS - RIB_THICKNESS), 2 * (HOUSING_INNER_RADIUS - 2 * RIB_THICKNESS), RIB_HEIGHT)
+rib = s3d.at(rib, z=RIB_POSITION_Z)
+s3d.join(housing, rib)
+
+hub = s3d.cylinder("hub", HUB_OUTER_RADIUS * 2, HUB_LENGTH)
+s3d.fillet(hub, FILLET_RADIUS)
+seat = s3d.cylinder("bearing seat cutter", BEARING_SEAT_RADIUS * 2, BEARING_SEAT_HEIGHT + CUTTER_EXTRA_DEPTH)
+seat = s3d.at(seat, z=HUB_LENGTH - BEARING_SEAT_HEIGHT / 2 + CUTTER_EXTRA_DEPTH / 2)
+s3d.cut(hub, seat)
+
+web_length = HUB_OUTER_RADIUS + RADIAL_GAP
+web = s3d.box("connecting web", web_length, 4.0, HUB_LENGTH)
+web = s3d.at(web, x=web_length / 2)
+s3d.join(hub, web)
+
+slot = s3d.box("spline slot cutter", SPLINE_WIDTH, abs(SLOT_DEPTH), HUB_LENGTH + CUTTER_EXTRA_DEPTH)
+slot = s3d.at(slot, x=HUB_OUTER_RADIUS - SLOT_DEPTH / 2, z=-CUTTER_EXTRA_DEPTH / 2)
+slot_copies = s3d.at(slot, on=s3d.ring(SPLINE_COUNT, 0))
+s3d.cut(hub, slot_copies)
+
+s3d.join(housing, hub)
+s3d.hole(housing, BOLT_HOLE_DIAMETER, on=(BOLT_HOLE_OFFSET, 0))

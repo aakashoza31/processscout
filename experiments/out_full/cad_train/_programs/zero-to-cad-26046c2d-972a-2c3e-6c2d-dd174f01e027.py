@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100
+PLATE_WIDTH = 80
+PLATE_THICKNESS = 6
+EDGE_CHAMFER = 1
+SLOT_WIDTH = 8
+SLOT_LENGTH = 30
+SLOT_SPACING = 20
+MOUNT_HOLE_DIA = 5
+HOLE_MARGIN = 10
+RIB_WIDTH = 10
+RIB_HEIGHT = 12
+RIB_OFFSET = 20
+RIB_OVERLAP = PLATE_THICKNESS / 1000
+RIB_DEPTH = PLATE_THICKNESS / 2 + RIB_OVERLAP
+
+plate = s3d.extrude("Base", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=EDGE_CHAMFER), PLATE_THICKNESS)
+s3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_MARGIN, PLATE_WIDTH - 2 * HOLE_MARGIN))
+slot_tool = s3d.extrude("Slot cutter", s3d.rect(SLOT_LENGTH, 2 * SLOT_WIDTH, r=SLOT_WIDTH / 2), PLATE_THICKNESS)
+slot_tools = s3d.at(slot_tool, on=s3d.grid(3, 1, SLOT_SPACING))
+s3d.cut(plate, slot_tools)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_DEPTH), on=s3d.grid(1, 2, 0, PLATE_WIDTH - 2 * RIB_OFFSET), z=PLATE_THICKNESS - RIB_OVERLAP)
+s3d.join(plate, ribs)

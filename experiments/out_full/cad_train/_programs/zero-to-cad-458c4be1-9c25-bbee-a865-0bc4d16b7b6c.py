@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_SIZE = 80.0
+WALL_THICKNESS = 5.0
+HEIGHT = 30.0
+LIP_HEIGHT = 5.0
+LIP_CHAMFER = 1.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_OFFSET = 20.0
+INNER_SIZE = OUTER_SIZE - 2 * WALL_THICKNESS
+RIB_WIDTH = 4.0
+RIB_HEIGHT = HEIGHT - LIP_HEIGHT - 5.0
+RIB_LENGTH = INNER_SIZE - 2 * WALL_THICKNESS
+
+body = s3d.box("housing", OUTER_SIZE, OUTER_SIZE, HEIGHT)
+s3d.chamfer(body, LIP_CHAMFER, edges="top")
+cavity = s3d.at(s3d.box("cavity", INNER_SIZE, INNER_SIZE, HEIGHT - LIP_HEIGHT), z=0)
+s3d.cut(body, cavity)
+rib_x = s3d.at(s3d.box("rib X", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), x=OUTER_SIZE / 2 - WALL_THICKNESS - RIB_WIDTH / 2)
+rib_y = s3d.at(s3d.box("rib Y", RIB_LENGTH, RIB_WIDTH, RIB_HEIGHT), y=OUTER_SIZE / 2 - WALL_THICKNESS - RIB_WIDTH / 2)
+s3d.join(body, rib_x, rib_y)

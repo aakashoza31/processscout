@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+LEAF_WIDTH = 80.0
+LEAF_HEIGHT = 30.0
+LEAF_THICKNESS = 5.0
+RIB_WIDTH = 20.0
+RIB_HEIGHT = 12.0
+RIB_THICKNESS = 2.0
+PIN_DIAMETER = 6.0
+BIFURCATION_GAP = 2.0
+CHAMFER_SIZE = 1.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_SPACING = 40.0
+SLOT_LENGTH = 20.0
+SLOT_WIDTH = 8.0
+
+HOLE_SPACING = PIN_DIAMETER + BIFURCATION_GAP
+CUTTER_EXTRA_DEPTH = LEAF_THICKNESS + RIB_THICKNESS + 2.0
+RIB_CENTER_X = LEAF_WIDTH / 2 - RIB_WIDTH / 2
+
+base = s3d.box("Leaf", LEAF_WIDTH, LEAF_HEIGHT, LEAF_THICKNESS)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), x=RIB_CENTER_X, z=LEAF_THICKNESS)
+s3d.join(base, rib)
+slot_tool = s3d.extrude("Slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), CUTTER_EXTRA_DEPTH)
+s3d.at(slot_tool, z=-1.0)
+s3d.cut(base, slot_tool)
+s3d.hole(base, PIN_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING).move(x=RIB_CENTER_X))
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))
+s3d.chamfer(base, CHAMFER_SIZE, edges="side", angle=45)

@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+CENTRAL_DIAMETER = 30.0
+SPACER_HEIGHT = 40.0
+RIB_OUTER_DIAMETER = 60.0
+RIB_HEIGHT = 40.0
+BLIND_HOLE_DIAMETER = 10.0
+BLIND_HOLE_DEPTH = 30.0
+CHAMFER_DISTANCE = 2.0
+HEX_CORNER_RADIUS = 3.0
+
+part = s3d.extrude("HexagonalSpacer", s3d.polygon(6, RIB_OUTER_DIAMETER), RIB_HEIGHT)
+s3d.chamfer(part, CHAMFER_DISTANCE, edges="top")
+s3d.hole(part, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=part.face("bottom"))

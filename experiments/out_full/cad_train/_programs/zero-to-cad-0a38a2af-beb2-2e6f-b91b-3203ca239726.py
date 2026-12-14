@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BASE_RADIUS = 30
+GEAR_THICKNESS = 10
+TOOTH_WIDTH = 5
+TOOTH_HEIGHT = 8
+NUMBER_OF_TEETH = 16
+SLOT_WIDTH = 3
+SLOT_LENGTH = 12
+SLOT_COUNT = 4
+CHAMFER_DISTANCE = 0.5
+
+gear = s3d.cylinder("gear", BASE_RADIUS * 2, GEAR_THICKNESS)
+teeth = s3d.at(s3d.box("tooth", TOOTH_WIDTH, TOOTH_HEIGHT, GEAR_THICKNESS), on=s3d.ring(NUMBER_OF_TEETH, BASE_RADIUS))
+s3d.join(gear, teeth)

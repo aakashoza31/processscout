@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 20.0
+TAB_LENGTH = 20.0
+TAB_WIDTH = 30.0
+TAB_HEIGHT = 8.0
+CLEARANCE_HOLE_DIAMETER = 8.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 15.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 10.0
+FILLET_RADIUS = 2.0
+POCKET_DEPTH = 5.0
+TOP_CHAMFER = 0.5
+CUTTER_EXTRA_DEPTH = BLOCK_HEIGHT + RIB_HEIGHT + TAB_WIDTH
+TAB_CENTER_Y = BLOCK_WIDTH / 2 + TAB_WIDTH / 2
+RIB_LENGTH = BLOCK_WIDTH - 2 * RIB_THICKNESS
+HOLE_CUTTER_LENGTH = CUTTER_EXTRA_DEPTH
+
+base = s3d.box("Base", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+tab = s3d.at(s3d.extrude("RaisedTab", s3d.rect(TAB_LENGTH, TAB_WIDTH, r=FILLET_RADIUS), TAB_HEIGHT), y=TAB_CENTER_Y)
+s3d.join(base, tab)
+ribs = s3d.at(s3d.extrude("Ribs", s3d.rect(RIB_THICKNESS, RIB_LENGTH), RIB_HEIGHT), z=BLOCK_HEIGHT)
+ribs = s3d.at(ribs, on=s3d.grid(2, 1, BLOCK_LENGTH / 2))
+s3d.join(base, ribs)
+s3d.hole(base, CLEARANCE_HOLE_DIAMETER)
+mount_frames = [s3d.Frame((-MOUNT_HOLE_OFFSET, TAB_CENTER_Y + TAB_WIDTH / 2, TAB_HEIGHT / 2), normal=(0, 1, 0)), s3d.Frame((MOUNT_HOLE_OFFSET, TAB_CENTER_Y + TAB_WIDTH / 2, TAB_HEIGHT / 2), normal=(0, 1, 0))]
+s3d.hole(base, MOUNT_HOLE_DIAMETER, depth=HOLE_CUTTER_LENGTH, on=mount_frames)
+s3d.pocket(base, s3d.rect(BLOCK_LENGTH / 3, BLOCK_WIDTH / 4), depth=POCKET_DEPTH, on=base.face("bottom"))
+s3d.chamfer(base, TOP_CHAMFER, edges="top", angle=30)

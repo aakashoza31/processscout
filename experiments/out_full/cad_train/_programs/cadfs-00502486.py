@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 7.5
+HOLE_RADIUS = 1.0
+THICKNESS = 3.0
+FILLET_RADIUS = 1.5
+
+FILLET_CENTER_RADIUS = OUTER_RADIUS - FILLET_RADIUS
+FILLET_CENTER_HEIGHT = FILLET_RADIUS
+profile = s3d.poly([
+    (HOLE_RADIUS, 0),
+    (FILLET_CENTER_RADIUS, 0),
+    s3d.arc(center=(FILLET_CENTER_RADIUS, FILLET_CENTER_HEIGHT), r=FILLET_RADIUS, start=-90, end=0),
+    (OUTER_RADIUS, THICKNESS),
+    (HOLE_RADIUS, THICKNESS),
+])
+washer = s3d.revolve("FilletedWasher", profile)

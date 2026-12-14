@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 8.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_OFFSET = 2.0
+SLOT_LENGTH = 12.0
+SLOT_WIDTH = 4.0
+SLOT_SPACING = 20.0
+NUM_SLOTS = 3
+CHAMFER_DISTANCE = 1.5
+
+rib_x = -ARM_LENGTH / 2 + RIB_OFFSET + RIB_WIDTH / 2
+base = s3d.box("Result", ARM_LENGTH, ARM_WIDTH, ARM_THICKNESS)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, ARM_LENGTH, RIB_HEIGHT), x=rib_x, z=ARM_THICKNESS)
+s3d.join(base, rib)
+slots = s3d.at(s3d.box("SlotCutter", SLOT_LENGTH, SLOT_WIDTH, ARM_THICKNESS + RIB_HEIGHT + 2 * CHAMFER_DISTANCE), on=s3d.grid(NUM_SLOTS, 1, SLOT_SPACING), z=(ARM_THICKNESS + RIB_HEIGHT) / 2)
+s3d.cut(base, slots)

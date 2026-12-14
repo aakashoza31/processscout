@@ -1,0 +1,22 @@
+import sand3d as s3d
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 60.0
+PANEL_THICKNESS = 5.0
+OUTER_MARGIN = 5.0
+ARC_CONTROL_X = 40.0
+ARC_CONTROL_Y = 75.0
+CUTOUT_DIAMETER = 8.0
+CUTOUT_SPACING = 12.0
+CUTOUT_ROWS = 4
+CUTOUT_COLS = 5
+CHAMFER_SIZE = 1.0
+
+panel = s3d.extrude("Panel", s3d.poly([
+    (0, 0),
+    (PANEL_WIDTH - OUTER_MARGIN, 0),
+    (PANEL_WIDTH - OUTER_MARGIN, PANEL_HEIGHT - OUTER_MARGIN),
+    s3d.arc(through=(ARC_CONTROL_X, ARC_CONTROL_Y), to=(0, PANEL_HEIGHT - OUTER_MARGIN)),
+]), PANEL_THICKNESS)
+panel = s3d.at(panel, x=-(PANEL_WIDTH - OUTER_MARGIN) / 2, y=-37.51)
+s3d.hole(panel, CUTOUT_DIAMETER, on=(-2.5, -8.5))
+s3d.chamfer(panel, CHAMFER_SIZE)

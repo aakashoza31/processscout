@@ -1,0 +1,12 @@
+import sand3d as s3d
+OUTER_RADIUS = 10.0
+CENTRAL_HOLE_RADIUS = 2.0
+CAVITY_RADIUS = 8.5
+BASE_THICKNESS = 5.0
+TOTAL_HEIGHT = BASE_THICKNESS * 2.0
+SEGMENT_COUNT = 96
+
+body = s3d.cylinder("ParametricCup", OUTER_RADIUS * 2, TOTAL_HEIGHT)
+cavity = s3d.at(s3d.cylinder("cavity", CAVITY_RADIUS * 2, TOTAL_HEIGHT - BASE_THICKNESS), z=BASE_THICKNESS)
+s3d.cut(body, cavity)
+s3d.hole(body, CENTRAL_HOLE_RADIUS * 2)

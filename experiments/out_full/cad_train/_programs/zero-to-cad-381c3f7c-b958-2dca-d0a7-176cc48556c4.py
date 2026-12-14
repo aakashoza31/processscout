@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+OUTER_RADIUS = 30
+INNER_RADIUS = 25
+BASE_HEIGHT = 12
+RIB_THICKNESS = 2
+RIB_HEIGHT = 6
+CHAMFER_DIST = 0.5
+HOLE_DIAMETER = 4
+HOLE_OFFSET_RADIUS = OUTER_RADIUS / 2
+SLOT_WIDTH = 4
+SLOT_LENGTH = 20
+SLOT_DEPTH = 5
+RIB_OUTER_RADIUS = OUTER_RADIUS + RIB_THICKNESS
+CAVITY_DEPTH = BASE_HEIGHT - RIB_HEIGHT
+SLOT_CENTER_HEIGHT = BASE_HEIGHT / 2
+SLOT_CENTER_X = OUTER_RADIUS + RIB_THICKNESS / 2
+body = s3d.cylinder("knob_body", OUTER_RADIUS * 2, BASE_HEIGHT)
+rib = s3d.at(s3d.cylinder("rib", RIB_OUTER_RADIUS * 2, RIB_HEIGHT), z=BASE_HEIGHT - RIB_HEIGHT)
+s3d.join(body, rib)
+s3d.tube_tool = None
+cavity = s3d.cylinder("hollow", INNER_RADIUS * 2, CAVITY_DEPTH)
+s3d.cut(body, cavity)
+slot = s3d.at(s3d.box("keyway_slot", SLOT_DEPTH, SLOT_LENGTH, SLOT_WIDTH), x=SLOT_CENTER_X + SLOT_DEPTH / 2, z=SLOT_CENTER_HEIGHT - SLOT_WIDTH / 2)
+s3d.cut(body, slot)
+s3d.hole(body, HOLE_DIAMETER, on=s3d.ring(2, HOLE_OFFSET_RADIUS, angle=180))
+s3d.chamfer(body, CHAMFER_DIST, angle=30)

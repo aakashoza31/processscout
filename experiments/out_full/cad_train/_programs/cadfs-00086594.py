@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+FLANGE_RADIUS = 44.45
+FLANGE_THICKNESS = 3.81
+BOSS_RADIUS = 38.1
+BOSS_HEIGHT = 9.525
+HOLE_DIAMETER = 6.985
+
+flange = s3d.cylinder("flange", FLANGE_RADIUS * 2, FLANGE_THICKNESS)
+s3d.hole(flange, HOLE_DIAMETER)
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=FLANGE_THICKNESS)

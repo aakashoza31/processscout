@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+BASE_THICKNESS = 5.0
+INNER_HOLE_DIAMETER = 20.0
+RAISED_CENTER_DIAMETER = 30.0
+RAISED_CENTER_HEIGHT = 3.0
+OUTER_CHAMFER = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_COUNT = 4
+HOLE_EDGE_DISTANCE = 8.0
+SLOT_WIDTH = 12.0
+SLOT_HEIGHT = 4.0
+TAB_WIDTH = 8.0
+TAB_HEIGHT = 3.0
+TAB_THICKNESS = 2.0
+
+base = s3d.extrude("base", s3d.circle(OUTER_DIAMETER), BASE_THICKNESS)
+s3d.hole(base, INNER_HOLE_DIAMETER)
+boss = s3d.at(s3d.cylinder("raised_center", RAISED_CENTER_DIAMETER, RAISED_CENTER_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, boss)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, OUTER_DIAMETER / 2 - HOLE_EDGE_DISTANCE))
+s3d.pocket(base, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=BASE_THICKNESS, on=base.face("top"))
+tab = s3d.at(s3d.box("rim_tab", TAB_WIDTH, TAB_THICKNESS, TAB_HEIGHT), x=OUTER_DIAMETER / 2 - TAB_WIDTH / 2 - OUTER_CHAMFER / 2)
+s3d.join(base, tab)
+s3d.chamfer(base, OUTER_CHAMFER, angle=30)

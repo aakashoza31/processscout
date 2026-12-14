@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+FRAME_LENGTH = 80.0
+FRAME_WIDTH = 60.0
+FRAME_THICKNESS = 8.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 20.0
+HOLE_DIAMETER = 8.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 30.0
+NUM_HOLES_X = 2
+NUM_HOLES_Y = 2
+RIB_WIDTH = 5.0
+EDGE_CHAMFER = 1.0
+
+base = s3d.box("base", FRAME_LENGTH, FRAME_WIDTH, FRAME_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=FRAME_THICKNESS)
+s3d.join(base, boss)
+ribs = s3d.at(s3d.box("rib", FRAME_LENGTH, RIB_WIDTH, FRAME_THICKNESS), on=s3d.grid(1, 2, 0, FRAME_WIDTH - RIB_WIDTH))
+s3d.join(base, ribs)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES_X, NUM_HOLES_Y, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.chamfer(base, EDGE_CHAMFER, angle=1.0)

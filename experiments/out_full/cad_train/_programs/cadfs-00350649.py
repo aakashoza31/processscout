@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+X_LEFT = -37.96
+X_RIGHT = 12.86
+Y_TOP = 40.38
+Y_BOTTOM = -60.65
+EXTRUSION_DEPTH = 50.8
+
+WIDTH = X_RIGHT - X_LEFT
+DEPTH = Y_TOP - Y_BOTTOM
+
+part = s3d.box("ExtrudedRectangle", WIDTH, DEPTH, EXTRUSION_DEPTH)

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+X_LEFT = -59.13
+X_RIGHT = 24.49
+Y_FRONT = -45.93
+Y_BACK = 37.26
+STEP_X = -17.32
+BASE_HEIGHT = 40
+RAISED_HEIGHT = 40
+CHAMFER_WIDTH = 5
+
+BASE_WIDTH = X_RIGHT - X_LEFT
+BASE_DEPTH = Y_BACK - Y_FRONT
+RAISED_WIDTH = STEP_X - X_LEFT
+TOTAL_HEIGHT = BASE_HEIGHT + RAISED_HEIGHT
+
+base = s3d.box("Base", BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT)
+raised = s3d.at(
+    s3d.box("RaisedSection", RAISED_WIDTH, BASE_DEPTH, RAISED_HEIGHT),
+    x=(X_LEFT + STEP_X) / 2 - (X_LEFT + X_RIGHT) / 2,
+    z=BASE_HEIGHT,
+)
+s3d.join(base, raised)
+s3d.chamfer(base, CHAMFER_WIDTH)

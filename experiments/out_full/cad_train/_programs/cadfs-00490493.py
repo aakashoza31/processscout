@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+PLATE_HALF_WIDTH = 66
+PLATE_TOP = 66
+PLATE_BOTTOM = -92.5
+CORNER_RADIUS = 5
+PLATE_THICKNESS = 2
+OPENING_RADIUS = 63
+SKIRT_OUTER_RADIUS = 66
+SKIRT_DEPTH = 18
+HOLE_RADIUS = 1
+HOLE_OFFSET = 52.5
+
+plate = s3d.extrude("Plate", s3d.rect(2 * PLATE_HALF_WIDTH, PLATE_TOP - PLATE_BOTTOM, r=CORNER_RADIUS), PLATE_THICKNESS)
+s3d.at(plate, y=(PLATE_TOP + PLATE_BOTTOM) / 2)
+skirt = s3d.at(s3d.cylinder("Skirt", 2 * SKIRT_OUTER_RADIUS, SKIRT_DEPTH), z=PLATE_THICKNESS - SKIRT_DEPTH)
+s3d.join(plate, skirt)
+s3d.hole(plate, 2 * OPENING_RADIUS)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(2, 2, 2 * HOLE_OFFSET, 2 * HOLE_OFFSET))

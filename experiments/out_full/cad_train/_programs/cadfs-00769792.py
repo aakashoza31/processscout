@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+LOWER_RADIUS = 6.604
+UPPER_RADIUS = 8.4455
+LOFT_HEIGHT = 20.32
+
+s3d.cone("cone", LOWER_RADIUS * 2, LOFT_HEIGHT, d2=UPPER_RADIUS * 2)

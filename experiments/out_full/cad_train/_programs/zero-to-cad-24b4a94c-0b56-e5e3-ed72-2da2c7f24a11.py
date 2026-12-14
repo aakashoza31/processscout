@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+LENGTH = 70
+OUTER_RADIUS_BOTTOM = 45
+OUTER_RADIUS_TOP = 40
+WALL_THICKNESS = 2
+SLOT_WIDTH = 12
+SLOT_HEIGHT = 15
+MOUNT_HOLE_DIA = 5
+MOUNT_HOLE_PITCH = 30
+BOSS_RADIUS = 12
+BOSS_HEIGHT = 8
+CHAMFER_SIZE = 0.5
+
+TAPER_ANGLE = math.degrees(math.atan((OUTER_RADIUS_BOTTOM - OUTER_RADIUS_TOP) / LENGTH))
+VENT_OFFSET_X = OUTER_RADIUS_TOP - WALL_THICKNESS - SLOT_WIDTH / 2
+
+body = s3d.extrude("Shelled revolved body", s3d.circle(2 * OUTER_RADIUS_BOTTOM), LENGTH, taper=TAPER_ANGLE)
+vent = s3d.at(s3d.box("Vent cutter", SLOT_WIDTH, SLOT_HEIGHT, LENGTH), x=VENT_OFFSET_X + SLOT_WIDTH / 2, y=SLOT_HEIGHT / 2)
+s3d.cut(body, vent)
+boss = s3d.at(s3d.cylinder("Top boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=LENGTH)
+s3d.join(body, boss)
+s3d.hole(body, MOUNT_HOLE_DIA, depth=LENGTH + BOSS_HEIGHT + WALL_THICKNESS + SLOT_WIDTH, on=[(-MOUNT_HOLE_PITCH, 0), (MOUNT_HOLE_PITCH, 0)])
+s3d.chamfer(body, CHAMFER_SIZE, angle=20)

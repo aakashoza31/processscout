@@ -119,10 +119,11 @@ def _programs(src, tmp):
             dirs.sort()
             for f in sorted(files):
                 if f.endswith(".py") or geometry_input.supported(f):
-                    yield os.path.splitext(f)[0], os.path.abspath(os.path.join(root, f))
+                    yield os.path.splitext(f)[0], os.path.abspath(os.path.join(root, f)), None
         return
     import pyarrow.parquet as pq
-    t = pq.read_table(src, columns=["id", "program"]).to_pandas()
+    cols = pq.read_schema(src).names
+    t = pq.read_table(src, columns=["id", "program"] + (["entry"] if "entry" in cols else [])).to_pandas()
     tmp = os.path.abspath(tmp)            # the census runs each program from another directory
     os.makedirs(tmp, exist_ok=True)
     for row in t.itertuples():
@@ -130,13 +131,13 @@ def _programs(src, tmp):
         path = os.path.join(tmp, safe + ".py")
         with open(path, "w") as fh:
             fh.write(row.program)
-        yield row.id, path
+        yield row.id, path, (getattr(row, "entry", None) or None)
 
 
 def cmd_census(a):
     from .census import run
     os.makedirs(a.out, exist_ok=True)
-    items = [dict(id=i, file=f) for i, f in _programs(a.source, os.path.join(a.out, "_programs"))]
+    items = [dict(id=i, file=f, entry=e) for i, f, e in _programs(a.source, os.path.join(a.out, "_programs"))]
     if a.limit:
         items = items[:a.limit]
     run(items, a.out, workers=a.workers, timeout=a.timeout, config_path=a.config, batch=a.batch)

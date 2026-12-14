@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+CHANNEL_LENGTH = 80.0
+OUTER_WIDTH = 30.0
+OUTER_HEIGHT = 20.0
+WALL_THICKNESS = 1.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 12.0
+HOLE_SPACING_Y = 8.0
+CHAMFER_SIZE = 0.5
+
+body = s3d.box("Channel", OUTER_WIDTH, CHANNEL_LENGTH, OUTER_HEIGHT)
+s3d.chamfer(body, CHAMFER_SIZE, angle=45)
+cavity = s3d.at(s3d.box("Cavity", OUTER_WIDTH - 2 * WALL_THICKNESS, CHANNEL_LENGTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.chamfer(cavity, CHAMFER_SIZE, angle=45)
+s3d.cut(body, cavity)
+s3d.hole(body, HOLE_DIAMETER, depth=OUTER_HEIGHT + 2 * WALL_THICKNESS, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y, on=body.face("top")))

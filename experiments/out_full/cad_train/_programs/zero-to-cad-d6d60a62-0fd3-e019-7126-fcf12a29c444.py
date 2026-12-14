@@ -1,0 +1,35 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 60.0
+LENGTH = 100.0
+WALL_THICKNESS = (OUTER_DIAMETER - INNER_DIAMETER) / 2.0
+TEE_BRANCH_RADIUS = 8.0
+TEE_BRANCH_LENGTH = 30.0
+NUM_TEES = 3
+TEE_SPACING = LENGTH / (NUM_TEES + 1)
+PORT_DIAMETER = 6.0
+NUM_PORTS = 4
+PORT_SPACING = LENGTH / (NUM_PORTS + 1)
+CHAMFER_SIZE = 1.0
+FLANGE_THICKNESS = 5.0
+FLANGE_DIAMETER = OUTER_DIAMETER + 20.0
+RIB_WIDTH = INNER_DIAMETER - 20.0
+RIB_THICKNESS = 4.0
+BOSS_RADIUS = 6.0
+BOSS_HEIGHT = 10.0
+BOSS_Z = LENGTH * 0.75
+CUTTER_EXTRA = WALL_THICKNESS
+SPLIT_EXTENT = FLANGE_DIAMETER + 2.0 * TEE_BRANCH_LENGTH + 2.0 * CUTTER_EXTRA
+shell = s3d.tube("Manifold", OUTER_DIAMETER, INNER_DIAMETER, LENGTH)
+flange = s3d.at(s3d.cylinder("Flange", FLANGE_DIAMETER, FLANGE_THICKNESS), z=0)
+s3d.join(shell, flange)
+rib = s3d.box("Internal rib", RIB_WIDTH, RIB_THICKNESS, LENGTH)
+s3d.join(shell, rib)
+boss = s3d.at(s3d.cylinder("Mounting boss", BOSS_RADIUS * 2, BOSS_HEIGHT), x=OUTER_DIAMETER / 2.0, z=BOSS_Z)
+s3d.join(shell, boss)
+tee = s3d.at(s3d.cylinder("Tee cutter", TEE_BRANCH_RADIUS * 2, TEE_BRANCH_LENGTH + CUTTER_EXTRA), x=OUTER_DIAMETER / 2.0, z=(TEE_BRANCH_LENGTH + CUTTER_EXTRA) / 2.0)
+s3d.cut(shell, s3d.at(tee, on=s3d.grid(1, NUM_TEES, 0, TEE_SPACING)))
+ports = s3d.at(s3d.cylinder("Port cutter", PORT_DIAMETER, WALL_THICKNESS + CUTTER_EXTRA), x=OUTER_DIAMETER / 2.0 - WALL_THICKNESS / 2.0, z=-(WALL_THICKNESS + CUTTER_EXTRA) / 2.0)
+s3d.cut(shell, s3d.at(ports, on=s3d.grid(1, NUM_PORTS, 0, PORT_SPACING)))
+s3d.split(shell, s3d.Frame((0, 0, 0), normal=(1, 0, 0)), keep="below")
+s3d.chamfer(shell, CHAMFER_SIZE, edges="all", angle=1)

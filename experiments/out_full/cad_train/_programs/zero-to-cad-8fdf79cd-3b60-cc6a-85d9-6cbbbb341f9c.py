@@ -1,0 +1,19 @@
+import sand3d as s3d
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 50.0
+PLATE_THICKNESS = 6.0
+FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 20.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 8.0
+RIB_SPACING = 15.0
+CIRCULAR_RECESS_RADIUS = 10.0
+CIRCULAR_RECESS_OFFSET = -PLATE_LENGTH / 2 + 12.0
+base = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+recess = s3d.cylinder("recess cutter", 2 * CIRCULAR_RECESS_RADIUS, PLATE_THICKNESS)
+s3d.cut(base, s3d.at(recess, x=CIRCULAR_RECESS_OFFSET, z=PLATE_THICKNESS / 2))
+rib_count = int((PLATE_LENGTH - 2 * RIB_SPACING) / RIB_SPACING)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT), on=s3d.grid(rib_count, 1, RIB_SPACING), z=-RIB_HEIGHT)
+s3d.join(base, ribs)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(4, 1, HOLE_SPACING))

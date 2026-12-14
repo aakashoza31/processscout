@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+BRACKET_WIDTH = 70.0
+BRACKET_HEIGHT = 50.0
+BRACKET_THICKNESS = 8.0
+RIB_WIDTH = 20.0
+RIB_HEIGHT = 10.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+CHAMFER_DIST = 1.0
+
+plate = s3d.extrude("Bracket", s3d.poly([(-35, -25), (-10, -25), (-10, -34), (10, -34), (10, -25), (35, -25), (35, 25), (-35, 25)], chamfer=CHAMFER_DIST), BRACKET_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(3, 2, HOLE_SPACING_X, HOLE_SPACING_Y))

@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+FLANGE_DIAMETER = 80
+FLANGE_THICKNESS = 4
+RECT_WIDTH = FLANGE_DIAMETER * 0.6
+RECT_HEIGHT = FLANGE_DIAMETER * 0.2
+
+flange = s3d.cylinder("flange", FLANGE_DIAMETER, FLANGE_THICKNESS)
+s3d.cut(flange, s3d.box("rectangular_cutout", RECT_WIDTH, RECT_HEIGHT, FLANGE_THICKNESS * 2))

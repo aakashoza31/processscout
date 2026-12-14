@@ -1,0 +1,22 @@
+import sand3d as s3d
+LENGTH = 70.0
+WIDTH = 40.0
+HEIGHT = 12.0
+FLANGE_THICKNESS = 12.0
+HOLE_DIAMETER = 15.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 8.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_MARGIN = 5.0
+POCKET_WIDTH = 20.0
+POCKET_LENGTH = 30.0
+POCKET_DEPTH = 4.0
+CHAMFER_SIZE = 1.0
+base = s3d.at(s3d.box("Parametric solid", LENGTH, WIDTH + FLANGE_THICKNESS, HEIGHT), y=5)
+s3d.hole(base, HOLE_DIAMETER)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, LENGTH - 2 * MOUNT_HOLE_OFFSET, WIDTH - 2 * MOUNT_HOLE_OFFSET).move(y=-1))
+rib = s3d.at(s3d.box("Central rib", RIB_WIDTH, LENGTH - 2 * RIB_MARGIN, RIB_HEIGHT), y=-1, z=HEIGHT)
+s3d.join(base, rib)
+pocket = s3d.at(s3d.box("Pocket tool", POCKET_WIDTH, POCKET_LENGTH, POCKET_DEPTH), y=19, z=HEIGHT + RIB_HEIGHT - POCKET_DEPTH)
+s3d.cut(base, pocket)

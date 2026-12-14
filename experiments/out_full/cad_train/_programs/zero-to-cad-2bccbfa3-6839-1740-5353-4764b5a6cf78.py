@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_WIDTH = 30.0
+RAIL_HEIGHT = 12.0
+WALL_THICKNESS = 2.0
+CHANNEL_DEPTH = 6.0
+RIB_WIDTH = 20.0
+RIB_HEIGHT = 1.5
+HOLE_DIAMETER = 3.0
+HOLE_SPACING = 20.0
+END_CLEARANCE = 5.0
+
+rail = s3d.box("Rail", RAIL_LENGTH, RAIL_WIDTH, RAIL_HEIGHT)
+s3d.pocket(rail, s3d.rect(RAIL_WIDTH - 2 * WALL_THICKNESS, CHANNEL_DEPTH), depth=CHANNEL_DEPTH, on=rail.face("top"))
+s3d.hole(rail, HOLE_DIAMETER, on=s3d.grid(6, 1, HOLE_SPACING).move(z=RAIL_HEIGHT / 2).turn(rx=90))

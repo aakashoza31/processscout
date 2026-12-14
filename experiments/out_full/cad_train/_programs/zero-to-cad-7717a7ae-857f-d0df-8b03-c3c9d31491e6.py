@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+WALL_THICKNESS = 4.0
+HEIGHT = 60.0
+VENT_WIDTH = 6.0
+VENT_HEIGHT = 10.0
+VENT_SPACING_Y = 15.0
+VENT_COLS = 5
+VENT_ROWS = 3
+RIM_RIB_THICKNESS = 2.0
+RIM_RIB_HEIGHT = 4.0
+
+BOOLEAN_CUTTER_EXTRA_DEPTH = WALL_THICKNESS + 0.2
+MID_RADIUS = OUTER_RADIUS - WALL_THICKNESS / 2.0
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+RIM_INNER_RADIUS = OUTER_RADIUS - RIM_RIB_THICKNESS
+
+shell = s3d.at(s3d.tube("Shell", OUTER_RADIUS * 2, INNER_RADIUS * 2, HEIGHT), z=0)
+rim = s3d.tube("Rim", OUTER_RADIUS * 2, RIM_INNER_RADIUS * 2, RIM_RIB_HEIGHT)
+rim_top = s3d.at(s3d.copy(rim), z=HEIGHT - RIM_RIB_HEIGHT)
+s3d.join(shell, rim, rim_top)
+
+for row in range(VENT_ROWS):
+    z = row * VENT_SPACING_Y
+    cutters = s3d.at(s3d.box("Vent cutter", BOOLEAN_CUTTER_EXTRA_DEPTH, VENT_WIDTH, VENT_HEIGHT), on=s3d.ring(VENT_COLS, MID_RADIUS).move(z=z))
+    s3d.cut(shell, cutters)

@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+EDGE_CHAMFER = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_PATTERN_SPACING = 30.0
+RIB_WIDTH = 8.0
+RIB_HEIGHT = 4.0
+
+plate = s3d.box("MountingPlate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.chamfer(plate, EDGE_CHAMFER)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_PATTERN_SPACING, HOLE_PATTERN_SPACING))
+split_cutter = s3d.at(s3d.box("SplitCutter", PLATE_THICKNESS * 2, PLATE_LENGTH / 2, PLATE_WIDTH), y=-PLATE_LENGTH / 4, z=PLATE_THICKNESS / 2)
+s3d.cut(plate, split_cutter)

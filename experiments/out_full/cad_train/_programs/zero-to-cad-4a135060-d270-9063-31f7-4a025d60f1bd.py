@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+KNOB_DIAMETER = 60.0
+KNOB_HEIGHT = 15.0
+LEVER_WIDTH = 25.0
+LEVER_THICKNESS = 8.0
+WALL_THICKNESS = 2.0
+FILLET_RADIUS = 5.0
+CHAMFER_SIZE = 0.5
+MOUNT_HOLE_DIAMETER = 3.0
+MOUNT_HOLE_COUNT = 4
+
+knob = s3d.cylinder("Knob", KNOB_DIAMETER, KNOB_HEIGHT)
+s3d.fillet(knob, FILLET_RADIUS, edges="top")
+s3d.pocket(knob, s3d.circle(KNOB_DIAMETER - 2 * WALL_THICKNESS), depth=KNOB_HEIGHT - WALL_THICKNESS, on=knob.face("bottom"))
+lever = s3d.box("Lever", LEVER_THICKNESS, WALL_THICKNESS, LEVER_WIDTH)
+s3d.chamfer(lever, CHAMFER_SIZE, edges="side")
+lever = s3d.at(lever, x=KNOB_DIAMETER / 2 - WALL_THICKNESS, y=-WALL_THICKNESS, z=KNOB_HEIGHT / 2 - LEVER_WIDTH / 2)
+s3d.join(knob, lever)
+s3d.hole(knob, MOUNT_HOLE_DIAMETER, depth=KNOB_HEIGHT + LEVER_WIDTH + 1.0, on=s3d.ring(MOUNT_HOLE_COUNT, KNOB_DIAMETER / 2 - WALL_THICKNESS))

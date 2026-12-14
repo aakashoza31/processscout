@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60.0
+CAP_HEIGHT = 20.0
+WALL_THICKNESS = 4.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 12.0
+SLOT_WIDTH = 12.0
+SLOT_HEIGHT = 4.0
+BASE_FILLET_RADIUS = 0.5
+CHAMFER_DISTANCE = 1.0
+THREAD_HOLE_DIAMETER = 5.5
+THREAD_HOLE_DEPTH = BOSS_HEIGHT - 2.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 8.0
+RIB_SPACING = 15.0
+RIB_COUNT = 2
+RIB_EXTRUSION = 2.0
+
+cap = s3d.cylinder("Cap", OUTER_DIAMETER, CAP_HEIGHT)
+cavity = s3d.at(s3d.cylinder("Cavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, CAP_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(cap, cavity)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=0)
+s3d.join(cap, boss)
+slot = s3d.at(s3d.box("Slot", SLOT_WIDTH, SLOT_HEIGHT, CAP_HEIGHT + 2 * WALL_THICKNESS), x=OUTER_DIAMETER / 2 - SLOT_WIDTH / 2 - WALL_THICKNESS, z=CAP_HEIGHT / 2 - (CAP_HEIGHT + 2 * WALL_THICKNESS) / 2)
+s3d.cut(cap, slot)
+s3d.hole(cap, THREAD_HOLE_DIAMETER, depth=THREAD_HOLE_DEPTH, on=(0, 0, CAP_HEIGHT - THREAD_HOLE_DEPTH))
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_EXTRUSION), on=s3d.grid(RIB_COUNT, 1, RIB_SPACING), z=BOSS_HEIGHT)
+s3d.join(cap, ribs)
+s3d.fillet(cap, BASE_FILLET_RADIUS, edges="bottom")
+s3d.chamfer(cap, CHAMFER_DISTANCE, edges="top")

@@ -1,0 +1,38 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 20.0
+WALL_THICKNESS = 2.0
+BASE_THICKNESS = 4.0
+INNER_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+RIB_THICKNESS = 2.0
+LATCH_LENGTH = 12.0
+LATCH_WIDTH = 10.0
+LATCH_THICKNESS = 1.5
+CHAMFER_SIZE = 1.0
+HOLE_DIAMETER = 3.0
+HOLE_PITCH_X = 30.0
+HOLE_PITCH_Y = 20.0
+
+X_OFFSET = -LATCH_THICKNESS / 2
+BODY_BOTTOM = BASE_THICKNESS
+BODY_CENTER = BODY_BOTTOM + OUTER_HEIGHT / 2
+body = s3d.at(s3d.box("Housing", OUTER_LENGTH, OUTER_WIDTH, OUTER_HEIGHT), x=X_OFFSET, z=BODY_BOTTOM)
+s3d.chamfer(body, CHAMFER_SIZE, edges="top")
+cavity = s3d.at(s3d.box("Cavity", OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS), x=X_OFFSET, z=BODY_BOTTOM + WALL_THICKNESS)
+s3d.cut(body, cavity)
+base = s3d.at(s3d.box("Base", OUTER_LENGTH - 2 * WALL_THICKNESS, INNER_WIDTH, BASE_THICKNESS), x=X_OFFSET)
+s3d.join(body, base)
+rib_height = OUTER_HEIGHT - WALL_THICKNESS - BASE_THICKNESS
+rib = s3d.at(s3d.box("Internal rib", RIB_THICKNESS, RIB_THICKNESS, rib_height), x=X_OFFSET, z=BASE_THICKNESS + BASE_THICKNESS)
+s3d.join(body, rib)
+latch_z = BODY_CENTER - LATCH_WIDTH / 2
+latch = s3d.at(s3d.box("Latch", LATCH_THICKNESS, LATCH_LENGTH, LATCH_WIDTH), x=OUTER_LENGTH / 2 + LATCH_THICKNESS / 2 + X_OFFSET, y=LATCH_LENGTH / 2, z=latch_z)
+s3d.join(body, latch)
+slot_depth = LATCH_THICKNESS / 2
+cutter_extra = WALL_THICKNESS + BASE_THICKNESS + LATCH_THICKNESS
+slot_height = LATCH_WIDTH - 2 * LATCH_THICKNESS
+slot = s3d.at(s3d.box("Latch slot", slot_depth + cutter_extra, LATCH_LENGTH - 2 * LATCH_THICKNESS, slot_height), x=OUTER_LENGTH / 2 + LATCH_THICKNESS - (slot_depth + cutter_extra) / 2 + X_OFFSET, y=LATCH_LENGTH / 2, z=latch_z + (LATCH_WIDTH - slot_height) / 2)
+s3d.cut(body, slot)
+s3d.hole(body, HOLE_DIAMETER, on=s3d.grid(3, 2, HOLE_PITCH_X, HOLE_PITCH_Y).move(x=X_OFFSET, z=BODY_BOTTOM + OUTER_HEIGHT))

@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 80.0
+BASE_THICKNESS = 10.0
+KNOB_OUTER_RADIUS = 30.0
+KNOB_HEIGHT = 25.0
+BOSS_RADIUS = 12.0
+BOSS_HEIGHT = 10.0
+SLOT_WIDTH = 4.0
+SLOT_HEIGHT = 12.0
+SLOT_DEPTH = 6.0
+SLOT_COUNT = 8
+CHAMFER_DIST = 1.5
+CUTTER_EXTRA_DEPTH = 2.0
+
+part = s3d.box("Part", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS)
+knob = s3d.at(s3d.cylinder("knob", KNOB_OUTER_RADIUS * 2, KNOB_HEIGHT), z=BASE_THICKNESS)
+s3d.join(part, knob)
+boss = s3d.revolve("boss", [(0, 0), (BOSS_RADIUS, 0), (BOSS_RADIUS, BOSS_HEIGHT - CHAMFER_DIST), (BOSS_RADIUS - CHAMFER_DIST, BOSS_HEIGHT), (0, BOSS_HEIGHT)])
+s3d.at(boss, z=BASE_THICKNESS + KNOB_HEIGHT)
+s3d.join(part, boss)
+slot_tool = s3d.box("slot cutter", SLOT_DEPTH + CUTTER_EXTRA_DEPTH, SLOT_WIDTH, SLOT_HEIGHT)
+slots = s3d.at(slot_tool, z=BASE_THICKNESS + KNOB_HEIGHT / 2 - SLOT_HEIGHT / 2, on=s3d.ring(SLOT_COUNT, KNOB_OUTER_RADIUS - SLOT_DEPTH / 2))
+s3d.cut(part, slots)

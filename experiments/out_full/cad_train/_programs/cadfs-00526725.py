@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+LIP_RADIUS = 65
+BODY_RADIUS = 61
+BORE_RADIUS = 53
+BOTTOM_INNER_RADIUS = 36.9
+TOP_Y = 5
+LIP_BOTTOM_Y = -5
+BOTTOM_Y = -86.5
+BORE_BOTTOM_Y = -81.5
+
+part = s3d.revolve("RevolvedPart", [
+    (0, TOP_Y),
+    (BORE_RADIUS, TOP_Y),
+    (BORE_RADIUS, BORE_BOTTOM_Y),
+    (BOTTOM_INNER_RADIUS, BORE_BOTTOM_Y),
+    (BOTTOM_INNER_RADIUS, BOTTOM_Y),
+    (BODY_RADIUS, BOTTOM_Y),
+    (BODY_RADIUS, LIP_BOTTOM_Y),
+    (LIP_RADIUS, LIP_BOTTOM_Y),
+    (LIP_RADIUS, TOP_Y),
+])
+s3d.transform(part, rx=-90, y=40.75, z=65)

@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+BOX_LENGTH = 10
+BOX_WIDTH = 10
+BOX_HEIGHT = 2
+HOLE_DIAMETER = 2
+CSK_DIAMETER = 4
+CSK_ANGLE = 90
+
+plate = s3d.box("CountersunkPlate", BOX_LENGTH, BOX_WIDTH, BOX_HEIGHT)
+s3d.hole(plate, HOLE_DIAMETER, csk=(CSK_DIAMETER, CSK_ANGLE))

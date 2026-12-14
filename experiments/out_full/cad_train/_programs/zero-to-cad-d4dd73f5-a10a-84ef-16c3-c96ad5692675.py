@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 80.0
+PLATE_THICKNESS = 5.0
+MOUNT_HOLE_DIA = 6.0
+MOUNT_HOLE_OFFSET = 15.0
+SLOT_COUNT = 8
+SLOT_INNER_RADIUS = 10.0
+SLOT_OUTER_RADIUS = 35.0
+SLOT_INNER_WIDTH = 3.0
+SLOT_OUTER_WIDTH = 8.0
+SLOT_CHAMFER = 0.5
+EDGE_CHAMFER = 1.0
+RIB_HEIGHT = 8.0
+RIB_THICKNESS = 4.0
+RIB_SPACING = 20.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, chamfer=EDGE_CHAMFER), PLATE_THICKNESS)
+s3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET, PLATE_HEIGHT - 2 * MOUNT_HOLE_OFFSET))
+slot_profile = s3d.poly([(-SLOT_INNER_WIDTH / 2, 0), (SLOT_INNER_WIDTH / 2, 0), (SLOT_OUTER_WIDTH / 2, SLOT_OUTER_RADIUS - SLOT_INNER_RADIUS), (-SLOT_OUTER_WIDTH / 2, SLOT_OUTER_RADIUS - SLOT_INNER_RADIUS)], chamfer=SLOT_CHAMFER)
+slot_tool = s3d.at(s3d.extrude("Slot cutter", slot_profile, PLATE_THICKNESS + 0.1), x=SLOT_INNER_RADIUS)
+s3d.cut(plate, s3d.at(slot_tool, on=s3d.ring(SLOT_COUNT, 0)))
+rib_centres = [-PLATE_WIDTH / 2 + i * RIB_SPACING for i in range(1, 4)]
+ribs = [s3d.at(s3d.box("Rib", RIB_THICKNESS, PLATE_WIDTH, RIB_HEIGHT), x=x, z=PLATE_THICKNESS) for x in [0, *rib_centres]]
+s3d.join(plate, ribs)

@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+STRAP_LENGTH = 70.0
+STRAP_WIDTH = 12.0
+STRAP_THICKNESS = 6.0
+CHAMFER_DISTANCE = 0.8
+RIB_COUNT = 4
+RIB_WIDTH = 3.0
+RIB_DEPTH = 6.0
+RIB_HEIGHT = 2.0
+RIB_EDGE_MARGIN = 10.0
+HOLE_DIAMETER = 3.0
+HOLE_SPACING = 30.0
+HOLE_EDGE_MARGIN = 8.0
+
+strap = s3d.extrude("strap", s3d.rect(STRAP_LENGTH, STRAP_WIDTH), STRAP_THICKNESS)
+s3d.chamfer(strap, CHAMFER_DISTANCE, edges="bottom")
+ribs = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, RIB_DEPTH), RIB_HEIGHT), on=s3d.grid(RIB_COUNT, 1, (STRAP_LENGTH - 2 * RIB_EDGE_MARGIN) / (RIB_COUNT - 1)), z=STRAP_THICKNESS)
+s3d.join(strap, ribs)

@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 80.0
+HUB_DIAMETER = 30.0
+FLANGE_THICKNESS = 8.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 30.0
+POCKET_WIDTH = 25.0
+POCKET_LENGTH = 40.0
+POCKET_DEPTH = 5.0
+HOLE_DIAMETER = 6.0
+HOLE_OFFSET_RADIUS = 20.0
+HOLE_DEPTH = 6.0
+CHAMFER_ANGLE_DEG = 30.0
+RIB_WIDTH = 4.0
+RIB_CUT_DEPTH = FLANGE_THICKNESS * 0.6
+CUTTER_EXTRA = FLANGE_THICKNESS
+
+flange = s3d.cylinder("Flange", OUTER_DIAMETER, FLANGE_THICKNESS)
+s3d.hole(flange, HUB_DIAMETER)
+slot = s3d.extrude("Slot cutter", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), FLANGE_THICKNESS + CUTTER_EXTRA)
+s3d.cut(flange, s3d.at(slot, z=-CUTTER_EXTRA/2))
+pocket = s3d.extrude("Pocket cutter", s3d.rect(POCKET_WIDTH, POCKET_LENGTH), POCKET_DEPTH + CUTTER_EXTRA)
+s3d.cut(flange, s3d.at(pocket, z=FLANGE_THICKNESS-POCKET_DEPTH))
+s3d.hole(flange, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.ring(4, HOLE_OFFSET_RADIUS))
+s3d.chamfer(flange, FLANGE_THICKNESS * math.tan(math.radians(CHAMFER_ANGLE_DEG)), edges="bottom")

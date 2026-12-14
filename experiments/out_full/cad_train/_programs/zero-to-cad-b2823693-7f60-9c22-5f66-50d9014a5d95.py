@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PANEL_SIZE = 100
+PANEL_THICKNESS = 5
+PANEL_CHAMFER = 0.8
+SLOT_LENGTH = 30
+SLOT_WIDTH = 5
+SLOT_PITCH = 20
+NUM_SLOTS = 4
+SLOT_CENTER_X = 0
+MOUNT_HOLE_DIAMETER = 6
+MOUNT_MARGIN = 10
+BOSS_SIZE = 20
+BOSS_HEIGHT = 2
+
+panel = s3d.box("Panel", PANEL_SIZE, PANEL_SIZE, PANEL_THICKNESS)
+s3d.chamfer(panel, PANEL_CHAMFER)
+s3d.hole(panel, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PANEL_SIZE - 2 * MOUNT_MARGIN, PANEL_SIZE - 2 * MOUNT_MARGIN))
+slots = s3d.extrude("Slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), 2 * PANEL_THICKNESS)
+s3d.cut(panel, s3d.at(slots, on=s3d.grid(1, NUM_SLOTS, 0, SLOT_PITCH).move(x=SLOT_CENTER_X, y=-PANEL_SIZE / 2 + MOUNT_MARGIN + SLOT_WIDTH / 2)))
+boss = s3d.at(s3d.box("Boss", BOSS_SIZE, BOSS_SIZE, BOSS_HEIGHT), z=PANEL_THICKNESS)
+s3d.join(panel, boss)

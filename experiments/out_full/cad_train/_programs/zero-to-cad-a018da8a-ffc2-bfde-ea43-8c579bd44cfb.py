@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+SOCKET_DIAMETER = 80.0
+SOCKET_HEIGHT = 30.0
+INNER_BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 20.0
+GROOVE_DEPTH = 2.0
+GROOVE_WIDTH = 5.0
+CHAMFER_SIZE = 1.0
+FILLET_RADIUS = 1.5
+HOLE_DIAMETER = 4.0
+HOLE_COUNT = 8
+HOLE_RADIUS = 40.0
+
+socket = s3d.cylinder("Socket", SOCKET_DIAMETER, SOCKET_HEIGHT)
+groove = s3d.at(s3d.tube("Annular groove cutter", INNER_BOSS_DIAMETER + GROOVE_WIDTH * 2, INNER_BOSS_DIAMETER, GROOVE_DEPTH), z=SOCKET_HEIGHT - GROOVE_DEPTH)
+s3d.cut(socket, groove)
+boss = s3d.cylinder("Boss", INNER_BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.join(socket, boss)
+s3d.chamfer(socket, CHAMFER_SIZE, angle=30)
+s3d.hole(socket, HOLE_DIAMETER, depth=SOCKET_HEIGHT + CHAMFER_SIZE * 2, on=s3d.grid(HOLE_COUNT, 1, HOLE_RADIUS))

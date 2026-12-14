@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+LEFT_X = -12.16
+RIGHT_X = 36.84
+PROFILE_LENGTH = RIGHT_X - LEFT_X
+LEFT_HEIGHT = 5
+RIGHT_HEIGHT = 15
+EXTRUSION_DEPTH = 80 - 6
+
+prism = s3d.extrude("Prism", s3d.poly([(-PROFILE_LENGTH / 2, 0), (PROFILE_LENGTH / 2, 0), (PROFILE_LENGTH / 2, RIGHT_HEIGHT), (-PROFILE_LENGTH / 2, LEFT_HEIGHT)]), EXTRUSION_DEPTH, both=True)
+s3d.at(prism, z=0)

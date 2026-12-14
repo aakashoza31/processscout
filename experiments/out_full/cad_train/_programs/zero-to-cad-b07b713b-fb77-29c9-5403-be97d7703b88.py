@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_DEPTH = 60.0
+PLATE_THICKNESS = 10.0
+SOCKET_WIDTH = 40.0
+SOCKET_DEPTH = 30.0
+SOCKET_OFFSET_Y = 15.0
+SLOT_WIDTH = 15.0
+SLOT_HEIGHT = 20.0
+SLOT_OFFSET_Y = 10.0
+FILLET_RADIUS = 3.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_SPACING = 30.0
+MOUNT_HOLE_OFFSET_Y = 20.0
+
+plate = s3d.extrude("Plate", s3d.rect(OUTER_WIDTH, OUTER_DEPTH), PLATE_THICKNESS)
+socket = s3d.at(s3d.extrude("socket cutter", s3d.rect(SOCKET_WIDTH, SOCKET_DEPTH), PLATE_THICKNESS), x=0, y=0)
+s3d.cut(plate, socket)
+slot = s3d.at(s3d.extrude("slot cutter", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), PLATE_THICKNESS), x=OUTER_WIDTH / 2 - SLOT_WIDTH / 2, y=SLOT_OFFSET_Y + SLOT_HEIGHT / 2 - OUTER_DEPTH / 2)
+s3d.cut(plate, slot)
+s3d.hole(plate, MOUNT_HOLE_DIA, on=(-OUTER_WIDTH / 2 + MOUNT_HOLE_SPACING / 2, MOUNT_HOLE_OFFSET_Y - OUTER_DEPTH / 2))

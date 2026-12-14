@@ -1,0 +1,30 @@
+import sand3d as s3d
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+OUTER_FILLET_RADIUS = 4.0
+HOLE_DIAMETER = 6.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 20.0
+HOLE_ROWS = 2
+HOLE_COLUMNS = 3
+MARGIN_FROM_EDGE = 15.0
+BOSS_RADIUS = 10.0
+BOSS_HEIGHT = 6.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 50.0
+RIB_WIDTH = 20.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 4.0
+RIB_OFFSET = 12.0
+COUNTERSINK_ANGLE = 82.0
+COUNTERSINK_DEPTH = 2.0
+plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=OUTER_FILLET_RADIUS), PLATE_THICKNESS)
+plate = s3d.at(plate, z=RIB_HEIGHT)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COLUMNS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=HOLE_LENGTH if False else 5.0, y=0))
+slot = s3d.at(s3d.box("Slot cutter", SLOT_LENGTH, SLOT_WIDTH, PLATE_THICKNESS + PLATE_THICKNESS), z=0)
+plate = s3d.cut(plate, slot)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=PLATE_THICKNESS + RIB_HEIGHT)
+plate = s3d.join(plate, boss)
+ribs = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_WIDTH, RIB_THICKNESS), RIB_HEIGHT), on=s3d.grid(2, 2, PLATE_LENGTH - 2 * RIB_OFFSET, PLATE_WIDTH - 2 * RIB_OFFSET))
+plate = s3d.join(plate, ribs)

@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 80.0
+BASE_HEIGHT = 20.0
+HOLE_RADIUS = 6.0
+EDGE_MARGIN = 5.0
+LATTICE_SPACING = 20.0
+LATTICE_DIAMETER = 4.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 15.0
+CHAMFER_DIST = 2.0
+
+plate = s3d.box("Base", BASE_LENGTH, BASE_WIDTH, BASE_HEIGHT)
+s3d.hole(plate, HOLE_RADIUS * 2)
+s3d.hole(plate, LATTICE_DIAMETER, on=s3d.grid(3, 3, LATTICE_SPACING, LATTICE_SPACING).move(x=-EDGE_MARGIN, y=-EDGE_MARGIN))
+rib_x = s3d.at(s3d.box("X rib", BASE_LENGTH - 2 * EDGE_MARGIN, RIB_THICKNESS, RIB_HEIGHT), z=(BASE_HEIGHT - RIB_HEIGHT) / 2)
+rib_y = s3d.at(s3d.box("Y rib", RIB_THICKNESS, BASE_WIDTH - 2 * EDGE_MARGIN, RIB_HEIGHT), z=(BASE_HEIGHT - RIB_HEIGHT) / 2)
+s3d.join(plate, rib_x, rib_y)
+s3d.chamfer(plate, CHAMFER_DIST, edges="top")

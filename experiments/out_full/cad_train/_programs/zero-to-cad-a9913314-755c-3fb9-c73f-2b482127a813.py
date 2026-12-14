@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 40.0
+PLATE_THICKNESS = 8.0
+BLIND_HOLE_DIAMETER = 20.0
+BLIND_HOLE_DEPTH = 6.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 10.0
+SLOT_DEPTH = 2.0
+SLOT_COUNT = 12
+CHAMFER_DISTANCE = 1.0
+
+plate = s3d.tube("annular plate", OUTER_DIAMETER, INNER_DIAMETER, PLATE_THICKNESS)
+slots = s3d.at(
+    s3d.box("slot cutter", SLOT_LENGTH, SLOT_WIDTH, SLOT_DEPTH),
+    on=s3d.ring(SLOT_COUNT, (INNER_DIAMETER + OUTER_DIAMETER) / 4),
+    z=PLATE_THICKNESS - SLOT_DEPTH,
+)
+s3d.cut(plate, slots)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="cut")

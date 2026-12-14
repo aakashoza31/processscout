@@ -1,0 +1,29 @@
+import sand3d as s3d
+import math
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 12.0
+CENTRAL_HOLE_DIAMETER = 10.0
+COUNTERSINK_HOLE_DIAMETER = 6.0
+COUNTERSINK_ANGLE = 90.0
+COUNTERSINK_DEPTH = 2.5
+EDGE_CHAMFER = 1.0
+POCKET_DEPTH = 3.0
+POCKET_MARGIN = 5.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=EDGE_CHAMFER), PLATE_THICKNESS)
+s3d.hole(plate, CENTRAL_HOLE_DIAMETER)
+s3d.hole(plate, COUNTERSINK_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * POCKET_MARGIN, PLATE_WIDTH - 2 * POCKET_MARGIN), csk=(COUNTERSINK_HOLE_DIAMETER + 2 * COUNTERSINK_DEPTH * math.tan(math.radians(COUNTERSINK_ANGLE / 2)), COUNTERSINK_ANGLE))
+
+min_clear = CENTRAL_HOLE_DIAMETER / 2 + RIB_WIDTH / 2 + 1.0
+rib_x = [-PLATE_LENGTH / 2 + RIB_SPACING, -PLATE_LENGTH / 2 + 2 * RIB_SPACING, -PLATE_LENGTH / 2 + 3 * RIB_SPACING, -PLATE_LENGTH / 2 + 4 * RIB_SPACING]
+rib_y = [-PLATE_WIDTH / 2 + RIB_SPACING, -PLATE_WIDTH / 2 + 2 * RIB_SPACING, -PLATE_WIDTH / 2 + 3 * RIB_SPACING]
+for x in rib_x:
+    for y in rib_y:
+        if x * x + y * y >= min_clear * min_clear:
+            rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_WIDTH, RIB_HEIGHT), x=x, y=y, z=PLATE_THICKNESS)
+            s3d.join(plate, rib)

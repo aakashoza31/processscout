@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+BEAM_LENGTH = 80.0
+BEAM_HEIGHT = 60.0
+FLANGE_WIDTH = 30.0
+FLANGE_THICKNESS = 5.0
+WEB_THICKNESS = 4.0
+CHAMFER_SIZE = 1.0
+HOLE_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 7.0
+HOLE_SPACING = 20.0
+HOLE_ROWS = 2
+HOLE_COLUMNS = 3
+
+profile = s3d.poly([(-15, -30), (15, -30), (15, -25), (-13, -25), (-13, 25), (15, 25), (15, 30), (-15, 30)], chamfer=CHAMFER_SIZE)
+beam = s3d.extrude("Beam", profile, BEAM_LENGTH)
+s3d.hole(beam, HOLE_DIAMETER, on=s3d.Frame((0, 27.5, BEAM_LENGTH), normal=(0, 0, 1)), cbore=(COUNTERSINK_DIAMETER, FLANGE_THICKNESS))

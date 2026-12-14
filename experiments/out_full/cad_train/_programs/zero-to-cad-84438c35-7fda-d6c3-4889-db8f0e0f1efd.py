@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+CHUTE_LENGTH = 80.0
+CHUTE_WIDTH = 60.0
+CHUTE_HEIGHT = 40.0
+WALL_THICKNESS = 3.0
+BASE_FILLET = 1.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 15.0
+
+channel = s3d.extrude("Channel", s3d.poly([(-CHUTE_WIDTH / 2, 0), (-CHUTE_WIDTH / 2, CHUTE_HEIGHT), (-CHUTE_WIDTH / 2 + WALL_THICKNESS, CHUTE_HEIGHT), (-CHUTE_WIDTH / 2 + WALL_THICKNESS, WALL_THICKNESS), (CHUTE_WIDTH / 2 - WALL_THICKNESS, WALL_THICKNESS), (CHUTE_WIDTH / 2 - WALL_THICKNESS, CHUTE_HEIGHT), (CHUTE_WIDTH / 2, CHUTE_HEIGHT), (CHUTE_WIDTH / 2, 0)]), CHUTE_LENGTH)
+channel = s3d.transform(channel, x=-CHUTE_LENGTH / 2, rx=90, rz=90)
+s3d.hole(channel, HOLE_DIAMETER, on=s3d.grid(5, 1, HOLE_SPACING).move(x=-10).turn(ry=90).move(y=CHUTE_WIDTH / 2))
+s3d.fillet(channel, BASE_FILLET, edges="bottom")

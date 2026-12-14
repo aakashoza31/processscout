@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80
+PLATE_HEIGHT = 50
+PLATE_THICKNESS = 8
+BOSS_DIAMETER = 30
+BOSS_HEIGHT = 12
+TAP_HOLE_DIA = 6
+TAP_HOLE_DEPTH = 10
+RELIEF_CUT_WIDTH = 20
+RELIEF_CUT_DEPTH = 5
+RELIEF_CUT_OFFSET = 10
+CHAMFER_SIZE = 1
+RIB_WIDTH = 4
+RIB_LENGTH = 20
+RIB_HEIGHT = 3
+RIB_SPACING = 15
+
+part = s3d.extrude("Base", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, chamfer=CHAMFER_SIZE), PLATE_THICKNESS)
+boss = s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.join(part, boss)
+s3d.hole(part, TAP_HOLE_DIA, depth=TAP_HOLE_DEPTH, on=(0, 0, BOSS_HEIGHT))
+cut_x = PLATE_WIDTH / 2 - RELIEF_CUT_OFFSET - RELIEF_CUT_WIDTH / 2
+relief_y = PLATE_HEIGHT / 2 - RELIEF_CUT_DEPTH / 2
+relief = s3d.at(s3d.box("Relief cutter", RELIEF_CUT_WIDTH, RELIEF_CUT_DEPTH + PLATE_THICKNESS / 1000, PLATE_THICKNESS + PLATE_THICKNESS / 1000), x=cut_x, y=relief_y)
+s3d.cut(part, relief)
+rib_count = int((PLATE_WIDTH - 2 * RIB_SPACING) // (2 * RIB_SPACING))
+ribs = s3d.at(s3d.box("Ribs", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), x=-PLATE_WIDTH / 2 + RIB_SPACING, z=0)
+s3d.join(part, ribs)

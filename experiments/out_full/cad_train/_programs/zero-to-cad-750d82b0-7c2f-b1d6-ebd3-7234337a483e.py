@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 80.0
+GEAR_THICKNESS = 10.0
+HUB_DIAMETER = 20.0
+SHAFT_DIAMETER = 10.0
+OUTER_TOOTH_COUNT = 20
+OUTER_TOOTH_WIDTH = 5.0
+OUTER_TOOTH_DEPTH = 10.0
+INNER_TOOTH_COUNT = 12
+INNER_TOOTH_WIDTH = 3.0
+INNER_TOOTH_DEPTH = 8.0
+KEYHOLE_WIDTH = 8.0
+KEYHOLE_DEPTH = 12.0
+KEYHOLE_RECESS = 6.0
+EDGE_CHAMFER = 0.5
+
+part = s3d.cylinder("Gear", OUTER_DIAMETER, GEAR_THICKNESS)
+s3d.hole(part, SHAFT_DIAMETER)
+keyhole = s3d.poly([
+    (-KEYHOLE_WIDTH / 2, 0),
+    (KEYHOLE_WIDTH / 2, 0),
+    (KEYHOLE_WIDTH / 2, KEYHOLE_DEPTH - KEYHOLE_WIDTH / 2),
+    s3d.arc(center=(0, KEYHOLE_WIDTH / 2), r=KEYHOLE_WIDTH / math.sqrt(2), start=45, end=225),
+])
+s3d.pocket(part, keyhole, depth=KEYHOLE_RECESS, on=part.face("top").move(y=HUB_DIAMETER / 2 - KEYHOLE_DEPTH / 2))

@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 80.0
+PLATE_THICKNESS = 8.0
+CORNER_RADIUS = 5.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 6.0
+HOLE_DIAMETER = 9.0
+HOLE_CENTER_RADIUS = 25.0
+CHAMFER_DISTANCE = 1.0
+RIB_THICKNESS = 3.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 20.0
+RIB_SPACING = 25.0
+
+plate = s3d.box("plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_DISTANCE)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.ring(3, HOLE_CENTER_RADIUS, start=-60, angle=120))
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=[s3d.Frame((RIB_SPACING, 0, 0)), s3d.Frame((-RIB_SPACING, 0, 0)), s3d.Frame((0, RIB_SPACING, 0)), s3d.Frame((0, -RIB_SPACING, 0))], z=-RIB_THICKNESS)
+s3d.join(plate, ribs)

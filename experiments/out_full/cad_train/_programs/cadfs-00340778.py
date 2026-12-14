@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+HALF_WIDTH = 59.97
+HALF_RECT_HEIGHT = 30.7
+APEX_Y = 74.58
+PLATE_DEPTH = 25.0
+TEXT_HEIGHT = 47.9
+ENGRAVE_DEPTH = 5.0
+
+plate = s3d.extrude("Plate", s3d.poly([(-HALF_WIDTH, -HALF_RECT_HEIGHT), (HALF_WIDTH, -HALF_RECT_HEIGHT), (HALF_WIDTH, HALF_RECT_HEIGHT), (0, APEX_Y), (-HALF_WIDTH, HALF_RECT_HEIGHT)]), PLATE_DEPTH)
+text = s3d.extrude("TAL cutter", s3d.text("TAL", TEXT_HEIGHT), ENGRAVE_DEPTH + 1)
+text = s3d.at(text, z=PLATE_DEPTH - ENGRAVE_DEPTH)
+s3d.cut(plate, text)

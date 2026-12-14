@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+OUTER_DIA = 80.0
+TANK_HEIGHT = 60.0
+WALL_THICKNESS = 3.0
+BOSS_DIA = 30.0
+BOSS_HEIGHT = 12.0
+HOLE_DIA = 6.0
+HOLE_COUNT = 8
+HOLE_RADIUS = 30.0
+CHAMFER_DIST = 1.0
+COUNTERBORE_CLEARANCE = 6.0
+
+tank = s3d.cylinder("Tank", OUTER_DIA, TANK_HEIGHT)
+s3d.chamfer(tank, CHAMFER_DIST, edges="top bottom")

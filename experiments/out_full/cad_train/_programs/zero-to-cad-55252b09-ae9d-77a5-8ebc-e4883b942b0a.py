@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+CHANNEL_LENGTH = 80.0
+OUTER_WIDTH = 30.0
+OUTER_HEIGHT = 20.0
+WALL_THICKNESS = 2.0
+SLOT_WIDTH = 8.0
+SLOT_DEPTH = 6.0
+EXIT_CHAMFER = 1.0
+RIB_THICKNESS = 1.5
+RIB_HEIGHT = 5.0
+HOLE_DIAMETER = 3.0
+HOLE_SPACING = 25.0
+
+channel = s3d.box("Channel", CHANNEL_LENGTH, OUTER_WIDTH, OUTER_HEIGHT)
+cavity = s3d.at(s3d.box("Cavity", CHANNEL_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(channel, cavity)
+slot = s3d.at(s3d.box("Slot", CHANNEL_LENGTH + WALL_THICKNESS, SLOT_WIDTH, SLOT_DEPTH), y=OUTER_WIDTH / 2 - WALL_THICKNESS / 2)
+s3d.cut(channel, slot)
+rib = s3d.at(s3d.box("Rib", CHANNEL_LENGTH, RIB_THICKNESS, RIB_HEIGHT), z=WALL_THICKNESS + RIB_HEIGHT / 2)
+s3d.join(channel, rib)
+holes = s3d.at(s3d.cylinder("Clearance holes", HOLE_DIAMETER, OUTER_HEIGHT + 4 * WALL_THICKNESS), on=s3d.grid(2, 1, CHANNEL_LENGTH - 2 * HOLE_SPACING), y=OUTER_WIDTH / 2 - WALL_THICKNESS / 2, z=OUTER_HEIGHT / 2 - (OUTER_HEIGHT + 4 * WALL_THICKNESS) / 2)
+s3d.cut(channel, holes)
+s3d.chamfer(channel, EXIT_CHAMFER, edges="Channel.side")

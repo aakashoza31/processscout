@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+GEAR_OUTER_DIA = 80.0
+GEAR_PITCH_DIA = 70.0
+GEAR_WIDTH = 15.0
+NUM_TEETH = 24
+BORE_DIA = 20.0
+CHAMFER_SIZE = 2.0
+BLIND_HOLE_DIA = 5.0
+BLIND_HOLE_DEPTH = GEAR_WIDTH * 0.6
+NUM_BLIND_HOLES = 8
+BLIND_HOLE_RADIUS = (GEAR_PITCH_DIA / 2.0) * 0.6
+TOOTH_HEIGHT = GEAR_OUTER_DIA / 2.0 - GEAR_PITCH_DIA / 2.0
+TOOTH_THICKNESS = (math.pi * GEAR_PITCH_DIA / NUM_TEETH) * 0.6
+
+gear = s3d.cylinder("gear", GEAR_PITCH_DIA, GEAR_WIDTH)
+teeth = s3d.at(s3d.box("tooth", TOOTH_THICKNESS, TOOTH_HEIGHT, GEAR_WIDTH), on=s3d.ring(NUM_TEETH, GEAR_PITCH_DIA / 2.0 + TOOTH_HEIGHT / 2.0), z=GEAR_WIDTH / 2.0)
+s3d.join(gear, teeth)
+s3d.chamfer(gear, CHAMFER_SIZE, edges="top bottom")
+s3d.hole(gear, BORE_DIA)
+s3d.hole(gear, BLIND_HOLE_DIA, depth=BLIND_HOLE_DEPTH, on=s3d.ring(NUM_BLIND_HOLES, BLIND_HOLE_RADIUS).move(z=GEAR_WIDTH))

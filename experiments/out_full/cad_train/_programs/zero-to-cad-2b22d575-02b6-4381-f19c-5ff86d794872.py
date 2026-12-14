@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+KNOB_OUTER_RADIUS = 30.0
+KNOB_HEIGHT = 20.0
+SHAFT_RADIUS = 8.0
+SHAFT_LENGTH = 30.0
+LABEL_POCKET_WIDTH = 20.0
+LABEL_POCKET_HEIGHT = 10.0
+LABEL_POCKET_DEPTH = 2.0
+COUNTERSINK_HOLE_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 8.0
+COUNTERSINK_ANGLE = 82.0
+CHAMFER_DISTANCE = 0.8
+FILLET_RADIUS = 0.5
+
+knob = s3d.cylinder("knob", 2 * KNOB_OUTER_RADIUS, KNOB_HEIGHT)
+s3d.pocket(knob, s3d.rect(LABEL_POCKET_WIDTH, LABEL_POCKET_HEIGHT), depth=LABEL_POCKET_DEPTH, on=knob.face("top"))
+shaft = s3d.at(s3d.cylinder("shaft", 2 * SHAFT_RADIUS, SHAFT_LENGTH), on=knob.face("top"))
+s3d.join(knob, shaft)
+s3d.hole(knob, COUNTERSINK_HOLE_DIAMETER, on=knob.face("top"), csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))
+s3d.fillet(knob, FILLET_RADIUS, edges="top")

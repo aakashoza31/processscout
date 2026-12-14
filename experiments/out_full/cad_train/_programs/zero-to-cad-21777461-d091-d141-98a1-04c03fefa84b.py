@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 30.0
+THICKNESS = 5.0
+RIB_HEIGHT = 0.8
+RIB_WIDTH = 2.0
+RIB_SPACING = 8.0
+SLOT_LENGTH = 12.0
+SLOT_WIDTH = 3.0
+SLOT_SPACING = 10.0
+SLOT_COUNT = 5
+EDGE_CHAMFER = 0.2
+SLOT_CHAMFER = 0.1
+HOLE_DIAMETER = 3.0
+HOLE_OFFSET = 8.0
+HOLE_SPACING = 40.0
+
+CAVITY_WIDTH = WIDTH - 2 * THICKNESS
+CAVITY_DEPTH = DEPTH - 2 * THICKNESS
+CAVITY_CUT_DEPTH = THICKNESS / 2
+RIB_COUNT = 9
+
+base = s3d.box("LidRetainer", WIDTH, DEPTH, THICKNESS)
+s3d.pocket(base, s3d.rect(CAVITY_WIDTH, CAVITY_DEPTH), depth=CAVITY_CUT_DEPTH)
+s3d.chamfer(base, EDGE_CHAMFER)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, DEPTH - 2 * THICKNESS, RIB_HEIGHT), on=s3d.grid(RIB_COUNT, 1, RIB_SPACING).move(x=-2, y=-20), z=THICKNESS / 2 - RIB_HEIGHT / 2)
+s3d.join(base, ribs)
+slots = s3d.at(s3d.extrude("SlotCutter", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), THICKNESS * 2), on=s3d.grid(SLOT_COUNT, 1, SLOT_SPACING).move(x=-10))
+s3d.cut(base, slots)

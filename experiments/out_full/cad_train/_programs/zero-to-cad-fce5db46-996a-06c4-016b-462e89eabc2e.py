@@ -1,0 +1,22 @@
+import sand3d as s3d
+TOTAL_LENGTH = 80.0
+SHANK_DIAMETER = 5.0
+SHOULDER_DIAMETER = 8.0
+SHOULDER_LENGTH = 12.0
+HEAD_DIAMETER = 12.0
+HEAD_HEIGHT = 10.0
+FILLET_RADIUS = 2.0
+COUNTERBORE_DIAMETER = 8.0
+COUNTERBORE_DEPTH = 5.0
+REAR_CHAMFER = 0.8
+shank_radius = SHANK_DIAMETER / 2
+shoulder_radius = SHOULDER_DIAMETER / 2
+head_radius = HEAD_DIAMETER / 2
+counterbore_radius = COUNTERBORE_DIAMETER / 2
+head_start = TOTAL_LENGTH - HEAD_HEIGHT
+counterbore_start = head_start - COUNTERBORE_DEPTH
+fillet_start = TOTAL_LENGTH - FILLET_RADIUS
+fillet_top_radius = head_radius - FILLET_RADIUS
+chamfer_bottom_radius = shoulder_radius - REAR_CHAMFER
+profile = [(0, 0), (chamfer_bottom_radius, 0), (shoulder_radius, REAR_CHAMFER), (shoulder_radius, SHOULDER_LENGTH), (shank_radius, SHOULDER_LENGTH), (shank_radius, counterbore_start), (counterbore_radius, counterbore_start), (counterbore_radius, head_start), (shank_radius, head_start), (head_radius, head_start), (head_radius, fillet_start), (fillet_top_radius, TOTAL_LENGTH), (0, TOTAL_LENGTH)]
+solid = s3d.revolve("ParametricRevolvedSolid", profile)

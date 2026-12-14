@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+CAP_OUTER_DIA = 80.0
+CAP_HEIGHT = 30.0
+WALL_THICKNESS = 4.0
+POCKET_DIA = 30.0
+POCKET_DEPTH = 20.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 50.0
+CHAMFER_DIST = 1.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_COUNT = 6
+MOUNT_HOLE_RADIUS = (CAP_OUTER_DIA / 2) - WALL_THICKNESS - 5.0
+RIB_WIDTH = 8.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 12.0
+RIB_SPACING = 20.0
+
+cap = s3d.cylinder("Cap", CAP_OUTER_DIA, CAP_HEIGHT)
+s3d.pocket(cap, s3d.circle(POCKET_DIA), depth=POCKET_DEPTH, on=cap.face("top"))
+slot = s3d.box("Slot cutter", SLOT_LENGTH, SLOT_WIDTH, CAP_HEIGHT + 2 * CHAMFER_DIST)
+s3d.at(slot, z=-CHAMFER_DIST)
+s3d.cut(cap, slot)
+s3d.hole(cap, MOUNT_HOLE_DIA, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))
+s3d.chamfer(cap, CHAMFER_DIST, edges="top")

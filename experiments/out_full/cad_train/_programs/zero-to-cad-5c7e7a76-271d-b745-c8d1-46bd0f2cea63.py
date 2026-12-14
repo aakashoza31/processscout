@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 70.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 8.0
+HUB_RADIUS = 12.0
+HUB_HEIGHT = 10.0
+RIB_HEIGHT = 6.0
+RIB_THICKNESS = 2.0
+RIB_ANGLE = 120.0
+M5_CLEARANCE = 5.5
+M5_TAP = 5.0
+TAP_DEPTH = 6.0
+CHAMFER_SIZE = 0.5
+
+plate = s3d.extrude("BracketPlate", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH, chamfer=CHAMFER_SIZE), BRACKET_THICKNESS)
+hub = s3d.cylinder("Hub", 2 * HUB_RADIUS, HUB_HEIGHT)
+s3d.join(plate, hub)
+s3d.hole(plate, M5_CLEARANCE)

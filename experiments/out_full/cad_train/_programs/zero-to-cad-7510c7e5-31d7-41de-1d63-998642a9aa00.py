@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+BASE_FILLET = 1.0
+LIP_HEIGHT = 4.0
+LIP_OUTER_LENGTH = BASE_LENGTH
+LIP_OUTER_WIDTH = BASE_WIDTH
+LIP_INNER_OFFSET = 5.0
+LIP_INNER_LENGTH = LIP_OUTER_LENGTH - 2 * LIP_INNER_OFFSET
+LIP_INNER_WIDTH = LIP_OUTER_WIDTH - 2 * LIP_INNER_OFFSET
+HOLE_DIAMETER = 5.0
+HOLE_ROWS = 4
+HOLE_COLUMNS = 3
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+CHAMFER_DIST = 0.5
+
+base = s3d.extrude("tray", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_THICKNESS)
+s3d.fillet(base, BASE_FILLET, edges="side")
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(HOLE_COLUMNS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))
+outer = s3d.extrude("lip outer", s3d.rect(LIP_OUTER_LENGTH, LIP_OUTER_WIDTH), LIP_HEIGHT)
+opening = s3d.extrude("lip opening", s3d.rect(LIP_INNER_LENGTH, LIP_INNER_WIDTH), LIP_HEIGHT)
+lip = s3d.cut(outer, opening)
+s3d.chamfer(lip, CHAMFER_DIST, edges="top")
+lip = s3d.at(lip, z=BASE_THICKNESS)
+s3d.join(base, lip)

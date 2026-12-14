@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 40.0
+BASE_THICKNESS = 5.0
+CANTILEVER_LENGTH = 60.0
+CANTILEVER_HEIGHT = 20.0
+CANTILEVER_THICKNESS = 4.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 30.0
+SLOT_SPACING = 10.0
+CHAMFER_DISTANCE = 2.0
+ENGRAVING_DEPTH = 0.8
+ENGRAVING_SPACING = 12.0
+
+base = s3d.box("base", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)
+cantilever = s3d.at(s3d.box("cantilever", CANTILEVER_LENGTH, CANTILEVER_HEIGHT, CANTILEVER_THICKNESS), x=-BASE_WIDTH / 2 + CANTILEVER_LENGTH / 2, y=-BASE_DEPTH / 2 - CANTILEVER_THICKNESS + CANTILEVER_HEIGHT / 2, z=BASE_THICKNESS)
+s3d.join(base, cantilever)
+
+grid_rows = max(1, int((BASE_WIDTH - 2 * ENGRAVING_SPACING) // (ENGRAVING_SPACING * 2)))
+grid_cols = max(1, int((BASE_DEPTH - 2 * ENGRAVING_SPACING) // (ENGRAVING_SPACING * 2)))
+engraving_center_y = -BASE_DEPTH / 2 - CANTILEVER_THICKNESS + CANTILEVER_HEIGHT / 2
+engraving_top_z = BASE_THICKNESS + CANTILEVER_THICKNESS
+engraving_bottom_z = engraving_top_z - ENGRAVING_DEPTH
+engraving_tools = s3d.at(s3d.box("engraving", ENGRAVING_SPACING, ENGRAVING_SPACING, 2 * ENGRAVING_DEPTH), on=s3d.grid(grid_rows, grid_cols, ENGRAVING_SPACING * 2, ENGRAVING_SPACING * 2).move(y=engraving_center_y, z=engraving_bottom_z))
+s3d.cut(base, engraving_tools)

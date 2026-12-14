@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_LENGTH = 80.0
+BASE_THICKNESS = 5.0
+BASE_EDGE_FILLET = 2.0
+CHAMFER_DIST = 0.5
+FRAME_HEIGHT = 10.0
+OUTER_OCTAGON_DIA = 60.0
+FRAME_WALL = 5.0
+INNER_OCTAGON_DIA = OUTER_OCTAGON_DIA - 2 * FRAME_WALL
+FRAME_EDGE_FILLET = 1.5
+HOLE_CIRCLE_RADIUS = 35.0
+SCREW_DIAMETER = 4.0
+HEAD_DIAMETER = 7.0
+COUNTERSINK_ANGLE = 90.0
+COUNTERSINK_DEPTH = 3.0
+
+base = s3d.extrude("Base", s3d.rect(BASE_WIDTH, BASE_LENGTH, r=BASE_EDGE_FILLET), BASE_THICKNESS)
+s3d.chamfer(base, CHAMFER_DIST, edges="bottom")
+outer = s3d.at(s3d.extrude("OuterFrame", s3d.polygon(8, OUTER_OCTAGON_DIA), FRAME_HEIGHT), z=BASE_THICKNESS, rz=22.5)
+s3d.join(base, outer)
+inner_tool = s3d.at(s3d.extrude("InnerCutter", s3d.polygon(8, INNER_OCTAGON_DIA), BASE_THICKNESS + FRAME_HEIGHT + 2.0), z=-1.0, rz=22.5)
+s3d.cut(base, inner_tool)
+s3d.hole(base, SCREW_DIAMETER, on=s3d.ring(12, HOLE_CIRCLE_RADIUS))

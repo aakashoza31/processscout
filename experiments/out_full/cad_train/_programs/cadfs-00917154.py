@@ -1,0 +1,10 @@
+import sand3d as s3d
+OUTER_RADIUS = 27
+INNER_RADIUS = 17
+RING_DEPTH = 10
+RING_OFFSET = 25
+PORT_RADIUS = 1.5
+PORT_DEPTH = 5
+ring = s3d.tube("Ring", OUTER_RADIUS * 2, INNER_RADIUS * 2, RING_DEPTH)
+ring = s3d.at(ring, z=RING_OFFSET)
+s3d.hole(ring, PORT_RADIUS * 2, depth=PORT_DEPTH, on=s3d.Frame((OUTER_RADIUS, 0, RING_OFFSET + RING_DEPTH / 2), (1, 0, 0)))

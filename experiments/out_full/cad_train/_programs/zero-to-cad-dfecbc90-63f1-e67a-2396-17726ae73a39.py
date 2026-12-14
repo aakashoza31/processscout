@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_RADIUS = 15.0
+WALL_THICKNESS = 2.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 4.0
+RIB_SPACING_ANGLE = 30.0
+NUM_RIBS = 12
+RIB_LENGTH = 64.0
+UNION_OVERLAP = 0.1
+RIB_CENTER_X = ARM_RADIUS + RIB_HEIGHT / 2 - UNION_OVERLAP
+
+tube = s3d.at(s3d.tube("Result", 2 * ARM_RADIUS, 2 * (ARM_RADIUS - WALL_THICKNESS), ARM_LENGTH), z=RIB_LENGTH / 2)
+rib = s3d.at(s3d.box("rib", RIB_HEIGHT, RIB_WIDTH, RIB_LENGTH), x=RIB_CENTER_X)
+ribs = s3d.at(rib, on=s3d.ring(NUM_RIBS, 0))
+s3d.join(tube, ribs)

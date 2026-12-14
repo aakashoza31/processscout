@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+CHANNEL_LENGTH = 80
+CHANNEL_WIDTH = 60
+CHANNEL_HEIGHT = 30
+WALL_THICKNESS = 6
+SLOT_WIDTH = 8
+SLOT_HEIGHT = 15
+SLOT_DEPTH = 5
+HOLE_DIAMETER = 6
+POCKET_WIDTH = 30
+POCKET_HEIGHT = 10
+POCKET_OFFSET = 2
+POCKET_DEPTH = 10
+CHAMFER_SIZE = 0.5
+FILLET_RADIUS = 1
+
+INNER_WIDTH = CHANNEL_WIDTH - 2 * WALL_THICKNESS
+INNER_HEIGHT = CHANNEL_HEIGHT - WALL_THICKNESS
+INNER_CENTER_X = WALL_THICKNESS
+INNER_CENTER_Y = WALL_THICKNESS
+
+channel = s3d.box("Channel", CHANNEL_WIDTH, CHANNEL_HEIGHT, CHANNEL_LENGTH)
+opening = s3d.at(s3d.box("Inner opening", INNER_WIDTH, INNER_HEIGHT, CHANNEL_LENGTH), x=INNER_CENTER_X, y=INNER_CENTER_Y)
+s3d.cut(channel, opening)
+s3d.hole(channel, HOLE_DIAMETER, on=s3d.Frame((0, CHANNEL_HEIGHT / 2, CHANNEL_LENGTH / 2), normal=(0, 1, 0), up=(0, 0, 1)))
+pocket_cutter_extra = WALL_THICKNESS
+pocket = s3d.at(s3d.box("Pocket cutter", POCKET_DEPTH + pocket_cutter_extra, POCKET_WIDTH, POCKET_HEIGHT), x=-CHANNEL_WIDTH / 2 + (POCKET_DEPTH + pocket_cutter_extra) / 2, z=POCKET_OFFSET)
+s3d.cut(channel, pocket)
+s3d.chamfer(channel, CHAMFER_SIZE, edges="all")

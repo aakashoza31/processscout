@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 50.0
+THICKNESS = 15.0
+GUSSET_WIDTH = 20.0
+GUSSET_HEIGHT = 30.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 10.0
+HOLE_ROWS = 3
+HOLE_COLUMNS = 4
+HOLE_SPACING = 12.0
+CHAMFER_DISTANCE = 1.0
+
+outer = s3d.cylinder("outer", OUTER_DIAMETER, THICKNESS)
+gusset = s3d.at(s3d.extrude("gusset", s3d.rect(GUSSET_WIDTH, GUSSET_HEIGHT, chamfer=CHAMFER_DISTANCE), THICKNESS), x=OUTER_DIAMETER / 2 - GUSSET_WIDTH / 2)
+s3d.join(outer, gusset)
+s3d.cut(outer, s3d.at(s3d.cylinder("inner", INNER_DIAMETER, THICKNESS + 0.01), z=-0.01))

@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 10.0
+CHAMFER_DIST = 2.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 8.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 30.0
+NUM_HOLES_X = 4
+NUM_HOLES_Y = 2
+EDGE_CLEARANCE = 12.0
+RIB_THICKNESS = 5.0
+RIB_HEIGHT = 6.0
+RIB_OFFSET = 10.0
+HOLE_CUTTER_DEPTH = BASE_THICKNESS + BOSS_HEIGHT + RIB_HEIGHT + 2 * CHAMFER_DIST
+HOLE_CUTTER_BOTTOM = -CHAMFER_DIST
+BOSS_TOP_CHAMFER = 0.8
+CIRCLE_SEGMENTS = 96
+
+base = s3d.extrude("Base", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_DIST), BASE_THICKNESS)
+rib_length = BASE_WIDTH - 2 * RIB_OFFSET
+rib_x = BASE_LENGTH / 2 - RIB_OFFSET - RIB_THICKNESS / 2
+ribs = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_THICKNESS, rib_length), RIB_HEIGHT), x=rib_x, z=BASE_THICKNESS)
+rib_mirror = s3d.transform(s3d.copy(ribs), mirror="x")
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=BASE_THICKNESS)
+s3d.chamfer(boss, BOSS_TOP_CHAMFER, edges="top")
+s3d.join(base, ribs, rib_mirror, boss)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES_X, NUM_HOLES_Y, HOLE_SPACING_X, HOLE_SPACING_Y))

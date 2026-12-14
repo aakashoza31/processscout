@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BASE_WIDTH = 60.0
+BASE_DEPTH = 8.0
+BASE_HEIGHT = 30.0
+GUSSET_HEIGHT = 15.0
+GUSSET_THICKNESS = 4.0
+HOLE_DIAMETER = 4.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+FILLET_RADIUS = 0.8
+
+base = s3d.box("Base", BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT)
+gusset = s3d.extrude("Gusset", s3d.poly([(0, 0), (GUSSET_THICKNESS, 0), (GUSSET_THICKNESS, GUSSET_HEIGHT), (0, GUSSET_HEIGHT * 0.6), (-GUSSET_THICKNESS * 0.2, GUSSET_HEIGHT * 0.4)]), GUSSET_THICKNESS, on=s3d.Frame((BASE_WIDTH / 2, 0, 0), normal=(1, 0, 0), up=(0, 0, 1)))
+s3d.fillet(gusset, FILLET_RADIUS)
+s3d.join(base, gusset)

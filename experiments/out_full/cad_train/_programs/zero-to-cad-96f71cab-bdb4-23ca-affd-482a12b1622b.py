@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+LEG_LENGTH = 50
+LEG_WIDTH = 20
+THICKNESS = 6
+SLOT_LENGTH = 10
+SLOT_WIDTH = 2
+CLEARANCE_HOLE_DIA = 6
+BEVEL = 2
+MOUNT_HOLE_DIA = 3
+MOUNT_HOLE_SPACING = 30
+RIB_WIDTH = 5
+TEXT_DEPTH = 0.5
+OUTER_W = LEG_LENGTH + LEG_WIDTH
+OUTER_H = LEG_LENGTH + LEG_WIDTH
+INNER_W = LEG_LENGTH
+INNER_H = LEG_LENGTH
+
+frame = s3d.extrude("Frame", s3d.rect(OUTER_W, OUTER_H), THICKNESS)
+frame = s3d.pocket(frame, s3d.rect(INNER_W, INNER_H), depth=THICKNESS)
+frame = s3d.chamfer(frame, BEVEL)

@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+X_LEFT = -1.93
+X_RIGHT = 2.06
+Y_BOTTOM = -0.9906
+Y_TOP = 2.9972
+NOTCH_LEFT_X = -1.36
+NOTCH_LEFT_LOWER_X = -0.268
+NOTCH_LEFT_LOWER_Y = 0.392
+NOTCH_RIGHT_LOWER_X = 0.232
+NOTCH_RIGHT_LOWER_Y = 0.381
+NOTCH_RIGHT_X = 1.5
+ARC_CX = -0.0175
+ARC_CY = 0.4975
+ARC_RADIUS = 0.274
+EXTRUSION_DEPTH = 25.4
+
+PROFILE = s3d.poly([
+    (X_LEFT, Y_BOTTOM),
+    (X_RIGHT, Y_BOTTOM),
+    (X_RIGHT, Y_TOP),
+    (NOTCH_RIGHT_X, Y_TOP),
+    s3d.arc(center=(ARC_CX, ARC_CY), r=ARC_RADIUS, start=334, end=207),
+    (NOTCH_LEFT_X, Y_TOP),
+    (X_LEFT, Y_TOP),
+])
+PART = s3d.extrude("ExtrudedProfile", PROFILE, EXTRUSION_DEPTH)
+s3d.at(PART, x=-(X_LEFT + X_RIGHT) / 2, y=-(Y_BOTTOM + Y_TOP) / 2)

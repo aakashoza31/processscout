@@ -1,0 +1,19 @@
+import sand3d as s3d
+import math
+OUTER_DIAMETER = 80.0
+OUTER_CHAMFER = 2.0
+PLATE_THICKNESS = 5.0
+CENTRAL_HOLE_DIAMETER = 10.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 12.0
+SLOT_WIDTH = 3.0
+SLOT_LENGTH = 15.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_COUNT = 4
+MOUNT_HOLE_RADIUS = 30.0
+plate = s3d.extrude("plate", s3d.circle(OUTER_DIAMETER), PLATE_THICKNESS, taper=math.degrees(math.atan(OUTER_CHAMFER / PLATE_THICKNESS)))
+s3d.hole(plate, CENTRAL_HOLE_DIAMETER)
+boss = s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.join(plate, boss)
+slot = s3d.at(s3d.box("slot", SLOT_LENGTH, SLOT_WIDTH, BOSS_HEIGHT + 2 * PLATE_THICKNESS), x=BOSS_DIAMETER / 2 - SLOT_LENGTH / 2, z=0)
+s3d.cut(plate, slot)

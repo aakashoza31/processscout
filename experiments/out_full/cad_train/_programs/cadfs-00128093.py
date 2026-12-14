@@ -1,0 +1,12 @@
+import sand3d as s3d
+OUTER_RADIUS = 3.3
+FIRST_INNER_RADIUS = 2.5
+ADDED_INNER_RADIUS = 1.29
+ADDED_OUTER_RADIUS = 2.52
+FIRST_DEPTH = 10.668
+ADDED_DEPTH = 5.62
+
+lower = s3d.tube("lower", 2 * OUTER_RADIUS, 2 * ADDED_INNER_RADIUS, ADDED_DEPTH)
+upper = s3d.tube("upper", 2 * OUTER_RADIUS, 2 * FIRST_INNER_RADIUS, FIRST_DEPTH - ADDED_DEPTH)
+upper = s3d.at(upper, z=ADDED_DEPTH)
+s3d.join(lower, upper)

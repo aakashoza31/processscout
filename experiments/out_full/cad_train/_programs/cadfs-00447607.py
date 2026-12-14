@@ -1,0 +1,10 @@
+import sand3d as s3d
+PLATE_THICKNESS = 19.05
+PLATE_HEIGHT = 63.5
+PLATE_LENGTH = 152.4
+CHAMFER_WIDTH = 25.4
+HOLE_RADIUS = 12.7
+HOLE_SPACING_FROM_END = 38.1
+HOLE_COUNT = 2
+plate = s3d.extrude("ChamferedPlate", s3d.poly([(-PLATE_LENGTH / 2, 0), (PLATE_LENGTH / 2 - CHAMFER_WIDTH, 0), (PLATE_LENGTH / 2, CHAMFER_WIDTH), (PLATE_LENGTH / 2, PLATE_HEIGHT), (-PLATE_LENGTH / 2, PLATE_HEIGHT)]), PLATE_THICKNESS, on=s3d.Frame((0, PLATE_THICKNESS / 2, 0), normal=(0, -1, 0), up=(0, 0, 1)))
+s3d.hole(plate, HOLE_RADIUS * 2, depth=PLATE_THICKNESS, on=[s3d.Frame((-PLATE_LENGTH / 2 + HOLE_SPACING_FROM_END, 0, PLATE_HEIGHT / 2), normal=(0, 1, 0), up=(0, 0, 1)), s3d.Frame((PLATE_LENGTH / 2 - HOLE_SPACING_FROM_END, 0, PLATE_HEIGHT / 2), normal=(0, 1, 0), up=(0, 0, 1))])

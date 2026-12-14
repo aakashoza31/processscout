@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 30.0
+BORE_LENGTH = 60.0
+BORE_DIAMETER_TOP = 20.0
+BORE_DIAMETER_BOTTOM = 12.0
+RELIEF_WIDTH = 20.0
+RELIEF_HEIGHT = 12.0
+RELIEF_DEPTH = 10.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_SPACING = 30.0
+MOUNT_HOLE_OFFSET = 10.0
+CHAMFER_SIZE = 2.0
+FILLET_RADIUS = 1.0
+RIB_THICKNESS = 2.0
+RIB_WIDTH = BLOCK_WIDTH - 10.0
+RIB_DEPTH = 5.0
+
+base = s3d.box("Base", BLOCK_WIDTH, BLOCK_LENGTH, BLOCK_HEIGHT)
+bore = s3d.revolve("Tapered bore cutter", [(0, 0), (BORE_DIAMETER_BOTTOM / 2, 0), (BORE_DIAMETER_TOP / 2, BORE_LENGTH), (0, BORE_LENGTH)])
+bore = s3d.at(bore, y=0, z=BLOCK_HEIGHT / 2, rx=-90)
+s3d.cut(base, bore)
+relief = s3d.at(s3d.box("Relief cutter", RELIEF_DEPTH * 2, RELIEF_WIDTH, RELIEF_HEIGHT), x=BLOCK_WIDTH / 2 - RELIEF_DEPTH / 2, z=BLOCK_HEIGHT / 2)
+s3d.cut(base, relief)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.Frame((0, 0, BLOCK_HEIGHT / 2 + RELIEF_HEIGHT / 2 - MOUNT_HOLE_DIAMETER), normal=(1, 0, 0)))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(z=BLOCK_HEIGHT / 2 + MOUNT_HOLE_OFFSET).turn(rx=90))
+s3d.chamfer(base, CHAMFER_SIZE, edges="all")
+s3d.fillet(base, FILLET_RADIUS)
+rib = s3d.at(s3d.box("Top rib", RIB_WIDTH, RIB_DEPTH, RIB_THICKNESS), z=BLOCK_HEIGHT - FILLET_RADIUS / 100)
+s3d.join(base, rib)

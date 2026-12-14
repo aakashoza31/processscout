@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 20
+OUTER_CORNER_RADIUS = 10
+INNER_HALF_WIDTH = 17
+INNER_CORNER_RADIUS = 7
+EXTRUSION_DEPTH = 25
+
+ring = s3d.extrude("Rounded square ring", s3d.rect(OUTER_HALF_WIDTH * 2, OUTER_HALF_WIDTH * 2, r=OUTER_CORNER_RADIUS), EXTRUSION_DEPTH)
+s3d.pocket(ring, s3d.rect(INNER_HALF_WIDTH * 2, INNER_HALF_WIDTH * 2, r=INNER_CORNER_RADIUS), depth=EXTRUSION_DEPTH, on=ring.face("top"))

@@ -1,0 +1,18 @@
+import sand3d as s3d
+import math
+
+HALF_WIDTH = 18
+FLANGE_THICKNESS = 3
+CORNER_RADIUS = 5
+TUBE_LENGTH = 15
+TUBE_RADIUS = 13.5
+BORE_RADIUS = 11.5
+BOLT_RADIUS = 1.75
+BOLT_CIRCLE_RADIUS = 20
+BOLT_COUNT = 4
+
+flange = s3d.extrude("Flange", s3d.rect(2 * HALF_WIDTH, 2 * HALF_WIDTH, r=CORNER_RADIUS), FLANGE_THICKNESS)
+tube = s3d.at(s3d.cylinder("Tube", 2 * TUBE_RADIUS, TUBE_LENGTH), z=-TUBE_LENGTH)
+s3d.join(flange, tube)
+s3d.hole(flange, 2 * BORE_RADIUS, depth=TUBE_LENGTH + FLANGE_THICKNESS)
+s3d.hole(flange, 2 * BOLT_RADIUS, depth=FLANGE_THICKNESS, on=s3d.ring(BOLT_COUNT, BOLT_CIRCLE_RADIUS, start=45).move(z=FLANGE_THICKNESS))

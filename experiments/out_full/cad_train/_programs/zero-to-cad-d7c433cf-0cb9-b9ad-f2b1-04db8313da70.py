@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 20.0
+THICKNESS = 6.0
+BLIND_HOLE_DIAMETER = 12.0
+BLIND_HOLE_DEPTH = 4.5
+COUNTERBORE_DIAMETER = BLIND_HOLE_DIAMETER + 8.0
+COUNTERBORE_DEPTH = 2.0
+OUTER_FILLET_RADIUS = 0.8
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 1.5
+RIB_COUNT = 12
+RIB_RADIUS = OUTER_DIAMETER / 2 - RIB_WIDTH / 2
+
+base = s3d.cylinder("base", OUTER_DIAMETER, THICKNESS)
+s3d.chamfer(base, OUTER_FILLET_RADIUS, edges=["top", "bottom"], angle=30.0)
+s3d.hole(base, INNER_DIAMETER)
+s3d.hole(base, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH), on=s3d.Frame((0, 0, 0), normal=(0, 0, -1)))
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT), on=s3d.ring(RIB_COUNT, RIB_RADIUS), z=THICKNESS)
+s3d.join(base, ribs)

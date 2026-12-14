@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+LENGTH = 31.49
+WIDTH = 12.53
+THICKNESS = 6.35
+HOLE_DIAMETER = 6.5
+END_RADIUS = WIDTH / 2
+STRAIGHT_LENGTH = LENGTH - WIDTH
+
+plate = s3d.extrude("link", s3d.slot(STRAIGHT_LENGTH + WIDTH, WIDTH), THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER)

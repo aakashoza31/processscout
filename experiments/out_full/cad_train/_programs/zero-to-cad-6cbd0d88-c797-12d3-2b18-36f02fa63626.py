@@ -1,0 +1,24 @@
+import sand3d as s3d
+import math
+
+BLOCK_LENGTH = 70.0
+BLOCK_WIDTH = 40.0
+BLOCK_HEIGHT = 20.0
+NOTCH_WIDTH = 15.0
+NOTCH_DEPTH = 8.0
+HOLE_DIAMETER = 5.0
+COUNTERSINK_DIAMETER = 9.0
+COUNTERSINK_ANGLE = 82.0
+HOLE_DEPTH = 12.0
+HOLE_SPACING = 30.0
+FILLET_RADIUS = 2.0
+RIB_WIDTH = 6.0
+RIB_LENGTH = 30.0
+RIB_HEIGHT = 4.0
+
+base = s3d.box("result", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+s3d.fillet(base, FILLET_RADIUS, edges="bottom")
+s3d.pocket(base, s3d.slot(NOTCH_WIDTH, NOTCH_DEPTH), depth=BLOCK_HEIGHT + 2 * FILLET_RADIUS, on=base.face("top"))
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE), on=s3d.grid(2, 1, HOLE_SPACING, on=base.face("bottom")))
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), z=BLOCK_HEIGHT)
+s3d.join(base, rib)

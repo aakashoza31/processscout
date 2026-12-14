@@ -1,0 +1,29 @@
+import sand3d as s3d
+OUTER_RADIUS = 45
+INNER_RADIUS = 20
+FLANGE_THICKNESS = 10
+FILLET_RADIUS = 2
+SLOT_WIDTH = 5
+SLOT_DEPTH = 12
+BLIND_HOLE_DIAMETER = 12
+BLIND_HOLE_DEPTH = 8
+COUNTERBORE_DIAMETER = 20
+COUNTERBORE_DEPTH = 3
+TAB_WIDTH = 8
+TAB_HEIGHT = 15
+TAB_COUNT = 4
+SLOT_COUNT = 6
+OFFSET_OVERLAP = TAB_HEIGHT * 0.25
+TAB_CENTER = OUTER_RADIUS - TAB_HEIGHT / 2 + OFFSET_OVERLAP
+SLOT_CENTER = OUTER_RADIUS - SLOT_DEPTH / 2
+base = s3d.cylinder("Flange", OUTER_RADIUS * 2, FLANGE_THICKNESS)
+s3d.hole(base, COUNTERBORE_DIAMETER, depth=COUNTERBORE_DEPTH, on=base.face("bottom"))
+s3d.hole(base, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=base.face("bottom"))
+slot = s3d.at(s3d.box("Slot", SLOT_WIDTH, SLOT_DEPTH, FLANGE_THICKNESS + 2), x=SLOT_CENTER, z=-1)
+slots = s3d.at(slot, on=s3d.ring(SLOT_COUNT, 0))
+s3d.cut(base, slots)
+s3d.fillet(base, FILLET_RADIUS, edges="Slot.side")
+tab = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_HEIGHT, FLANGE_THICKNESS), x=TAB_CENTER)
+tabs = s3d.at(tab, on=s3d.ring(TAB_COUNT, 0))
+s3d.join(base, tabs)
+s3d.hole(base, COUNTERBORE_DIAMETER * 0.6, on=s3d.ring(TAB_COUNT, TAB_CENTER))

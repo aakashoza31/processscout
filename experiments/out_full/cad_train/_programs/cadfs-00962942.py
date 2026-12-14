@@ -1,0 +1,14 @@
+import sand3d as s3d
+OUTER_WIDTH = 105.57
+OUTER_DEPTH = 76.2
+WALL_HEIGHT = 76.2
+SHELL_THICKNESS = 2.54
+PANEL_WIDTH = 85.81
+PANEL_HEIGHT = 57.72
+PANEL_THICKNESS = 1.905
+bottom = s3d.box("bottom", OUTER_WIDTH, OUTER_DEPTH, SHELL_THICKNESS)
+rear_wall = s3d.at(s3d.box("rear wall", OUTER_WIDTH, SHELL_THICKNESS, WALL_HEIGHT), y=OUTER_DEPTH / 2 - SHELL_THICKNESS / 2)
+left_wall = s3d.at(s3d.box("left wall", SHELL_THICKNESS, OUTER_DEPTH, WALL_HEIGHT), x=-OUTER_WIDTH / 2 + SHELL_THICKNESS / 2)
+right_wall = s3d.at(s3d.box("right wall", SHELL_THICKNESS, OUTER_DEPTH, WALL_HEIGHT), x=OUTER_WIDTH / 2 - SHELL_THICKNESS / 2)
+panel = s3d.at(s3d.box("panel", PANEL_WIDTH, PANEL_THICKNESS, PANEL_HEIGHT), x=0.295, y=OUTER_DEPTH / 2 - SHELL_THICKNESS - PANEL_THICKNESS / 2, z=10.89)
+s3d.join(bottom, rear_wall, left_wall, right_wall, panel)

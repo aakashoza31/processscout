@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 80.0
+OVERALL_HEIGHT = 50.0
+CORNER_RADIUS = 10.0
+BASE_THICKNESS = 15.0
+WALL_THICKNESS = 3.0
+RECESS_DEPTH = 8.0
+BOLT_CIRCLE_DIA = 30.0
+BOLT_HOLE_DIA = 5.0
+NUM_BOLTS = 6
+CHAMFER_SIZE = 1.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 10.0
+RIB_SPACING = 20.0
+
+base = s3d.extrude("Part", s3d.rect(OVERALL_WIDTH, OVERALL_HEIGHT, r=CORNER_RADIUS), BASE_THICKNESS)
+pocket = s3d.cylinder("recess cutter", BOLT_CIRCLE_DIA + 2 * WALL_THICKNESS, RECESS_DEPTH)
+s3d.cut(base, s3d.at(pocket, z=BASE_THICKNESS - RECESS_DEPTH))
+s3d.hole(base, BOLT_HOLE_DIA, on=s3d.ring(NUM_BOLTS, BOLT_CIRCLE_DIA / 2))
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_SPACING, RIB_HEIGHT), on=s3d.grid(2, 1, RIB_SPACING * 2).move(y=0))
+s3d.join(base, ribs)

@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80
+BASE_WIDTH = 60
+BASE_THICKNESS = 6
+RIB_HEIGHT = 4
+RIB_OFFSET = 5
+CHAMFER_SIZE = 2
+HOLE_DIAMETER = 10
+COUNTERBORE_DIAMETER = 4
+COUNTERSINK_ANGLE = 82
+MOUNT_SPACING = 50
+
+base = s3d.extrude("base", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_THICKNESS)
+rib = s3d.at(s3d.extrude("rib", s3d.rect(BASE_LENGTH - 2 * RIB_OFFSET, BASE_WIDTH - 2 * RIB_OFFSET), RIB_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, on=[(-MOUNT_SPACING / 2, 0), (MOUNT_SPACING / 2, 0)])
+s3d.chamfer(base, CHAMFER_SIZE, edges="top")

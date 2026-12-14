@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+BASE_WIDTH = 70.0
+BASE_LENGTH = 50.0
+BASE_THICKNESS = 8.0
+STIFFENER_WIDTH = 30.0
+STIFFENER_THICKNESS = 5.0
+STIFFENER_HEIGHT = 20.0
+RIB_THICKNESS = 2.0
+RIB_WIDTH = 25.0
+RIB_HEIGHT = 10.0
+RIB_SPACING = 12.0
+HOLE_DIAMETER = 8.0
+CHAMFER_ANGLE = 30.0
+
+chamfer_size = BASE_THICKNESS * math.tan(math.radians(CHAMFER_ANGLE))
+base = s3d.extrude("base", s3d.rect(BASE_WIDTH, BASE_LENGTH, chamfer=chamfer_size), BASE_THICKNESS)
+stiffener = s3d.at(s3d.box("stiffener", STIFFENER_WIDTH, STIFFENER_THICKNESS, STIFFENER_HEIGHT), z=BASE_THICKNESS)
+rib_count = int(STIFFENER_WIDTH // RIB_SPACING)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), on=s3d.grid(rib_count, 1, RIB_SPACING), z=BASE_THICKNESS + STIFFENER_HEIGHT)
+s3d.join(base, stiffener, ribs)
+s3d.hole(base, HOLE_DIAMETER, depth=BASE_THICKNESS + STIFFENER_HEIGHT + RIB_HEIGHT + 2.0)

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+HUB_HEIGHT = 30.0
+RIM_CHAMFER = 2.0
+POLYGON_SIDES = 7
+POLYGON_DIAMETER = 40.0
+MOUNT_HOLE_DIA = 6.0
+MOUNT_HOLE_SPACING = 40.0
+POCKET_WIDTH = 6.0
+POCKET_HEIGHT = 8.0
+POCKET_DEPTH = 4.0
+POCKET_RADIAL_SPACING = 20.0
+POCKET_COUNT = 6
+
+hub = s3d.revolve("hub", [(0, 0), (OUTER_DIAMETER / 2 - RIM_CHAMFER, 0), (OUTER_DIAMETER / 2, RIM_CHAMFER), (OUTER_DIAMETER / 2, HUB_HEIGHT - RIM_CHAMFER), (OUTER_DIAMETER / 2 - RIM_CHAMFER, HUB_HEIGHT), (0, HUB_HEIGHT)])
+polygon_tool = s3d.extrude("polygon cutter", s3d.polygon(POLYGON_SIDES, POLYGON_DIAMETER), HUB_HEIGHT / 2)
+s3d.cut(hub, polygon_tool)
+s3d.hole(hub, MOUNT_HOLE_DIA, depth=HUB_HEIGHT, on=s3d.grid(2, 2, MOUNT_HOLE_SPACING, MOUNT_HOLE_SPACING))
+pocket_tool = s3d.box("pocket tool", POCKET_WIDTH, POCKET_HEIGHT, POCKET_DEPTH)
+pocket_tool = s3d.at(pocket_tool, z=HUB_HEIGHT - POCKET_DEPTH)
+s3d.cut(hub, s3d.at(pocket_tool, on=s3d.ring(POCKET_COUNT, POCKET_RADIAL_SPACING)) )

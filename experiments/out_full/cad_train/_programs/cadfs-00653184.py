@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 152.4
+PLATE_WIDTH = 88.9
+HOLE_RADIUS = 16.51
+PLATE_THICKNESS = 12.7
+EXTRUSION_OFFSET = 25.4
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), PLATE_THICKNESS)
+s3d.hole(plate, 2 * HOLE_RADIUS)

@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 5.0
+WALL_THICKNESS = 6.0
+WALL_HEIGHT = 12.0
+RIB_WIDTH = 2.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 8.0
+RIB_MARGIN = 6.0
+RIB_OFFSET = 1.0
+CORNER_FILLET_RADIUS = 1.0
+MOUNTING_HOLE_DIAMETER = 4.0
+MOUNTING_HOLE_OFFSET = 10.0
+
+rib_count = int((BRACKET_LENGTH - 2 * RIB_MARGIN) / RIB_SPACING) + 1
+rib_depth = WALL_THICKNESS - 2 * RIB_OFFSET
+wall_y = BRACKET_WIDTH / 2 - WALL_THICKNESS / 2
+plate = s3d.extrude("Bracket", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH), BRACKET_THICKNESS)
+wall = s3d.at(s3d.box("Wall", BRACKET_LENGTH, WALL_THICKNESS, WALL_HEIGHT), y=wall_y)
+s3d.join(plate, wall)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, rib_depth, RIB_HEIGHT), on=s3d.grid(rib_count, 1, RIB_SPACING), y=wall_y, z=WALL_HEIGHT)
+s3d.join(plate, ribs)
+s3d.fillet(plate, CORNER_FILLET_RADIUS, edges="side")
+s3d.hole(plate, MOUNTING_HOLE_DIAMETER, on=s3d.grid(2, 2, BRACKET_LENGTH - 2 * MOUNTING_HOLE_OFFSET, BRACKET_WIDTH - 2 * MOUNTING_HOLE_OFFSET))

@@ -1,0 +1,43 @@
+import sand3d as s3d
+
+COVER_LENGTH = 80.0
+COVER_WIDTH = 60.0
+COVER_THICKNESS = 8.0
+WALL_THICKNESS = 2.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 40.0
+SLOT_DEPTH = 4.0
+SLOT_SPACING = 12.0
+NUM_SLOTS = 3
+CHAMFER_DISTANCE = 1.5
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_OFFSET_X = 20.0
+MOUNT_HOLE_OFFSET_Y = 15.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 8.0
+RIB_SPACING = 15.0
+RIB_LENGTH_X = COVER_LENGTH - 2 * WALL_THICKNESS
+RIB_WIDTH_Y = RIB_WIDTH
+
+cover = s3d.box("Cover", COVER_LENGTH, COVER_WIDTH, COVER_THICKNESS)
+s3d.chamfer(cover, CHAMFER_DISTANCE)
+slot_start_x = -COVER_LENGTH / 2 + WALL_THICKNESS + SLOT_WIDTH / 2
+slots = s3d.at(
+    s3d.box("Slot cutter", SLOT_WIDTH, SLOT_LENGTH, SLOT_DEPTH + COVER_THICKNESS),
+    z=COVER_THICKNESS - SLOT_DEPTH / 2 - (SLOT_DEPTH + COVER_THICKNESS) / 2,
+    on=s3d.grid(NUM_SLOTS, 1, SLOT_WIDTH + SLOT_SPACING).move(x=slot_start_x + (NUM_SLOTS - 1) * (SLOT_WIDTH + SLOT_SPACING) / 2),
+)
+s3d.cut(cover, slots)
+s3d.hole(
+    cover,
+    MOUNT_HOLE_DIA,
+    on=s3d.grid(2, 2, COVER_LENGTH - 2 * MOUNT_HOLE_OFFSET_X, COVER_WIDTH - 2 * MOUNT_HOLE_OFFSET_Y),
+)
+rib_count = int((COVER_WIDTH - 2 * WALL_THICKNESS) // RIB_SPACING)
+rib_y_start = -COVER_WIDTH / 2 + WALL_THICKNESS + RIB_SPACING / 2
+ribs = s3d.at(
+    s3d.box("Bottom rib", RIB_LENGTH_X, RIB_WIDTH_Y, RIB_HEIGHT),
+    z=-RIB_HEIGHT,
+    on=s3d.grid(1, rib_count, 0, RIB_SPACING).move(y=rib_y_start + (rib_count - 1) * RIB_SPACING / 2),
+)
+s3d.join(cover, ribs)

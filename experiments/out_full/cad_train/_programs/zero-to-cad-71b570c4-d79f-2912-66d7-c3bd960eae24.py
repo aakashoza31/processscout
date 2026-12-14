@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 80.0
+BASE_THICKNESS = 5.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 4.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 8.0
+CLEARANCE_HOLE_DIAMETER = 3.2
+HOLE_CIRCLE_RADIUS_INNER = 20.0
+HOLE_CIRCLE_RADIUS_OUTER = 35.0
+FILLET_RADIUS = 2.0
+
+INNER_LENGTH = BASE_LENGTH - 2 * RIB_WIDTH
+INNER_WIDTH = BASE_WIDTH - 2 * RIB_WIDTH
+RIM_TOP_Z = BASE_THICKNESS + RIB_HEIGHT
+TOTAL_HEIGHT = RIM_TOP_Z + BOSS_HEIGHT
+
+plate = s3d.extrude("plate", s3d.rect(BASE_LENGTH, BASE_WIDTH, r=FILLET_RADIUS), BASE_THICKNESS)
+rim_outer = s3d.extrude("rim outer", s3d.rect(BASE_LENGTH, BASE_WIDTH, r=FILLET_RADIUS), RIB_HEIGHT, on=s3d.Frame((0, 0, BASE_THICKNESS)))
+rim_opening = s3d.extrude("rim opening", s3d.rect(INNER_LENGTH, INNER_WIDTH, r=FILLET_RADIUS), RIB_HEIGHT, on=s3d.Frame((0, 0, BASE_THICKNESS)))
+s3d.cut(rim_outer, rim_opening)
+s3d.join(plate, rim_outer)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=RIM_TOP_Z)
+s3d.join(plate, boss)
+s3d.hole(plate, CLEARANCE_HOLE_DIAMETER, on=s3d.ring(6, HOLE_CIRCLE_RADIUS_INNER).move(z=0))
+s3d.hole(plate, CLEARANCE_HOLE_DIAMETER, on=s3d.ring(6, HOLE_CIRCLE_RADIUS_OUTER, start=30).move(z=0))

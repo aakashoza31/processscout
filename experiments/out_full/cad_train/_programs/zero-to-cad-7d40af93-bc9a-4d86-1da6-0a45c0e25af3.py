@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+WIDTH = 40.0
+HEIGHT = 30.0
+WALL = 2.0
+HINGE_HOLE_D = 8.0
+
+INNER_LENGTH = LENGTH - 2 * WALL
+INNER_WIDTH = WIDTH - 2 * WALL
+CAVITY_DEPTH = HEIGHT - WALL
+CLEARANCE = WALL / 2
+CUTTER_DEPTH = CAVITY_DEPTH + CLEARANCE
+HOLE_DEPTH = WALL + CLEARANCE
+
+body = s3d.box("result", LENGTH, WIDTH, HEIGHT)
+cavity = s3d.at(s3d.box("cavity", INNER_LENGTH, INNER_WIDTH, CUTTER_DEPTH), z=WALL)
+s3d.cut(body, cavity)
+s3d.hole(body, HINGE_HOLE_D, depth=HOLE_DEPTH, on=s3d.Frame((0, -WIDTH / 2, HEIGHT / 2), normal=(0, 1, 0)))

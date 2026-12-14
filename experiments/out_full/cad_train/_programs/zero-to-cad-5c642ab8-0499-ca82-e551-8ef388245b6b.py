@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 60.0
+BLOCK_HEIGHT = 15.0
+BOSS_DIAMETER = 25.0
+BOSS_HEIGHT = 10.0
+FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 5.0
+TAP_DEPTH = 8.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 20.0
+HOLE_ROWS = 2
+HOLE_COLS = 2
+
+plate = s3d.extrude("Block", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, r=FILLET_RADIUS), BLOCK_HEIGHT)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=0)
+s3d.join(plate, boss)
+s3d.hole(plate, 20.0, depth=BLOCK_HEIGHT - BOSS_HEIGHT)
+holes = s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=-10.0)
+s3d.hole(plate, HOLE_DIAMETER, depth=TAP_DEPTH, on=holes)

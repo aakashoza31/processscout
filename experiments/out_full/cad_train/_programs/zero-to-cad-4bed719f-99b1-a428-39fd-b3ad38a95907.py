@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+SHAFT_BOTTOM_DIA = 10.0
+SHAFT_TOP_DIA = 6.0
+TAPER_LENGTH = 30.0
+SPACER_DIA = 20.0
+SPACER_HEIGHT = 8.0
+SET_SCREW_DIA = 3.0
+COUNTERBORE_DIA = 6.0
+COUNTERBORE_DEPTH = 3.0
+CHAMFER = 1.0
+CLEARANCE = 0.5
+
+body = s3d.revolve("turned_body", [(0, 0), (SPACER_DIA / 2, 0), (SPACER_DIA / 2, SPACER_HEIGHT), (SHAFT_BOTTOM_DIA / 2, SPACER_HEIGHT), (SHAFT_TOP_DIA / 2, SPACER_HEIGHT + TAPER_LENGTH), (0, SPACER_HEIGHT + TAPER_LENGTH)])
+hole_frame = s3d.Frame((SPACER_DIA / 2 - CLEARANCE, 0, 0))
+s3d.hole(body, SET_SCREW_DIA, depth=SPACER_HEIGHT + TAPER_LENGTH + 2, on=hole_frame)
+cbore_tool = s3d.at(s3d.cylinder("counterbore_tool", COUNTERBORE_DIA, COUNTERBORE_DEPTH + 0.01), x=SPACER_DIA / 2 - CLEARANCE, z=SPACER_HEIGHT / 2 + COUNTERBORE_DEPTH / 2)
+s3d.cut(body, cbore_tool)

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 80.0
+PLATE_THICKNESS = 10.0
+HOLE_RADIUS = 3.25
+HOLE_X = 35.0
+HOLE_Y = 30.0
+POCKET_DEPTH = 2.7
+POCKET_OUTER_WIDTH = 74.0
+POCKET_OUTER_HEIGHT = 54.0
+POCKET_OUTER_RADIUS = 11.0
+POCKET_INNER_WIDTH = 64.0
+POCKET_INNER_HEIGHT = 44.0
+POCKET_INNER_RADIUS = 6.0
+
+plate = s3d.box("plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(2, 2, 2 * HOLE_X, 2 * HOLE_Y))
+outer = s3d.extrude("pocket_outer", s3d.rect(POCKET_OUTER_WIDTH, POCKET_OUTER_HEIGHT, r=POCKET_OUTER_RADIUS), POCKET_DEPTH)
+inner = s3d.extrude("pocket_inner", s3d.rect(POCKET_INNER_WIDTH, POCKET_INNER_HEIGHT, r=POCKET_INNER_RADIUS), POCKET_DEPTH)
+outer = s3d.at(outer, z=PLATE_THICKNESS - POCKET_DEPTH)
+inner = s3d.at(inner, z=PLATE_THICKNESS - POCKET_DEPTH)
+annular_tool = s3d.cut(outer, inner)
+s3d.cut(plate, annular_tool)

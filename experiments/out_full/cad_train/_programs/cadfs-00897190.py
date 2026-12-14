@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+HALF_WIDTH = 25.4
+TOP_Y = 19.05
+MAIN_BOTTOM_Y = -19.05
+TAB_BOTTOM_Y = -24.13
+NOTCH_HALF_WIDTH = 5.08
+NOTCH_TOP_Y = -1.27
+THICKNESS = 7.62
+
+profile = s3d.poly([
+    (-HALF_WIDTH, TOP_Y),
+    (HALF_WIDTH, TOP_Y),
+    (HALF_WIDTH, TAB_BOTTOM_Y),
+    (NOTCH_HALF_WIDTH, TAB_BOTTOM_Y),
+    (NOTCH_HALF_WIDTH, NOTCH_TOP_Y),
+    (-NOTCH_HALF_WIDTH, NOTCH_TOP_Y),
+    (-NOTCH_HALF_WIDTH, TAB_BOTTOM_Y),
+    (-HALF_WIDTH, TAB_BOTTOM_Y),
+    (-HALF_WIDTH, MAIN_BOTTOM_Y),
+])
+profile_solid = s3d.extrude("Profile", profile, THICKNESS, both=True)

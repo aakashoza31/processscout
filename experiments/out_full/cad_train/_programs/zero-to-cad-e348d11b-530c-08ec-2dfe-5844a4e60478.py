@@ -1,0 +1,15 @@
+import sand3d as s3d
+OUTER_HEX_RADIUS = 30.0
+WALL_THICKNESS = 5.0
+SOCKET_HEIGHT = 20.0
+BORE_DIAMETER = 12.0
+MOUNT_HOLE_DIAMETER = 3.0
+MOUNT_HOLE_OFFSET = 20.0
+CHAMFER_SIZE = 1.0
+SLOT_WIDTH = 8.0
+SLOT_DEPTH = 5.0
+SLOT_OFFSET = 0.0
+
+body = s3d.extrude("Socket", s3d.polygon(6, OUTER_HEX_RADIUS), SOCKET_HEIGHT)
+s3d.hole(body, BORE_DIAMETER)
+s3d.chamfer(body, CHAMFER_SIZE, edges="top")

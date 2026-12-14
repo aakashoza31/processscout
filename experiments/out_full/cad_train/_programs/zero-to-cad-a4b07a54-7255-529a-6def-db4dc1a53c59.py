@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80
+OUTER_WIDTH = 60
+OUTER_HEIGHT = 15
+WALL_THICKNESS = 2
+GROOVE_WIDTH = 2
+GROOVE_DEPTH = 1
+HOLE_DIAMETER = 5
+HOLE_OFFSET_X = 15
+HOLE_OFFSET_Y = 12
+RIB_WIDTH = 4
+RIB_HEIGHT = 10
+CHAMFER_SIZE = 0.5
+
+part = s3d.box("base", OUTER_LENGTH, OUTER_WIDTH, OUTER_HEIGHT)
+inner = s3d.at(s3d.box("inner", OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(part, inner)
+groove = s3d.at(s3d.extrude("groove", s3d.rect(OUTER_LENGTH + 2 * WALL_THICKNESS, OUTER_WIDTH + 2 * WALL_THICKNESS), GROOVE_DEPTH), z=OUTER_HEIGHT - GROOVE_DEPTH)
+groove_inner = s3d.at(s3d.extrude("groove_inner", s3d.rect(OUTER_LENGTH - 2 * GROOVE_WIDTH, OUTER_WIDTH - 2 * GROOVE_WIDTH), GROOVE_DEPTH + 2 * WALL_THICKNESS), z=OUTER_HEIGHT - GROOVE_DEPTH - WALL_THICKNESS)
+s3d.cut(groove, groove_inner)
+s3d.cut(part, groove)
+s3d.hole(part, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))
+rib = s3d.at(s3d.box("rib", OUTER_LENGTH - 2 * WALL_THICKNESS, RIB_WIDTH, RIB_HEIGHT), z=OUTER_HEIGHT / 2 + WALL_THICKNESS)
+s3d.join(part, rib)
+s3d.chamfer(part, CHAMFER_SIZE, edges="top", angle=45)

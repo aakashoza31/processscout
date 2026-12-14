@@ -1,0 +1,30 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 40.0
+DISC_THICKNESS = 5.0
+WALL_THICKNESS = 1.0
+CENTRAL_HOLE_DIAMETER = 20.0
+BLADE_HOLE_DIAMETER = 8.0
+BLADE_HOLE_COUNT = 6
+BLADE_HOLE_RADIUS = OUTER_RADIUS - 12.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_COUNT = 4
+MOUNT_HOLE_RADIUS = OUTER_RADIUS - 6.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 12.0
+SLOT_COUNT = 8
+SLOT_RADIUS = OUTER_RADIUS - 4.0
+CHAMFER_DISTANCE = 0.5
+
+part = s3d.cylinder("Part", OUTER_RADIUS * 2, DISC_THICKNESS)
+cavity = s3d.at(s3d.cylinder("underside cavity", (OUTER_RADIUS - WALL_THICKNESS) * 2, DISC_THICKNESS - WALL_THICKNESS), z=0)
+s3d.cut(part, cavity)
+s3d.hole(part, CENTRAL_HOLE_DIAMETER)
+s3d.hole(part, BLADE_HOLE_DIAMETER, on=s3d.ring(BLADE_HOLE_COUNT, BLADE_HOLE_RADIUS))
+s3d.hole(part, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS, start=45))
+slot_tool = s3d.extrude("slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), DISC_THICKNESS + 2 * WALL_THICKNESS)
+slot_frames = s3d.ring(SLOT_COUNT, SLOT_RADIUS)
+slots = s3d.at(slot_tool, on=slot_frames, z=-WALL_THICKNESS)
+s3d.cut(part, slots)
+s3d.chamfer(part, CHAMFER_DISTANCE, angle=30)

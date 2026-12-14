@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+CAP_THICKNESS = 12.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 10.0
+OR_GROOVE_WIDTH = 2.0
+OR_GROOVE_DEPTH = 1.5
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_RADIUS = OUTER_DIAMETER / 2 - 10.0
+RIB_THICKNESS = 2.0
+CHAMFER_SIZE = 0.5
+SLOT_LENGTH = 12.0
+SLOT_WIDTH = 6.0
+SLOT_DEPTH = 5.0
+
+cap = s3d.extrude("cap", s3d.circle(OUTER_DIAMETER), CAP_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=CAP_THICKNESS)
+s3d.join(cap, boss)
+s3d.hole(cap, MOUNT_HOLE_DIA, depth=CAP_THICKNESS, on=s3d.ring(4, MOUNT_HOLE_RADIUS))
+slot = s3d.extrude("slot", s3d.rect(SLOT_LENGTH, SLOT_WIDTH, chamfer=CHAMFER_SIZE), SLOT_DEPTH)
+slot = s3d.at(slot, x=BOSS_DIAMETER / 4, z=CAP_THICKNESS + BOSS_HEIGHT - SLOT_DEPTH)
+s3d.cut(cap, slot)

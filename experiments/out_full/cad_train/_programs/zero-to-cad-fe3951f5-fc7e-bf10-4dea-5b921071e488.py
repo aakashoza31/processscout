@@ -1,0 +1,38 @@
+import sand3d as s3d
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 20.0
+INLET_WIDTH = 20.0
+INLET_DEPTH = 10.0
+STEP_WIDTH = 12.0
+STEP_STEP_HEIGHT = 6.0
+STEP_HEIGHT = 10.0
+STEP_DEPTH = INLET_DEPTH + 4.0
+STEP_FILLET_RADIUS = 1.5
+CLEARANCE_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 40.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = BLOCK_HEIGHT - 2.0
+POCKET_WIDTH = BLOCK_WIDTH * 0.6
+POCKET_LENGTH = BLOCK_LENGTH * 0.4
+POCKET_DEPTH = BLOCK_HEIGHT * 0.3
+EDGE_CHAMFER = 0.8
+base = s3d.box("Part", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+base = s3d.at(base, z=BLOCK_HEIGHT / 2 + BLOCK_HEIGHT / 2)
+inlet = s3d.box("Inlet tool", INLET_WIDTH, INLET_DEPTH, STEP_HEIGHT)
+inlet = s3d.at(inlet, y=BLOCK_WIDTH / 2 - INLET_DEPTH / 2, z=BLOCK_HEIGHT / 2 + STEP_HEIGHT / 2 + BLOCK_HEIGHT / 2)
+s3d.cut(base, inlet)
+step = s3d.box("Step tool", STEP_WIDTH, STEP_DEPTH, STEP_STEP_HEIGHT)
+step = s3d.at(step, y=BLOCK_WIDTH / 2 - STEP_DEPTH / 2, z=BLOCK_HEIGHT / 2 - STEP_STEP_HEIGHT / 2 + BLOCK_HEIGHT / 2)
+s3d.cut(base, step)
+pocket = s3d.box("Pocket tool", POCKET_WIDTH, POCKET_LENGTH, POCKET_DEPTH)
+pocket = s3d.at(pocket, z=BLOCK_HEIGHT - POCKET_DEPTH / 2 + BLOCK_HEIGHT / 2)
+s3d.cut(base, pocket)
+s3d.hole(base, CLEARANCE_HOLE_DIAMETER)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))
+rib = s3d.box("Rib", RIB_THICKNESS, BLOCK_LENGTH, RIB_HEIGHT)
+ribs = s3d.at(rib, x=BLOCK_WIDTH / 2 - RIB_THICKNESS / 2, z=RIB_HEIGHT / 2)
+other_rib = s3d.transform(s3d.copy(ribs), mirror="x")
+s3d.join(base, ribs, other_rib)
+s3d.chamfer(base, EDGE_CHAMFER, angle=30)

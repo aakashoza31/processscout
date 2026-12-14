@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+SPACER_WIDTH = 60.0
+SPACER_DEPTH = 30.0
+SPACER_THICKNESS = 10.0
+CORNER_RADIUS = 3.0
+SLOT_WIDTH = 12.0
+SLOT_DEPTH = 5.0
+BOSS_RADIUS = 8.0
+BOSS_DEPTH = 4.0
+THROUGH_HOLE_RADIUS = 2.5
+SIDE_HOLE_RADIUS = 2.0
+SIDE_HOLE_OFFSET = 8.0
+TOP_CHAMFER = 1.0
+SIDE_CHAMFER = 0.5
+
+base = s3d.extrude("base", s3d.rect(SPACER_WIDTH, SPACER_DEPTH), SPACER_THICKNESS)
+slot = s3d.at(s3d.box("slot", SLOT_WIDTH, SLOT_DEPTH + SIDE_CHAMFER, SLOT_DEPTH), y=SPACER_DEPTH / 2 - SLOT_DEPTH / 2 + SIDE_CHAMFER / 2, z=SPACER_THICKNESS - SLOT_DEPTH)
+s3d.cut(base, slot)
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_DEPTH), z=SPACER_THICKNESS - BOSS_DEPTH)
+s3d.join(base, boss)
+s3d.hole(base, 2 * THROUGH_HOLE_RADIUS)
+s3d.hole(base, 2 * SIDE_HOLE_RADIUS, on=s3d.grid(2, 2, SPACER_WIDTH - 2 * SIDE_HOLE_OFFSET, SPACER_DEPTH - 2 * SIDE_HOLE_OFFSET))
+s3d.chamfer(base, TOP_CHAMFER, edges="top")
+s3d.chamfer(base, SIDE_CHAMFER, edges="side")

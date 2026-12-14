@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BASE_PLATE_WIDTH = 30.0
+BASE_PLATE_THICKNESS = 10.0
+BASE_HOLE_DIAMETER = 4.0
+BASE_HOLE_OFFSET = 8.0
+SHANK_DIAMETER = 12.0
+SHANK_LENGTH = 40.0
+TIP_DIAMETER = 8.0
+TIP_LENGTH = 20.0
+FILLET_RADIUS = 2.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 15.0
+CHAMFER_DISTANCE = 1.0
+
+base = s3d.box("Base plate", BASE_PLATE_WIDTH, BASE_PLATE_WIDTH, BASE_PLATE_THICKNESS)
+s3d.hole(base, BASE_HOLE_DIAMETER, on=s3d.ring(4, BASE_HOLE_OFFSET * 2**0.5, start=45))
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)
+pin_profile = [(0, 0), (SHANK_DIAMETER / 2, 0), (SHANK_DIAMETER / 2, SHANK_LENGTH), (TIP_DIAMETER / 2, SHANK_LENGTH + TIP_LENGTH), (0, SHANK_LENGTH + TIP_LENGTH)]
+pin = s3d.revolve("Pin body", pin_profile)
+s3d.fillet(pin, FILLET_RADIUS, edges="all")
+pin = s3d.at(pin, z=BASE_PLATE_THICKNESS)
+s3d.join(base, pin)

@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+WIDTH = 260
+HEIGHT = 165
+THICKNESS = 11.1
+EXTRUSION_OFFSET = 25.4
+FILLET_RADIUS = 10
+
+plate = s3d.extrude("RoundedPlate", s3d.rect(WIDTH, HEIGHT, r=FILLET_RADIUS), THICKNESS)

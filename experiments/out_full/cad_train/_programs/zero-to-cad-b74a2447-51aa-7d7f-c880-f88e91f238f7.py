@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+INNER_RADIUS = 35.0
+OUTER_RADIUS = 45.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 5.0
+THICKNESS = 8.0
+HOLE_DIAMETER = 3.0
+HOLE_DEPTH = 4.0
+HOLE_COUNT = 6
+CHAMFER = 0.5
+HOLE_RADIUS_OFFSET = 0.0
+
+ring = s3d.tube("Ring", 2 * (OUTER_RADIUS + RIB_WIDTH), 2 * INNER_RADIUS, RIB_HEIGHT)
+s3d.at(ring, z=THICKNESS - RIB_HEIGHT)
+s3d.chamfer(ring, CHAMFER, angle=45)
+hole_frames = s3d.ring(HOLE_COUNT, OUTER_RADIUS + RIB_WIDTH / 2 + HOLE_RADIUS_OFFSET).move(z=THICKNESS)
+s3d.hole(ring, HOLE_DIAMETER, depth=HOLE_DEPTH, on=hole_frames)

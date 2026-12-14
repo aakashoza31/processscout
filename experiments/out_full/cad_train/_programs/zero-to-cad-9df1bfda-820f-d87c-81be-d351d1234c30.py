@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+COVER_HEIGHT = 20.0
+SHELL_THICKNESS = 5.0
+GROOVE_WIDTH = 4.0
+GROOVE_DEPTH = 2.0
+MOUNT_HOLE_DIAMETER = 3.0
+MOUNT_HOLE_RADIUS = (OUTER_DIAMETER / 2) - SHELL_THICKNESS - 10.0
+CHAMFER_SIZE = 0.5
+CAVITY_DIAMETER = OUTER_DIAMETER - 2 * SHELL_THICKNESS
+CAVITY_HEIGHT = COVER_HEIGHT - SHELL_THICKNESS
+GROOVE_OUTER_RADIUS = OUTER_DIAMETER / 2 - GROOVE_WIDTH / 2
+GROOVE_INNER_RADIUS = GROOVE_OUTER_RADIUS - GROOVE_DEPTH
+
+cover = s3d.cylinder("cover", OUTER_DIAMETER, COVER_HEIGHT)
+cover = s3d.cut(cover, s3d.cylinder("cavity", CAVITY_DIAMETER, CAVITY_HEIGHT))
+groove_outer = s3d.cylinder("groove outer", 2 * GROOVE_OUTER_RADIUS, GROOVE_DEPTH)
+groove_inner = s3d.cylinder("groove inner", 2 * GROOVE_INNER_RADIUS, 7)
+groove = s3d.cut(groove_outer, groove_inner)
+cover = s3d.cut(cover, s3d.at(groove, z=COVER_HEIGHT - GROOVE_DEPTH))
+s3d.hole(cover, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, MOUNT_HOLE_RADIUS))
+s3d.chamfer(cover, CHAMFER_SIZE, edges="top")

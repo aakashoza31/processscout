@@ -1,0 +1,29 @@
+import sand3d as s3d
+import math
+GEAR_OUTER_RADIUS = 40.0
+GEAR_THICKNESS = 15.0
+CHAMFER_SIZE = 1.0
+POCKET_WIDTH = 20.0
+POCKET_LENGTH = 30.0
+POCKET_DEPTH = 5.0
+NUMBER_OF_TEETH = 14
+TOOTH_RADIAL_DEPTH = 6.0
+RELIEF_RADIUS = 3.0
+RELIEF_DEPTH = 2.0
+TOOTH_WIDTH = 2 * GEAR_OUTER_RADIUS * math.tan(math.radians((360.0 / NUMBER_OF_TEETH) * 0.4 / 2.0))
+TOOTH_CUT_HEIGHT = GEAR_THICKNESS * 0.8
+TOOTH_CUTTER_RADIAL_DEPTH = TOOTH_RADIAL_DEPTH + GEAR_THICKNESS
+TOOTH_CENTER_RADIUS = GEAR_OUTER_RADIUS - TOOTH_RADIAL_DEPTH / 2
+RELIEF_CENTER_RADIUS = GEAR_OUTER_RADIUS - TOOTH_RADIAL_DEPTH - RELIEF_DEPTH
+gear = s3d.cylinder("Gear", 2 * GEAR_OUTER_RADIUS, GEAR_THICKNESS)
+s3d.chamfer(gear, CHAMFER_SIZE, edges="bottom")
+pocket_cutter = s3d.box("Pocket cutter", POCKET_WIDTH, POCKET_LENGTH, POCKET_DEPTH + GEAR_THICKNESS)
+pocket_cutter = s3d.at(pocket_cutter, z=GEAR_THICKNESS - POCKET_DEPTH)
+s3d.cut(gear, pocket_cutter)
+tooth_cutter = s3d.box("Tooth gap cutter", TOOTH_WIDTH, TOOTH_CUTTER_RADIAL_DEPTH, TOOTH_CUT_HEIGHT + GEAR_THICKNESS)
+tooth_cutters = s3d.at(tooth_cutter, z=GEAR_THICKNESS - TOOTH_CUT_HEIGHT, on=s3d.ring(NUMBER_OF_TEETH, TOOTH_CENTER_RADIUS))
+s3d.cut(gear, tooth_cutters)
+relief_tool = s3d.cylinder("Relief cutter", 2 * RELIEF_RADIUS, RELIEF_DEPTH + GEAR_THICKNESS)
+relief_tools = s3d.at(relief_tool, z=GEAR_THICKNESS - RELIEF_DEPTH, on=s3d.ring(NUMBER_OF_TEETH, RELIEF_CENTER_RADIUS))
+s3d.cut(gear, relief_tools)
+s3d.chamfer(gear, CHAMFER_SIZE / 2, edges="top")

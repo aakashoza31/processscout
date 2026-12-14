@@ -1,0 +1,33 @@
+import sand3d as s3d
+import math
+HANDLE_LENGTH = 80.0
+BASE_WIDTH = 30.0
+BASE_HEIGHT = 15.0
+ERGONOMIC_RADIUS = 10.0
+SLOT_WIDTH = 8.0
+SLOT_DEPTH = 4.0
+SLOT_EDGE_CLEARANCE = 2.0
+HOLE_DIAMETER = 5.0
+CHAMFER_SIZE = 1.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+RIB_LEN = 8.0
+RIB_SPACING = 15.0
+ARC_MID_Y = BASE_HEIGHT + ERGONOMIC_RADIUS * 1.2
+ARC_CENTER_Y = (BASE_WIDTH * BASE_WIDTH / 4 + BASE_HEIGHT * BASE_HEIGHT - ARC_MID_Y * ARC_MID_Y) / (2 * (BASE_HEIGHT - ARC_MID_Y))
+ARC_RADIUS = ARC_MID_Y - ARC_CENTER_Y
+ARC_START = math.degrees(math.atan2(BASE_HEIGHT - ARC_CENTER_Y, BASE_WIDTH / 2))
+ARC_END = 180 - ARC_START
+PROFILE = s3d.poly([(-BASE_WIDTH / 2, 0), (BASE_WIDTH / 2, 0), (BASE_WIDTH / 2, BASE_HEIGHT), s3d.arc(center=(0, ARC_CENTER_Y), r=ARC_RADIUS, start=ARC_START, end=ARC_END)])
+handle = s3d.at(s3d.extrude("Handle", PROFILE, HANDLE_LENGTH), x=-3.0, y=-13.476)
+SLOT_X = BASE_WIDTH / 2 - SLOT_DEPTH / 2 - SLOT_EDGE_CLEARANCE - 3.0
+SLOT_Y = BASE_HEIGHT / 2 - 13.476
+slot = s3d.at(s3d.box("Slot cutter", SLOT_DEPTH, SLOT_WIDTH, HANDLE_LENGTH), x=SLOT_X, y=SLOT_Y)
+s3d.cut(handle, slot)
+s3d.hole(handle, HOLE_DIAMETER, on=( -3.0, BASE_HEIGHT/2-13.476))
+bevel_tool = s3d.at(s3d.box("Chamfer cutter", BASE_WIDTH + 2, BASE_HEIGHT + 2, CHAMFER_SIZE), x=-3.0, y=-13.476, z=HANDLE_LENGTH - CHAMFER_SIZE / 2, ry=45)
+s3d.cut(handle, bevel_tool)
+def rib(z):
+    return s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_LEN), x=BASE_WIDTH/2+RIB_WIDTH/2-3.0, y=BASE_HEIGHT/2-13.476, z=z+RIB_LEN/2)
+ribs = [rib(0), rib(RIB_SPACING), rib(2*RIB_SPACING), rib(3*RIB_SPACING), rib(4*RIB_SPACING)]
+s3d.join(handle, ribs)

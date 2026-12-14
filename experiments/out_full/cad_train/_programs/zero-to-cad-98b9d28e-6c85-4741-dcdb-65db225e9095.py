@@ -1,0 +1,40 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 10.0
+RIB_SPACING = 12.0
+RIB_COUNT = 2
+CHAMFER_SIZE = 1.0
+MOUNT_HOLE_DIAMETER = 3.0
+MOUNT_HOLE_SPACING = 20.0
+BOARD_LENGTH = OUTER_LENGTH - 4 * WALL_THICKNESS
+BOARD_WIDTH = OUTER_WIDTH - 4 * WALL_THICKNESS
+BOARD_HEIGHT = 5.0
+
+INNER_LENGTH = OUTER_LENGTH - 2 * WALL_THICKNESS
+INNER_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+CUTTER_EXTRA = WALL_THICKNESS
+HOLE_CUTTER_LENGTH = OUTER_WIDTH + 2 * CUTTER_EXTRA
+HOLE_RADIUS = MOUNT_HOLE_DIAMETER / 2
+RIB_ARRAY_WIDTH = RIB_SPACING * (RIB_COUNT - 1)
+
+base = s3d.box("Enclosure", OUTER_LENGTH, OUTER_WIDTH, OUTER_HEIGHT)
+cavity = s3d.at(s3d.box("Cavity cutter", INNER_LENGTH, INNER_WIDTH, OUTER_HEIGHT + CUTTER_EXTRA), z=WALL_THICKNESS)
+s3d.cut(base, cavity)
+ribs = s3d.at(s3d.box("Ribs", OUTER_LENGTH - 2 * WALL_THICKNESS, RIB_WIDTH, RIB_HEIGHT), z=WALL_THICKNESS).at if False else None
+rib = s3d.at(s3d.box("Rib", OUTER_LENGTH - 2 * WALL_THICKNESS, RIB_WIDTH, RIB_HEIGHT), z=WALL_THICKNESS)
+ribs = s3d.at(s3d.copy(rib), y=-RIB_SPACING / 2)
+rib = s3d.at(rib, y=RIB_SPACING / 2)
+s3d.join(base, rib, ribs)
+
+side_hole = s3d.cylinder("Mount hole cutter", MOUNT_HOLE_DIAMETER, HOLE_CUTTER_LENGTH)
+side_hole = s3d.at(side_hole, x=-MOUNT_HOLE_SPACING / 2, y=0, z=OUTER_HEIGHT / 2, rx=90)
+s3d.cut(base, side_hole)
+side_hole = s3d.cylinder("Mount hole cutter", MOUNT_HOLE_DIAMETER, HOLE_CUTTER_LENGTH)
+side_hole = s3d.at(side_hole, x=MOUNT_HOLE_SPACING / 2, y=0, z=OUTER_HEIGHT / 2, rx=90)
+s3d.cut(base, side_hole)
+s3d.chamfer(base, CHAMFER_SIZE, angle=30)

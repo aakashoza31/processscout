@@ -1,0 +1,19 @@
+import sand3d as s3d
+PLATE_LENGTH = 80
+PLATE_WIDTH = 60
+PLATE_THICKNESS = 5
+CORNER_RADIUS = 4
+MOUNTING_HOLE_DIAMETER = 5
+MOUNTING_HOLE_OFFSET = 10
+RADIAL_HOLE_DIAMETER = 4
+RADIAL_HOLE_COUNT = 8
+RADIAL_HOLE_RADIUS = 20
+CHAMFER_DISTANCE = 0.8
+BOSS_DIAMETER = 12
+BOSS_HEIGHT = 2
+plate_radius = PLATE_LENGTH / 4
+plate = s3d.cylinder("Plate", 2 * plate_radius, PLATE_THICKNESS)
+s3d.hole(plate, RADIAL_HOLE_DIAMETER, on=s3d.ring(RADIAL_HOLE_COUNT, RADIAL_HOLE_RADIUS))
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="top", angle=45)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=-BOSS_HEIGHT)
+s3d.join(plate, boss)

@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+KNOB_WIDTH = 70.0
+KNOB_HEIGHT = 20.0
+BODY_THICKNESS = 10.0
+WALL_THICKNESS = 0.5
+GRIP_RADIUS = 5.0
+GRIP_HEIGHT = 4.0
+CHAMFER_SIZE = 0.8
+HOLE_DIAMETER = 4.0
+HOLE_OFFSET = 15.0
+
+body = s3d.extrude("KnobBody", s3d.rect(KNOB_WIDTH, KNOB_HEIGHT, chamfer=CHAMFER_SIZE), BODY_THICKNESS)
+grip = s3d.at(s3d.cylinder("FingerGrip", 2 * GRIP_RADIUS, GRIP_HEIGHT), z=BODY_THICKNESS)
+s3d.join(body, grip)

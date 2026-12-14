@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_LENGTH = 100.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FIN_HEIGHT = 20.0
+FIN_THICKNESS = 4.0
+FIN_SPACING = 6.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 10.0
+HOLE_DIAMETER = 8.0
+HOLE_ROWS = 3
+HOLE_COLS = 5
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 20.0
+FILLET_RADIUS = 1.0
+
+base = s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+fin_count = int((BASE_WIDTH - FIN_THICKNESS) // (FIN_THICKNESS + FIN_SPACING))
+fins = s3d.at(s3d.box("fin", BASE_LENGTH, FIN_THICKNESS, FIN_HEIGHT), on=s3d.grid(1, fin_count, 0, FIN_THICKNESS + FIN_SPACING).move(y=-BASE_WIDTH / 2 + FIN_THICKNESS / 2 + (fin_count - 1) * (FIN_THICKNESS + FIN_SPACING) / 2), z=BASE_THICKNESS)
+s3d.join(base, fins)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=BASE_THICKNESS / 2 + BOSS_HEIGHT)
+s3d.join(base, boss)
+holes = s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(z=BASE_THICKNESS / 2)
+s3d.hole(base, HOLE_DIAMETER, depth=BASE_THICKNESS / 2, on=holes)
+s3d.chamfer(base, FILLET_RADIUS, edges="side")

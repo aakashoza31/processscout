@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 80.0
+BLOCK_DEPTH = 50.0
+BLOCK_HEIGHT = 20.0
+FLANGE_WIDTH = 60.0
+FLANGE_DEPTH = 40.0
+FLANGE_HEIGHT = 8.0
+HOLE_DIAMETER = 6.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+HOLES_X = 3
+HOLES_Y = 2
+RIB_THICKNESS = 5.0
+RIB_HEIGHT = 10.0
+CHAMFER_SIZE = 1.0
+
+base = s3d.box("base", BLOCK_WIDTH, BLOCK_DEPTH, BLOCK_HEIGHT)
+flange = s3d.at(s3d.box("flange", FLANGE_WIDTH, FLANGE_DEPTH, FLANGE_HEIGHT), z=BLOCK_HEIGHT)
+s3d.join(base, flange)
+rib = s3d.at(s3d.box("bottom rib", RIB_THICKNESS, BLOCK_DEPTH - 10, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(HOLES_X, HOLES_Y, HOLE_SPACING_X, HOLE_SPACING_Y), depth=BLOCK_HEIGHT + FLANGE_HEIGHT + RIB_HEIGHT)
+s3d.chamfer(base, CHAMFER_SIZE, edges="top")

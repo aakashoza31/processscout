@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+HALF_WIDTH = 25.4
+OUTER_RADIUS = 2.54
+OUTER_START_Y = 16.51
+OUTER_TOP_Y = 19.05
+INNER_RADIUS = 1.27
+INNER_CENTER_X = 0.0
+INNER_CENTER_Y = 19.05
+PLATE_DEPTH = 1.6
+BOSS_WIDTH = 3.81
+BOSS_X0 = HALF_WIDTH - BOSS_WIDTH
+BOSS_Y0 = 0.889
+BOSS_Y1 = 9.398
+BOSS_HEIGHT = 4.191
+
+plate = s3d.extrude("plate", s3d.poly([
+    (-HALF_WIDTH, 0),
+    (HALF_WIDTH, 0),
+    (HALF_WIDTH, OUTER_START_Y),
+    s3d.arc(center=(HALF_WIDTH-OUTER_RADIUS, OUTER_START_Y), r=OUTER_RADIUS, start=0, end=90),
+    (INNER_RADIUS, OUTER_TOP_Y),
+    s3d.arc(center=(INNER_CENTER_X, INNER_CENTER_Y), r=INNER_RADIUS, start=0, end=90),
+    (-INNER_RADIUS, OUTER_TOP_Y),
+    s3d.arc(center=(INNER_CENTER_X, INNER_CENTER_Y), r=INNER_RADIUS, start=90, end=180),
+    (-HALF_WIDTH+OUTER_RADIUS, OUTER_TOP_Y),
+    s3d.arc(center=(-HALF_WIDTH+OUTER_RADIUS, OUTER_START_Y), r=OUTER_RADIUS, start=90, end=180),
+]), PLATE_DEPTH)
+boss = s3d.at(s3d.box("raised_feature", BOSS_WIDTH, BOSS_Y1-BOSS_Y0, BOSS_HEIGHT), x=HALF_WIDTH-BOSS_WIDTH/2, y=(BOSS_Y0+BOSS_Y1)/2, z=PLATE_DEPTH)
+s3d.join(plate, boss)

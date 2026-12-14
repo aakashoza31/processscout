@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+THICKNESS = 5.0
+GROOVE_WIDTH = 4.0
+GROOVE_DEPTH = 2.0
+SLOT_WIDTH = 3.0
+NUM_SLOTS = 8
+SLOT_LENGTH = 30.0
+CHAMFER_SIZE = 0.5
+
+GROOVE_OUTER_DIAMETER = OUTER_DIAMETER - 10.0
+GROOVE_INNER_DIAMETER = GROOVE_OUTER_DIAMETER - 2 * GROOVE_WIDTH
+SLOT_CENTER_RADIUS = (GROOVE_OUTER_DIAMETER / 2 + GROOVE_INNER_DIAMETER / 2) / 2
+
+plate = s3d.cylinder("Parametric slotted plate", OUTER_DIAMETER, THICKNESS)
+groove = s3d.at(s3d.tube("groove", GROOVE_OUTER_DIAMETER, GROOVE_INNER_DIAMETER, GROOVE_DEPTH), z=THICKNESS-GROOVE_DEPTH)
+s3d.cut(plate, groove)
+slot_tool = s3d.extrude("slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), THICKNESS * 2)
+slots = s3d.at(slot_tool, on=s3d.ring(NUM_SLOTS, SLOT_CENTER_RADIUS), z=-THICKNESS/2, rz=90)
+s3d.cut(plate, slots)
+s3d.chamfer(plate, CHAMFER_SIZE, angle=30)

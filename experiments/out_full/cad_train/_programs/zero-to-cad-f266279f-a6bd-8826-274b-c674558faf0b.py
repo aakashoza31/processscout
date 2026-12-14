@@ -1,0 +1,21 @@
+import sand3d as s3d
+BASE_RADIUS = 15.0
+TIP_WIDTH = 20.0
+ARM_LENGTH = 80.0
+FILLET_RADIUS = 2.0
+TAP_DIAMETER = 5.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 12.0
+RIB_OFFSET = BASE_RADIUS - RIB_HEIGHT / 2 - 1
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 30.0
+SLOT_OFFSET = BASE_RADIUS - SLOT_WIDTH / 2 - 2
+SLOT_DEPTH = ARM_LENGTH * 1.2
+HOLE_DEPTH = ARM_LENGTH + BASE_RADIUS
+arm = s3d.loft("Arm", s3d.at(s3d.circle(BASE_RADIUS * 2)), s3d.at(s3d.rect(TIP_WIDTH, TIP_WIDTH), z=ARM_LENGTH))
+s3d.soften(arm, FILLET_RADIUS, angle=30)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, ARM_LENGTH), y=RIB_OFFSET)
+s3d.join(arm, rib)
+slot = s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_LENGTH, SLOT_DEPTH), y=SLOT_OFFSET, z=(ARM_LENGTH - SLOT_DEPTH) / 2)
+s3d.cut(arm, slot)
+s3d.hole(arm, TAP_DIAMETER, depth=HOLE_DEPTH, on=s3d.Frame((0, 0, ARM_LENGTH)))

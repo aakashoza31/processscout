@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+CHANNEL_LENGTH = 80
+CHANNEL_WIDTH = 30
+CHANNEL_HEIGHT = 15
+WALL_THICKNESS = 4
+FILLET_RADIUS = 6
+MOUNT_HOLE_DIAMETER = 5
+MOUNT_HOLE_SPACING = 20
+SLOT_WIDTH = 4
+SLOT_DEPTH = 3
+SLOT_COUNT = 4
+POCKET_DEPTH = 3
+POCKET_WIDTH = 12
+POCKET_LENGTH = 40
+
+body = s3d.extrude("Channel", s3d.rect(CHANNEL_WIDTH, CHANNEL_HEIGHT, r=FILLET_RADIUS), CHANNEL_LENGTH)
+inner = s3d.box("InnerCutter", CHANNEL_WIDTH - 2 * WALL_THICKNESS, CHANNEL_HEIGHT - 2 * WALL_THICKNESS, CHANNEL_LENGTH + 2)
+body = s3d.cut(body, s3d.at(inner, z=-1))
+slot = s3d.box("SlotCutter", CHANNEL_HEIGHT - 2 * WALL_THICKNESS, SLOT_DEPTH, SLOT_WIDTH)
+slot_frames = s3d.grid(SLOT_COUNT, 1, CHANNEL_LENGTH / (SLOT_COUNT + 1)).move(y=-CHANNEL_HEIGHT / 2 + SLOT_DEPTH / 2, z=CHANNEL_LENGTH / 2)
+body = s3d.cut(body, s3d.at(slot, on=slot_frames))
+pocket = s3d.box("PocketCutter", POCKET_WIDTH, POCKET_LENGTH, POCKET_DEPTH)
+body = s3d.cut(body, pocket)

@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 90.0
+PLATE_DEPTH = 70.0
+PLATE_THICKNESS = 5.0
+CHAMFER_SIZE = 0.8
+TSLOT_HEAD_WIDTH = 30.0
+TSLOT_HEAD_HEIGHT = 12.0
+TSLOT_CHANNEL_WIDTH = 8.0
+TSLOT_CHANNEL_HEIGHT = 20.0
+TSLOT_DEPTH = 4.0
+RADIAL_HOLE_COUNT = 8
+RADIAL_HOLE_RADIUS = 25.0
+CLEARANCE_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 10.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 15.0
+
+plate = s3d.at(s3d.extrude("BasePlate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, chamfer=CHAMFER_SIZE), PLATE_THICKNESS), z=-PLATE_THICKNESS / 2)
+# The centered T outline cuts upward from the underside to the mid-plane.
+slot_outline = s3d.poly([(-TSLOT_HEAD_WIDTH / 2, -TSLOT_HEAD_HEIGHT / 2), (TSLOT_HEAD_WIDTH / 2, -TSLOT_HEAD_HEIGHT / 2), (TSLOT_HEAD_WIDTH / 2, TSLOT_HEAD_HEIGHT / 2), (TSLOT_CHANNEL_WIDTH / 2, TSLOT_HEAD_HEIGHT / 2), (TSLOT_CHANNEL_WIDTH / 2, TSLOT_CHANNEL_HEIGHT / 2), (-TSLOT_CHANNEL_WIDTH / 2, TSLOT_CHANNEL_HEIGHT / 2), (-TSLOT_CHANNEL_WIDTH / 2, TSLOT_HEAD_HEIGHT / 2), (-TSLOT_HEAD_WIDTH / 2, TSLOT_HEAD_HEIGHT / 2)])
+slot = s3d.at(s3d.extrude("TSlot", slot_outline, TSLOT_DEPTH), z=-TSLOT_DEPTH)
+s3d.cut(plate, slot)
+
+rib_length = PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET
+rib = s3d.at(s3d.box("Rib", rib_length, RIB_WIDTH, RIB_HEIGHT), y=-RIB_WIDTH / 2, z=-(PLATE_THICKNESS / 2 + RIB_HEIGHT))
+rib_other = s3d.at(s3d.box("OpposingRib", rib_length, RIB_WIDTH, RIB_HEIGHT), y=RIB_WIDTH / 2, z=-(PLATE_THICKNESS / 2 + RIB_HEIGHT))
+s3d.join(plate, rib, rib_other)
+
+s3d.hole(plate, CLEARANCE_HOLE_DIAMETER, depth=PLATE_THICKNESS + RIB_HEIGHT + TSLOT_DEPTH, on=s3d.ring(RADIAL_HOLE_COUNT, RADIAL_HOLE_RADIUS).move(z=-(PLATE_THICKNESS / 2 + RIB_HEIGHT + TSLOT_DEPTH) / 2))
+mount_x = PLATE_WIDTH / 2 - MOUNT_HOLE_OFFSET
+mount_y = PLATE_DEPTH / 2 - MOUNT_HOLE_OFFSET
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, depth=PLATE_THICKNESS + RIB_HEIGHT + TSLOT_DEPTH, on=[(-mount_x, -mount_y), (mount_x, -mount_y), (mount_x, mount_y), (-mount_x, mount_y)])

@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80
+PLATE_WIDTH = 60
+PLATE_THICKNESS = 6
+OUTER_CHAMFER = 3
+BOSS_LENGTH = 30
+BOSS_WIDTH = 20
+BOSS_HEIGHT = 12
+RIB_HEIGHT = 5
+RIB_THICKNESS = 4
+HOLE_DIAMETER = 6
+COUNTERBORE_DIAMETER = 12
+COUNTERBORE_DEPTH = 4
+REINF_POCKET_DEPTH = 2
+POCKET_MARGIN = 5
+OFFSET = 5
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=OUTER_CHAMFER), PLATE_THICKNESS)
+boss = s3d.at(s3d.box("boss", BOSS_LENGTH, BOSS_WIDTH, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+
+rib_profile = s3d.poly([(0, 0), (RIB_THICKNESS, 0), (0, RIB_HEIGHT)])
+rib = s3d.extrude("rib", rib_profile, RIB_THICKNESS)
+rib = s3d.at(rib, x=-PLATE_LENGTH / 2 + 10, y=-RIB_THICKNESS, z=PLATE_THICKNESS, rx=90)
+s3d.join(plate, rib)
+
+hole_frames = s3d.grid(2, 2, BOSS_LENGTH - 2 * OFFSET, BOSS_WIDTH - 2 * OFFSET)
+s3d.hole(plate, HOLE_DIAMETER, on=hole_frames, cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))

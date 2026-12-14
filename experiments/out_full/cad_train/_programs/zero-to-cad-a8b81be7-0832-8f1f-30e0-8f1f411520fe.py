@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+OVERALL_LENGTH = 80.0
+OVERALL_HEIGHT = 30.0
+OVERALL_THICKNESS = 10.0
+WALL_THICKNESS = 2.0
+WEB_THICKNESS = 1.5
+PLATE_LENGTH = 20.0
+CHAMFER_DIST = 0.5
+FILLET_RADIUS = 0.5
+VENT_SLOT_LENGTH = 8.0
+VENT_SLOT_WIDTH = 2.0
+VENT_SLOT_SPACING = 4.0
+NUM_VENT_SLOTS = 5
+HOLE_DIAMETER = 4.0
+HOLE_OFFSET = 8.0
+
+WEB_LENGTH = OVERALL_LENGTH - 2 * PLATE_LENGTH
+PLATE_CENTER_OFFSET = WEB_LENGTH / 2 + PLATE_LENGTH / 2
+START_X = -WEB_LENGTH / 2 + VENT_SLOT_SPACING
+
+left_plate = s3d.at(s3d.box("left plate", PLATE_LENGTH, OVERALL_HEIGHT, OVERALL_THICKNESS), x=-PLATE_CENTER_OFFSET)
+right_plate = s3d.at(s3d.box("right plate", PLATE_LENGTH, OVERALL_HEIGHT, OVERALL_THICKNESS), x=PLATE_CENTER_OFFSET)
+web = s3d.box("web", WEB_LENGTH, OVERALL_HEIGHT, WEB_THICKNESS)
+s3d.chamfer(left_plate, CHAMFER_DIST, edges="side")
+s3d.chamfer(right_plate, CHAMFER_DIST, edges="side")
+s3d.chamfer(web, CHAMFER_DIST, edges="side")
+result = s3d.join(left_plate, right_plate, web)
+slots = s3d.at(s3d.box("vent slot cutter", VENT_SLOT_LENGTH, VENT_SLOT_WIDTH, OVERALL_THICKNESS), x=START_X, z=0)
+slots = s3d.at(slots, on=s3d.grid(NUM_VENT_SLOTS, 1, VENT_SLOT_LENGTH + VENT_SLOT_SPACING))
+result = s3d.cut(result, slots)
+s3d.hole(result, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * PLATE_CENTER_OFFSET, OVERALL_HEIGHT - 2 * HOLE_OFFSET))

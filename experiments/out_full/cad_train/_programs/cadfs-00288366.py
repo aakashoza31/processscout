@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 3.0
+INNER_RADIUS = 2.0
+RING_DEPTH = 2.0
+BLADE_WIDTH = 1.0
+BLADE_LENGTH = 7.71 - 2.96
+BLADE_DEPTH = 5.0
+BLADE_START = (OUTER_RADIUS ** 2 - (BLADE_WIDTH / 2) ** 2) ** 0.5
+BLADE_END = BLADE_START + BLADE_LENGTH
+BLADE_CENTER = (BLADE_START + BLADE_END) / 2
+
+hub = s3d.at(s3d.cylinder("radial part", OUTER_RADIUS * 2, RING_DEPTH), z=(BLADE_DEPTH - RING_DEPTH) / 2)
+s3d.hole(hub, INNER_RADIUS * 2)
+blades = s3d.at(s3d.box("blade", BLADE_LENGTH, BLADE_WIDTH, BLADE_DEPTH), on=s3d.ring(4, BLADE_CENTER))
+s3d.join(hub, blades)

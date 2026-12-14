@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+SPACER_WIDTH = 80.0
+SPACER_LENGTH = 60.0
+SPACER_THICKNESS = 12.0
+CENTRAL_SLOT_WIDTH = 30.0
+CENTRAL_SLOT_LENGTH = 40.0
+SLOT_DEPTH = 8.0
+RIB_HEIGHT = 4.0
+RIB_THICKNESS = 2.0
+CHAMFER_DISTANCE = 1.0
+
+spacer = s3d.box("Spacer", SPACER_WIDTH, SPACER_LENGTH, SPACER_THICKNESS)
+rib = s3d.at(s3d.box("Raised rib", SPACER_WIDTH - 2 * RIB_THICKNESS, SPACER_LENGTH - 2 * RIB_THICKNESS, RIB_HEIGHT), z=SPACER_THICKNESS)
+s3d.join(spacer, rib)
+s3d.pocket(spacer, s3d.rect(CENTRAL_SLOT_WIDTH, CENTRAL_SLOT_LENGTH), depth=SLOT_DEPTH, on=spacer.face("top").move(z=-RIB_HEIGHT))
+s3d.chamfer(spacer, CHAMFER_DISTANCE, edges="top")

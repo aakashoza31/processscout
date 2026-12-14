@@ -1,0 +1,19 @@
+import sand3d as s3d
+KNOB_OUTER_RADIUS = 30.0
+KNOB_HEIGHT = 20.0
+FLANGE_RADIUS = 20.0
+FLANGE_HEIGHT = 4.0
+RECESS_RADIUS = 15.0
+RECESS_DEPTH = 8.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 12.0
+RIB_DEPTH = RECESS_DEPTH - 1.0
+RIB_COUNT = 6
+FILLET_RADIUS = 0.8
+CHAMFER_DISTANCE = 0.4
+body = s3d.cylinder("Knob", KNOB_OUTER_RADIUS * 2, KNOB_HEIGHT)
+flange = s3d.at(s3d.cylinder("Flange", FLANGE_RADIUS * 2, FLANGE_HEIGHT), z=-FLANGE_HEIGHT)
+s3d.join(body, flange)
+s3d.hole(body, RECESS_RADIUS * 2, depth=RECESS_DEPTH, on=body.face("top"))
+rib = s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_HEIGHT, RIB_DEPTH), x=RECESS_RADIUS - RIB_THICKNESS / 2, z=KNOB_HEIGHT - RECESS_DEPTH - RIB_HEIGHT / 2)
+s3d.join(body, s3d.at(rib, on=s3d.ring(RIB_COUNT, 0).turn()))

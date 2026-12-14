@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+LENGTH = 76.2
+WIDTH = 25.4
+HEIGHT = 25.4
+UPPER_CUT_X0 = 25.3746
+UPPER_CUT_X1 = 50.8254
+UPPER_CUT_Z0 = 13.1
+UPPER_CUT_Z1 = 25.82
+CORNER_CUT_X0 = 12.6492
+CORNER_CUT_X1 = 38.1
+CORNER_CUT_Y0 = 0.0
+CORNER_CUT_Y1 = 12.7254
+CORNER_CUT_DEPTH = 25.654
+
+body = s3d.box("Body", LENGTH, WIDTH, HEIGHT)
+upper_cut = s3d.at(
+    s3d.box("UpperCut", UPPER_CUT_X1 - UPPER_CUT_X0, WIDTH, UPPER_CUT_Z1 - UPPER_CUT_Z0),
+    x=(UPPER_CUT_X0 + UPPER_CUT_X1) / 2 - LENGTH / 2,
+    y=0,
+    z=UPPER_CUT_Z0,
+)
+corner_cut = s3d.at(
+    s3d.box("CornerCut", CORNER_CUT_X1 - CORNER_CUT_X0, CORNER_CUT_Y1 - CORNER_CUT_Y0, CORNER_CUT_DEPTH),
+    x=(CORNER_CUT_X0 + CORNER_CUT_X1) / 2 - LENGTH / 2,
+    y=(CORNER_CUT_Y0 + CORNER_CUT_Y1) / 2 - WIDTH / 2,
+    z=HEIGHT - CORNER_CUT_DEPTH,
+)
+s3d.cut(body, upper_cut, corner_cut)

@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 60.0
+BLOCK_HEIGHT = 15.0
+POCKET_LENGTH = 40.0
+POCKET_WIDTH = 30.0
+POCKET_DEPTH = 8.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 10.0
+FILLET_RADIUS = 5.0
+CHAMFER_DISTANCE = 1.5
+MOUNTING_HOLE_DIAMETER = 5.0
+MOUNTING_SPACING_X = 50.0
+MOUNTING_SPACING_Y = 40.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_OFFSET = 5.0
+
+base = s3d.extrude("base", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, r=FILLET_RADIUS), BLOCK_HEIGHT)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="bottom")
+s3d.pocket(base, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), x=BLOCK_LENGTH / 4, z=BLOCK_HEIGHT)
+s3d.join(base, boss)
+s3d.hole(base, MOUNTING_HOLE_DIAMETER, on=s3d.grid(2, 2, MOUNTING_SPACING_X, MOUNTING_SPACING_Y))
+long_rib = s3d.at(s3d.box("long rib", BLOCK_LENGTH - 2 * RIB_OFFSET, RIB_THICKNESS, RIB_HEIGHT), z=-RIB_HEIGHT)
+cross_rib = s3d.at(s3d.box("cross rib", RIB_THICKNESS, BLOCK_WIDTH - 2 * RIB_OFFSET, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(base, long_rib, cross_rib)

@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+
+RAIL_LENGTH = 100.0
+RAIL_WIDTH = 30.0
+RAIL_HEIGHT = 20.0
+TS_OUTER_WIDTH = 12.0
+TS_OUTER_DEPTH = 6.0
+TS_INNER_WIDTH = 8.0
+TS_INNER_DEPTH = 12.0
+KNURL_PITCH = 5.0
+KNURL_DIA = 2.0
+KNURL_DEPTH = 1.0
+MOUNT_HOLE_DIA = 6.0
+COUNTERBORE_DIA = 10.0
+COUNTERBORE_DEPTH = 4.0
+CHAMFER_SIZE = 0.8
+
+rail = s3d.box("Rail", RAIL_LENGTH, RAIL_WIDTH, RAIL_HEIGHT)
+outer_slot = s3d.at(s3d.box("Outer slot", TS_OUTER_WIDTH, TS_OUTER_DEPTH, TS_OUTER_DEPTH), z=RAIL_HEIGHT - TS_OUTER_DEPTH)
+s3d.cut(rail, outer_slot)
+inner_slot = s3d.at(s3d.box("Inner slot", TS_INNER_WIDTH, TS_INNER_DEPTH, TS_INNER_DEPTH), z=RAIL_HEIGHT - TS_INNER_DEPTH)
+s3d.cut(rail, inner_slot)
+s3d.chamfer(rail, CHAMFER_SIZE, angle=30)
+s3d.hole(rail, KNURL_DIA, depth=KNURL_DEPTH, on=s3d.grid(int(RAIL_LENGTH / KNURL_PITCH), int(RAIL_WIDTH / KNURL_PITCH), KNURL_PITCH, KNURL_PITCH).move(z=RAIL_HEIGHT))
+s3d.hole(rail, MOUNT_HOLE_DIA, on=s3d.Frame((-RAIL_LENGTH / 2, 0, RAIL_HEIGHT / 2), normal=(-1, 0, 0)), cbore=(COUNTERBORE_DIA, COUNTERBORE_DEPTH))

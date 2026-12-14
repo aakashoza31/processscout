@@ -1,0 +1,11 @@
+import sand3d as s3d
+OUTER_WIDTH = 102.11
+OUTER_DEPTH = 114.0
+TOTAL_DEPTH = 25.4
+INNER_WIDTH = 88.13
+INNER_DEPTH = 91.55
+POCKET_DEPTH = 12.7
+POCKET_X = 0.341
+POCKET_Y = 2.64
+tray = s3d.box("Tray", OUTER_WIDTH, OUTER_DEPTH, TOTAL_DEPTH)
+s3d.pocket(tray, s3d.rect(INNER_WIDTH, INNER_DEPTH), depth=POCKET_DEPTH, on=tray.face("top").move(x=POCKET_X, y=POCKET_Y))

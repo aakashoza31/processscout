@@ -1,0 +1,26 @@
+import sand3d as s3d
+LENGTH_TOTAL = 80.0
+WIDTH_TOTAL = 20.0
+THICKNESS_BASE = 8.0
+THICKNESS_STEP = 4.0
+STEP_LENGTH = 40.0
+PIVOT_HOLE_DIA = 8.0
+PIVOT_HOLE_OFFSET = 10.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_OFFSET = 10.0
+SLOT_LENGTH = 20.0
+SLOT_WIDTH = 5.0
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 4.0
+RIB_SPACING = 10.0
+CHAMFER_DIST = 1.0
+
+base = s3d.box("lever_body", LENGTH_TOTAL, WIDTH_TOTAL, THICKNESS_BASE)
+s3d.pocket(base, s3d.slot(SLOT_LENGTH, SLOT_WIDTH), depth=THICKNESS_BASE)
+step = s3d.extrude("step", s3d.rect(STEP_LENGTH, WIDTH_TOTAL), THICKNESS_STEP, taper=0)
+s3d.chamfer(step, CHAMFER_DIST, edges="top")
+s3d.at(step, z=THICKNESS_BASE)
+s3d.join(base, step)
+s3d.hole(base, PIVOT_HOLE_DIA, on=(-LENGTH_TOTAL / 2 + PIVOT_HOLE_OFFSET, 0))
+s3d.hole(base, MOUNT_HOLE_DIA, on=(LENGTH_TOTAL / 2 - MOUNT_HOLE_OFFSET, 0))
+s3d.pocket(base, s3d.rect(RIB_WIDTH, WIDTH_TOTAL), depth=RIB_HEIGHT, on=s3d.grid(7, 1, RIB_SPACING).move(x=-30).move(z=0))

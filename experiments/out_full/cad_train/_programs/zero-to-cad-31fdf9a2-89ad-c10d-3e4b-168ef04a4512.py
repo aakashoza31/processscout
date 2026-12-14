@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+HEIGHT = 60.0
+DRAFT = 0.3
+BORE_DIAMETER = 4.0
+BORE_FILLET = 1.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 15.0
+TOP_RECESS_WIDTH = 12.0
+TOP_RECESS_DEPTH = 5.0
+
+body = s3d.cone("body", OUTER_RADIUS * 2, HEIGHT, d2=(OUTER_RADIUS - DRAFT) * 2)
+s3d.hole(body, BORE_DIAMETER)
+s3d.fillet(body, BORE_FILLET, edges="all")
+s3d.pocket(body, s3d.rect(TOP_RECESS_WIDTH, TOP_RECESS_WIDTH), depth=TOP_RECESS_DEPTH)

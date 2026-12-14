@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+MAIN_OUTER_RADIUS = 22.5
+MAIN_INNER_RADIUS = 19.75
+UPPER_INNER_RADIUS = 20.6
+BOSS_CENTER_OFFSET = 25.5
+BOSS_RADIUS = 5.0
+BOLT_HOLE_RADIUS = 1.35
+MAIN_HEIGHT = 12.0
+BOSS_HEIGHT = 15.0
+UPPER_LIP_HEIGHT = 3.0
+UPPER_LIP_BOTTOM = MAIN_HEIGHT
+
+body = s3d.tube("MainBody", MAIN_OUTER_RADIUS * 2, MAIN_INNER_RADIUS * 2, MAIN_HEIGHT)
+bosses = s3d.at(s3d.cylinder("MountingBoss", BOSS_RADIUS * 2, BOSS_HEIGHT), on=s3d.grid(2, 1, 2 * BOSS_CENTER_OFFSET), x=0, z=0)
+s3d.join(body, bosses)
+lip = s3d.tube("UpperLip", MAIN_OUTER_RADIUS * 2, UPPER_INNER_RADIUS * 2, UPPER_LIP_HEIGHT)
+lip = s3d.at(lip, z=UPPER_LIP_BOTTOM)
+s3d.join(body, lip)
+s3d.hole(body, BOLT_HOLE_RADIUS * 2, depth=BOSS_HEIGHT + 2, on=s3d.grid(2, 1, 2 * BOSS_CENTER_OFFSET))

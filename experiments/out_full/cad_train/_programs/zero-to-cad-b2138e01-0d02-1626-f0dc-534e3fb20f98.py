@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 50.0
+BRACKET_THICKNESS = 6.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 15.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 40.0
+HOLE_SPACING_Y = 30.0
+FILLET_RADIUS = 1.5
+NOTCH_WIDTH = 15.0
+NOTCH_DEPTH = 5.0
+
+base = s3d.box("Base", BRACKET_WIDTH, BRACKET_LENGTH, BRACKET_THICKNESS)
+notch = s3d.at(s3d.box("Notch", NOTCH_WIDTH, NOTCH_DEPTH, BRACKET_THICKNESS), x=-BRACKET_WIDTH / 2 + NOTCH_WIDTH / 2, y=-BRACKET_LENGTH / 2 + NOTCH_DEPTH / 2)
+s3d.cut(base, notch)
+boss = s3d.extrude("Boss", s3d.circle(BOSS_DIAMETER), BOSS_HEIGHT)
+boss = s3d.at(boss, z=BRACKET_THICKNESS)
+boss = s3d.fillet(boss, FILLET_RADIUS, edges="top")
+s3d.join(base, boss)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y))

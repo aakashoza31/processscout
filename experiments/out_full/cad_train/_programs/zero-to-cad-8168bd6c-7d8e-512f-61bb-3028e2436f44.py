@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 8.0
+RIB_WIDTH = 3.0
+RIB_HEIGHT = 2.0
+RIB_COUNT = 5
+RIB_SPACING = (PLATE_LENGTH - RIB_WIDTH) / (RIB_COUNT - 1)
+CLEARANCE_HOLE_DIAMETER = 10.0
+CHAMFER_DISTANCE = 1.0
+
+base = s3d.box("Base", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)
+s3d.hole(base, CLEARANCE_HOLE_DIAMETER, on=s3d.Frame((0, 0, PLATE_THICKNESS / 2), normal=(1, 0, 0)))
+ribs = s3d.at(
+    s3d.box("Rib", RIB_WIDTH, PLATE_WIDTH - 2 * RIB_HEIGHT, RIB_HEIGHT),
+    on=s3d.grid(RIB_COUNT, 1, RIB_SPACING).move(z=PLATE_THICKNESS),
+)
+s3d.join(base, ribs)

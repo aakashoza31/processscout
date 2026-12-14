@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+WIDTH = 88.9
+HEIGHT = 19.05
+DEPTH = 50.8
+NOTCH_RADIUS = 12.7
+NOTCH_SPACING = 50.8
+FIRST_NOTCH_CENTER = 19.05
+SECOND_NOTCH_CENTER = FIRST_NOTCH_CENTER + NOTCH_SPACING
+COUNTERBORE_RADIUS = 10.16
+COUNTERBORE_DEPTH = 12.7
+THROUGH_HOLE_RADIUS = 3.4925
+
+part = s3d.box("Part", WIDTH, HEIGHT, DEPTH)
+notch_tool = s3d.extrude("notch", s3d.circle(NOTCH_RADIUS * 2), DEPTH + 2, both=True)
+notches = s3d.at(notch_tool, on=[s3d.Frame((FIRST_NOTCH_CENTER - WIDTH / 2, HEIGHT / 2, DEPTH / 2)), s3d.Frame((SECOND_NOTCH_CENTER - WIDTH / 2, HEIGHT / 2, DEPTH / 2))])
+s3d.cut(part, notches)
+s3d.hole(part, THROUGH_HOLE_RADIUS * 2, on=s3d.Frame((0, 0, 0)), depth=DEPTH + 2, cbore=(COUNTERBORE_RADIUS * 2, COUNTERBORE_DEPTH))

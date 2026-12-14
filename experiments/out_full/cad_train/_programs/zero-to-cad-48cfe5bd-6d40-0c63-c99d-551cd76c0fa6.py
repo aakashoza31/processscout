@@ -1,0 +1,24 @@
+import sand3d as s3d
+import math
+OUTER_RADIUS = 50.0
+INNER_HOLE_RADIUS = 20.0
+PLATE_THICKNESS = 8.0
+HUB_RADIUS = 25.0
+HUB_EXTRA_THICKNESS = 6.0
+DEPRESSION_DEPTH = 5.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_COUNT = 6
+MOUNT_CIRCLE_RADIUS = 35.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 12.0
+SLOT_OFFSET_ANGLE = 30.0
+CHAMFER_SIZE = 0.8
+plate = s3d.extrude("plate", s3d.circle(2 * OUTER_RADIUS), PLATE_THICKNESS)
+hub = s3d.at(s3d.cylinder("hub", 2 * HUB_RADIUS, HUB_EXTRA_THICKNESS), z=PLATE_THICKNESS)
+s3d.join(plate, hub)
+s3d.hole(plate, 2 * INNER_HOLE_RADIUS)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_CIRCLE_RADIUS), depth=PLATE_THICKNESS)
+slot = s3d.at(s3d.box("slot", SLOT_LENGTH, SLOT_WIDTH, PLATE_THICKNESS), z=HUB_EXTRA_THICKNESS)
+slots = s3d.at(slot, on=s3d.ring(4, OUTER_RADIUS - SLOT_WIDTH / 2, start=SLOT_OFFSET_ANGLE))
+s3d.cut(plate, slots)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="slot.side")

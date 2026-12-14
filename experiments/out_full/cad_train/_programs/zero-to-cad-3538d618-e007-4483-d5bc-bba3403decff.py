@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+
+FLANGE_WIDTH = 30.0
+LEG_THICKNESS = 5.0
+LEG_LENGTH = 30.0
+BRACE_THICKNESS = 4.0
+CHAMFER_DIST = 0.8
+CSK_ANGLE = 82.0
+CSK_DIAMETER = 4.0
+NUT_RECESS_DIAMETER = 8.0
+NUT_RECESS_DEPTH = 4.0
+BOSS_RADIUS = 4.0
+BOSS_HEIGHT = 2.0
+SLOT_LENGTH = 12.0
+SLOT_WIDTH = 3.0
+SLOT_DEPTH = 2.5
+
+horizontal = s3d.at(s3d.box("Horizontal arm", FLANGE_WIDTH, LEG_THICKNESS, BRACE_THICKNESS))
+vertical = s3d.box("Vertical arm", LEG_THICKNESS, LEG_LENGTH, BRACE_THICKNESS)
+brace = s3d.join(horizontal, vertical)
+s3d.chamfer(brace, CHAMFER_DIST)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_RADIUS * 2, BRACE_THICKNESS + BOSS_HEIGHT), x=FLANGE_WIDTH / 3, y=LEG_THICKNESS / 2)
+s3d.join(brace, boss)
+hex_tool = s3d.at(s3d.extrude("Nut recess tool", s3d.polygon(6, NUT_RECESS_DIAMETER), NUT_RECESS_DEPTH), x=FLANGE_WIDTH / 3 + LEG_THICKNESS / 2, y=LEG_THICKNESS, z=BRACE_THICKNESS + BOSS_HEIGHT - NUT_RECESS_DEPTH)
+s3d.cut(brace, hex_tool)
+s3d.hole(brace, CSK_DIAMETER, on=[(FLANGE_WIDTH - LEG_THICKNESS / 2, LEG_THICKNESS / 2), (LEG_THICKNESS / 2, LEG_LENGTH - LEG_THICKNESS / 2), (FLANGE_WIDTH / 2, LEG_THICKNESS / 2)], csk=(CSK_DIAMETER, CSK_ANGLE))

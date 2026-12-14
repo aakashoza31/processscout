@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 8.0
+WALL_THICKNESS = 2.0
+RIB_WIDTH = 12.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 4.0
+MOUNT_TAB_LENGTH = 20.0
+MOUNT_TAB_WIDTH = 10.0
+MOUNT_TAB_THICKNESS = 4.0
+PIVOT_PIN_DIA = 4.0
+PIVOT_COUNTERBORE_DIA = 8.0
+PIVOT_COUNTERBORE_DEPTH = 4.0
+CHAMFER_DIST = 0.5
+OVERLAP = 0.2
+
+outer = s3d.extrude("arm", s3d.rect(ARM_LENGTH, ARM_WIDTH), ARM_THICKNESS)
+tab = s3d.at(s3d.box("mount tab", MOUNT_TAB_LENGTH, MOUNT_TAB_WIDTH, MOUNT_TAB_THICKNESS), x=ARM_LENGTH / 4, y=ARM_WIDTH / 2 - WALL_THICKNESS + OVERLAP, z=(ARM_THICKNESS - MOUNT_TAB_THICKNESS) / 2)
+s3d.join(outer, tab)
+s3d.cut(outer, s3d.extrude("inner opening", s3d.rect(ARM_LENGTH - 2 * WALL_THICKNESS, ARM_WIDTH - 2 * WALL_THICKNESS), ARM_THICKNESS + WALL_THICKNESS))
+pivot_x = -ARM_LENGTH / 2 + WALL_THICKNESS / 2
+counterbore = s3d.at(s3d.cylinder("counterbore", PIVOT_COUNTERBORE_DIA, PIVOT_COUNTERBORE_DEPTH), x=pivot_x, ry=90)
+s3d.cut(outer, counterbore)
+s3d.chamfer(outer, CHAMFER_DIST, angle=45)

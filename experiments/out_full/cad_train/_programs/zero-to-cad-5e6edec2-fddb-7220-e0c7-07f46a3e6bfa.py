@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 70.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 6.0
+LIP_HEIGHT = 12.0
+LIP_THICKNESS = 3.0
+BEARING_DIA = 20.0
+BEARING_DEPTH = 4.0
+HOLE_DIA = 5.0
+HOLE_SPACING = 20.0
+HOLE_OFFSET_Y = 10.0
+CHAMFER_SIZE = 1.0
+RIB_HEIGHT = 8.0
+RIB_WIDTH = 10.0
+RIB_OFFSET_X = -30.0
+RIB_OFFSET_Y = 15.0
+
+base = s3d.box("base", BRACKET_LENGTH, BRACKET_WIDTH, BRACKET_THICKNESS)
+rib = s3d.at(s3d.extrude("rib", s3d.poly([(0, 0), (RIB_HEIGHT, RIB_WIDTH / 2), (RIB_HEIGHT, -RIB_WIDTH / 2)]), LIP_THICKNESS), x=RIB_OFFSET_X, y=RIB_OFFSET_Y)
+lip = s3d.at(s3d.box("lip", LIP_THICKNESS, BEARING_DIA + 4.0, LIP_HEIGHT), x=BRACKET_LENGTH / 2 - 5.0)
+s3d.join(base, rib, lip)
+s3d.pocket(base, s3d.circle(BEARING_DIA), depth=BEARING_DEPTH, on=s3d.Frame((BRACKET_LENGTH / 2 - 5.0, 0, LIP_HEIGHT)))
+s3d.hole(base, HOLE_DIA, on=s3d.grid(3, 1, HOLE_SPACING).move(y=HOLE_OFFSET_Y).move(x=-HOLE_SPACING))
+s3d.chamfer(base, CHAMFER_SIZE, edges="side")

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 60.0
+PLATE_THICKNESS = 5.0
+GUSSET_THICKNESS = 2.0
+GUSSET_HEIGHT = 3.0
+OVERLAP = 0.5
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 0.5
+HOLE_DIAMETER = 4.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+
+plate = s3d.extrude("BasePlate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, r=FILLET_RADIUS), PLATE_THICKNESS)
+outer = s3d.extrude("GussetOuter", s3d.rect(PLATE_WIDTH + 2 * GUSSET_THICKNESS, PLATE_HEIGHT + 2 * GUSSET_THICKNESS, chamfer=CHAMFER_DISTANCE), GUSSET_HEIGHT + OVERLAP)
+opening = s3d.extrude("GussetOpening", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, chamfer=CHAMFER_DISTANCE), GUSSET_HEIGHT + 2 * OVERLAP)
+opening = s3d.at(opening, z=-OVERLAP)
+s3d.cut(outer, opening)
+outer = s3d.at(outer, z=PLATE_THICKNESS - OVERLAP)
+s3d.join(plate, outer)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))

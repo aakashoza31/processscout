@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BLOCK_SIZE = 80.0
+BLOCK_THICKNESS = 12.0
+CYL_RADIUS = 15.0
+CYL_HEIGHT = 8.0
+CORNER_HOLE_DIAMETER = 8.0
+CORNER_OFFSET = 15.0
+COUNTERBORE_RADIUS = 4.0
+COUNTERBORE_OUTER = 6.0
+COUNTERBORE_DEPTH = 4.0
+EDGE_FILLET_RADIUS = 3.0
+TOP_CHAMFER = 1.0
+
+HOLE_SPACING = BLOCK_SIZE - 2 * CORNER_OFFSET
+
+base = s3d.extrude("result", s3d.rect(BLOCK_SIZE, BLOCK_SIZE, r=EDGE_FILLET_RADIUS), BLOCK_THICKNESS)
+s3d.at(base, z=0, anchor="bottom")
+boss = s3d.at(s3d.cylinder("boss", CYL_RADIUS * 2, CYL_HEIGHT), z=BLOCK_THICKNESS)
+s3d.chamfer(boss, TOP_CHAMFER, edges="top")
+s3d.join(base, boss)
+s3d.hole(base, CORNER_HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_SPACING, HOLE_SPACING))

@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 6.0
+POCKET_WIDTH = 40.0
+POCKET_DEPTH = 30.0
+POCKET_DEPTH_VAL = 2.0
+BOSS_DIAMETER = 12.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 2.0
+CHAMFER = 0.5
+HOLE_OFFSET = 10.0
+HOLE_DIAMETER = 4.0
+CBORE_DIAMETER = 6.0
+CBORE_DEPTH = 3.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, chamfer=CHAMFER), PLATE_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, PLATE_THICKNESS / 2), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+pocket = s3d.at(s3d.box("pocket cutter", POCKET_WIDTH, POCKET_DEPTH, PLATE_THICKNESS + PLATE_THICKNESS / 2), z=PLATE_THICKNESS + PLATE_THICKNESS / 2 - POCKET_DEPTH_VAL)
+s3d.cut(plate, pocket)
+rib = s3d.at(s3d.box("rib", RIB_THICKNESS, PLATE_DEPTH, 2 * RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, rib)
+hole_x = PLATE_WIDTH / 2 - HOLE_OFFSET
+hole_y = PLATE_DEPTH / 2 - HOLE_OFFSET
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * hole_x, 2 * hole_y), cbore=(CBORE_DIAMETER, CBORE_DEPTH))

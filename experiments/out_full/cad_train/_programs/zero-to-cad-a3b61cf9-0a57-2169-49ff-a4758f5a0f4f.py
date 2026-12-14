@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+
+HOUSING_LENGTH = 60.0
+OUTER_RADIUS = 30.0
+INNER_RADIUS = 12.0
+TAPER_ANGLE_DEG = 5.0
+O_RING_GROOVE_DEPTH = 2.0
+O_RING_GROOVE_WIDTH = 3.0
+O_RING_POSITION = HOUSING_LENGTH * 0.6
+REAR_BEVEL = 2.0
+FLANGE_OUTER_RADIUS = 38.0
+FLANGE_THICKNESS = 5.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_OFFSET = 20.0
+RIB_HEIGHT = 8.0
+RIB_THICKNESS = 2.0
+
+inner_radius_top = INNER_RADIUS - HOUSING_LENGTH * math.tan(math.radians(TAPER_ANGLE_DEG))
+outer_bevel_radius = OUTER_RADIUS - REAR_BEVEL
+inner_bevel_radius = INNER_RADIUS + REAR_BEVEL * math.tan(math.radians(TAPER_ANGLE_DEG))
+body = s3d.revolve("HousingShell", [(outer_bevel_radius, 0), (OUTER_RADIUS, REAR_BEVEL), (OUTER_RADIUS, HOUSING_LENGTH), (inner_radius_top, HOUSING_LENGTH), (inner_bevel_radius, REAR_BEVEL), (INNER_RADIUS, 0)])
+flange = s3d.at(s3d.cylinder("Flange", FLANGE_OUTER_RADIUS * 2, FLANGE_THICKNESS), z=HOUSING_LENGTH)
+s3d.join(body, flange)
+s3d.hole(body, MOUNT_HOLE_DIA, on=[s3d.Frame((-MOUNT_HOLE_OFFSET, 0, HOUSING_LENGTH)), s3d.Frame((MOUNT_HOLE_OFFSET, 0, HOUSING_LENGTH))], depth=FLANGE_THICKNESS)
+s3d.hole(body, (INNER_RADIUS - O_RING_GROOVE_DEPTH) * 2, depth=O_RING_GROOVE_WIDTH, on=(0, 0, O_RING_POSITION + O_RING_GROOVE_WIDTH / 2))
+slot = s3d.at(s3d.box("TopSlot", RIB_THICKNESS, OUTER_RADIUS * 2, RIB_HEIGHT), z=HOUSING_LENGTH + FLANGE_THICKNESS - RIB_HEIGHT)
+s3d.cut(body, slot)

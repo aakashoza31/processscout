@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+WIDTH = 105
+HEIGHT = 171
+THICKNESS = 2
+SMALL_CORNER_RADIUS = 5.08
+LARGE_CORNER_RADIUS = 38.1
+HOLE_DIAMETER = 1
+HOLE_INSET = 1
+HOLE_Y_LOW = 50
+HOLE_Y_HIGH = 121
+
+plate = s3d.extrude("plate", s3d.poly([
+    (-WIDTH / 2, -HEIGHT / 2 + LARGE_CORNER_RADIUS),
+    s3d.arc(center=(-WIDTH / 2 + LARGE_CORNER_RADIUS, -HEIGHT / 2 + LARGE_CORNER_RADIUS), r=LARGE_CORNER_RADIUS, start=180, end=270),
+    s3d.arc(center=(WIDTH / 2 - SMALL_CORNER_RADIUS, -HEIGHT / 2 + SMALL_CORNER_RADIUS), r=SMALL_CORNER_RADIUS, start=270, end=360),
+    s3d.arc(center=(WIDTH / 2 - SMALL_CORNER_RADIUS, HEIGHT / 2 - SMALL_CORNER_RADIUS), r=SMALL_CORNER_RADIUS, start=0, end=90),
+    s3d.arc(center=(-WIDTH / 2 + SMALL_CORNER_RADIUS, HEIGHT / 2 - SMALL_CORNER_RADIUS), r=SMALL_CORNER_RADIUS, start=90, end=180),
+]), THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 1, WIDTH - 2 * HOLE_INSET).move(y=HOLE_Y_LOW - HEIGHT / 2))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 1, WIDTH - 2 * HOLE_INSET).move(y=HOLE_Y_HIGH - HEIGHT / 2))

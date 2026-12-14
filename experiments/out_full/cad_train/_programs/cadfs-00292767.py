@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+X_LEFT = 20.31
+Y_TOP = 37.52
+X_RIGHT_TOP = 52.22
+Y_BOTTOM = 7.55
+X_RIGHT_BOTTOM = 46.89
+SKETCH_DROP = 5.0
+EXTRUSION_DEPTH = 100.0
+
+X_CENTER = (X_LEFT + X_RIGHT_TOP) / 2
+Y_CENTER = (Y_TOP + Y_BOTTOM) / 2
+profile = [
+    (X_LEFT - X_CENTER, Y_TOP - Y_CENTER),
+    (X_RIGHT_TOP - X_CENTER, Y_BOTTOM - Y_CENTER),
+    (X_RIGHT_BOTTOM - X_CENTER, Y_BOTTOM - Y_CENTER),
+    (X_LEFT - X_CENTER, Y_TOP - SKETCH_DROP - Y_CENTER),
+]
+solid = s3d.extrude("ExtrudedSketch", s3d.poly(profile), EXTRUSION_DEPTH)

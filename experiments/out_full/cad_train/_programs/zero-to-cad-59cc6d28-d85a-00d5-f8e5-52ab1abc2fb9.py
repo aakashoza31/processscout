@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+BASE_RADIUS = 10
+BASE_HEIGHT = 5
+PAD_WIDTH = 1
+PAD_LENGTH = 5
+PAD_HEIGHT = 2
+ARRAY_RADIUS = 10
+ARRAY_START_ANGLE = 0
+ARRAY_SWEEP_ANGLE = 360
+ARRAY_COUNT = 6
+
+base = s3d.cylinder("Base", BASE_RADIUS * 2, BASE_HEIGHT)
+pad = s3d.extrude("Pad", s3d.rect(PAD_WIDTH, PAD_LENGTH), PAD_HEIGHT)
+pads = s3d.at(pad, z=BASE_HEIGHT, on=s3d.ring(ARRAY_COUNT, ARRAY_RADIUS, start=ARRAY_START_ANGLE, angle=ARRAY_SWEEP_ANGLE))
+s3d.join(base, pads)

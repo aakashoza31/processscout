@@ -1,0 +1,27 @@
+import sand3d as s3d
+GATE_LENGTH = 80.0
+GATE_THICKNESS = 10.0
+GATE_BOTTOM_WIDTH = 50.0
+GATE_TOP_WIDTH = 30.0
+EXIT_FILLET_RADIUS = 3.0
+VENT_WIDTH = 15.0
+VENT_HEIGHT = 6.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 8.0
+RIB_OFFSET = 20.0
+HALF_GATE_LENGTH = GATE_LENGTH / 2
+HALF_BOTTOM_WIDTH = GATE_BOTTOM_WIDTH / 2
+HALF_TOP_WIDTH = GATE_TOP_WIDTH / 2
+CUTTER_CLEARANCE = GATE_THICKNESS / 100
+VENT_DEPTH = GATE_THICKNESS + CUTTER_CLEARANCE
+RIB_DEPTH = GATE_THICKNESS / 2 + CUTTER_CLEARANCE
+profile = s3d.poly([(-HALF_GATE_LENGTH, -HALF_BOTTOM_WIDTH + 5), (HALF_GATE_LENGTH, -HALF_BOTTOM_WIDTH + 5), s3d.arc(center=(HALF_GATE_LENGTH - EXIT_FILLET_RADIUS, HALF_TOP_WIDTH - EXIT_FILLET_RADIUS + 5), r=EXIT_FILLET_RADIUS, start=0, end=90), (-HALF_GATE_LENGTH, HALF_TOP_WIDTH + 5)])
+gate = s3d.extrude("Gate", profile, GATE_THICKNESS)
+vent_frame = s3d.Frame((HALF_GATE_LENGTH, 5, GATE_THICKNESS/2), normal=(1, 0, 0), up=(0, 0, 1))
+s3d.pocket(gate, s3d.rect(VENT_WIDTH, VENT_HEIGHT), depth=VENT_DEPTH, on=vent_frame)
+positive_frame = s3d.Frame((0, HALF_TOP_WIDTH + 5, GATE_THICKNESS/2), normal=(0, 1, 0), up=(0, 0, 1))
+negative_frame = s3d.Frame((0, -HALF_BOTTOM_WIDTH + 5, GATE_THICKNESS/2), normal=(0, -1, 0), up=(0, 0, 1))
+s3d.pocket(gate, s3d.rect(RIB_THICKNESS, RIB_HEIGHT), depth=RIB_DEPTH, on=positive_frame.move(x=-HALF_GATE_LENGTH + RIB_OFFSET))
+s3d.pocket(gate, s3d.rect(RIB_THICKNESS, RIB_HEIGHT), depth=RIB_DEPTH, on=positive_frame.move(x=HALF_GATE_LENGTH - RIB_OFFSET))
+s3d.pocket(gate, s3d.rect(RIB_THICKNESS, RIB_HEIGHT), depth=RIB_DEPTH, on=negative_frame.move(x=-HALF_GATE_LENGTH + RIB_OFFSET))
+s3d.pocket(gate, s3d.rect(RIB_THICKNESS, RIB_HEIGHT), depth=RIB_DEPTH, on=negative_frame.move(x=HALF_GATE_LENGTH - RIB_OFFSET))

@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+UNIT = 19.05
+BASE_WIDTH = UNIT
+BASE_DEPTH = 3 * UNIT
+SIDE_DEPTH = 2 * UNIT
+EXTRUSION = UNIT
+
+base = s3d.extrude("Mesh", s3d.poly([(-BASE_WIDTH, -BASE_DEPTH / 2), (0, -BASE_DEPTH / 2), (0, -BASE_DEPTH / 2 + (BASE_DEPTH - SIDE_DEPTH)), (BASE_WIDTH, -BASE_DEPTH / 2 + (BASE_DEPTH - SIDE_DEPTH)), (BASE_WIDTH, BASE_DEPTH / 2), (-BASE_WIDTH, BASE_DEPTH / 2)]), EXTRUSION)
+raised = s3d.at(s3d.extrude("Raised", s3d.rect(BASE_WIDTH, BASE_DEPTH - SIDE_DEPTH), EXTRUSION), x=-BASE_WIDTH / 2, y=-BASE_DEPTH / 2 + (BASE_DEPTH - SIDE_DEPTH) / 2, z=EXTRUSION)
+s3d.join(base, raised)

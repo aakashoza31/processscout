@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+CAP_OUTER_RADIUS = 40.0
+FLANGE_RADIUS = 35.0
+FLANGE_THICKNESS = 5.0
+DOME_HEIGHT = 30.0
+FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_OFFSET = 25.0
+CENTRAL_HOLE_DIA = 10.0
+RIB_THICKNESS = 3.0
+RIB_WIDTH = 10.0
+RIB_EXTRA_HEIGHT = 5.0
+
+rib_height = FLANGE_THICKNESS + RIB_EXTRA_HEIGHT
+
+dome = s3d.at(s3d.cone("dome", 2 * CAP_OUTER_RADIUS, DOME_HEIGHT, d2=2 * 2.0), z=FLANGE_THICKNESS)
+flange = s3d.cylinder("flange", 2 * FLANGE_RADIUS, FLANGE_THICKNESS)
+s3d.join(flange, dome)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, rib_height), z=FLANGE_THICKNESS)
+s3d.join(flange, rib)
+s3d.hole(flange, MOUNT_HOLE_DIA, depth=FLANGE_THICKNESS, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET, 2 * MOUNT_HOLE_OFFSET))
+s3d.hole(flange, CENTRAL_HOLE_DIA, depth=FLANGE_THICKNESS)

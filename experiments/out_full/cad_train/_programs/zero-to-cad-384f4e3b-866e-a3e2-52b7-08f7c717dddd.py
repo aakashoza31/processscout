@@ -1,0 +1,22 @@
+import sand3d as s3d
+LENGTH = 100.0
+FLANGE_WIDTH = 80.0
+WEB_HEIGHT = 40.0
+FLANGE_THICKNESS = 8.0
+WEB_THICKNESS = 5.0
+BOSS_WIDTH = 20.0
+BOSS_HEIGHT = 15.0
+PILOT_HOLE_DIAMETER = 6.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+INNER_WIDTH = FLANGE_WIDTH - 2 * FLANGE_THICKNESS
+INNER_HEIGHT = WEB_HEIGHT - 2 * FLANGE_THICKNESS
+BOSS_OFFSET_Y = -(WEB_HEIGHT / 2 - FLANGE_THICKNESS - BOSS_HEIGHT / 2)
+
+part = s3d.extrude("section", s3d.rect(FLANGE_WIDTH, WEB_HEIGHT), LENGTH)
+cavity = s3d.at(s3d.extrude("cavity", s3d.rect(INNER_WIDTH, INNER_HEIGHT), LENGTH), x=-INNER_WIDTH / 2, y=-INNER_HEIGHT / 2)
+s3d.cut(part, cavity)
+boss = s3d.at(s3d.extrude("boss", s3d.rect(BOSS_WIDTH, BOSS_HEIGHT), LENGTH), y=BOSS_OFFSET_Y)
+s3d.join(part, boss)
+s3d.hole(part, PILOT_HOLE_DIAMETER, on=(0, BOSS_OFFSET_Y))
+s3d.chamfer(part, CHAMFER_DISTANCE, edges="all", angle=30)

@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+HALF_WIDTH = 40
+HALF_HEIGHT = 450
+EXTRUDE_OFFSET = 25
+DEPTH = 16
+CHAMFER_WIDTH = 2
+
+WIDTH = 2 * HALF_WIDTH
+HEIGHT = 2 * HALF_HEIGHT
+
+part = s3d.box("ChamferedPart", WIDTH, DEPTH, HEIGHT)
+s3d.chamfer(part, CHAMFER_WIDTH, angle=45)

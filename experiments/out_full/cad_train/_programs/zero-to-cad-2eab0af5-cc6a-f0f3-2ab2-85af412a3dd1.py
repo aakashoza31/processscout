@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+WIDTH = 70.0
+DEPTH = 30.0
+HEIGHT = 6.0
+BOSS_DIAMETER = 15.0
+BOSS_HEIGHT = 12.0
+NOTCH_WIDTH = 12.0
+NOTCH_DEPTH = 6.0
+BLIND_HOLE_DIAMETER = 3.5
+BLIND_HOLE_DEPTH = 8.0
+BLIND_HOLE_SPACING = 25.0
+CHAMFER = 0.8
+
+base = s3d.extrude("Base", s3d.poly([
+    (-WIDTH / 2 + CHAMFER, -DEPTH / 2),
+    (WIDTH / 2 - CHAMFER, -DEPTH / 2),
+    (WIDTH / 2, -DEPTH / 2 + CHAMFER),
+    (WIDTH / 2, DEPTH / 2 - NOTCH_DEPTH - CHAMFER),
+    (WIDTH / 2 - CHAMFER, DEPTH / 2 - NOTCH_DEPTH),
+    (WIDTH / 2 - NOTCH_WIDTH + CHAMFER, DEPTH / 2 - NOTCH_DEPTH),
+    (WIDTH / 2 - NOTCH_WIDTH, DEPTH / 2 - NOTCH_DEPTH + CHAMFER),
+    (WIDTH / 2 - NOTCH_WIDTH, DEPTH / 2 - CHAMFER),
+    (WIDTH / 2 - NOTCH_WIDTH - CHAMFER, DEPTH / 2),
+    (-WIDTH / 2 + CHAMFER, DEPTH / 2),
+    (-WIDTH / 2, DEPTH / 2 - CHAMFER),
+    (-WIDTH / 2, -DEPTH / 2 + CHAMFER),
+]), HEIGHT)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=HEIGHT)
+s3d.join(base, boss)

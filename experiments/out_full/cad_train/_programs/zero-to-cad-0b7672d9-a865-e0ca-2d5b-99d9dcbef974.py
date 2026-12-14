@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 60.0
+PLATE_THICKNESS = 8.0
+CHAMFER_SIZE = 0.8
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 5.0
+BOSS_SPACING_X = 30.0
+BOSS_SPACING_Y = 20.0
+HOLE_DIAMETER = 4.5
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 15.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 30.0
+SLOT_OFFSET_Y = -10.0
+
+plate = s3d.extrude("WallMountSupport", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(SLOT_WIDTH, SLOT_LENGTH), depth=PLATE_THICKNESS, on=plate.face("top").move(y=SLOT_OFFSET_Y))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))
+s3d.chamfer(plate, CHAMFER_SIZE, edges=["top", "bottom"])

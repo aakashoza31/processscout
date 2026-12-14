@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 70
+BLOCK_WIDTH = 40
+BLOCK_HEIGHT = 20
+CYL_BORE_DIA = 12
+CYL_BORE_DEPTH = 18
+BLIND_HOLE_DIA = 4
+BLIND_HOLE_DEPTH = 10
+HOLE_PATTERN_ROWS = 2
+HOLE_PATTERN_COLS = 4
+HOLE_SPACING_X = 20
+HOLE_SPACING_Y = 12
+CHAMFER_DIST = 1
+RIB_HEIGHT = 6
+RIB_WIDTH = 8
+RIB_OFFSET_Y = 15
+
+base = s3d.at(s3d.extrude("base", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, chamfer=CHAMFER_DIST), BLOCK_HEIGHT), z=RIB_HEIGHT * 2)
+rib_profile = s3d.rect(RIB_WIDTH, BLOCK_LENGTH, chamfer=CHAMFER_DIST)
+rib1 = s3d.at(s3d.extrude("rib1", rib_profile, RIB_HEIGHT), y=RIB_OFFSET_Y, z=RIB_HEIGHT)
+rib2 = s3d.at(s3d.extrude("rib2", rib_profile, RIB_HEIGHT), y=-RIB_OFFSET_Y)
+s3d.join(base, rib1, rib2)
+s3d.hole(base, CYL_BORE_DIA, depth=BLOCK_HEIGHT + RIB_HEIGHT * 4, on=(0, 0, BLOCK_HEIGHT + RIB_HEIGHT * 2))
+s3d.hole(base, BLIND_HOLE_DIA, depth=BLOCK_HEIGHT, on=s3d.grid(HOLE_PATTERN_COLS, HOLE_PATTERN_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(z=BLOCK_HEIGHT + RIB_HEIGHT * 2))

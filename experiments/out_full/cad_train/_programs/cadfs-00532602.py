@@ -1,0 +1,17 @@
+import sand3d as s3d
+LENGTH = 50.0
+WIDTH = 40.0
+HEIGHT = 25.0
+RELIEF_WIDTH = 20.0
+RELIEF_DEPTH = 10.0
+CORNER_RADIUS = 10.0
+HOLE_Y = 10.0
+HOLE_DIAMETER = 4.4
+COUNTERSINK_DIAMETER = 8.96
+COUNTERSINK_ANGLE = 90.0
+CHAMFER_WIDTH = 0.5
+
+body = s3d.box("Part", LENGTH, WIDTH, HEIGHT)
+s3d.pocket(body, s3d.rect(LENGTH + 2, RELIEF_WIDTH), depth=RELIEF_DEPTH, on=body.face("bottom"))
+s3d.hole(body, HOLE_DIAMETER, on=(0, HOLE_Y), csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))
+s3d.chamfer(body, CHAMFER_WIDTH, edges="top")

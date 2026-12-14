@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+X_MIN = -47.67
+X_MAX = 42.16
+Y_MIN = -23.6
+Y_MAX = 41.02
+EXTRUSION_OFFSET = 25.4
+EXTRUSION_DEPTH = 127
+FILLET_RADIUS = 12.7
+
+WIDTH = X_MAX - X_MIN
+HEIGHT = Y_MAX - Y_MIN
+
+part = s3d.extrude("FilletedExtrusion", s3d.rect(WIDTH, HEIGHT), EXTRUSION_DEPTH)

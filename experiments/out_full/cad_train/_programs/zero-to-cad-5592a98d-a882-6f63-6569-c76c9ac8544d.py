@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+BOX_WIDTH = 20
+BOX_DEPTH = 20
+BOX_HEIGHT = 5
+SLOT_LENGTH = 10
+SLOT_WIDTH = 2
+CUTTER_MARGIN = BOX_HEIGHT / 10
+CUTTER_DEPTH = BOX_HEIGHT + 2 * CUTTER_MARGIN
+SLOT_RADIUS = SLOT_WIDTH / 2
+SLOT_STRAIGHT_LENGTH = SLOT_LENGTH - SLOT_WIDTH
+
+block = s3d.box("Block", BOX_WIDTH, BOX_DEPTH, BOX_HEIGHT)
+cutter = s3d.extrude("SlotCutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), CUTTER_DEPTH)
+cutter = s3d.at(cutter, z=-CUTTER_MARGIN)
+s3d.cut(block, cutter)

@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+ARM_LENGTH = 70
+ARM_WIDTH = 30
+THICKNESS = 10
+HOLE_DIAMETER = 12
+GUSSET_HEIGHT = 15
+GUSSET_THICKNESS = 8
+CHAMFER_SIZE = 3
+
+arm = s3d.box("Arm", ARM_LENGTH, ARM_WIDTH, THICKNESS)
+s3d.hole(arm, HOLE_DIAMETER, on=( -ARM_LENGTH / 2, -ARM_WIDTH / 2))
+s3d.chamfer(arm, CHAMFER_SIZE, angle=1)

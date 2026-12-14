@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+KNOB_OUTER_RADIUS = 25.0
+KNOB_HEIGHT = 20.0
+SPLINE_WIDTH = 6.0
+SPLINE_DEPTH = 12.0
+SPLINE_HEIGHT = 15.0
+KNURL_COUNT = 12
+KNURL_WIDTH = 2.0
+KNURL_THICKNESS = 1.0
+KNURL_HEIGHT = 4.0
+BASE_FILLET_RADIUS = 2.0
+
+body = s3d.revolve("main_body", [(0, 0), (KNOB_OUTER_RADIUS - BASE_FILLET_RADIUS, 0), (KNOB_OUTER_RADIUS, BASE_FILLET_RADIUS), (KNOB_OUTER_RADIUS, KNOB_HEIGHT), (0, KNOB_HEIGHT)])
+spline_bottom = KNOB_HEIGHT - SPLINE_HEIGHT / 2
+spline = s3d.at(s3d.box("spline", SPLINE_WIDTH, SPLINE_DEPTH, SPLINE_HEIGHT), z=spline_bottom)
+s3d.join(body, spline)
+rib_radius = KNOB_OUTER_RADIUS - KNURL_THICKNESS / 2
+rib = s3d.at(s3d.box("knurl_rib", KNURL_WIDTH, KNURL_THICKNESS, KNURL_HEIGHT), z=KNOB_HEIGHT / 2, on=s3d.ring(KNURL_COUNT, rib_radius))
+s3d.join(body, rib)

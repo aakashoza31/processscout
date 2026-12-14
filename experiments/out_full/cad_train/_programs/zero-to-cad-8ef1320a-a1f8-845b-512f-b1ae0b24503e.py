@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 30.0
+THICKNESS = 15.0
+GROOVE_WIDTH = 10.0
+GROOVE_DEPTH = 5.0
+PIN_SLOT_WIDTH = 4.0
+PIN_SLOT_LENGTH = 12.0
+CHAMFER_SIZE = 1.0
+FILLET_RADIUS = 1.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_COUNT = 4
+
+base = s3d.cylinder("Base", OUTER_DIAMETER, THICKNESS)
+s3d.hole(base, INNER_DIAMETER)
+groove = s3d.box("Groove", GROOVE_WIDTH, THICKNESS, GROOVE_DEPTH)
+groove = s3d.at(groove, x=OUTER_DIAMETER / 2 - GROOVE_DEPTH / 2, z=THICKNESS - GROOVE_DEPTH / 2)
+s3d.cut(base, groove)
+s3d.chamfer(base, CHAMFER_SIZE, angle=30)
+slot = s3d.box("Pin slot", PIN_SLOT_WIDTH, PIN_SLOT_LENGTH, THICKNESS + 2 * CHAMFER_SIZE)
+slot = s3d.at(slot, y=OUTER_DIAMETER / 2 - PIN_SLOT_LENGTH / 2, z=THICKNESS / 2)
+s3d.cut(base, slot)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, (INNER_DIAMETER / 2 + OUTER_DIAMETER / 2) / 2))

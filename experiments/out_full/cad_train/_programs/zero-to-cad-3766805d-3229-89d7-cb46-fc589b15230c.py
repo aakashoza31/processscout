@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+PULLEY_DIAMETER = 80.0
+HUB_DIAMETER = 30.0
+HUB_LENGTH = 20.0
+KEY_WIDTH = 8.0
+KEY_HEIGHT = 6.0
+BELT_ANGLE = 30.0
+GROOVE_DEPTH = 5.0
+LIP_CHAMFER = 1.0
+HOLE_DIAMETER = 4.0
+PULLEY_RADIUS = PULLEY_DIAMETER / 2.0
+HUB_RADIUS = HUB_DIAMETER / 2.0
+HALF_HUB_LENGTH = HUB_LENGTH / 2.0
+HOLE_PATTERN_RADIUS = HUB_RADIUS - 5.0
+HOLE_COUNT = 4
+GROOVE_INNER_RADIUS = PULLEY_RADIUS - GROOVE_DEPTH / math.tan(math.radians(BELT_ANGLE / 2.0))
+
+pulley = s3d.revolve("Pulley", [(0, 0), (PULLEY_RADIUS, 0), (PULLEY_RADIUS, HALF_HUB_LENGTH), (GROOVE_INNER_RADIUS, HALF_HUB_LENGTH + GROOVE_DEPTH), (PULLEY_RADIUS, HUB_LENGTH), (0, HUB_LENGTH)])
+key_center_x = HUB_RADIUS - KEY_HEIGHT / 2.0
+key_profile = s3d.poly([(key_center_x - KEY_HEIGHT/2 + LIP_CHAMFER, -KEY_WIDTH/2), (key_center_x + KEY_HEIGHT/2 - LIP_CHAMFER, -KEY_WIDTH/2), (key_center_x + KEY_HEIGHT/2, -KEY_WIDTH/2 + LIP_CHAMFER), (key_center_x + KEY_HEIGHT/2, KEY_WIDTH/2 - LIP_CHAMFER), (key_center_x + KEY_HEIGHT/2 - LIP_CHAMFER, KEY_WIDTH/2), (key_center_x - KEY_HEIGHT/2 + LIP_CHAMFER, KEY_WIDTH/2), (key_center_x - KEY_HEIGHT/2, KEY_WIDTH/2 - LIP_CHAMFER), (key_center_x - KEY_HEIGHT/2, -KEY_WIDTH/2 + LIP_CHAMFER)])
+key_tool = s3d.at(s3d.extrude("Keyway cutter", key_profile, HALF_HUB_LENGTH + 2), z=HALF_HUB_LENGTH)
+pulley = s3d.cut(pulley, key_tool)
+pulley = s3d.hole(pulley, HOLE_DIAMETER, depth=HALF_HUB_LENGTH, on=s3d.ring(HOLE_COUNT, HOLE_PATTERN_RADIUS))

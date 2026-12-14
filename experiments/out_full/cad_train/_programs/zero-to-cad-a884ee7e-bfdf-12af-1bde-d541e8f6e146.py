@@ -1,0 +1,34 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_DEPTH = 50.0
+PANEL_THICKNESS = 5.0
+FILLET_RADIUS = 2.0
+RIB_HEIGHT = 3.0
+RIB_THICKNESS = 2.0
+RIB_NOTCH_WIDTH = 12.0
+RIB_NOTCH_DEPTH = 1.0
+HOLE_DIAMETER = 4.0
+HOLE_CBORE_DIAMETER = 6.0
+HOLE_CBORE_DEPTH = 2.0
+HOLE_SPACING = 12.0
+HOLE_START = 20.0
+HOLE_OFFSET_FROM_EDGE = 10.0
+
+RIB_TOTAL_HEIGHT = RIB_HEIGHT + PANEL_THICKNESS
+RIB_BOTTOM = PANEL_THICKNESS / 2 - RIB_TOTAL_HEIGHT / 2
+CUTTER_EXTRA_DEPTH = PANEL_THICKNESS + RIB_TOTAL_HEIGHT
+HOLE_CUT_DEPTH = PANEL_THICKNESS + RIB_TOTAL_HEIGHT
+
+panel = s3d.box("Panel", PANEL_WIDTH, PANEL_DEPTH, PANEL_THICKNESS)
+s3d.fillet(panel, FILLET_RADIUS, edges="top")
+ribs = s3d.box("Side ribs", PANEL_WIDTH, RIB_THICKNESS, RIB_TOTAL_HEIGHT)
+ribs = s3d.at(ribs, y=PANEL_DEPTH / 2 + RIB_THICKNESS / 2, z=RIB_BOTTOM)
+other_rib = s3d.transform(s3d.copy(ribs), mirror="y")
+s3d.join(panel, ribs, other_rib)
+notch = s3d.box("Rib notch", RIB_NOTCH_WIDTH, RIB_NOTCH_DEPTH, CUTTER_EXTRA_DEPTH)
+notch = s3d.at(notch, y=PANEL_DEPTH / 2 + RIB_THICKNESS - RIB_NOTCH_DEPTH / 2, z=RIB_BOTTOM)
+other_notch = s3d.transform(s3d.copy(notch), mirror="y")
+s3d.cut(panel, notch, other_notch)
+holes = s3d.grid(5, 1, HOLE_SPACING).move(x=4.0, y=PANEL_DEPTH / 2 - HOLE_OFFSET_FROM_EDGE)
+s3d.hole(panel, HOLE_DIAMETER, depth=HOLE_CUT_DEPTH, cbore=(HOLE_CBORE_DIAMETER, HOLE_CBORE_DEPTH), on=holes)

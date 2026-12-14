@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 30.0
+BASE_HEIGHT = 10.0
+STEP_HEIGHT = 5.0
+STEP_WIDTH = 40.0
+STEP_DEPTH = 20.0
+HOLE_DIAMETER = 8.0
+HOLE_CBORE_DIAMETER = 12.0
+HOLE_CBORE_DEPTH = 2.0
+CHAMFER = 0.8
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 4.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 15.0
+RIB_COUNT = 3
+CLEARANCE = CHAMFER
+TOTAL_HEIGHT = BASE_HEIGHT + STEP_HEIGHT
+
+base = s3d.box("base", WIDTH, DEPTH, BASE_HEIGHT)
+step = s3d.at(s3d.box("step", STEP_WIDTH, STEP_DEPTH, STEP_HEIGHT), z=BASE_HEIGHT)
+s3d.join(base, step)
+s3d.hole(base, HOLE_DIAMETER, depth=TOTAL_HEIGHT + 2 * CLEARANCE)
+s3d.hole(base, HOLE_CBORE_DIAMETER, depth=HOLE_CBORE_DEPTH + CLEARANCE, on=s3d.Frame((0, 0, TOTAL_HEIGHT)))
+rib_cutter = s3d.box("rib cutter", RIB_WIDTH, RIB_THICKNESS + CLEARANCE, RIB_HEIGHT)
+rib_frames = s3d.grid(RIB_COUNT, 1, RIB_SPACING).move(x=-WIDTH / 2 + RIB_SPACING, y=DEPTH / 2 - RIB_THICKNESS / 2 + CLEARANCE / 2, z=BASE_HEIGHT / 2 - RIB_HEIGHT / 2)
+s3d.cut(base, s3d.at(rib_cutter, on=rib_frames))
+s3d.chamfer(base, CHAMFER)

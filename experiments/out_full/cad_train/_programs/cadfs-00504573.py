@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+OUTER_RADIUS = 2.5
+BORE_RADIUS = 1.5
+UPPER_CIRCLE_RADIUS = 1.0
+UPPER_CIRCLE_CENTER_Y = 2.0
+EXTRUSION_DEPTH = 5.0
+EXTRUSION_OFFSET = 25.0
+LINE_OUTER_X = 1.65
+LINE_OUTER_Y = 1.875
+LINE_CAP_X = 0.661
+LINE_CAP_Y = 2.75
+OUTER_ANGLE = math.degrees(math.atan2(LINE_OUTER_Y, LINE_OUTER_X))
+CAP_ANGLE = math.degrees(math.atan2(LINE_CAP_Y - UPPER_CIRCLE_CENTER_Y, LINE_CAP_X))
+PROFILE = s3d.poly([
+    (-LINE_OUTER_X, LINE_OUTER_Y),
+    s3d.arc(center=(0, 0), r=OUTER_RADIUS, start=180-OUTER_ANGLE, end=360+OUTER_ANGLE),
+    (LINE_OUTER_X, LINE_OUTER_Y),
+    (LINE_CAP_X, LINE_CAP_Y),
+    s3d.arc(center=(0, UPPER_CIRCLE_CENTER_Y), r=UPPER_CIRCLE_RADIUS, start=180-CAP_ANGLE, end=CAP_ANGLE),
+    (-LINE_CAP_X, LINE_CAP_Y),
+])
+BODY = s3d.extrude("profile_extrusion", PROFILE, EXTRUSION_DEPTH)
+s3d.hole(BODY, BORE_RADIUS * 2)
+s3d.at(BODY, z=0, x=0.423, y=-0.251)

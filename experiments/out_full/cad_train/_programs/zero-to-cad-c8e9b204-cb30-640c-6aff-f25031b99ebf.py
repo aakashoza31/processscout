@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 60.0
+PLATE_LENGTH = 100.0
+PLATE_THICKNESS = 6.0
+CHAMFER_SIZE = 2.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 15.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 4.0
+HOLE_OFFSET_X = PLATE_WIDTH / 4
+HOLE_OFFSET_Y = PLATE_LENGTH / 4
+
+plate = s3d.extrude("plate", s3d.poly([(-30, -50), (30, -50), (30, 50), (10, 50), (10, 65), (-10, 65), (-10, 50), (-30, 50)], chamfer=CHAMFER_SIZE), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))

@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 20.0
+RIB_DEPTH = 5.0
+FRAME_OUTER_MAJOR = 70.0
+FRAME_OUTER_MINOR = 50.0
+FRAME_THICKNESS = 5.0
+FRAME_HEIGHT = 10.0
+HOLE_DIAMETER = 3.0
+HOLE_DEPTH = 6.0
+HOLE_SPACING = 10.0
+NUMBER_OF_HOLES = 7
+BASE_FILLET = 2.0
+FRAME_FILLET = 1.0
+CHAMFER_SIZE = 0.5
+
+base = s3d.extrude("Parametric frame plate", s3d.rect(BASE_LENGTH, BASE_WIDTH, r=BASE_FILLET), BASE_THICKNESS)
+rib = s3d.at(s3d.box("Underside rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(base, rib)
+outer = s3d.at(s3d.extrude("Frame outer", s3d.ellipse(FRAME_OUTER_MAJOR, FRAME_OUTER_MINOR), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, outer)
+inner = s3d.at(s3d.extrude("Frame inner", s3d.ellipse(FRAME_OUTER_MAJOR - 2 * FRAME_THICKNESS, FRAME_OUTER_MINOR - 2 * FRAME_THICKNESS), FRAME_HEIGHT + 1.0), z=BASE_THICKNESS)
+s3d.cut(base, inner)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(NUMBER_OF_HOLES, 1, HOLE_SPACING).move(z=BASE_THICKNESS + FRAME_HEIGHT - HOLE_DEPTH))

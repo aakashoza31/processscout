@@ -1,0 +1,15 @@
+import sand3d as s3d
+LENGTH = 80.0
+OUTER_RADIUS_FRONT = 30.0
+OUTER_RADIUS_MID = 28.0
+OUTER_RADIUS_REAR = 20.0
+INNER_RADIUS_FRONT = 20.0
+INNER_RADIUS_MID = 18.0
+INNER_RADIUS_REAR = 12.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 30.0
+HOLE_Z = 20.0
+HOLE_Y = 10.0
+housing = s3d.revolve("CompressorHousing", [(OUTER_RADIUS_FRONT, 0), (OUTER_RADIUS_MID, LENGTH / 2), (OUTER_RADIUS_REAR, LENGTH), (INNER_RADIUS_REAR, LENGTH), (INNER_RADIUS_MID, LENGTH / 2), (INNER_RADIUS_FRONT, 0)])
+housing = s3d.at(housing, z=0)
+s3d.hole(housing, HOLE_DIAMETER, depth=100, on=[s3d.Frame((0, HOLE_Y, HOLE_Z), normal=(1, 0, 0)), s3d.Frame((0, HOLE_Y, HOLE_Z + HOLE_SPACING), normal=(1, 0, 0)), s3d.Frame((0, HOLE_Y, HOLE_Z - HOLE_SPACING), normal=(1, 0, 0))])

@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+HEX_FLAT_TO_FLAT = 80.0
+PLATE_THICKNESS = 10.0
+CENTRAL_EXTRUSION_DIAMETER = 15.0
+CENTRAL_EXTRUSION_HEIGHT = 5.0
+HOLE_DIAMETER = 6.0
+HOLE_DEPTH = 7.0
+HOLE_COUNT = 12
+HOLE_CIRCLE_RADIUS = 30.0
+CHAMFER_DIST = 2.0
+FILLET_RADIUS = 0.5
+
+APOTH = HEX_FLAT_TO_FLAT / 2
+HEX_RADIUS = APOTH / math.cos(math.pi / 6)
+PLATE_CIRCUMRADIUS = HEX_RADIUS / 2
+
+plate = s3d.extrude("plate", s3d.polygon(6, 2 * PLATE_CIRCUMRADIUS), PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_DIST, edges="side")
+boss = s3d.at(s3d.cylinder("boss", CENTRAL_EXTRUSION_DIAMETER, CENTRAL_EXTRUSION_HEIGHT), z=PLATE_THICKNESS)
+s3d.fillet(boss, FILLET_RADIUS, edges="top")
+s3d.join(plate, boss)

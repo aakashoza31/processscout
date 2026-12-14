@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+RAIL_OUTER_X = 45.7
+RAIL_INNER_X = 5.5
+RAIL_INNER_EDGE_X = 6.5
+END_X = 0.0
+RAIL_OUTER_Y = 9.8
+RAIL_INNER_Y = 8.6
+END_INNER_Y = 6.6
+EXTRUDE_OFFSET = 25.0
+EXTRUDE_DEPTH = 10.0
+
+profile = s3d.poly([
+    (-RAIL_OUTER_X, -RAIL_OUTER_Y),
+    (-RAIL_INNER_X, -RAIL_OUTER_Y),
+    (-RAIL_INNER_X, -RAIL_INNER_Y),
+    (END_X, -RAIL_INNER_Y),
+    (END_X, END_INNER_Y),
+    (-RAIL_INNER_X, END_INNER_Y),
+    (-RAIL_INNER_X, RAIL_OUTER_Y),
+    (-RAIL_OUTER_X, RAIL_OUTER_Y),
+    (-RAIL_OUTER_X, RAIL_INNER_Y),
+    (-RAIL_INNER_EDGE_X, RAIL_INNER_Y),
+    (-RAIL_INNER_EDGE_X, -RAIL_INNER_Y),
+    (-RAIL_OUTER_X, -RAIL_INNER_Y),
+])
+rail = s3d.extrude("U_profile", profile, EXTRUDE_DEPTH)
+s3d.at(rail, z=EXTRUDE_OFFSET)

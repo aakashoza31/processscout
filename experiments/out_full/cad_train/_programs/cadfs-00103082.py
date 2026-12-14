@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+
+HALF_WIDTH = 7.5
+HALF_LENGTH = 30
+THICKNESS = 6
+HOLE_DIAMETER = 6
+HOLE_OFFSET = 23.5
+NOTCH_MID_X = -3.5
+NOTCH_END_Y = 11.83
+NOTCH_RADIUS = 19.5
+CORNER_FILLET_RADIUS = 5
+
+NOTCH_CENTER_X = NOTCH_MID_X - NOTCH_RADIUS
+NOTCH_ANGLE = math.degrees(math.atan2(NOTCH_END_Y, -HALF_WIDTH - NOTCH_CENTER_X))
+plate = s3d.extrude("Plate", s3d.poly([
+    (-HALF_WIDTH, HALF_LENGTH),
+    (HALF_WIDTH, HALF_LENGTH),
+    (HALF_WIDTH, -HALF_LENGTH),
+    (-HALF_WIDTH, -HALF_LENGTH),
+    (-HALF_WIDTH, -NOTCH_END_Y),
+    s3d.arc(center=(NOTCH_CENTER_X, 0), r=NOTCH_RADIUS, start=-NOTCH_ANGLE, end=NOTCH_ANGLE),
+    (-HALF_WIDTH, HALF_LENGTH),
+]), THICKNESS)
+s3d.fillet(plate, CORNER_FILLET_RADIUS, edges="side")
+s3d.hole(plate, HOLE_DIAMETER, on=[(0, -HOLE_OFFSET), (0, HOLE_OFFSET)])

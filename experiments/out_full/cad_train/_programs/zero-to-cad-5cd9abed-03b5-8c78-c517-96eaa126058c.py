@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 30.0
+BASE_THICKNESS = 8.0
+LIP_EXTENSION = 6.0
+LIP_HEIGHT = 2.5
+RIB_WIDTH = 5.0
+RIB_DEPTH = 4.0
+RIB_HEIGHT = 3.0
+CHAMFER_SIZE = 0.5
+HOLE_DIAMETER = 4.0
+HOLE_DEPTH = 6.0
+HOLE_SPACING = 30.0
+HOLE_OFFSET_Y = 10.0
+LIP_OVERLAP = 0.3
+
+base = s3d.extrude("base", s3d.rect(BASE_WIDTH, BASE_DEPTH), BASE_THICKNESS)
+lip = s3d.at(s3d.box("lip", LIP_EXTENSION, BASE_DEPTH, LIP_HEIGHT), x=BASE_WIDTH / 2 + LIP_EXTENSION / 2, z=BASE_THICKNESS - LIP_OVERLAP)
+s3d.join(base, lip)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), x=-BASE_WIDTH / 4, y=-BASE_DEPTH / 4, z=-RIB_HEIGHT)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(3, 1, HOLE_SPACING).move(y=HOLE_OFFSET_Y).move(z=BASE_THICKNESS))
+s3d.chamfer(base, CHAMFER_SIZE, angle=20)

@@ -1,0 +1,8 @@
+import sand3d as s3d
+OUTER_DIAMETER = 15.875
+BODY_LENGTH = 50.8
+HOLE_DIAMETER = 3.175
+HOLE_OFFSET = 47.625
+HOLE_DEPTH = 25.4
+body = s3d.at(s3d.cylinder("Body", OUTER_DIAMETER, BODY_LENGTH), rx=90, y=BODY_LENGTH / 2, z=OUTER_DIAMETER / 2)
+s3d.hole(body, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.Frame((0, BODY_LENGTH / 2 - HOLE_OFFSET, OUTER_DIAMETER / 2), normal=(0, 0, -1)))

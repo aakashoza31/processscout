@@ -1,0 +1,17 @@
+import sand3d as s3d
+import math
+
+HALF_WIDTH = 12.7
+HEIGHT = 25.4
+DRAFT_ANGLE = 3
+WALL_THICKNESS = 0.4064
+
+DRAFT_OFFSET = HEIGHT * math.tan(math.radians(DRAFT_ANGLE))
+OUTER_TOP_HALF = HALF_WIDTH + DRAFT_OFFSET
+NORMAL_INSET = WALL_THICKNESS / math.cos(math.radians(DRAFT_ANGLE))
+INNER_BOTTOM_HALF = HALF_WIDTH + WALL_THICKNESS * math.tan(math.radians(DRAFT_ANGLE)) - NORMAL_INSET
+INNER_TOP_HALF = OUTER_TOP_HALF - NORMAL_INSET
+
+outer = s3d.extrude("outer", s3d.rect(2 * HALF_WIDTH, 2 * HALF_WIDTH), HEIGHT, taper=-DRAFT_ANGLE)
+inner = s3d.at(s3d.extrude("inner", s3d.rect(2 * INNER_BOTTOM_HALF, 2 * INNER_BOTTOM_HALF), HEIGHT - WALL_THICKNESS, taper=-DRAFT_ANGLE), z=WALL_THICKNESS)
+s3d.cut(outer, inner)

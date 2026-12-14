@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 70.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 8.0
+CENTRAL_HOLE_DIA = 8.0
+MOUNTING_HOLE_DIA = 6.0
+MOUNTING_HOLE_OFFSET = 5.0
+RIM_START_DIA = 20.0
+RIM_INCREMENT = 10.0
+RIM_CIRCLE_COUNT = 3
+RIM_BOSS_HEIGHT = 2.0
+CHAMFER_DISTANCE = 0.5
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 3.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_DISTANCE), PLATE_THICKNESS)
+s3d.hole(plate, CENTRAL_HOLE_DIA)
+s3d.hole(plate, MOUNTING_HOLE_DIA, on=s3d.grid(2, 2, 2 * MOUNTING_HOLE_OFFSET, 2 * MOUNTING_HOLE_OFFSET))
+
+bosses = s3d.at(s3d.cylinder("boss", RIM_START_DIA, RIM_BOSS_HEIGHT), z=PLATE_THICKNESS)
+for i in range(1, RIM_CIRCLE_COUNT):
+    boss = s3d.at(s3d.cylinder("boss", RIM_START_DIA + i * RIM_INCREMENT, RIM_BOSS_HEIGHT), z=PLATE_THICKNESS)
+    s3d.chamfer(boss, CHAMFER_DISTANCE)
+    s3d.join(plate, boss)
+
+rib = s3d.at(s3d.box("rib", PLATE_LENGTH - 2 * MOUNTING_HOLE_OFFSET, RIB_WIDTH, RIB_HEIGHT), z=PLATE_THICKNESS - RIB_HEIGHT)
+s3d.join(plate, rib)
+s3d.join(plate, bosses)

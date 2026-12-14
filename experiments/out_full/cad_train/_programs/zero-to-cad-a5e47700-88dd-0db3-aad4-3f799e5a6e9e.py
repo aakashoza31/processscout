@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+LEAF_LENGTH = 80.0
+LEAF_WIDTH = 30.0
+LEAF_THICKNESS = 6.0
+SHELL_THICKNESS = 0.8
+HOLE_DIAMETER = 3.0
+HOLE_SPACING = 15.0
+NUM_HOLES = 5
+CHAMFER_SIZE = 0.5
+
+outer = s3d.extrude("Leaf", s3d.rect(LEAF_LENGTH, LEAF_WIDTH, chamfer=CHAMFER_SIZE), LEAF_THICKNESS)
+cavity = s3d.at(s3d.extrude("Interior cavity", s3d.rect(LEAF_LENGTH - 2 * SHELL_THICKNESS, LEAF_WIDTH - 2 * SHELL_THICKNESS, chamfer=CHAMFER_SIZE), LEAF_THICKNESS - 2 * SHELL_THICKNESS), z=SHELL_THICKNESS)
+s3d.cut(outer, cavity)
+s3d.hole(outer, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES, 1, HOLE_SPACING))

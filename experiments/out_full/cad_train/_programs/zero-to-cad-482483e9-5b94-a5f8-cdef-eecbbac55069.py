@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+WIDTH = 30.0
+PLATE_THICKNESS = 5.0
+CENTRAL_THICKNESS = 8.0
+CENTRAL_WIDTH = 12.0
+SPACER_LENGTH = 20.0
+KEYWAY_WIDTH = 3.0
+KEYWAY_DEPTH = 5.0
+CHAMFER = 0.8
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 20.0
+
+w = WIDTH / 2
+cw = CENTRAL_WIDTH / 2
+profile_height = PLATE_THICKNESS * 2 + CENTRAL_THICKNESS
+profile = s3d.poly([
+    (-w, 0), (w, 0), (w, PLATE_THICKNESS), (cw, PLATE_THICKNESS),
+    (cw, PLATE_THICKNESS + CENTRAL_THICKNESS), (w, PLATE_THICKNESS + CENTRAL_THICKNESS),
+    (w, profile_height), (-w, profile_height),
+    (-w, PLATE_THICKNESS + CENTRAL_THICKNESS), (-cw, PLATE_THICKNESS + CENTRAL_THICKNESS),
+    (-cw, PLATE_THICKNESS), (-w, PLATE_THICKNESS),
+], chamfer=CHAMFER)
+spacer = s3d.extrude("spacer", profile, SPACER_LENGTH)
+s3d.hole(spacer, HOLE_DIAMETER, on=[(-HOLE_SPACING / 2, 0), (HOLE_SPACING / 2, 0)])

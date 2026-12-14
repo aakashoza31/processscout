@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BACK_X = 0
+STEP_X = 2
+FRONT_X = 4
+BORE_RADIUS = 1.3
+INNER_RECESS_RADIUS = 3.3
+OUTER_RADIUS = 4
+AXIS_SEGMENTS = 64
+
+part = s3d.revolve("RevolvedSolid", [(0, BACK_X), (OUTER_RADIUS, BACK_X), (OUTER_RADIUS, FRONT_X), (INNER_RECESS_RADIUS, FRONT_X), (INNER_RECESS_RADIUS, STEP_X), (BORE_RADIUS, STEP_X), (BORE_RADIUS, BACK_X)])
+part = s3d.transform(part, x=-2, z=4, ry=90)

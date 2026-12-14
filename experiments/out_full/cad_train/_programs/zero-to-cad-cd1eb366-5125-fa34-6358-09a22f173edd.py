@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60.0
+HOUSING_LENGTH = 40.0
+WALL_THICKNESS = 5.0
+BEARING_BORE_DIAMETER = 30.0
+BLIND_BORE_DEPTH = 25.0
+BEARING_SEAT_EXTRA = 4.0
+BEARING_SEAT_DEPTH = 5.0
+INNER_FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 12.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 30.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 8.0
+CHAMFER_SIZE = 1.0
+
+housing = s3d.cylinder("Housing", OUTER_DIAMETER, HOUSING_LENGTH)
+s3d.chamfer(housing, CHAMFER_SIZE, edges="top bottom", angle=30)
+s3d.hole(housing, BEARING_BORE_DIAMETER, depth=BLIND_BORE_DEPTH, cbore=(BEARING_BORE_DIAMETER + BEARING_SEAT_EXTRA, BEARING_SEAT_DEPTH), on=housing.face("bottom"))
+s3d.hole(housing, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET, 2 * MOUNT_HOLE_OFFSET))
+
+slot = s3d.box("Balance slot", SLOT_LENGTH, WALL_THICKNESS + 0.02, SLOT_WIDTH)
+slots = s3d.at(slot, x=OUTER_DIAMETER / 2 - WALL_THICKNESS / 2, y=-(WALL_THICKNESS + 0.02) / 2, z=HOUSING_LENGTH / 2 - SLOT_WIDTH / 2)
+other_slot = s3d.at(s3d.copy(slot), x=-(OUTER_DIAMETER / 2 - WALL_THICKNESS / 2), y=-(WALL_THICKNESS + 0.02) / 2, z=HOUSING_LENGTH / 2 - SLOT_WIDTH / 2)
+s3d.cut(housing, slots, other_slot)
+
+rib = s3d.box("Radial rib", RIB_THICKNESS, RIB_HEIGHT, WALL_THICKNESS)
+ribs = s3d.at(rib, on=s3d.ring(4, OUTER_DIAMETER / 2 - WALL_THICKNESS / 2), z=HOUSING_LENGTH / 2)
+s3d.join(housing, ribs)

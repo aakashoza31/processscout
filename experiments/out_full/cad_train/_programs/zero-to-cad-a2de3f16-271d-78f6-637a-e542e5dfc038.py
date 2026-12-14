@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 50.0
+THICKNESS = 15.0
+LENGTH = 70.0
+GAP_WIDTH = 30.0
+WALL_THICKNESS = 5.0
+JAW_WIDTH = (OUTER_WIDTH - GAP_WIDTH) / 2.0
+POCKET_WIDTH = 20.0
+POCKET_LENGTH = 40.0
+POCKET_DEPTH = 8.0
+CHAMFER_SIZE = 1.0
+
+body = s3d.extrude("Body", s3d.poly([
+    (-OUTER_WIDTH / 2, -THICKNESS / 2),
+    (OUTER_WIDTH / 2, -THICKNESS / 2),
+    (OUTER_WIDTH / 2, THICKNESS / 2),
+    (GAP_WIDTH / 2, THICKNESS / 2),
+    (GAP_WIDTH / 2, -THICKNESS / 2 + WALL_THICKNESS),
+    (-GAP_WIDTH / 2, -THICKNESS / 2 + WALL_THICKNESS),
+    (-GAP_WIDTH / 2, THICKNESS / 2),
+    (-OUTER_WIDTH / 2, THICKNESS / 2),
+]), LENGTH)
+s3d.pocket(body, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=POCKET_DEPTH, on=body.face("bottom"))
+s3d.chamfer(body, CHAMFER_SIZE, edges="side")

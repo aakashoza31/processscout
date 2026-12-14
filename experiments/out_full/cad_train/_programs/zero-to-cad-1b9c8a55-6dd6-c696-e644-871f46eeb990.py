@@ -1,0 +1,26 @@
+import sand3d as s3d
+OUTER_DIAMETER = 90.0
+FLANGE_THICKNESS = 10.0
+HUB_DIAMETER = 40.0
+HUB_HEIGHT = 20.0
+WALL_THICKNESS = 4.0
+HOLE_DIAMETER = 6.0
+HOLE_COUNT = 8
+HOLE_PITCH_RADIUS = (OUTER_DIAMETER / 2) - WALL_THICKNESS - (HOLE_DIAMETER / 2)
+CHAMFER_SIZE = 1.0
+BOSS_DIAMETER = 15.0
+BOSS_HEIGHT = 5.0
+SLOT_LENGTH = 20.0
+SLOT_WIDTH = 6.0
+SLOT_COUNT = 4
+SLOT_DEPTH = FLANGE_THICKNESS
+SLOT_CENTER_RADIUS = (OUTER_DIAMETER / 2) - WALL_THICKNESS - (SLOT_WIDTH / 2)
+flange = s3d.cylinder("flange", OUTER_DIAMETER, FLANGE_THICKNESS)
+s3d.chamfer(flange, CHAMFER_SIZE, edges="top bottom")
+hub = s3d.cylinder("hub", HUB_DIAMETER, HUB_HEIGHT)
+s3d.join(flange, hub)
+s3d.hole(flange, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_PITCH_RADIUS))
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=HUB_HEIGHT)
+s3d.join(flange, boss)
+slots = s3d.at(s3d.extrude("slot", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), SLOT_DEPTH + WALL_THICKNESS), on=s3d.ring(SLOT_COUNT, SLOT_CENTER_RADIUS))
+s3d.cut(flange, slots)

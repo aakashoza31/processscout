@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 72
+PLATE_THICKNESS = 3
+LARGE_HOLE_RADIUS = 25.35
+LARGE_HOLE_X = -40.65
+SMALL_HOLE_RADIUS = 3
+SMALL_HOLE_OFFSET = 61.5
+DIAGONAL_HOLE_OFFSET = 43.49
+RECTANGLE_HALF_WIDTH = 10
+RECTANGLE_TOP_Y = 10
+RECTANGLE_BOTTOM_Y = -31
+
+plate = s3d.cylinder("Plate", 2 * OUTER_RADIUS, PLATE_THICKNESS)
+s3d.hole(plate, 2 * LARGE_HOLE_RADIUS, on=(LARGE_HOLE_X, 0))
+s3d.hole(plate, 2 * SMALL_HOLE_RADIUS, on=[(0, SMALL_HOLE_OFFSET), (0, -SMALL_HOLE_OFFSET), (DIAGONAL_HOLE_OFFSET, DIAGONAL_HOLE_OFFSET), (-DIAGONAL_HOLE_OFFSET, -DIAGONAL_HOLE_OFFSET)])
+rectangle_height = RECTANGLE_TOP_Y - RECTANGLE_BOTTOM_Y
+rectangle_center_y = (RECTANGLE_TOP_Y + RECTANGLE_BOTTOM_Y) / 2
+opening = s3d.at(s3d.extrude("Rectangular opening", s3d.rect(2 * RECTANGLE_HALF_WIDTH, rectangle_height), PLATE_THICKNESS + 2), y=rectangle_center_y, z=-1)
+s3d.cut(plate, opening)

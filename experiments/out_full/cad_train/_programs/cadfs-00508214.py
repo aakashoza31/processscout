@@ -1,0 +1,29 @@
+import sand3d as s3d
+PLATE_WIDTH = 48.0
+PLATE_HEIGHT = 24.2
+PLATE_THICKNESS = 1.0
+CORNER_HOLE_RADIUS = 2.1
+SMALL_HOLE_RADIUS = 0.75
+CENTER_HOLE_RADIUS = 1.6
+BOSS_HOLE_RADIUS = 1.05
+BOSS_HEIGHT = 2.5
+LOWER_TAB_X0 = -7.8
+LOWER_TAB_X1 = -3.5
+LOWER_TAB_Y0 = -9.5
+LOWER_TAB_Y1 = -6.6
+LOWER_TAB_DEPTH = 3.5
+UPPER_TAB_X0 = 6.7
+UPPER_TAB_X1 = 12.3
+UPPER_TAB_Y0 = 2.1
+UPPER_TAB_Y1 = 12.1
+UPPER_TAB_DEPTH = 2.85
+plate = s3d.box("plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+s3d.hole(plate, CORNER_HOLE_RADIUS * 2, on=[(18.0, 6.1), (18.0, -9.1), (-18.0, 6.1), (-18.0, -9.1)])
+s3d.hole(plate, SMALL_HOLE_RADIUS * 2, on=(-11.4, 5.1))
+s3d.hole(plate, CENTER_HOLE_RADIUS * 2, on=[(9.7, 8.1), (-4.1, -2.4)])
+boss = s3d.at(s3d.cylinder("boss", BOSS_HOLE_RADIUS * 2, BOSS_HEIGHT), x=-11.4, y=5.1, z=0.5)
+s3d.join(plate, boss)
+s3d.hole(plate, BOSS_HOLE_RADIUS * 2, on=(-11.4, 5.1))
+lower = s3d.at(s3d.box("lower_tab", LOWER_TAB_X1-LOWER_TAB_X0, LOWER_TAB_Y1-LOWER_TAB_Y0, LOWER_TAB_DEPTH), x=(LOWER_TAB_X0+LOWER_TAB_X1)/2, y=(LOWER_TAB_Y0+LOWER_TAB_Y1)/2, z=1.0)
+upper = s3d.at(s3d.box("upper_tab", UPPER_TAB_X1-UPPER_TAB_X0, UPPER_TAB_Y1-UPPER_TAB_Y0, UPPER_TAB_DEPTH), x=(UPPER_TAB_X0+UPPER_TAB_X1)/2, y=(UPPER_TAB_Y0+UPPER_TAB_Y1)/2, z=1.0)
+s3d.join(plate, lower, upper)

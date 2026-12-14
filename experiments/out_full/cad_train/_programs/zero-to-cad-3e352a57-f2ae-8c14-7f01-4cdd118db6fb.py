@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 80.0
+BLOCK_LENGTH = 60.0
+BLOCK_HEIGHT = 20.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 30.0
+POCKET_DIAMETER = 30.0
+POCKET_DEPTH = 15.0
+POCKET_BEVEL_ANGLE = 30.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 10.0
+HOLE_CIRCLE_RADIUS = 20.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_OFFSET = 5.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 10.0
+OUTER_CHAMFER = 1.0
+EDGE_FILLET = 2.0
+
+base = s3d.box("Base", BLOCK_WIDTH, BLOCK_LENGTH, BLOCK_HEIGHT)
+s3d.chamfer(base, OUTER_CHAMFER)
+slot = s3d.extrude("Through slot", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), BLOCK_HEIGHT + 2 * OUTER_CHAMFER, on=s3d.Frame((0, 0, -OUTER_CHAMFER)).turn(rz=90))
+s3d.cut(base, slot)
+pocket = s3d.cylinder("Pocket", POCKET_DIAMETER, POCKET_DEPTH)
+s3d.cut(base, pocket)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.ring(6, HOLE_CIRCLE_RADIUS).move(z=BLOCK_HEIGHT))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, BLOCK_WIDTH - 2 * MOUNT_HOLE_OFFSET, BLOCK_LENGTH - 2 * MOUNT_HOLE_OFFSET))
+rib = s3d.box("Rib", RIB_WIDTH, BLOCK_LENGTH / 2 - RIB_WIDTH, RIB_HEIGHT)
+ribs = s3d.at(rib, on=[s3d.Frame((-BLOCK_WIDTH / 2, -(BLOCK_LENGTH / 2 - RIB_WIDTH) / 2, BLOCK_HEIGHT / 2)), s3d.Frame((BLOCK_WIDTH / 2, -(BLOCK_LENGTH / 2 - RIB_WIDTH) / 2, BLOCK_HEIGHT / 2))])
+s3d.join(base, ribs)

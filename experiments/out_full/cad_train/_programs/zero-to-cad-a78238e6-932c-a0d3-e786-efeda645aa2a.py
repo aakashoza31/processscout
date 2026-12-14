@@ -1,0 +1,46 @@
+import sand3d as s3d
+import math
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 5.0
+OUTER_FILLET_RADIUS = 1.0
+HEX_SIDE = 5.0
+HEX_GAP = 1.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_OFFSET_X = 15.0
+MOUNT_HOLE_OFFSET_Y = 15.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 20.0
+LIP_THICKNESS = 1.0
+HEX_RADIUS = HEX_SIDE
+HEX_HEIGHT = HEX_SIDE * math.sqrt(3)
+HEX_PITCH_X = 1.5 * HEX_SIDE + HEX_GAP
+HEX_PITCH_Y = HEX_HEIGHT + HEX_GAP
+MARGIN = HEX_SIDE + HEX_GAP
+base = s3d.extrude("Result", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=OUTER_FILLET_RADIUS), PLATE_THICKNESS)
+hex_tool = s3d.extrude("hex cutter", s3d.polygon(6, 2 * HEX_RADIUS), PLATE_THICKNESS + LIP_THICKNESS)
+hex_tool = s3d.at(hex_tool, rz=30, z=-LIP_THICKNESS)
+frames = []
+y = -PLATE_WIDTH / 2 + MARGIN
+row = 0
+while y <= PLATE_WIDTH / 2 - MARGIN:
+    x = -PLATE_LENGTH / 2 + MARGIN + (row % 2) * HEX_PITCH_X / 2
+    while x <= PLATE_LENGTH / 2 - MARGIN:
+        frames.append(s3d.Frame((x, y, 0)))
+        x += HEX_PITCH_X
+    y += HEX_PITCH_Y
+    row += 1
+s3d.cut(base, s3d.at(hex_tool, on=frames))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=[(-PLATE_LENGTH/2+MOUNT_HOLE_OFFSET_X, -PLATE_WIDTH/2+MOUNT_HOLE_OFFSET_Y),(PLATE_LENGTH/2-MOUNT_HOLE_OFFSET_X, -PLATE_WIDTH/2+MOUNT_HOLE_OFFSET_Y),(PLATE_LENGTH/2-MOUNT_HOLE_OFFSET_X, PLATE_WIDTH/2-MOUNT_HOLE_OFFSET_Y),(-PLATE_LENGTH/2+MOUNT_HOLE_OFFSET_X, PLATE_WIDTH/2-MOUNT_HOLE_OFFSET_Y)])
+ribs = []
+y = -PLATE_WIDTH / 2 + MARGIN + RIB_SPACING / 2
+while y <= PLATE_WIDTH / 2 - MARGIN:
+    x = -PLATE_LENGTH / 2 + MARGIN + RIB_SPACING / 2
+    while x <= PLATE_LENGTH / 2 - MARGIN:
+        ribs.append(s3d.at(s3d.box("rib", RIB_WIDTH, RIB_WIDTH, RIB_HEIGHT), x=x, y=y, z=PLATE_THICKNESS))
+        x += RIB_SPACING
+    y += RIB_SPACING
+s3d.join(base, ribs)
+lip = s3d.at(s3d.box("lip", PLATE_LENGTH + 2*LIP_THICKNESS, PLATE_WIDTH + 2*LIP_THICKNESS, LIP_THICKNESS), z=PLATE_THICKNESS)
+s3d.join(base, lip)

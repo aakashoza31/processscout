@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+PLATE_THICKNESS = 8.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 4.0
+BOSS_RADIUS = 10.0
+BOSS_HEIGHT = 6.0
+BLIND_HOLE_DIA = 5.0
+BLIND_HOLE_DEPTH = 6.0
+HOLE_PATTERN_RADIUS = 20.0
+CHAMFER_SIZE = 1.0
+SLOT_WIDTH = 12.0
+SLOT_HEIGHT = RIB_THICKNESS
+SLOT_CENTER_Y = OUTER_DIAMETER * 0.3
+INNER_DIAMETER = OUTER_DIAMETER - 2 * RIB_THICKNESS
+
+plate = s3d.extrude("plate", s3d.polygon(6, OUTER_DIAMETER), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=PLATE_THICKNESS, on=plate.face("top").move(y=SLOT_CENTER_Y))
+rib = s3d.at(s3d.extrude("rib", s3d.polygon(6, INNER_DIAMETER), RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, rib)
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+s3d.hole(plate, BLIND_HOLE_DIA, depth=BLIND_HOLE_DEPTH, on=s3d.ring(8, HOLE_PATTERN_RADIUS).move(z=PLATE_THICKNESS + RIB_HEIGHT + BOSS_HEIGHT / 2))
+s3d.chamfer(plate, CHAMFER_SIZE, angle=30)

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 8.0
+RIB_HEIGHT = 12.0
+RIB_WIDTH = 6.0
+RIB_THICKNESS = 4.0
+RIB_SPACING = 20.0
+RIB_OFFSET = 10.0
+HOLE_DIAMETER = 6.0
+CHAMFER_DISTANCE = 2.0
+POCKET_LENGTH = 20.0
+POCKET_WIDTH = 10.0
+
+def rib(x, y):
+    return s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), x=x, y=y, z=BRACKET_THICKNESS)
+
+bracket = s3d.box("Bracket", BRACKET_LENGTH, BRACKET_WIDTH, BRACKET_THICKNESS)
+s3d.chamfer(bracket, CHAMFER_DISTANCE, edges="side")
+s3d.pocket(bracket, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=BRACKET_THICKNESS)
+s3d.join(bracket, [rib(-30, -17), rib(-10, -7), rib(10, -17)])

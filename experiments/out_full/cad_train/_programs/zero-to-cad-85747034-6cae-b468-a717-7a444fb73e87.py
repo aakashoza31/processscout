@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_DEPTH = 60.0
+WALL_THICKNESS = 5.0
+FRAME_HEIGHT = 12.0
+LIP_EXTENSION = 10.0
+LIP_HEIGHT = 4.0
+CHAMFER_SIZE = 1.0
+HOLE_DIAMETER = 6.0
+COUNTERSINK_DIAMETER = 10.0
+COUNTERSINK_ANGLE = 82.0
+HOLE_CIRCLE_RADIUS = 30.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 2.0
+INNER_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+INNER_DEPTH = OUTER_DEPTH - 2 * WALL_THICKNESS
+
+frame = s3d.extrude("Frame", s3d.rect(OUTER_WIDTH, OUTER_DEPTH, chamfer=CHAMFER_SIZE), FRAME_HEIGHT)
+opening = s3d.at(s3d.extrude("Opening", s3d.rect(INNER_WIDTH, INNER_DEPTH, chamfer=CHAMFER_SIZE), FRAME_HEIGHT + 2), z=-1)
+s3d.cut(frame, opening)
+lip = s3d.extrude("Lip", s3d.rect(OUTER_WIDTH + 2 * LIP_EXTENSION, OUTER_DEPTH + 2 * LIP_EXTENSION, chamfer=CHAMFER_SIZE), LIP_HEIGHT)
+lip_opening = s3d.extrude("Lip opening", s3d.rect(OUTER_WIDTH, OUTER_DEPTH, chamfer=CHAMFER_SIZE), LIP_HEIGHT)
+s3d.cut(lip, lip_opening)
+s3d.join(frame, lip)
+rib = s3d.at(s3d.extrude("Rib", s3d.rect(INNER_WIDTH, RIB_WIDTH), RIB_HEIGHT), z=FRAME_HEIGHT - RIB_HEIGHT)
+s3d.join(frame, rib)
+s3d.hole(frame, HOLE_DIAMETER, depth=FRAME_HEIGHT + LIP_HEIGHT, csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE), on=s3d.ring(8, HOLE_CIRCLE_RADIUS))

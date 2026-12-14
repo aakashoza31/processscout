@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_HALF_X = 200
+OUTER_HALF_Y = 100
+OPENING_HALF_Y = 75
+OPENING_LEFT_X0 = -175
+OPENING_LEFT_X1 = -37.5
+OPENING_RIGHT_X0 = 37.5
+OPENING_RIGHT_X1 = 175
+CENTER_OPENING_X0 = -12.5
+CENTER_OPENING_X1 = 12.5
+EXTRUDE_DEPTH = 150
+EXTRUDE_OFFSET = 25
+
+part = s3d.extrude("Part", s3d.rect(2 * OUTER_HALF_X, 2 * OUTER_HALF_Y), EXTRUDE_DEPTH)
+left = s3d.box("left opening tool", OPENING_LEFT_X1 - OPENING_LEFT_X0, 2 * OPENING_HALF_Y, EXTRUDE_DEPTH + 2 * OUTER_HALF_Y)
+left = s3d.at(left, x=(OPENING_LEFT_X0 + OPENING_LEFT_X1) / 2)
+right = s3d.box("right opening tool", OPENING_RIGHT_X1 - OPENING_RIGHT_X0, 2 * OPENING_HALF_Y, EXTRUDE_DEPTH + 2 * OUTER_HALF_Y)
+right = s3d.at(right, x=(OPENING_RIGHT_X0 + OPENING_RIGHT_X1) / 2)
+center = s3d.box("center opening tool", CENTER_OPENING_X1 - CENTER_OPENING_X0, 2 * OPENING_HALF_Y, EXTRUDE_DEPTH + 2 * OUTER_HALF_Y)
+center = s3d.at(center, x=(CENTER_OPENING_X0 + CENTER_OPENING_X1) / 2)
+s3d.cut(part, left, right, center)
+part = s3d.at(part, z=EXTRUDE_OFFSET)

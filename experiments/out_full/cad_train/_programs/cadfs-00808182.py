@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+HALF_WIDTH = 8.5
+INNER_WALL = 6.5
+INNER_TOP = 2.5
+LOWER_HEIGHT = 2.0
+NOTCH_BOTTOM = 6.0
+TOTAL_HEIGHT = 8.0
+DEPTH = 30.0
+OFFSET = 25.0
+FILLET_RADIUS = 5.0
+
+profile = s3d.poly([(-HALF_WIDTH, -4), (HALF_WIDTH, -4), (HALF_WIDTH, 4), (INNER_TOP, 4), (INNER_TOP, 2), (INNER_WALL, 2), (INNER_WALL, -2), (-INNER_WALL, -2), (-INNER_WALL, 2), (-INNER_TOP, 2), (-INNER_TOP, 4), (-HALF_WIDTH, 4)])
+part = s3d.extrude("Part", profile, DEPTH)

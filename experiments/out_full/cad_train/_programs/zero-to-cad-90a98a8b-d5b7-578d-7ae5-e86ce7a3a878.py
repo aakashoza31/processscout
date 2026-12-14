@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+KNOB_RADIUS = 25.0
+KNOB_HEIGHT = 30.0
+SHAFT_RADIUS = 8.0
+SHAFT_HEIGHT = 10.0
+GROOVE_WIDTH = 5.0
+GROOVE_DEPTH = 3.0
+GROOVE_LENGTH = 20.0
+TOP_CHAMFER = 1.0
+MOUNT_HOLE_RADIUS = 2.0
+
+knob = s3d.cylinder("Knob", KNOB_RADIUS * 2, KNOB_HEIGHT)
+groove = s3d.at(s3d.box("groove", GROOVE_LENGTH, GROOVE_DEPTH, GROOVE_WIDTH), x=KNOB_RADIUS - GROOVE_DEPTH / 2 + GROOVE_LENGTH / 2, y=0, z=(KNOB_HEIGHT - GROOVE_WIDTH) / 2)
+s3d.cut(knob, groove)
+s3d.chamfer(knob, TOP_CHAMFER, edges="top")

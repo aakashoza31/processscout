@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+X_LEFT = -20.6375
+X_STEP = -11.1125
+X_RIGHT = -4.7625
+Y_OUTER = 25.4
+Y_INNER = 19.05
+EXTRUSION_DEPTH = 304.8
+
+s3d.extrude("SteppedExtrusion", [(X_LEFT, -Y_OUTER), (X_STEP, -Y_OUTER), (X_STEP, -Y_INNER), (X_RIGHT, -Y_INNER), (X_RIGHT, Y_INNER), (X_STEP, Y_INNER), (X_STEP, Y_OUTER), (X_LEFT, Y_OUTER)], EXTRUSION_DEPTH)

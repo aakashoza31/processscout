@@ -1,0 +1,15 @@
+import sand3d as s3d
+OUTER_WIDTH = 161.0
+OUTER_HEIGHT = 96.0
+BASE_DEPTH = 1.0
+INNER_WIDTH = 128.0
+INNER_HEIGHT = 76.0
+RIB_WIDTH = 1.0
+RIB_HEIGHT = 0.5
+TAB_WIDTH = 12.0
+TAB_HEIGHT = 6.0
+TAB_DEPTH = 1.0
+plate = s3d.box("Plate", OUTER_WIDTH, OUTER_HEIGHT, BASE_DEPTH)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, INNER_HEIGHT, RIB_HEIGHT), on=[s3d.Frame((-INNER_WIDTH / 2.0, 0, BASE_DEPTH)), s3d.Frame((INNER_WIDTH / 2.0, 0, BASE_DEPTH))])
+tab = s3d.at(s3d.box("EdgeTab", TAB_WIDTH, TAB_HEIGHT, TAB_DEPTH), x=-OUTER_WIDTH / 2.0 + TAB_WIDTH / 2.0, z=BASE_DEPTH)
+s3d.join(plate, ribs, tab)

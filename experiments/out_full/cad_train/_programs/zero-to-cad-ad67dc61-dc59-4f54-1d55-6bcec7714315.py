@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BASE_SIZE = 80.0
+BASE_THICKNESS = 12.0
+CENTRAL_HOLE_DIAMETER = 15.0
+CENTRAL_HOLE_DEPTH = 6.0
+THROUGH_HOLE_DIAMETER = 8.0
+EDGE_FILLET_RADIUS = 3.0
+TOP_CHAMFER = 0.8
+CORNER_CBORE_RADIUS = 2.5
+CORNER_CBORE_OUTER = 5.0
+CORNER_CBORE_DEPTH = 2.0
+PADDING = 15.0
+
+base = s3d.extrude("base", s3d.rect(BASE_SIZE, BASE_SIZE, r=EDGE_FILLET_RADIUS), BASE_THICKNESS)
+s3d.chamfer(base, TOP_CHAMFER, edges="top")
+s3d.hole(base, CENTRAL_HOLE_DIAMETER, depth=CENTRAL_HOLE_DEPTH, on=(0, 0, BASE_THICKNESS))
+corner_spacing = BASE_SIZE - PADDING
+corners = s3d.grid(2, 2, corner_spacing, corner_spacing)
+s3d.hole(base, CORNER_CBORE_RADIUS, on=corners, cbore=(CORNER_CBORE_OUTER, CORNER_CBORE_DEPTH))
+s3d.hole(base, THROUGH_HOLE_DIAMETER, on=s3d.grid(4, 2, (BASE_SIZE - 2 * PADDING) / 3, BASE_SIZE - 2 * PADDING))

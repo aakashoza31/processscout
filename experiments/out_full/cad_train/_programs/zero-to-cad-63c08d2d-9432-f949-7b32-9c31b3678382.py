@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 100.0
+PLATE_THICKNESS = 5.0
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 15.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 8.0
+VENT_CIRCLE_DIAMETER = 8.0
+VENT_SPACING = 15.0
+VENT_ROWS = 4
+VENT_COLS = 5
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 20.0
+CHAMFER_DIST = 0.8
+
+plate = s3d.at(s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT), PLATE_THICKNESS), x=-TAB_WIDTH / 2)
+tab = s3d.at(s3d.extrude("tab", s3d.rect(TAB_WIDTH, TAB_HEIGHT), PLATE_THICKNESS), x=PLATE_WIDTH / 2, y=-PLATE_HEIGHT / 2 + TAB_HEIGHT / 2)
+s3d.join(plate, tab)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET, PLATE_HEIGHT - 2 * MOUNT_HOLE_OFFSET).move(x=-TAB_WIDTH / 2))
+s3d.hole(plate, VENT_CIRCLE_DIAMETER, on=s3d.grid(VENT_COLS, 1, VENT_SPACING).move(x=-TAB_WIDTH / 2 - VENT_SPACING / 2, y=-PLATE_HEIGHT / 2 + VENT_SPACING / 2))
+s3d.hole(plate, VENT_CIRCLE_DIAMETER, on=s3d.grid(VENT_COLS, 1, VENT_SPACING).move(x=-TAB_WIDTH / 2 - VENT_SPACING / 3, y=-PLATE_HEIGHT / 2 + VENT_SPACING / 2 + VENT_SPACING * math.sqrt(3) / 2))
+s3d.hole(plate, VENT_CIRCLE_DIAMETER, on=s3d.grid(2, 1, 4 * VENT_SPACING).move(x=-TAB_WIDTH / 2 - VENT_SPACING / 2 - VENT_SPACING / 3, y=-PLATE_HEIGHT / 2 + VENT_SPACING / 2 + 2 * VENT_SPACING * math.sqrt(3) / 2))
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), x=-TAB_WIDTH / 2, z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+s3d.chamfer(plate, CHAMFER_DIST, edges="all")

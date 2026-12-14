@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 6.0
+CENTRAL_INNER_RADIUS = 12.0
+CENTRAL_OUTER_RADIUS = 16.0
+HOLE_DIAMETER = 5.0
+COUNTERSINK_ANGLE = 82.0
+HOLE_RING_RADIUS = 30.0
+HOLE_COUNT = 6
+CHAMFER_SIZE = 0.8
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 20.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_SIZE), PLATE_THICKNESS)
+outer = s3d.cylinder("central_outer", 2 * CENTRAL_OUTER_RADIUS, PLATE_THICKNESS * 3)
+inner = s3d.cylinder("central_inner", 2 * CENTRAL_INNER_RADIUS, PLATE_THICKNESS * 3)
+annulus = s3d.cut(outer, inner)
+plate = s3d.cut(plate, s3d.at(annulus, z=-PLATE_THICKNESS))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_RING_RADIUS), csk=(PLATE_THICKNESS, COUNTERSINK_ANGLE))

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+MAX_LENGTH = 100.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 8.0
+RAIL_HEIGHT = 12.0
+RAIL_WIDTH = 20.0
+CUTOUT_WIDTH = 12.0
+CUTOUT_HEIGHT = 8.0
+CUTOUT_SPACING = 15.0
+FILLET_RADIUS = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET_FROM_END = 30.0
+BOTTOM_CHAMFER = 0.5
+
+base = s3d.box("base", MAX_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+rail = s3d.at(s3d.box("rail", RAIL_WIDTH, MAX_LENGTH, RAIL_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(base, rail)
+cutouts = s3d.at(s3d.extrude("cutout", s3d.rect(CUTOUT_WIDTH, CUTOUT_HEIGHT, r=FILLET_RADIUS), RAIL_HEIGHT), on=s3d.grid(5, 1, CUTOUT_SPACING, 0))
+s3d.cut(base, cutouts)
+s3d.hole(base, HOLE_DIAMETER, on=[(-MAX_LENGTH / 2 + HOLE_OFFSET_FROM_END, 0), (MAX_LENGTH / 2 - HOLE_OFFSET_FROM_END, 0)])
+s3d.chamfer(base, BOTTOM_CHAMFER, edges="bottom")

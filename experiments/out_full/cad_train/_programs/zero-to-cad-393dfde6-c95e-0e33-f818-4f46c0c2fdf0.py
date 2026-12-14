@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 50.0
+BASE_HEIGHT = 10.0
+FIN_HEIGHT = 30.0
+FIN_THICKNESS = 2.0
+FIN_SPACING = 5.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 15.0
+FILLET_RADIUS = 0.5
+CHAMFER_DISTANCE = 0.5
+BLIND_HOLE_DIAMETER = 4.0
+BLIND_HOLE_DEPTH = 13.0
+HOLE_SPACING = 6.0
+
+base = s3d.extrude("Base", s3d.rect(BASE_WIDTH, BASE_LENGTH, r=FILLET_RADIUS), BASE_HEIGHT)
+fin_count = int((BASE_WIDTH - FIN_THICKNESS) // (FIN_THICKNESS + FIN_SPACING))
+fins = s3d.at(s3d.extrude("Fin", s3d.rect(FIN_THICKNESS, FIN_HEIGHT, r=FILLET_RADIUS), FIN_HEIGHT), on=s3d.grid(fin_count, 1, FIN_THICKNESS + FIN_SPACING), z=BASE_HEIGHT)
+s3d.join(base, fins)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=BASE_HEIGHT)
+s3d.join(base, boss)
+s3d.hole(base, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=s3d.grid(3, 1, HOLE_SPACING))

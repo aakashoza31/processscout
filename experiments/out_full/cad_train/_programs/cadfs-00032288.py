@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 38.9
+EXTRUSION_DEPTH_EACH_SIDE = 25.4
+BODY_HEIGHT = 2 * EXTRUSION_DEPTH_EACH_SIDE
+HOLE_DIAMETER = 6.35
+X_LEFT = -7.19
+X_RIGHT = 22.4
+Y_BOTTOM = -18.77
+Y_TOP = 16.38
+
+body = s3d.cylinder("Drilled cylindrical body", 2 * OUTER_RADIUS, BODY_HEIGHT)
+s3d.hole(body, HOLE_DIAMETER, on=[(X_LEFT, Y_BOTTOM), (X_LEFT, Y_TOP), (X_RIGHT, Y_BOTTOM), (X_RIGHT, Y_TOP)])

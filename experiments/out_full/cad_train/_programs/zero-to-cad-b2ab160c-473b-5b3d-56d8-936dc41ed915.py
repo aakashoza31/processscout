@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 20.0
+TAPER_START = 60.0
+TAPER_HEIGHT = 10.0
+THICKNESS = 10.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 15.0
+EDGE_CHAMFER = 1.0
+RIB_HEIGHT = 5.0
+RIB_WIDTH = 8.0
+RIB_THICKNESS = 3.0
+RELIEF_RADIUS = 5.0
+RELIEF_CENTER_X = 40.0
+RELIEF_CENTER_Y = ARM_WIDTH / 2
+FIRST_HOLE_OFFSET = 10.0
+MAX_OFFSET = ARM_LENGTH - 10.0
+
+arm = s3d.extrude("arm", s3d.poly([(-ARM_LENGTH / 2, -ARM_WIDTH / 2), (ARM_LENGTH / 2, -ARM_WIDTH / 2), (ARM_LENGTH / 2, ARM_WIDTH / 2), (TAPER_START - ARM_LENGTH / 2, ARM_WIDTH / 2), (TAPER_START - ARM_LENGTH / 2, ARM_WIDTH / 2 - TAPER_HEIGHT), (-ARM_LENGTH / 2, ARM_WIDTH / 2 - TAPER_HEIGHT)]), THICKNESS)
+s3d.chamfer(arm, EDGE_CHAMFER, angle=30)
+s3d.hole(arm, HOLE_DIAMETER, on=[(-30, 0), (-15, 0), (0, 0), (15, 0), (30, 0)], csk=(HOLE_DIAMETER + 2 * EDGE_CHAMFER, 90))
+s3d.pocket(arm, s3d.circle(2 * RELIEF_RADIUS), depth=THICKNESS / 2, on=s3d.Frame((0, 0, THICKNESS)))
+s3d.chamfer(arm, EDGE_CHAMFER, edges="top")
+rib = s3d.at(s3d.box("underside_rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), x=0, y=0, z=-RIB_HEIGHT)
+s3d.join(arm, rib)

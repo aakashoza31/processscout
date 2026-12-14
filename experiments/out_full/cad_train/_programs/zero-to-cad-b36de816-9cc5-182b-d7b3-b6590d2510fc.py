@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 100.0
+PANEL_HEIGHT = 60.0
+PANEL_THICKNESS = 2.0
+RIB_WIDTH = 20.0
+RIB_HEIGHT = 4.0
+RIB_OFFSET_FROM_BOTTOM = 10.0
+HOLE_DIAMETER = 4.0
+HOLE_PITCH = 8.0
+BLIND_HOLE_DEPTH = 1.2
+THROUGH_HOLE_DIAMETER = 6.0
+CHAMFER_SIZE = 0.3
+
+panel = s3d.extrude("Panel", s3d.rect(PANEL_WIDTH, PANEL_HEIGHT), PANEL_THICKNESS)
+s3d.chamfer(panel, CHAMFER_SIZE, edges="top")
+rib_y = -PANEL_HEIGHT / 2 + RIB_OFFSET_FROM_BOTTOM + RIB_HEIGHT / 2
+rib = s3d.at(s3d.box("ReinforcingRib", RIB_WIDTH, RIB_HEIGHT, PANEL_THICKNESS), y=rib_y, z=PANEL_THICKNESS / 2)
+s3d.join(panel, rib)
+s3d.hole(panel, HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=s3d.grid(8, 1, HOLE_PITCH).move(x=-PANEL_WIDTH / 2 + 15, z=PANEL_THICKNESS))
+s3d.hole(panel, THROUGH_HOLE_DIAMETER, on=(0, PANEL_HEIGHT / 2 - 12))

@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OUTER_MAJOR_RADIUS = 44.45
+OUTER_MINOR_RADIUS = 31.75
+INNER_MAJOR_RADIUS = 31.75
+INNER_MINOR_RADIUS = 19.05
+EXTRUSION_DEPTH = 12.7
+
+outer = s3d.extrude("outer", s3d.ellipse(OUTER_MINOR_RADIUS * 2, OUTER_MAJOR_RADIUS * 2), EXTRUSION_DEPTH)
+inner = s3d.extrude("inner", s3d.ellipse(INNER_MINOR_RADIUS * 2, INNER_MAJOR_RADIUS * 2), EXTRUSION_DEPTH)
+s3d.cut(outer, inner)

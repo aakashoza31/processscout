@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 20.0
+ARM_THICKNESS = 10.0
+ROOT_CUTOUT_WIDTH = 12.0
+ROOT_CUTOUT_HEIGHT = 8.0
+SET_SCREW_HOLE_DIA = 3.0
+SET_SCREW_OFFSET = 15.0
+COUNTERBORE_DIA = 6.0
+COUNTERBORE_DEPTH = 2.0
+RIB_WIDTH = 4.0
+RIB_DEPTH = 3.0
+RIB_SPACING = 12.0
+CHAMFER_DIST = 1.0
+
+RIB_COUNT = int((ARM_LENGTH - 20) // RIB_SPACING)
+START_X = -ARM_LENGTH / 2 + 10 + RIB_SPACING / 2
+
+arm = s3d.box("Arm", ARM_LENGTH, ARM_WIDTH, ARM_THICKNESS)
+root_tool = s3d.box("Root cutout", ROOT_CUTOUT_WIDTH, ROOT_CUTOUT_HEIGHT, ARM_THICKNESS + 2 * CHAMFER_DIST)
+arm = s3d.cut(arm, root_tool)
+arm = s3d.chamfer(arm, CHAMFER_DIST)
+rib_tool = s3d.box("Rib pocket", RIB_WIDTH, RIB_DEPTH, RIB_DEPTH + 2 * CHAMFER_DIST)
+rib_frames = s3d.grid(RIB_COUNT, 1, RIB_SPACING).move(x=START_X, z=ARM_THICKNESS - RIB_DEPTH / 2)
+arm = s3d.cut(arm, s3d.at(rib_tool, on=rib_frames))
+screw_x = -ARM_LENGTH / 2 + SET_SCREW_OFFSET
+s3d.hole(arm, SET_SCREW_HOLE_DIA, cbore=(COUNTERBORE_DIA, COUNTERBORE_DEPTH), on=(screw_x, 0))

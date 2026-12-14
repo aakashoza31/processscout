@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 60.0
+PANEL_THICKNESS = 3.0
+TAB_WIDTH = 10.0
+TAB_HEIGHT = 20.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 15.0
+HOLE_SPACING_Y = 15.0
+CHAMFER_SIZE = 0.5
+TAB_HOLE_DIAMETER = 3.0
+
+panel = s3d.extrude("Panel", s3d.poly([
+    (-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -TAB_HEIGHT / 2),
+    (PANEL_WIDTH / 2 + TAB_WIDTH, -TAB_HEIGHT / 2),
+    (PANEL_WIDTH / 2 + TAB_WIDTH, TAB_HEIGHT / 2),
+    (PANEL_WIDTH / 2, TAB_HEIGHT / 2),
+    (PANEL_WIDTH / 2, PANEL_HEIGHT / 2),
+    (-PANEL_WIDTH / 2, PANEL_HEIGHT / 2),
+    (-PANEL_WIDTH / 2, TAB_HEIGHT / 2),
+    (-PANEL_WIDTH / 2 - TAB_WIDTH, TAB_HEIGHT / 2),
+    (-PANEL_WIDTH / 2 - TAB_WIDTH, -TAB_HEIGHT / 2),
+    (-PANEL_WIDTH / 2, -TAB_HEIGHT / 2),
+]), PANEL_THICKNESS)
+s3d.chamfer(panel, CHAMFER_SIZE, edges="side")
+s3d.hole(panel, HOLE_DIAMETER, on=s3d.grid(4, 3, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.hole(panel, TAB_HOLE_DIAMETER, on=[s3d.Frame((-PANEL_WIDTH / 2 - TAB_WIDTH / 2, 0, 0)), s3d.Frame((PANEL_WIDTH / 2 + TAB_WIDTH / 2, 0, 0))])

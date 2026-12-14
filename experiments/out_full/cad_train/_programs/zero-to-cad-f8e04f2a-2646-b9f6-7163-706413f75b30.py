@@ -1,0 +1,13 @@
+import sand3d as s3d
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 60.0
+PANEL_THICKNESS = 5.0
+CHAMFER = 0.5
+RIB_THICKNESS = 2.0
+RIB_WIDTH = 5.0
+RIB_MARGIN = 4.0
+panel = s3d.at(s3d.box("Panel", PANEL_WIDTH, PANEL_HEIGHT, PANEL_THICKNESS), z=RIB_THICKNESS)
+s3d.chamfer(panel, CHAMFER)
+a = s3d.box("Horizontal rib", PANEL_WIDTH - 2 * RIB_MARGIN, RIB_WIDTH, RIB_THICKNESS)
+b = s3d.box("Vertical rib", RIB_WIDTH, PANEL_HEIGHT - 2 * RIB_MARGIN, RIB_THICKNESS)
+s3d.join(panel, a, b)

@@ -1,0 +1,30 @@
+import sand3d as s3d
+import math
+
+FLANGE_OUTER_D = 80.0
+FLANGE_BASE_THK = 8.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 5.0
+POCKET_D = 30.0
+POCKET_DEPTH = 6.0
+COUNTERSINK_SHAFT_D = 6.0
+COUNTERSINK_DIAM = 12.0
+COUNTERSINK_ANGLE = 82.0
+HOLE_COUNT = 6
+HOLE_RADIUS = (FLANGE_OUTER_D / 2) - 8.0
+CHAMFER = 0.5
+
+COUNTERSINK_DEPTH = ((COUNTERSINK_DIAM - COUNTERSINK_SHAFT_D) / 2) / math.tan(math.radians(COUNTERSINK_ANGLE / 2))
+CUTTER_EXTRA_DEPTH = FLANGE_BASE_THK + RIB_HEIGHT
+CUTTER_EXTENSION = 1.0
+
+base = s3d.cylinder("Flange", FLANGE_OUTER_D, FLANGE_BASE_THK)
+rib_outer = s3d.cylinder("Rib outer", FLANGE_OUTER_D + RIB_WIDTH * 2, RIB_HEIGHT)
+rib_inner = s3d.cylinder("Rib inner", FLANGE_OUTER_D, RIB_HEIGHT + CUTTER_EXTENSION * 2)
+rib = s3d.cut(rib_outer, rib_inner)
+s3d.join(base, rib)
+
+s3d.pocket(base, s3d.circle(POCKET_D), depth=POCKET_DEPTH, on=base.face("top"))
+s3d.hole(base, COUNTERSINK_SHAFT_D, depth=FLANGE_BASE_THK, csk=(COUNTERSINK_DIAM, COUNTERSINK_ANGLE), on=s3d.ring(HOLE_COUNT, HOLE_RADIUS).move(z=FLANGE_BASE_THK))
+edge_cutter = s3d.at(s3d.cone("Outer edge cutter", FLANGE_OUTER_D, FLANGE_OUTER_D + CHAMFER + CUTTER_EXTENSION, CHAMFER + CUTTER_EXTENSION), z=FLANGE_BASE_THK - (CHAMFER + CUTTER_EXTENSION))
+s3d.cut(base, edge_cutter)

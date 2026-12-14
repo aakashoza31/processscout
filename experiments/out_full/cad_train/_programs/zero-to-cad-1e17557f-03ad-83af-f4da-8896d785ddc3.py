@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_WIDTH = 20.0
+RAIL_THICKNESS = 8.0
+RECESS_WIDTH = 60.0
+RECESS_HEIGHT = 12.0
+RECESS_DEPTH = 4.0
+HOLE_DIAMETER = 3.0
+HOLE_SPACING = 20.0
+NUM_HOLES = int((RAIL_LENGTH - 2 * HOLE_SPACING) // HOLE_SPACING) + 1
+EDGE_CHAMFER = 0.5
+RIB_HEIGHT = 4.0
+RIB_THICKNESS = 3.0
+RIB_OFFSET = 5.0
+
+rail = s3d.box("rail", RAIL_LENGTH, RAIL_WIDTH, RAIL_THICKNESS)
+s3d.pocket(rail, s3d.rect(RECESS_WIDTH, RECESS_HEIGHT), depth=RECESS_DEPTH, on=rail.face("top"))
+rib = s3d.box("rib", RIB_THICKNESS + RAIL_THICKNESS * 0.001, RAIL_WIDTH - 2 * RIB_OFFSET, RIB_HEIGHT)
+ribs = s3d.at(rib, x=-(RAIL_LENGTH / 2 + RIB_THICKNESS / 2 - RAIL_THICKNESS * 0.001), z=RAIL_THICKNESS / 2 - RIB_HEIGHT / 2)
+ribs_right = s3d.at(s3d.copy(rib), x=RAIL_LENGTH / 2 + RIB_THICKNESS / 2 - RAIL_THICKNESS * 0.001, z=RAIL_THICKNESS / 2 - RIB_HEIGHT / 2)
+s3d.join(rail, ribs, ribs_right)
+s3d.hole(rail, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES, 1, HOLE_SPACING))
+s3d.chamfer(rail, EDGE_CHAMFER, edges="top")

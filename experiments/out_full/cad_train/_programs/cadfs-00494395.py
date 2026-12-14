@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 50.59
+OUTER_HALF_HEIGHT = 33.73
+INNER_HALF_WIDTH = 43.43
+INNER_HALF_HEIGHT = 27.68
+BODY_DEPTH = 16
+RECESS_DEPTH = 10
+
+body = s3d.box("ParametricRecessedBlock", 2 * OUTER_HALF_WIDTH, 2 * OUTER_HALF_HEIGHT, BODY_DEPTH)
+s3d.pocket(body, s3d.rect(2 * INNER_HALF_WIDTH, 2 * INNER_HALF_HEIGHT), depth=RECESS_DEPTH, on=body.face("top"))

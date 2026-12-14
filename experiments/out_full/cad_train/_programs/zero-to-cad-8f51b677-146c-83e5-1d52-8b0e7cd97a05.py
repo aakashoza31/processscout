@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 70.0
+BLOCK_WIDTH = 50.0
+BLOCK_THICKNESS = 12.0
+POCKET_LENGTH = 30.0
+POCKET_WIDTH = 30.0
+POCKET_FILLET_RADIUS = 2.0
+POCKET_DEPTH = 6.0
+HOLE_DIAMETER = 6.0
+HOLE_PATTERN_RADIUS = 15.0
+HOLE_COUNT = 8
+TOP_CHAMFER = 0.8
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 8.0
+RIB_OFFSET = 20.0
+
+base = s3d.extrude("parametric_part", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, r=POCKET_FILLET_RADIUS), BLOCK_THICKNESS)
+s3d.pocket(base, s3d.rect(POCKET_LENGTH, POCKET_WIDTH, r=POCKET_FILLET_RADIUS), depth=POCKET_DEPTH)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_PATTERN_RADIUS))
+rib_x = BLOCK_LENGTH / 2 - RIB_OFFSET
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_HEIGHT, BLOCK_THICKNESS), x=rib_x, z=BLOCK_THICKNESS / 2)
+rib_other = s3d.transform(s3d.copy(ribs), mirror="x")
+s3d.join(base, ribs, rib_other)
+s3d.chamfer(base, TOP_CHAMFER, angle=30)

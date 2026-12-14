@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+CLAMP_LENGTH = 80.0
+CLAMP_WIDTH = 40.0
+CLAMP_THICKNESS = 15.0
+V_GROOVE_ANGLE = 60.0
+V_GROOVE_DEPTH = 8.0
+HOLE_DIAMETER = 10.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+RIB_HEIGHT = 5.0
+RIB_THICKNESS = 3.0
+RIB_SPACING = 15.0
+RIB_PROTRUSION = 3.0
+
+clamp = s3d.box("Clamp", CLAMP_LENGTH, CLAMP_WIDTH, CLAMP_THICKNESS)
+s3d.hole(clamp, HOLE_DIAMETER)
+ribs = s3d.at(
+    s3d.box("rib", RIB_THICKNESS, RIB_PROTRUSION, RIB_HEIGHT),
+    on=s3d.grid(5, 1, RIB_SPACING).move(y=CLAMP_WIDTH / 2 + RIB_PROTRUSION / 2),
+)
+s3d.join(clamp, ribs)
+s3d.chamfer(clamp, CHAMFER_DISTANCE, edges="bottom")
+s3d.fillet(clamp, FILLET_RADIUS, edges="top")

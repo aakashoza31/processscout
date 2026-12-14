@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 80.0
+BLOCK_DEPTH = 40.0
+BLOCK_HEIGHT = 20.0
+VERTICAL_CHAMFER = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_PITCH_X = 30.0
+HOLE_PITCH_Y = 20.0
+HOLE_ROWS = 2
+HOLE_COLS = 2
+GROOVE_PROFILE_RADIUS = 6.0
+GROOVE_DEPTH_FROM_FRONT = 12.0
+PATH_RADIUS = 45.0
+
+base = s3d.extrude("BaseBlock", s3d.rect(BLOCK_WIDTH, BLOCK_DEPTH, chamfer=VERTICAL_CHAMFER), BLOCK_HEIGHT)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_PITCH_X, HOLE_PITCH_Y))
+path = s3d.arc(center=(0, -42.28), r=PATH_RADIUS, start=141.04, end=398.96)
+tool = s3d.sweep("GrooveCutter", s3d.circle(GROOVE_PROFILE_RADIUS), path)
+s3d.cut(base, tool)

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BASE_RADIUS = 30.0
+BASE_HEIGHT = 8.0
+FRAME_THICKNESS = 4.0
+FRAME_HEIGHT = 10.0
+HOLE_DIAMETER = 6.0
+HOLE_COUNT = 6
+HOLE_CIRCLE_RADIUS = BASE_RADIUS + FRAME_THICKNESS / 2
+CHAMFER_DISTANCE = 0.5
+PILLAR_RADIUS = 8.0
+PILLAR_HEIGHT = BASE_HEIGHT + FRAME_HEIGHT
+BRIDGE_EXTRA = 0.5
+
+base = s3d.cylinder("base", BASE_RADIUS * 2, BASE_HEIGHT)
+bridge = s3d.cylinder("bridge", (BASE_RADIUS + BRIDGE_EXTRA) * 2, BASE_HEIGHT + BRIDGE_EXTRA)
+rim = s3d.tube("frame", (BASE_RADIUS + FRAME_THICKNESS) * 2, BASE_RADIUS * 2, FRAME_HEIGHT)
+rim = s3d.at(rim, z=BASE_HEIGHT)
+pillar = s3d.cylinder("pillar", PILLAR_RADIUS * 2, PILLAR_HEIGHT)
+s3d.join(base, bridge, rim, pillar)
+s3d.hole(base, HOLE_DIAMETER, depth=BASE_HEIGHT + FRAME_HEIGHT, on=s3d.ring(HOLE_COUNT, HOLE_CIRCLE_RADIUS))
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")

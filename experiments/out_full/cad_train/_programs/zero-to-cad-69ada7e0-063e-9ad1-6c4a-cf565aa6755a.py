@@ -1,0 +1,26 @@
+import sand3d as s3d
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+GUSSET_WIDTH = 30.0
+GUSSET_HEIGHT = 30.0
+CHAMFER_SIZE = 2.0
+HOLE_DIAMETER = 6.0
+HOLE_SPACING_X = 40.0
+HOLE_SPACING_Y = 30.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 20.0
+POCKET_LENGTH = 30.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = PLATE_THICKNESS - 2.0
+RIB_THICKNESS = 5.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 10.0
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+gusset = s3d.extrude("corner_gusset", s3d.poly([(GUSSET_WIDTH / 2, GUSSET_HEIGHT / 2), (PLATE_LENGTH / 2, GUSSET_HEIGHT / 2), (GUSSET_WIDTH / 2, PLATE_WIDTH / 2)]), PLATE_THICKNESS)
+s3d.join(plate, gusset)
+s3d.chamfer(plate, CHAMFER_SIZE, angle=45)
+s3d.pocket(plate, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=-HOLE_OFFSET_X, y=-HOLE_OFFSET_Y))
+ribs = s3d.at(s3d.box("reinforcement_rib", RIB_THICKNESS, PLATE_WIDTH - 2 * RIB_SPACING, RIB_HEIGHT), on=s3d.grid(2, 1, PLATE_LENGTH / 2))
+s3d.join(plate, s3d.at(ribs, z=PLATE_THICKNESS))

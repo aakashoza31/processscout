@@ -1,0 +1,13 @@
+import sand3d as s3d
+import math
+
+RADIUS = 24.01
+DEPTH = 67.564
+OFFSET_DISTANCE = 25.4
+DRAFT_ANGLE = 3.0
+
+DRAFT_RADIUS_CHANGE = DEPTH * math.tan(math.radians(DRAFT_ANGLE))
+END_RADIUS = RADIUS + DRAFT_RADIUS_CHANGE
+TOTAL_HEIGHT = 2 * DEPTH
+
+s3d.revolve("DraftedExtrusion", [(0, 0), (END_RADIUS, 0), (RADIUS, DEPTH), (END_RADIUS, TOTAL_HEIGHT), (0, TOTAL_HEIGHT)])

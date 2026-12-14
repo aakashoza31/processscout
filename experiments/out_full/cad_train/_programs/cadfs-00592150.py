@@ -1,0 +1,11 @@
+import sand3d as s3d
+LENGTH = 254.0
+HEIGHT = 12.7
+DEPTH = 127.0
+TROUGH_RADIUS = 7.62
+FIRST_TROUGH = 50.8
+TROUGH_PITCH = 76.2
+
+profile = s3d.poly([(0, 0), (LENGTH, 0), (LENGTH, HEIGHT), (FIRST_TROUGH + 2 * TROUGH_PITCH + TROUGH_RADIUS, HEIGHT), s3d.arc(center=(FIRST_TROUGH + 2 * TROUGH_PITCH, HEIGHT), r=TROUGH_RADIUS, start=360, end=180), (FIRST_TROUGH + TROUGH_PITCH + TROUGH_RADIUS, HEIGHT), s3d.arc(center=(FIRST_TROUGH + TROUGH_PITCH, HEIGHT), r=TROUGH_RADIUS, start=360, end=180), (FIRST_TROUGH + TROUGH_RADIUS, HEIGHT), s3d.arc(center=(FIRST_TROUGH, HEIGHT), r=TROUGH_RADIUS, start=360, end=180), (0, HEIGHT)])
+part = s3d.extrude("ParametricSolid", profile, DEPTH)
+s3d.at(part, x=-LENGTH / 2, y=-HEIGHT / 2)

@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 60.0
+PLATE_DEPTH = 30.0
+PLATE_THICKNESS = 5.0
+RECESS_WIDTH = 40.0
+RECESS_DEPTH = 20.0
+RECESS_HEIGHT = 3.0
+RECESS_CHAMFER = 2.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_SPACING = 25.0
+CLIP_THICKNESS = 1.5
+CLIP_HEIGHT = 12.0
+CLIP_SPAN = 50.0
+CLIP_END_EXTRA = 5.0
+CLIP_SLOT_MARGIN = 5.0
+CLIP_CHAMFER = 0.5
+
+plate = s3d.box("Result", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+raised = s3d.extrude("RaisedRecess", s3d.rect(RECESS_WIDTH, RECESS_DEPTH, chamfer=RECESS_CHAMFER), RECESS_HEIGHT)
+raised = s3d.at(raised, z=PLATE_THICKNESS - RECESS_HEIGHT)
+s3d.join(plate, raised)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))
+clip = s3d.extrude("ClipOuter", s3d.rect(CLIP_SPAN + 2 * CLIP_END_EXTRA, CLIP_HEIGHT), CLIP_THICKNESS)
+slot = s3d.extrude("ClipSlot", s3d.rect(CLIP_SPAN - 2 * CLIP_SLOT_MARGIN, CLIP_HEIGHT - 2 * CLIP_SLOT_MARGIN), CLIP_THICKNESS + CLIP_CHAMFER)
+s3d.cut(clip, slot)
+s3d.chamfer(clip, CLIP_CHAMFER, edges="all", angle=20)
+clip = s3d.at(clip, y=-PLATE_DEPTH / 2 - CLIP_THICKNESS / 2, z=PLATE_THICKNESS)
+s3d.join(plate, clip)

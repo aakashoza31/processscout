@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+FIRST_OFFSET = 25
+SECOND_OFFSET = 25
+BASE_Z = 0
+MIDDLE_Z = BASE_Z + FIRST_OFFSET
+TOP_Z = MIDDLE_Z + SECOND_OFFSET
+BASE_RADIUS = 28.26
+MIDDLE_RADIUS = 43.55
+TOP_RADIUS = 20
+FIRST_MID_RADIUS = 0.5 * (2 * BASE_RADIUS + (-BASE_RADIUS + MIDDLE_RADIUS) * 0.5 + (2 * BASE_RADIUS - 5 * BASE_RADIUS + 4 * MIDDLE_RADIUS - TOP_RADIUS) * 0.25 + (-BASE_RADIUS + 3 * BASE_RADIUS - 3 * MIDDLE_RADIUS + TOP_RADIUS) * 0.125)
+SECOND_MID_RADIUS = 0.5 * (2 * MIDDLE_RADIUS + (-BASE_RADIUS + TOP_RADIUS) * 0.5 + (2 * BASE_RADIUS - 5 * MIDDLE_RADIUS + 4 * TOP_RADIUS - TOP_RADIUS) * 0.25 + (-BASE_RADIUS + 3 * MIDDLE_RADIUS - 3 * TOP_RADIUS + TOP_RADIUS) * 0.125)
+
+bottom = s3d.at(s3d.circle(BASE_RADIUS * 2), z=BASE_Z)
+first_mid = s3d.at(s3d.circle(FIRST_MID_RADIUS * 2), z=FIRST_OFFSET / 2)
+middle = s3d.at(s3d.circle(MIDDLE_RADIUS * 2), z=MIDDLE_Z)
+second_mid = s3d.at(s3d.circle(SECOND_MID_RADIUS * 2), z=MIDDLE_Z + SECOND_OFFSET / 2)
+top = s3d.at(s3d.circle(TOP_RADIUS * 2), z=TOP_Z)
+shape = s3d.loft("Loft", bottom, first_mid, middle, second_mid, top, follow=True)

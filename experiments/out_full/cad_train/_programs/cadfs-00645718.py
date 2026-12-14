@@ -1,0 +1,19 @@
+import sand3d as s3d
+LOWER_RADIUS = 19.06
+UPPER_RADIUS = 18.74
+UPPER_X = -55.27
+UPPER_Z = 35.09
+EXTRUSION_DEPTH = 25.4
+UPPER_LINE_START_Y = 43.81
+UPPER_LINE_END_Y = -79.5
+UPPER_TRANSLATION_Y = UPPER_LINE_END_Y - UPPER_LINE_START_Y
+UPPER_Y_MIN = 25.4 + UPPER_TRANSLATION_Y
+Y_SHIFT = (25.4 + UPPER_Y_MIN + EXTRUSION_DEPTH) / 2
+X_SHIFT = -(UPPER_X - UPPER_RADIUS + LOWER_RADIUS) / 2
+Z_SHIFT = -(-LOWER_RADIUS + UPPER_Z + UPPER_RADIUS) / 2
+lower = s3d.at(s3d.cylinder('lower', 2*LOWER_RADIUS, EXTRUSION_DEPTH), x=X_SHIFT, y=-Y_SHIFT, z=Z_SHIFT, rx=90)
+upper = s3d.at(s3d.cylinder('upper', 2*UPPER_RADIUS, EXTRUSION_DEPTH), x=UPPER_X+X_SHIFT, y=UPPER_Y_MIN+EXTRUSION_DEPTH-Y_SHIFT, z=UPPER_Z+Z_SHIFT, rx=90)
+section_lower = s3d.at(s3d.circle(2*LOWER_RADIUS), x=X_SHIFT, y=-Y_SHIFT, z=Z_SHIFT, rx=90)
+section_upper = s3d.at(s3d.circle(2*UPPER_RADIUS), x=UPPER_X+X_SHIFT, y=UPPER_Y_MIN-Y_SHIFT, z=UPPER_Z+Z_SHIFT, rx=90)
+bridge = s3d.loft('bridge', section_lower, section_upper)
+s3d.join(lower, upper, bridge)

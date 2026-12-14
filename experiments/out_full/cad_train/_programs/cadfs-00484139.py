@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+TABLE_WIDTH = 711.2
+TABLE_DEPTH = 609.6
+TABLE_THICKNESS = 25.4
+LEG_WIDTH = 50.8
+LEG_DEPTH = 50.8
+LEG_LENGTH = 584.2
+
+table = s3d.at(s3d.box("table", TABLE_WIDTH, TABLE_DEPTH, TABLE_THICKNESS), z=LEG_LENGTH)
+legs = s3d.at(s3d.box("leg", LEG_WIDTH, LEG_DEPTH, LEG_LENGTH + TABLE_THICKNESS), on=s3d.grid(2, 2, TABLE_WIDTH - LEG_WIDTH, (TABLE_DEPTH - LEG_DEPTH) / 2).move(y=-(TABLE_DEPTH - LEG_DEPTH) / 4))
+s3d.join(table, legs)

@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 5
+INNER_HALF_WIDTH = 3
+STRIP_DEPTH = OUTER_HALF_WIDTH - INNER_HALF_WIDTH
+EXTRUSION_LENGTH = 504
+CHAMFER_WIDTH = 10
+WIDTH = 2 * OUTER_HALF_WIDTH
+
+part = s3d.extrude("Chamfered extruded strip", s3d.rect(WIDTH, STRIP_DEPTH), EXTRUSION_LENGTH)
+s3d.chamfer(part, min(CHAMFER_WIDTH, STRIP_DEPTH / 2), edges="side")

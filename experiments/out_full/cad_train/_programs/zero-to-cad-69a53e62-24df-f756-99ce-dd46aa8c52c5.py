@@ -1,0 +1,24 @@
+import sand3d as s3d
+OUTER_SIZE = 60.0
+LEG_WIDTH = 30.0
+THICKNESS = 8.0
+POCKET_WIDTH = 35.0
+POCKET_DEPTH = 4.0
+HOLE_DIAMETER = 9.0
+COUNTERSINK_DIAMETER = 14.0
+COUNTERSINK_ANGLE = 82.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 20.0
+RIB_THICKNESS = 5.0
+RIB_WIDTH = 10.0
+CHAMFER_DIST = 1.0
+
+base = s3d.box("base", OUTER_SIZE, OUTER_SIZE, THICKNESS)
+cutout = s3d.at(s3d.box("cutout", OUTER_SIZE - LEG_WIDTH, OUTER_SIZE - LEG_WIDTH, THICKNESS + RIB_THICKNESS), x=LEG_WIDTH / 2, y=LEG_WIDTH / 2)
+s3d.cut(base, cutout)
+rib_h = s3d.at(s3d.box("horizontal rib", OUTER_SIZE - LEG_WIDTH, RIB_WIDTH, RIB_THICKNESS), x=(OUTER_SIZE - LEG_WIDTH) / 2, y=-LEG_WIDTH / 2 - RIB_WIDTH / 2, z=THICKNESS)
+rib_v = s3d.at(s3d.box("vertical rib", RIB_WIDTH, OUTER_SIZE - LEG_WIDTH, RIB_THICKNESS), x=-LEG_WIDTH / 2 - RIB_WIDTH / 2, y=(OUTER_SIZE - LEG_WIDTH) / 2, z=THICKNESS)
+s3d.join(base, rib_h, rib_v)
+pocket = s3d.at(s3d.box("pocket cutter", POCKET_WIDTH, POCKET_WIDTH, THICKNESS + RIB_THICKNESS + POCKET_DEPTH), x=LEG_WIDTH / 2, y=LEG_WIDTH / 2, z=THICKNESS - POCKET_DEPTH)
+s3d.cut(base, pocket)
+s3d.chamfer(base, CHAMFER_DIST, angle=30.0)

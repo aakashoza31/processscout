@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+BASE_RADIUS = 14.75
+BASE_HOLE_RADIUS = 2.3
+BASE_HEIGHT = 18.0
+BOSS_RADIUS = 7.0
+BOSS_HOLE_RADIUS = BASE_HOLE_RADIUS
+BOSS_OFFSET_Y = -2.5
+BOSS_HEIGHT = 1.4
+
+base = s3d.cylinder("base", BASE_RADIUS * 2, BASE_HEIGHT)
+s3d.hole(base, BASE_HOLE_RADIUS * 2)
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT), y=BOSS_OFFSET_Y, z=BASE_HEIGHT)
+s3d.hole(boss, BOSS_HOLE_RADIUS * 2)

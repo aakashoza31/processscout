@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BODY_RADIUS = 20.0
+LIP_RADIUS = 35.0
+BODY_HEIGHT = 20.0
+LIP_HEIGHT = 5.0
+HOLE_DIA = 6.0
+HOLE_DEPTH = 22.0
+CHAMFER = 2.0
+TOP_SLOT_WIDTH = 4.0
+TOP_SLOT_LENGTH = 15.0
+MOUNT_HOLE_DIA = 3.0
+MOUNT_HOLE_RADIUS_OFFSET = 5.0
+MOUNT_HOLE_COUNT = 4
+
+TOTAL_HEIGHT = BODY_HEIGHT + LIP_HEIGHT
+MOUNT_HOLE_RADIUS = BODY_RADIUS - MOUNT_HOLE_RADIUS_OFFSET
+
+body = s3d.extrude("body", s3d.circle(BODY_RADIUS * 2), BODY_HEIGHT)
+lip = s3d.at(s3d.extrude("lip", s3d.circle(LIP_RADIUS * 2), LIP_HEIGHT), z=BODY_HEIGHT)
+s3d.join(body, lip)
+s3d.chamfer(body, CHAMFER)
+s3d.hole(body, HOLE_DIA, depth=HOLE_DEPTH, on=s3d.Frame((0, 0, TOTAL_HEIGHT)))
+slot = s3d.at(s3d.box("top slot", TOP_SLOT_LENGTH, TOP_SLOT_WIDTH, TOTAL_HEIGHT), z=0)
+s3d.cut(body, slot)
+s3d.hole(body, MOUNT_HOLE_DIA, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))

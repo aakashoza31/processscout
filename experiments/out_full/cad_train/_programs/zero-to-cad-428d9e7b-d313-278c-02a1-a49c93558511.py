@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+LENGTH = 100.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 0.5
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 12.0
+NUM_HOLES = 5
+SLOT_WIDTH = 10.0
+SLOT_HEIGHT = 5.0
+SLOT_DEPTH = 5.0
+
+CAVITY_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+CAVITY_HEIGHT = OUTER_HEIGHT - 2 * WALL_THICKNESS
+CAVITY_LENGTH = LENGTH - 2 * WALL_THICKNESS
+
+body = s3d.extrude("Enclosure", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT, r=FILLET_RADIUS), LENGTH)
+cavity = s3d.at(s3d.extrude("Interior cavity", s3d.rect(CAVITY_WIDTH, CAVITY_HEIGHT, r=FILLET_RADIUS), CAVITY_LENGTH), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+slot_frame = s3d.Frame((-OUTER_WIDTH / 2, 0, LENGTH / 2), normal=(-1, 0, 0), up=(0, 0, 1))
+s3d.pocket(body, s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), depth=SLOT_DEPTH, on=slot_frame)
+hole_frame = s3d.Frame((-2, OUTER_HEIGHT / 2 - WALL_THICKNESS / 2, LENGTH))
+s3d.hole(body, HOLE_DIAMETER, depth=LENGTH + 2 * WALL_THICKNESS, on=s3d.grid(NUM_HOLES, 1, HOLE_SPACING, on=hole_frame))

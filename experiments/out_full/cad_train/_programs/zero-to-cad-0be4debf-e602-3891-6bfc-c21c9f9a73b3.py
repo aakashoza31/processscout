@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+CORNER_FILLET_RADIUS = 2.0
+TOP_CHAMFER = 0.8
+RECESS_RADIUS = 20.0
+RECESS_DEPTH = 2.0
+COUNTERBORE_OUTER_DIA = 6.0
+COUNTERBORE_DEPTH = 2.5
+THROUGH_HOLE_DIA = 3.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_OFFSET_X = 30.0
+MOUNT_HOLE_OFFSET_Y = 20.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 15.0
+SLOT_WIDTH = 8.0
+SLOT_LENGTH = 20.0
+SLOT_OFFSET = PLATE_WIDTH / 2 - SLOT_WIDTH / 2 - 5.0
+
+plate = s3d.extrude("Base", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=CORNER_FILLET_RADIUS), PLATE_THICKNESS)
+s3d.chamfer(plate, TOP_CHAMFER, edges="top")
+s3d.pocket(plate, s3d.circle(RECESS_RADIUS * 2), depth=RECESS_DEPTH, on=plate.face("top"))
+s3d.hole(plate, THROUGH_HOLE_DIA, on=(RECESS_RADIUS, 0))
+s3d.hole(plate, COUNTERBORE_OUTER_DIA, depth=COUNTERBORE_DEPTH, on=plate.face("top").move(x=RECESS_RADIUS))
+s3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET_X, 2 * MOUNT_HOLE_OFFSET_Y))
+slot = s3d.extrude("Cable slot", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS)
+s3d.at(slot, y=SLOT_OFFSET, z=0)
+s3d.cut(plate, slot)

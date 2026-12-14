@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+PLATE_HALF_X = 135.0
+PLATE_HALF_Y = 100.0
+PLATE_THICKNESS = 3.0
+PLATE_OFFSET = 25.0
+SLOT_LENGTH = 30.25
+SLOT_WIDTH = 3.25
+HORIZONTAL_SLOT_Y = 88.25
+VERTICAL_SLOT_X = 123.25
+
+plate = s3d.box("PerforatedPlate", 2 * PLATE_HALF_X, 2 * PLATE_HALF_Y, PLATE_THICKNESS)
+s3d.hole(plate, SLOT_WIDTH, depth=PLATE_THICKNESS, on=s3d.grid(4, 1, 0).move(y=HORIZONTAL_SLOT_Y).move(x=0))

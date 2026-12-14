@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+MAJOR_RADIUS = 82.55
+MINOR_RADIUS = 49.51
+EXTRUSION_DEPTH = 4.1656
+SEGMENT_COUNT = 128
+
+s3d.extrude("EllipticalExtrusion", s3d.ellipse(MINOR_RADIUS * 2, MAJOR_RADIUS * 2), EXTRUSION_DEPTH)

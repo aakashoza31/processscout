@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40
+CAP_HEIGHT = 25
+WALL_THICKNESS = 3
+CENTRAL_HOLE_RADIUS = 15
+CENTRAL_HOLE_DEPTH = 20
+VENT_SLOT_WIDTH = 12
+VENT_SLOT_HEIGHT = 6
+VENT_SLOT_RADIUS = 2
+MOUNT_HOLE_DIA = 5
+MOUNT_HOLE_RADIUS = 30
+CHAMFER_DIST = 0.5
+
+cap = s3d.cylinder("Cap", 2 * OUTER_RADIUS, CAP_HEIGHT)
+s3d.cut(cap, s3d.at(s3d.cylinder("Cavity", 2 * (OUTER_RADIUS - WALL_THICKNESS), CAP_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS))
+s3d.chamfer(cap, CHAMFER_DIST, edges="top", angle=45)
+s3d.hole(cap, 2 * CENTRAL_HOLE_RADIUS, depth=CENTRAL_HOLE_DEPTH, on=cap.face("top"))
+s3d.hole(cap, MOUNT_HOLE_DIA, on=s3d.ring(4, MOUNT_HOLE_RADIUS))
+vent = s3d.extrude("Vent cutter", s3d.slot(VENT_SLOT_WIDTH, VENT_SLOT_HEIGHT), 2 * WALL_THICKNESS + WALL_THICKNESS / 100)
+vent = s3d.at(vent, x=OUTER_RADIUS - WALL_THICKNESS, y=0, z=CAP_HEIGHT / 2 - VENT_SLOT_HEIGHT / 2, ry=90)
+s3d.cut(cap, vent)

@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 60.0
+BLOCK_WIDTH = 40.0
+BLOCK_THICKNESS = 15.0
+BOSS_RADIUS = 8.0
+BOSS_HEIGHT = 6.0
+SIDE_HOLE_OFFSET = 20.0
+SIDE_HOLE_DIA = 6.0
+CBORE_RADIUS = 3.0
+CBORE_OUTER_RADIUS = 5.0
+CBORE_DEPTH = 3.0
+RIB_LENGTH = 50.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 2.0
+FILLET_RADIUS = 2.5
+CHAMFER_SIZE = 0.8
+
+part = s3d.at(s3d.extrude("Part", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH), BLOCK_THICKNESS), z=RIB_HEIGHT)
+s3d.fillet(part, FILLET_RADIUS, edges="side")
+rib = s3d.box("rib", RIB_LENGTH, RIB_THICKNESS, RIB_HEIGHT)
+s3d.join(part, rib)
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=RIB_HEIGHT + BLOCK_THICKNESS)
+s3d.chamfer(boss, CHAMFER_SIZE, edges="top")
+s3d.join(part, boss)
+s3d.hole(part, CBORE_RADIUS, cbore=(CBORE_OUTER_RADIUS, CBORE_DEPTH), on=[(-SIDE_HOLE_OFFSET, 0), (SIDE_HOLE_OFFSET, 0)])

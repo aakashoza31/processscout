@@ -1,0 +1,21 @@
+import sand3d as s3d
+CAM_OUTER_RADIUS = 23.0
+CAM_THICKNESS = 10.0
+ECCENTRIC_OFFSET = 6.0
+HUB_RADIUS = 8.0
+CENTRAL_HOLE_DIAMETER = 4.0
+SET_SCREW_DIAMETER = 2.5
+SET_SCREW_DEPTH = 7.0
+CHAMFER_DISTANCE = 0.8
+NOTCH_WIDTH = 5.0
+NOTCH_DEPTH = 2.0
+NOTCH_ANGLE = 30.0
+cam = s3d.cylinder("Cam", 2 * CAM_OUTER_RADIUS, CAM_THICKNESS)
+s3d.chamfer(cam, CHAMFER_DISTANCE)
+hub = s3d.at(s3d.cylinder("Hub", 2 * HUB_RADIUS, CAM_THICKNESS), x=-ECCENTRIC_OFFSET)
+s3d.join(cam, hub)
+s3d.hole(cam, CENTRAL_HOLE_DIAMETER, on=(-ECCENTRIC_OFFSET, 0))
+notch = s3d.at(s3d.box("Notch cutter", NOTCH_WIDTH, NOTCH_DEPTH, CAM_THICKNESS), x=CAM_OUTER_RADIUS - NOTCH_DEPTH / 2, z=CAM_THICKNESS / 2, rz=NOTCH_ANGLE)
+s3d.cut(cam, notch)
+screw_frames = [s3d.Frame((CAM_OUTER_RADIUS, HUB_RADIUS / 2, CAM_THICKNESS / 2), normal=(1, 0, 0), up=(0, 0, 1)), s3d.Frame((CAM_OUTER_RADIUS, -HUB_RADIUS / 2, CAM_THICKNESS / 2), normal=(1, 0, 0), up=(0, 0, 1))]
+s3d.hole(cam, SET_SCREW_DIAMETER, depth=SET_SCREW_DEPTH + CAM_THICKNESS, on=screw_frames)

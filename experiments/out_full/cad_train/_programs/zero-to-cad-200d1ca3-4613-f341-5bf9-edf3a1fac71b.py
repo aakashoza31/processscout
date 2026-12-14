@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+FLANGE_WIDTH = 80.0
+FLANGE_HEIGHT = 60.0
+BASE_THICKNESS = 5.0
+CORNER_RADIUS = 4.0
+FILLET_RADIUS = 2.0
+CHAMFER_SIZE = 0.5
+HOLE_DIAMETER = 3.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 20.0
+HOLE_ROWS = 3
+HOLE_COLS = 3
+TAB_WIDTH = 30.0
+TAB_HEIGHT = 10.0
+TAB_OFFSET = 5.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 12.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 8.0
+
+NUM_RIBS = int((FLANGE_HEIGHT - 2 * CORNER_RADIUS) // RIB_SPACING)
+base = s3d.extrude("parametric_flange", s3d.rect(FLANGE_WIDTH, FLANGE_HEIGHT, r=FILLET_RADIUS), BASE_THICKNESS)
+tab_center_y = FLANGE_HEIGHT / 2 + TAB_OFFSET + TAB_HEIGHT / 2
+tab = s3d.at(s3d.box("tab", TAB_WIDTH, TAB_HEIGHT, BASE_THICKNESS), y=tab_center_y)
+s3d.join(base, tab)
+rib_length = FLANGE_WIDTH - 2 * CORNER_RADIUS
+ribs = [s3d.at(s3d.box("rib", RIB_THICKNESS, rib_length, BASE_THICKNESS), y=-FLANGE_HEIGHT / 2 + CORNER_RADIUS + i * RIB_SPACING) for i in range(1, NUM_RIBS + 1)]
+s3d.join(base, ribs)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=BASE_THICKNESS - BOSS_HEIGHT)
+s3d.join(base, boss)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))

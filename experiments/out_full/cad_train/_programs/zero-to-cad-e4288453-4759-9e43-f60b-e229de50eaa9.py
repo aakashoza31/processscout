@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 5.0
+TAB_HEIGHT = 15.0
+TAB_LENGTH = 20.0
+HOLE_DIAMETER = 6.0
+HOLE_CLEARANCE = 6.5
+CBORE_DIAMETER = 9.0
+CBORE_DEPTH = 2.0
+HOLE_SPACING = 40.0
+CHAMFER_DISTANCE = 0.8
+RIB_THICKNESS = 2.0
+RIB_WIDTH = 5.0
+RIB_OFFSET_Y = 10.0
+
+plate = s3d.extrude("Bracket", s3d.poly([
+    (-PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, PLATE_WIDTH / 2 + TAB_HEIGHT),
+    (PLATE_LENGTH / 2 - TAB_LENGTH, PLATE_WIDTH / 2 + TAB_HEIGHT),
+    (PLATE_LENGTH / 2 - TAB_LENGTH, PLATE_WIDTH / 2),
+    (-PLATE_LENGTH / 2, PLATE_WIDTH / 2),
+]), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_CLEARANCE, depth=PLATE_THICKNESS, on=s3d.grid(2, 1, HOLE_SPACING).move(y=-PLATE_WIDTH / 4), cbore=(CBORE_DIAMETER, CBORE_DEPTH))
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="top")
+
+def rib(center_y):
+    return s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, PLATE_LENGTH - 20), RIB_THICKNESS), y=center_y, z=-RIB_THICKNESS)
+
+s3d.join(plate, rib(RIB_OFFSET_Y), rib(-RIB_OFFSET_Y))

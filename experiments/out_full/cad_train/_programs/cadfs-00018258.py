@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+HOLE_RADIUS = 24.11
+PLATE_DEPTH = 25.0
+X_LEFT = -70.38
+X_LEFT_TOP = -24.86
+X_RIGHT_TOP = 25.14
+X_RIGHT = 70.6
+Y_BOTTOM_LEFT = -64.97
+Y_LEFT_SHOULDER = 35.03
+Y_TOP = 59.68
+Y_RIGHT_SHOULDER = 34.92
+Y_BOTTOM_RIGHT = -65.08
+
+plate = s3d.extrude("Plate", s3d.poly([
+    (X_LEFT, Y_BOTTOM_LEFT),
+    (X_LEFT, Y_LEFT_SHOULDER),
+    (X_LEFT_TOP, Y_TOP),
+    (X_RIGHT_TOP, Y_TOP),
+    (X_RIGHT, Y_RIGHT_SHOULDER),
+    (X_RIGHT, Y_BOTTOM_RIGHT),
+]), PLATE_DEPTH)
+s3d.hole(plate, 2 * HOLE_RADIUS)

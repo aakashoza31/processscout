@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+CAP_OUTER_DIAMETER = 60.0
+CAP_HEIGHT = 30.0
+BASE_THICKNESS = 5.0
+WALL_THICKNESS = 3.0
+RIDGE_HEIGHT = 4.0
+RIDGE_OUTWARD = 2.0
+O_RING_GROOVE_DEPTH = 2.0
+O_RING_GROOVE_WIDTH = 3.0
+INNER_FILLET_RADIUS = 1.0
+OUTER_CHAMFER = 0.8
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_COUNT = 6
+MOUNT_HOLE_RADIUS = CAP_OUTER_DIAMETER / 2 - WALL_THICKNESS - 5.0
+
+outer_radius = CAP_OUTER_DIAMETER / 2
+inner_radius = outer_radius - WALL_THICKNESS
+total_height = BASE_THICKNESS + CAP_HEIGHT + RIDGE_HEIGHT
+body = s3d.cylinder("cap", CAP_OUTER_DIAMETER, BASE_THICKNESS + CAP_HEIGHT)
+ridge = s3d.at(s3d.cylinder("ridge", CAP_OUTER_DIAMETER + 2 * RIDGE_OUTWARD, RIDGE_HEIGHT), z=BASE_THICKNESS + CAP_HEIGHT)
+s3d.join(body, ridge)
+cavity = s3d.at(s3d.cylinder("inner cavity", 2 * inner_radius, total_height - BASE_THICKNESS + 1.0), z=BASE_THICKNESS)
+s3d.cut(body, cavity)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))
+s3d.chamfer(body, OUTER_CHAMFER, angle=20)

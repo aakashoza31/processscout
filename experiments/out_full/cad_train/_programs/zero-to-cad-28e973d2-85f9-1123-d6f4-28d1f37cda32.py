@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+MOLD_LENGTH = 80.0
+MOLD_WIDTH = 60.0
+MOLD_HEIGHT = 20.0
+CAVITY_MARGIN = 5.0
+CAVITY_LENGTH = MOLD_LENGTH - 2 * CAVITY_MARGIN
+CAVITY_WIDTH = MOLD_WIDTH - 2 * CAVITY_MARGIN
+CAVITY_HEIGHT = MOLD_HEIGHT - CAVITY_MARGIN
+RIB_BASE = 5.0
+RIB_HEIGHT = 8.0
+RIB_LENGTH = CAVITY_LENGTH
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET_X = MOLD_LENGTH / 2 - 12.0
+HOLE_OFFSET_Y = MOLD_WIDTH / 2 - 12.0
+
+mold = s3d.box("Mold", MOLD_LENGTH, MOLD_WIDTH, MOLD_HEIGHT)
+s3d.pocket(mold, s3d.rect(CAVITY_LENGTH, CAVITY_WIDTH), depth=CAVITY_HEIGHT, on=mold.face("top"))
+rib_y = CAVITY_WIDTH / 2 - RIB_BASE / 2
+rib_profile = s3d.poly([(-RIB_BASE / 2, 0), (RIB_BASE / 2, 0), (0, RIB_HEIGHT)])
+rib = s3d.extrude("Rib", rib_profile, RIB_LENGTH, on=s3d.Frame((-CAVITY_LENGTH / 2, rib_y, CAVITY_MARGIN), normal=(1, 0, 0), up=(0, 0, 1)))
+s3d.join(mold, rib)
+s3d.hole(mold, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))

@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 50.8
+PLATE_LENGTH = 152.4
+PLATE_THICKNESS = 5.334
+LARGE_HOLE_DIAMETER = 27.94
+SMALL_HOLE_DIAMETER = 4.064
+END_HOLE_DIAMETER = 6.35
+END_HOLE_X_OFFSET = 12.7
+END_HOLE_Y = 38.46
+
+# Explicit hole centres relative to the plate centre, rounded to 0.01 mm from the source layout.
+LARGE_HOLE_CENTRES = [(0, 50.8), (0, -12.7)]
+SMALL_HOLE_CENTRES = [(0.32, 68.76), (-17.96, 51.12), (-0.32, 32.84), (17.96, 50.38), (-0.52, 5.26), (-17.96, -13.72), (0.52, -31.66), (17.96, -13.22)]
+END_HOLE_CENTRES = [(-END_HOLE_X_OFFSET, END_HOLE_Y), (END_HOLE_X_OFFSET, END_HOLE_Y)]
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_LENGTH, PLATE_THICKNESS)
+s3d.hole(plate, LARGE_HOLE_DIAMETER, on=LARGE_HOLE_CENTRES)
+s3d.hole(plate, SMALL_HOLE_DIAMETER, on=SMALL_HOLE_CENTRES)
+s3d.hole(plate, END_HOLE_DIAMETER, on=END_HOLE_CENTRES)

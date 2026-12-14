@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 40.0
+INNER_RADIUS = 20.0
+HOUSING_LENGTH = 70.0
+TAPER_HEIGHT = 20.0
+TAPER_ANGLE = 10.0
+CAVITY_LENGTH = 25.0
+CAVITY_DIA = 16.0
+SLOT_WIDTH = 8.0
+SLOT_HEIGHT = 20.0
+SLOT_DEPTH = 5.0
+RIB_HEIGHT = 5.0
+
+housing = s3d.revolve("Housing", [(INNER_RADIUS, 0), (OUTER_RADIUS, 0), (OUTER_RADIUS, HOUSING_LENGTH - TAPER_HEIGHT), (OUTER_RADIUS - TAPER_HEIGHT * math.tan(math.radians(TAPER_ANGLE)), HOUSING_LENGTH), (INNER_RADIUS, HOUSING_LENGTH)])
+slot = s3d.box("slot", SLOT_DEPTH + OUTER_RADIUS, SLOT_WIDTH, SLOT_HEIGHT)
+slot = s3d.at(slot, x=OUTER_RADIUS - SLOT_DEPTH + (SLOT_DEPTH + OUTER_RADIUS) / 2, z=HOUSING_LENGTH / 2 - SLOT_HEIGHT / 2)
+s3d.cut(housing, slot)
+rib = s3d.cylinder("rib", CAVITY_DIA - 2, RIB_HEIGHT)
+rib = s3d.at(rib, z=HOUSING_LENGTH - RIB_HEIGHT)
+s3d.join(housing, rib)

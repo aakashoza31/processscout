@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 41.0
+CORNER_RADIUS = 5.0
+THICKNESS = 4.0
+OFFSET = 25.0
+OPENING_RADIUS = 19.0
+MOUNTING_HOLE_RADIUS = 1.7
+HOLE_OFFSET = 16.0
+
+frame = s3d.extrude("Frame", s3d.rect(OUTER_WIDTH, OUTER_WIDTH, r=CORNER_RADIUS), THICKNESS)
+s3d.at(frame, z=OFFSET)
+s3d.hole(frame, OPENING_RADIUS * 2)
+s3d.hole(frame, MOUNTING_HOLE_RADIUS * 2, on=s3d.grid(2, 2, HOLE_OFFSET * 2, HOLE_OFFSET * 2))

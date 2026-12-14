@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 60.0
+PLATE_THICKNESS = 5.0
+CORNER_RADIUS = 5.0
+CENTRAL_HOLE_WIDTH = 40.0
+CENTRAL_HOLE_HEIGHT = 30.0
+RIB_OFFSET = 4.0
+RIB_HEIGHT = 3.0
+INNER_FILLET_RADIUS = 1.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_OFFSET = 10.0
+CHAMFER_SIZE = 0.8
+
+base = s3d.extrude("Base", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, r=CORNER_RADIUS), PLATE_THICKNESS)
+rib_profile = s3d.rect(PLATE_WIDTH - 2 * RIB_OFFSET, PLATE_HEIGHT - 2 * RIB_OFFSET, r=CORNER_RADIUS - RIB_OFFSET)
+rib = s3d.extrude("Peripheral_Rib", rib_profile, RIB_HEIGHT, on=base.face("top").offset(-0.1))
+s3d.join(base, rib)
+s3d.pocket(base, s3d.rect(CENTRAL_HOLE_WIDTH, CENTRAL_HOLE_HEIGHT, r=INNER_FILLET_RADIUS), depth=PLATE_THICKNESS + RIB_HEIGHT + 1.0, on=base.face("top"))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, depth=PLATE_THICKNESS + RIB_HEIGHT + 1.0, on=s3d.grid(2, 2, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET, PLATE_HEIGHT - 2 * MOUNT_HOLE_OFFSET))
+s3d.chamfer(base, CHAMFER_SIZE, edges="bottom", angle=80.0)

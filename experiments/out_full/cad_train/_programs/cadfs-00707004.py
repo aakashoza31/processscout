@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 304.8
+OUTER_DEPTH = 304.8
+OUTER_HEIGHT = 304.8
+WALL_THICKNESS = 25.4
+BOTTOM_THICKNESS = 25.4
+
+box = s3d.extrude("ParametricOpenBox", s3d.rect(OUTER_WIDTH, OUTER_DEPTH), OUTER_HEIGHT)
+s3d.pocket(box, s3d.rect(OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_DEPTH - 2 * WALL_THICKNESS), OUTER_HEIGHT - BOTTOM_THICKNESS, on=box.face("top"))

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 20.0
+GROOVE_WIDTH = 30.0
+GROOVE_LENGTH = 50.0
+GROOVE_DEPTH = 5.0
+CHAMFER_DIST = 2.0
+LOFT_STEPS = 3
+STEP_HEIGHT = 4.0
+
+plate = s3d.extrude("BasePlate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_DIST), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(GROOVE_WIDTH, GROOVE_LENGTH, chamfer=CHAMFER_DIST), depth=GROOVE_DEPTH)
+sections = [
+    s3d.at(s3d.rect(GROOVE_WIDTH, GROOVE_LENGTH), z=PLATE_THICKNESS - GROOVE_DEPTH),
+    s3d.at(s3d.rect(GROOVE_WIDTH * 0.8, GROOVE_LENGTH * 0.9), z=PLATE_THICKNESS - GROOVE_DEPTH + STEP_HEIGHT),
+    s3d.at(s3d.rect(GROOVE_WIDTH * 0.6, GROOVE_LENGTH * 0.8), z=PLATE_THICKNESS - GROOVE_DEPTH + 2 * STEP_HEIGHT),
+    s3d.at(s3d.circle(GROOVE_WIDTH), z=PLATE_THICKNESS - GROOVE_DEPTH + 3 * STEP_HEIGHT),
+]
+transition = s3d.loft("LoftTransition", *sections)
+s3d.join(plate, transition)

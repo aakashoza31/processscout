@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 8.0
+RIB_WIDTH = 12.0
+RIB_HEIGHT = 3.0
+CUTOUT_LENGTH = 30.0
+CUTOUT_WIDTH = 20.0
+HOLE_DIAMETER = 5.5
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+HOLE_ROWS = 2
+HOLE_COLUMNS = 3
+CHAMFER_DISTANCE = 2.0
+
+POCKET_WIDTH = RIB_WIDTH + 6.0
+POCKET_LENGTH = PLATE_LENGTH - 10.0
+POCKET_DEPTH = PLATE_THICKNESS / 2
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_DISTANCE), PLATE_THICKNESS)
+s3d.cut(plate, s3d.extrude("opening", s3d.rect(CUTOUT_LENGTH, CUTOUT_WIDTH, chamfer=CHAMFER_DISTANCE), 30, on=s3d.Frame((0, 0, -10))))
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, PLATE_LENGTH, RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, rib)
+s3d.cut(plate, s3d.at(s3d.extrude("opening", s3d.rect(CUTOUT_LENGTH, CUTOUT_WIDTH), 30), z=-10))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COLUMNS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.pocket(plate, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=POCKET_DEPTH, on=plate.face("bottom"))

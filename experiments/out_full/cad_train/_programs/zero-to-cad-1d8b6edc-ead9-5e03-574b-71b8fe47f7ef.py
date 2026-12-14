@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+PROFILE_RADIUS = 5.0
+S_WIDTH = 60.0
+S_HEIGHT = 30.0
+BASE_LENGTH = 20.0
+BASE_WIDTH = 30.0
+BASE_THICKNESS = 5.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 12.0
+
+base = s3d.extrude("Base", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_THICKNESS)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")
+s3d.fillet(base, FILLET_RADIUS, edges="side")
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING))

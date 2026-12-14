@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_HEIGHT = 8.0
+FRAME_OFFSET = 5.0
+HOLE_DIAMETER = 4.0
+HOLE_CLEARANCE = 0.5
+RING_RADIUS = 30.0
+NUM_HOLES = 10
+CHAMFER_DIST = 0.5
+FILLET_RADIUS = 1.0
+
+base = s3d.extrude("base", s3d.rect(BASE_LENGTH - 2 * CHAMFER_DIST, BASE_WIDTH - 2 * CHAMFER_DIST, r=FILLET_RADIUS), CHAMFER_DIST)
+upper = s3d.extrude("upper", s3d.rect(BASE_LENGTH, BASE_WIDTH, r=FILLET_RADIUS), BASE_THICKNESS - CHAMFER_DIST, on=s3d.Frame((0, 0, CHAMFER_DIST)))
+frame = s3d.extrude("frame", s3d.rect(BASE_LENGTH, BASE_WIDTH, r=FILLET_RADIUS), FRAME_HEIGHT, on=s3d.Frame((0, 0, BASE_THICKNESS)))
+s3d.join(base, upper, frame)
+pocket = s3d.extrude("pocket", s3d.rect(BASE_LENGTH - 2 * FRAME_OFFSET, BASE_WIDTH - 2 * FRAME_OFFSET), FRAME_HEIGHT + BASE_THICKNESS, on=s3d.Frame((0, 0, BASE_THICKNESS)))
+s3d.cut(base, pocket)
+s3d.hole(base, HOLE_DIAMETER + 2 * HOLE_CLEARANCE, on=s3d.ring(NUM_HOLES, RING_RADIUS), depth=BASE_THICKNESS + FRAME_HEIGHT)

@@ -1,0 +1,16 @@
+import sand3d as s3d
+ROOF_RADIUS = 3.54
+RIGHT_WALL_X = 3.44
+BODY_DEPTH = 10.0
+EXTRUDE_DEPTH = 3.0
+EXTRUDE_OFFSET = 25.0
+
+profile = s3d.poly([
+    (-ROOF_RADIUS, -BODY_DEPTH + (BODY_DEPTH - ROOF_RADIUS) / 2),
+    (RIGHT_WALL_X, -BODY_DEPTH + (BODY_DEPTH - ROOF_RADIUS) / 2),
+    (RIGHT_WALL_X, (BODY_DEPTH - ROOF_RADIUS) / 2),
+    (ROOF_RADIUS, (BODY_DEPTH - ROOF_RADIUS) / 2),
+    (0.0, ROOF_RADIUS + (BODY_DEPTH - ROOF_RADIUS) / 2),
+    (-ROOF_RADIUS, (BODY_DEPTH - ROOF_RADIUS) / 2),
+])
+body = s3d.extrude("ExtrudedSketch", profile, EXTRUDE_DEPTH)

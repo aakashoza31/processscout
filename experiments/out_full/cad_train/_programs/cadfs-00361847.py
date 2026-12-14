@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BAR_WIDTH = 13.97
+BAR_LENGTH = 190.5
+BAR_HEIGHT = 13.97
+HOLE_CENTER_X = 6.66
+HOLE_CENTER_Y = 183.55
+HOLE_RADIUS = 2.6
+HOLE_DEPTH = 25.4
+
+bar = s3d.box("Extruded rectangular body", BAR_WIDTH, BAR_LENGTH, BAR_HEIGHT)
+s3d.hole(bar, HOLE_RADIUS * 2, on=(HOLE_CENTER_X - BAR_WIDTH / 2, HOLE_CENTER_Y - BAR_LENGTH / 2), depth=HOLE_DEPTH)

@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 1447.8
+PLATE_HALF_WIDTH = 476.25
+PLATE_THICKNESS = 25.4
+SUPPORT_HEIGHT = 736.6
+SUPPORT_OFFSET = 25.4
+SUPPORT_X_OUTER = -1409.7
+SUPPORT_X_INNER = -1308.1
+SUPPORT_Y_OUTER = 438.15
+SUPPORT_Y_STEP = 394.73
+SUPPORT_Y_INNER = 336.55
+SUPPORT_X_STEP = -1366.28
+
+plate = s3d.at(s3d.box("Part", PLATE_LENGTH, 2 * PLATE_HALF_WIDTH, PLATE_THICKNESS), z=SUPPORT_HEIGHT)
+support_profile = s3d.poly([
+    (SUPPORT_X_OUTER + PLATE_LENGTH / 2, SUPPORT_Y_OUTER),
+    (SUPPORT_X_INNER + PLATE_LENGTH / 2, SUPPORT_Y_OUTER),
+    (SUPPORT_X_INNER + PLATE_LENGTH / 2, SUPPORT_Y_STEP),
+    (SUPPORT_X_STEP + PLATE_LENGTH / 2, SUPPORT_Y_STEP),
+    (SUPPORT_X_STEP + PLATE_LENGTH / 2, SUPPORT_Y_INNER),
+    (SUPPORT_X_OUTER + PLATE_LENGTH / 2, SUPPORT_Y_INNER),
+])
+support = s3d.extrude("Support", support_profile, SUPPORT_HEIGHT)
+support = s3d.transform(support, z=0)
+mirror_support = s3d.transform(s3d.copy(support), mirror="y")
+s3d.join(plate, support, mirror_support)

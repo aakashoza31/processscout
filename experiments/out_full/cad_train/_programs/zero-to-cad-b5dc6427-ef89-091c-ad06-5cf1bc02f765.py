@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 60.0
+PLATE_THICKNESS = 8.0
+POCKET_WIDTH = 40.0
+POCKET_HEIGHT = 30.0
+POCKET_DEPTH = 4.0
+RIB_WIDTH = 70.0
+RIB_HEIGHT = 5.0
+RIB_THICKNESS = 2.0
+CHAMFER = 0.8
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET = 20.0
+
+plate = s3d.box("WallMountAdapterPlate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), z=-RIB_THICKNESS)
+s3d.join(plate, rib)
+s3d.pocket(plate, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, on=[(0, 0), (HOLE_OFFSET, 0), (-HOLE_OFFSET, 0), (0, HOLE_OFFSET), (0, -HOLE_OFFSET)])

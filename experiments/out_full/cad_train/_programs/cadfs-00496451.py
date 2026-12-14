@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BASE_LENGTH = 54.21
+BASE_HEIGHT = 37.16
+SLOPE_TOP_X = 34.98
+BASE_DEPTH = 25.4
+FLANGE_OFFSET = 6.35
+FLANGE_RIGHT = 64.65
+FLANGE_TOP = 43.51
+FLANGE_DEPTH = 6.35
+HOLE_RADIUS = 6.5
+HOLE_Y = 18.58
+HOLE_Z = 13.7
+
+base = s3d.extrude("Part", s3d.poly([(0, 0), (BASE_LENGTH, 0), (SLOPE_TOP_X, BASE_HEIGHT), (0, BASE_HEIGHT)]), BASE_DEPTH)
+flange = s3d.at(s3d.extrude("Flange", s3d.poly([(-FLANGE_OFFSET, -FLANGE_OFFSET), (FLANGE_RIGHT, -FLANGE_OFFSET), (SLOPE_TOP_X + FLANGE_OFFSET, FLANGE_TOP), (-FLANGE_OFFSET, FLANGE_TOP)]), FLANGE_DEPTH), z=BASE_DEPTH)
+s3d.join(base, flange)
+s3d.hole(base, 2 * HOLE_RADIUS, on=s3d.Frame((0, HOLE_Y, HOLE_Z), normal=(1, 0, 0)))

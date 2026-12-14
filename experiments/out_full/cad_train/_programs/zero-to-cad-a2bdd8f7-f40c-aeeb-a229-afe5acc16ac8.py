@@ -1,0 +1,29 @@
+import sand3d as s3d
+OUTER_WIDTH = 80.0
+OUTER_HEIGHT = 40.0
+CHANNEL_LENGTH = 60.0
+WALL_THICKNESS = 5.0
+FILLET_RADIUS = 3.0
+SIDE_SLOT_WIDTH = 12.0
+SIDE_SLOT_HEIGHT = 20.0
+CHAMFER_SIZE = 1.0
+MOUNT_HOLE_DIA = 6.0
+MOUNT_HOLE_SPACING = 40.0
+BOSS_DIA = 15.0
+BOSS_DEPTH = 10.0
+INNER_FILLET_RADIUS = 0.5
+INNER_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+INNER_HEIGHT = OUTER_HEIGHT - 2 * WALL_THICKNESS
+CUTTER_EXTRA = WALL_THICKNESS + CHAMFER_SIZE
+CUTTER_DEPTH = CHANNEL_LENGTH + 2 * CUTTER_EXTRA
+body = s3d.box("Parametric channel solid", OUTER_WIDTH, OUTER_HEIGHT, CHANNEL_LENGTH)
+s3d.chamfer(body, CHAMFER_SIZE, angle=30)
+inner = s3d.box("internal channel cutter", INNER_WIDTH, INNER_HEIGHT, CUTTER_DEPTH)
+inner = s3d.at(inner, z=-CUTTER_EXTRA)
+s3d.cut(body, inner)
+slot = s3d.box("side slot cutter", CUTTER_DEPTH, SIDE_SLOT_WIDTH, SIDE_SLOT_HEIGHT)
+slot = s3d.at(slot, x=OUTER_WIDTH / 2, y=0, z=CHANNEL_LENGTH / 2 - SIDE_SLOT_HEIGHT / 2)
+s3d.cut(body, slot)
+boss = s3d.cylinder("recessed boss", BOSS_DIA, BOSS_DEPTH)
+boss = s3d.at(boss, x=-OUTER_WIDTH / 2 + WALL_THICKNESS / 2, z=CHANNEL_LENGTH - BOSS_DEPTH)
+s3d.join(body, boss)

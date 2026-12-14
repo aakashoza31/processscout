@@ -1,0 +1,17 @@
+import sand3d as s3d
+LENGTH = 80.0
+WIDTH = 40.0
+BASE_THICKNESS = 8.0
+STEP_WIDTH = 12.0
+SIDE_WALL_HEIGHT = 12.0
+HOLE_DIAMETER = 4.6
+TAP_DIAMETER = 3.3
+HOLE_SPACING = 20.0
+HOLE_COUNT = 3
+FILLET_RADIUS = 2.0
+CHAMFER_SIZE = 0.8
+base = s3d.box("Bracket", LENGTH, WIDTH, BASE_THICKNESS)
+wall = s3d.at(s3d.box("Raised strip", LENGTH, STEP_WIDTH, SIDE_WALL_HEIGHT), y=WIDTH / 2 - STEP_WIDTH / 2)
+s3d.join(base, wall)
+s3d.hole(base, TAP_DIAMETER, depth=WIDTH + BASE_THICKNESS + SIDE_WALL_HEIGHT, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING).turn(rx=90))
+s3d.chamfer(base, CHAMFER_SIZE)

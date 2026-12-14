@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+CYLINDER_RADIUS = 101.6
+CYLINDER_LENGTH = 2895.6
+SQUARE_SIDE = 2.0 * 63.5
+FEATURE_DEPTH = 101.6
+FEATURE_OFFSET = 25.4
+
+body = s3d.cylinder("CylindricalBody", 2 * CYLINDER_RADIUS, CYLINDER_LENGTH)
+boss = s3d.at(s3d.box("SquareExtrusion", SQUARE_SIDE, SQUARE_SIDE, FEATURE_DEPTH), z=CYLINDER_LENGTH - FEATURE_OFFSET)
+s3d.join(body, boss)

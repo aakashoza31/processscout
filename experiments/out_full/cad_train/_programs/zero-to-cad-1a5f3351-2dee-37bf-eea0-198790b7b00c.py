@@ -1,0 +1,34 @@
+import sand3d as s3d
+
+HOUSING_LENGTH = 80.0
+HOUSING_WIDTH = 40.0
+HOUSING_HEIGHT = 30.0
+WALL_THICKNESS = 3.0
+SLOT_WIDTH = 4.0
+NUM_SLOTS = 5
+SLOT_SPACING = (HOUSING_WIDTH - 2 * WALL_THICKNESS - NUM_SLOTS * SLOT_WIDTH) / (NUM_SLOTS - 1)
+SLOT_LENGTH = HOUSING_LENGTH - 2 * WALL_THICKNESS
+BORE_DIAMETER = 15.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_SPACING = 25.0
+CHAMFER_SIZE = 1.5
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = WALL_THICKNESS + 4.0
+CUTTER_EXTRA = WALL_THICKNESS
+CUTTER_DEPTH = WALL_THICKNESS + 2 * CUTTER_EXTRA
+
+housing = s3d.box("Housing", HOUSING_WIDTH, HOUSING_HEIGHT, HOUSING_LENGTH)
+s3d.chamfer(housing, CHAMFER_SIZE, edges="side", angle=30)
+interior = s3d.box("Interior", HOUSING_WIDTH - 2 * WALL_THICKNESS, HOUSING_HEIGHT - 2 * WALL_THICKNESS, HOUSING_LENGTH)
+s3d.cut(housing, interior)
+slot_frames = s3d.grid(NUM_SLOTS, 1, SLOT_WIDTH + SLOT_SPACING).move(x=-HOUSING_WIDTH / 2 + WALL_THICKNESS + SLOT_WIDTH / 2, y=HOUSING_HEIGHT / 2 - WALL_THICKNESS / 2, z=HOUSING_LENGTH / 2)
+s3d.cut(housing, s3d.at(s3d.box("Vent cutters", SLOT_WIDTH, CUTTER_DEPTH, SLOT_LENGTH), on=slot_frames))
+slot_frames = s3d.grid(NUM_SLOTS, 1, SLOT_WIDTH + SLOT_SPACING).move(x=-HOUSING_WIDTH / 2 + WALL_THICKNESS + SLOT_WIDTH / 2, y=-(HOUSING_HEIGHT / 2 - WALL_THICKNESS / 2), z=HOUSING_LENGTH / 2)
+s3d.cut(housing, s3d.at(s3d.box("Vent cutters", SLOT_WIDTH, CUTTER_DEPTH, SLOT_LENGTH), on=slot_frames))
+rail = s3d.box("Rail", HOUSING_LENGTH, RIB_THICKNESS, RIB_HEIGHT)
+rail_opening = s3d.box("Rail opening", HOUSING_LENGTH + CUTTER_EXTRA, RIB_THICKNESS / 2, RIB_HEIGHT / 2)
+s3d.cut(rail, rail_opening)
+rail = s3d.at(rail, x=HOUSING_WIDTH / 2 + HOUSING_LENGTH / 2, z=HOUSING_LENGTH / 2)
+other_rail = s3d.transform(s3d.copy(rail), mirror="x")
+s3d.join(housing, rail, other_rail)
+s3d.at(housing, z=HOUSING_LENGTH / 2)

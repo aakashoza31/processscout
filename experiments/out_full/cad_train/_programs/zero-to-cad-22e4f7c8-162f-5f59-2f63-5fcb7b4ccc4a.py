@@ -1,0 +1,25 @@
+import sand3d as s3d
+ARM_LENGTH = 40.0
+ARM_WIDTH = 20.0
+THICKNESS = 10.0
+CORNER_CHAMFER = 2.0
+CLEARANCE_HOLE_DIA = 6.0
+CLEARANCE_OFFSET = 30.0
+THREAD_HOLE_DIA = 8.0
+THREAD_HOLE_LENGTH = 15.0
+THREAD_RECESS = 2.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 3.0
+RIB_DEPTH = THICKNESS / 2
+POCKET_SIZE = 10.0
+POCKET_DEPTH = THICKNESS / 2
+CORNER_CUT = ARM_LENGTH - ARM_WIDTH / 2
+BASE_WIDTH = 2 * ARM_LENGTH
+
+base = s3d.extrude("Base", s3d.rect(BASE_WIDTH, BASE_WIDTH), THICKNESS)
+cutters = s3d.at(s3d.box("Corner cutter", CORNER_CUT, CORNER_CUT, THICKNESS), on=s3d.grid(2, 2, CORNER_CUT, CORNER_CUT))
+s3d.cut(base, cutters)
+ribs = s3d.at(s3d.box("Underside rib", RIB_WIDTH, RIB_HEIGHT, RIB_DEPTH), on=s3d.ring(4, ARM_LENGTH-RIB_WIDTH/2), z=0)
+s3d.join(base, ribs)
+s3d.hole(base, CLEARANCE_HOLE_DIA, on=s3d.ring(4, CLEARANCE_OFFSET), depth=THICKNESS)
+s3d.fillet(base, CORNER_CHAMFER, edges="side")

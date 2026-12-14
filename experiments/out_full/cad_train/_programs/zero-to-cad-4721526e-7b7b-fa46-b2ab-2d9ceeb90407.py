@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 6.0
+STEP_OUTER_LENGTH = 80.0
+STEP_OUTER_WIDTH = 60.0
+STEP_INNER_LENGTH = 60.0
+STEP_INNER_WIDTH = 40.0
+STEP_DEPTH_OUTER = 2.0
+STEP_DEPTH_INNER = 4.0
+RIB_THICKNESS = 3.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 2.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET = 10.0
+CHAMFER_DISTANCE = 1.0
+
+plate = s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(STEP_OUTER_LENGTH, STEP_OUTER_WIDTH), depth=PLATE_THICKNESS - 1.0, on=plate.face("top"))
+s3d.pocket(plate, s3d.rect(STEP_INNER_LENGTH, STEP_INNER_WIDTH), depth=PLATE_THICKNESS, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_OFFSET, PLATE_WIDTH - 2 * HOLE_OFFSET))
+rib_x = PLATE_LENGTH / 2 - RIB_THICKNESS / 2 - 5
+rib_y = PLATE_WIDTH / 2 - RIB_WIDTH / 2 - 5
+rib = s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.grid(2, 2, 2 * rib_x, 2 * rib_y), z=PLATE_THICKNESS)
+s3d.join(plate, ribs)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="top")

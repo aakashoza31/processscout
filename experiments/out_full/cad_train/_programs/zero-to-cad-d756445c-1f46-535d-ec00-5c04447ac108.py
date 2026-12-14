@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BASE_RADIUS = 20.0
+SPACER_HEIGHT = 10.0
+SHOULDER_HEIGHT = 12.0
+SHOULDER_TOP_RADIUS = 10.0
+FILLET_RADIUS = 1.0
+SLOT_WIDTH = 4.0
+SLOT_DEPTH = 0.8 * SPACER_HEIGHT
+HOLE_DIA = 3.0
+HOLE_SPACING = 30.0
+CHAMFER_DIST = 0.5
+
+body = s3d.at(s3d.cone("Spacer", 2 * BASE_RADIUS, SHOULDER_HEIGHT, d2=2 * SHOULDER_TOP_RADIUS), z=SPACER_HEIGHT)
+slot = s3d.at(s3d.box("slot cutter", SLOT_WIDTH, SLOT_DEPTH, 2 * SHOULDER_HEIGHT), z=0)
+s3d.cut(body, slot)
+s3d.hole(body, HOLE_DIA, on=s3d.grid(2, 1, HOLE_SPACING))
+s3d.chamfer(body, CHAMFER_DIST, edges="top")

@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+INNER_DIAMETER = 47.0
+COLLAR_THICKNESS = 10.0
+OUTER_DIAMETER = 70.0
+SET_SCREW_SLOT_WIDTH = 8.0
+SET_SCREW_SLOT_DEPTH = 4.0
+CHAMFER_DISTANCE = 0.5
+INNER_FILLET_RADIUS = 0.5
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_COUNT = 4
+
+collar = s3d.extrude("Collar", s3d.circle(OUTER_DIAMETER), COLLAR_THICKNESS)
+s3d.hole(collar, INNER_DIAMETER)
+slot_length = SET_SCREW_SLOT_DEPTH + COLLAR_THICKNESS
+slot = s3d.extrude("set screw slot", s3d.rect(slot_length, SET_SCREW_SLOT_WIDTH), COLLAR_THICKNESS)
+slot = s3d.at(slot, x=OUTER_DIAMETER / 2 - SET_SCREW_SLOT_DEPTH / 2 + COLLAR_THICKNESS / 2)
+s3d.cut(collar, slot)
+s3d.hole(collar, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, (INNER_DIAMETER / 2 + OUTER_DIAMETER / 2) / 2))
+s3d.chamfer(collar, CHAMFER_DISTANCE + INNER_FILLET_RADIUS, edges="all", angle=25)

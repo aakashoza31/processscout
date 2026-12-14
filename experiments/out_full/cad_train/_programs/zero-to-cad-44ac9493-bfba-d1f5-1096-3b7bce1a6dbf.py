@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 40.0
+SPACER_HEIGHT = 20.0
+CENTRAL_HOLE_DIAMETER = 10.0
+COUNTERSINK_HOLE_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 8.0
+COUNTERSINK_ANGLE = 82.0
+PATTERN_RADIUS = 12.0
+SLOT_WIDTH = 5.0
+SLOT_HEIGHT = 10.0
+TOP_CHAMFER = 0.5
+
+COUNTERSINK_DEPTH = (COUNTERSINK_DIAMETER - COUNTERSINK_HOLE_DIAMETER) / (2 * math.tan(math.radians(COUNTERSINK_ANGLE / 2)))
+part = s3d.cylinder("Spacer", OUTER_DIAMETER, SPACER_HEIGHT)
+s3d.hole(part, CENTRAL_HOLE_DIAMETER)
+frames = s3d.ring(4, PATTERN_RADIUS, start=0, angle=360)
+s3d.hole(part, COUNTERSINK_HOLE_DIAMETER, on=frames, csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))
+slot_depth = SPACER_HEIGHT / 2
+slot = s3d.at(s3d.extrude("Blind slot tool", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), slot_depth + 0.01), z=SPACER_HEIGHT-slot_depth)
+s3d.cut(part, slot)
+s3d.chamfer(part, TOP_CHAMFER, edges="top")

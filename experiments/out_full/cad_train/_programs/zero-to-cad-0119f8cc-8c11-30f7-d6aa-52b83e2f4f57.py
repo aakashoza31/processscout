@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+CORE_LENGTH = 80.0
+CORE_WIDTH = 60.0
+CORE_HEIGHT = 30.0
+FOOT_LENGTH = 60.0
+FOOT_WIDTH = 40.0
+FOOT_HEIGHT = 10.0
+WALL_THICKNESS = 5.0
+THROUGH_HOLE_DIAMETER = 10.0
+FILLET_RADIUS = 3.0
+CHAMFER_SIZE = 1.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_OFFSET = 12.0
+
+body = s3d.extrude("body", s3d.rect(CORE_LENGTH, CORE_WIDTH, r=FILLET_RADIUS), CORE_HEIGHT)
+s3d.at(body, z=FOOT_HEIGHT)
+foot = s3d.extrude("foot", s3d.rect(FOOT_LENGTH, FOOT_WIDTH, r=FILLET_RADIUS), FOOT_HEIGHT, taper=CHAMFER_SIZE)
+s3d.chamfer(foot, CHAMFER_SIZE, edges="bottom")
+s3d.join(body, foot)
+s3d.pocket(body, s3d.rect(CORE_LENGTH - 2 * WALL_THICKNESS, CORE_WIDTH - 2 * WALL_THICKNESS, r=FILLET_RADIUS), depth=CORE_HEIGHT - WALL_THICKNESS, on=body.face("top"))
+s3d.hole(body, THROUGH_HOLE_DIAMETER)
+px = CORE_LENGTH / 2 - MOUNT_HOLE_OFFSET
+py = CORE_WIDTH / 2 - MOUNT_HOLE_OFFSET
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * px, 2 * py))

@@ -1,0 +1,36 @@
+import sand3d as s3d
+
+LEAF_LENGTH = 80.0
+LEAF_WIDTH = 30.0
+PLATE_THICKNESS = 4.0
+GAP_BETWEEN_PLATES = 2.0
+RIB_WIDTH = 4.0
+RIB_LENGTH = 20.0
+RIB_SPACING = 15.0
+PIN_HOLE_DIAMETER = 8.0
+PIN_HOLE_OFFSET = 10.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 60.0
+MOUNT_HOLE_OFFSET_Y = LEAF_WIDTH / 2 - 5.0
+CHAMFER_DISTANCE = 0.5
+NOTCH_WIDTH = 6.0
+NOTCH_HEIGHT = LEAF_WIDTH / 2
+RIB_TOTAL_HEIGHT = PLATE_THICKNESS * 2 + GAP_BETWEEN_PLATES
+TOTAL_THICKNESS = PLATE_THICKNESS * 2 + GAP_BETWEEN_PLATES
+NOTCH_CLEARANCE = 0.1
+HOLE_CLEARANCE = 0.1
+
+def plate(name, z):
+    ob = s3d.extrude(name, s3d.rect(LEAF_LENGTH, LEAF_WIDTH), PLATE_THICKNESS)
+    s3d.chamfer(ob, CHAMFER_DISTANCE, edges="bottom")
+    return s3d.at(ob, z=z)
+
+leaf = plate("lower plate", 0)
+upper = plate("upper plate", PLATE_THICKNESS + GAP_BETWEEN_PLATES)
+s3d.join(leaf, upper)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_LENGTH, RIB_TOTAL_HEIGHT), on=s3d.grid(4, 1, RIB_SPACING).move(x=2.5), z=0)
+s3d.join(leaf, ribs)
+notch = s3d.at(s3d.box("notch cutter", NOTCH_WIDTH, NOTCH_HEIGHT, TOTAL_THICKNESS + NOTCH_CLEARANCE), x=LEAF_LENGTH / 2 - NOTCH_WIDTH / 2, y=0, z=0)
+s3d.cut(leaf, notch)
+s3d.hole(leaf, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(y=MOUNT_HOLE_OFFSET_Y))
+s3d.hole(leaf, PIN_HOLE_DIAMETER, on=(-LEAF_LENGTH / 2 + PIN_HOLE_OFFSET, 0))

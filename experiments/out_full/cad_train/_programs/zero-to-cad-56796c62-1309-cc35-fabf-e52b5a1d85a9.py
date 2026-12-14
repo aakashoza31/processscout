@@ -1,0 +1,12 @@
+import sand3d as s3d
+BLOCK_LENGTH = 100.0
+BLOCK_WIDTH = 80.0
+BLOCK_THICKNESS = 12.0
+TS_SLOT_TOP_WIDTH = 20.0
+TS_SLOT_BOTTOM_WIDTH = 12.0
+TS_SLOT_HEIGHT = 6.0
+TS_TOP_EXPAND_HEIGHT = TS_SLOT_HEIGHT / 3.0
+
+block = s3d.box("Block", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_THICKNESS)
+s3d.pocket(block, s3d.rect(TS_SLOT_BOTTOM_WIDTH, TS_SLOT_HEIGHT), depth=TS_SLOT_HEIGHT, on=block.face("top"))
+s3d.pocket(block, s3d.rect(TS_SLOT_TOP_WIDTH, TS_TOP_EXPAND_HEIGHT), depth=TS_TOP_EXPAND_HEIGHT, on=block.face("top"))

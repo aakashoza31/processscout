@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BASE_HALF_WIDTH = 20
+BASE_DEPTH = 40
+BASE_HALF_HEIGHT = 20
+NUB_HALF_WIDTH_AT_BASE = 15
+NUB_HALF_WIDTH_AT_END = 10
+NUB_LENGTH = 20
+NUB_HALF_HEIGHT = 10
+
+base = s3d.at(s3d.box("Base", 2 * BASE_HALF_WIDTH, BASE_DEPTH, 2 * BASE_HALF_HEIGHT), y=-BASE_DEPTH / 2)
+nub_profile = s3d.poly([(-NUB_HALF_WIDTH_AT_BASE, 0), (NUB_HALF_WIDTH_AT_BASE, 0), (NUB_HALF_WIDTH_AT_END, NUB_LENGTH), (-NUB_HALF_WIDTH_AT_END, NUB_LENGTH)])
+nub = s3d.extrude("Nub", nub_profile, 2 * NUB_HALF_HEIGHT, both=True)
+nub = s3d.at(nub, y=BASE_DEPTH / 2 - BASE_DEPTH / 2, z=BASE_HALF_HEIGHT)
+s3d.join(base, nub)

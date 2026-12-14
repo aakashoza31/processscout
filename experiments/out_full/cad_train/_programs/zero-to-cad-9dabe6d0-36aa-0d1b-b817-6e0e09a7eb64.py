@@ -1,0 +1,32 @@
+import sand3d as s3d
+OVERALL_LENGTH = 80
+OVERALL_WIDTH = 40
+THICKNESS = 5
+WALL_THICKNESS = 1.2
+HINGE_RADIUS = 15
+FILLET_RADIUS = 2
+CHAMFER_DISTANCE = 0.8
+BLIND_HOLE_DIAMETER = 6
+BLIND_HOLE_DEPTH = 4
+HOLE_SPACING = 30
+RIB_WIDTH = 10
+RIB_HEIGHT = 6
+RIB_THICKNESS = 2
+SLOT_LENGTH = 20
+SLOT_WIDTH = 4
+SLOT_DEPTH = 3
+
+plate = s3d.at(s3d.box("Plate", OVERALL_LENGTH, OVERALL_WIDTH, THICKNESS), z=RIB_THICKNESS)
+rib = s3d.at(s3d.box("Reinforcement", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), y=-OVERALL_WIDTH / 4)
+s3d.join(plate, rib)
+
+hinge_depth = THICKNESS + 2 * WALL_THICKNESS
+hinge_tool = s3d.at(s3d.cylinder("Hinge relief tool", 2 * HINGE_RADIUS, hinge_depth), x=-OVERALL_LENGTH / 2, z=RIB_THICKNESS + THICKNESS / 2, ry=90)
+s3d.cut(plate, hinge_tool)
+slot_tool = s3d.at(s3d.box("Slot tool", SLOT_DEPTH + 2 * WALL_THICKNESS, SLOT_LENGTH, SLOT_WIDTH), x=OVERALL_LENGTH / 2 - (SLOT_DEPTH + 2 * WALL_THICKNESS) / 2, z=RIB_THICKNESS + (THICKNESS - SLOT_WIDTH) / 2)
+s3d.cut(plate, slot_tool)
+
+cavity = s3d.at(s3d.box("Interior cavity", OVERALL_LENGTH - 2 * WALL_THICKNESS, OVERALL_WIDTH - 2 * WALL_THICKNESS, THICKNESS - 2 * WALL_THICKNESS), z=RIB_THICKNESS + WALL_THICKNESS)
+s3d.cut(plate, cavity)
+s3d.hole(plate, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH + WALL_THICKNESS, on=s3d.grid(2, 1, HOLE_SPACING).move(z=RIB_THICKNESS + THICKNESS))
+s3d.chamfer(plate, CHAMFER_DISTANCE, angle=30)

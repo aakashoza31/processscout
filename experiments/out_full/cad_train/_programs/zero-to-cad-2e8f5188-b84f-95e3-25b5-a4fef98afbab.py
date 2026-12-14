@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 20.0
+BOSS_RADIUS = 12.0
+BOSS_HEIGHT = 15.0
+CLEARANCE_HOLE_DIAMETER = 6.0
+FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 30.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_WIDTH = 20.0
+NOTCH_WIDTH = BLOCK_LENGTH * 0.4
+NOTCH_HEIGHT = BLOCK_WIDTH * 0.2
+CUT_CIRCLE_DIAMETER = 10.0
+
+base = s3d.box("Base", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+s3d.pocket(base, s3d.rect(NOTCH_WIDTH, NOTCH_HEIGHT), depth=BLOCK_HEIGHT)
+s3d.fillet(base, FILLET_RADIUS, edges="top")
+boss = s3d.at(s3d.cylinder("Boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=BLOCK_HEIGHT)
+s3d.join(base, boss)
+s3d.hole(base, CLEARANCE_HOLE_DIAMETER, depth=BLOCK_HEIGHT + BOSS_HEIGHT)
+side_frames = [
+    s3d.Frame((-MOUNT_HOLE_SPACING / 2, -BLOCK_WIDTH / 2, BLOCK_HEIGHT / 2), normal=(0, -1, 0)),
+    s3d.Frame(( MOUNT_HOLE_SPACING / 2, -BLOCK_WIDTH / 2, BLOCK_HEIGHT / 2), normal=(0, -1, 0)),
+]
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=side_frames, depth=BLOCK_WIDTH)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), z=BLOCK_HEIGHT + BOSS_HEIGHT)
+s3d.join(base, rib)

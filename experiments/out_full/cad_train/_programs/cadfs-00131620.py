@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+INNER_RADIUS = 3.25
+OUTER_RADIUS = 9.75
+INNER_HEIGHT = 4
+OUTER_HEIGHT = 1
+SEGMENTS = 64
+
+profile = [(INNER_RADIUS, 0), (INNER_RADIUS, INNER_HEIGHT), (OUTER_RADIUS, OUTER_HEIGHT), (OUTER_RADIUS, 0)]
+part = s3d.revolve("RevolvedProfile", profile)

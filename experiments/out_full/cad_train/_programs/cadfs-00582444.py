@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+HALF_WIDTH = 20.0
+CORNER_RADIUS = 5.0
+STRAIGHT_HALF_WIDTH = HALF_WIDTH - CORNER_RADIUS
+MIDDLE_RADIUS = 20.0
+TOP_MAJOR_RADIUS = 20.0
+TOP_MINOR_RADIUS = 12.12
+FIRST_HEIGHT = 25.0
+SECOND_HEIGHT = 25.0
+HEIGHT = FIRST_HEIGHT + SECOND_HEIGHT
+
+bottom = s3d.rect(2 * HALF_WIDTH, 2 * HALF_WIDTH, r=CORNER_RADIUS)
+middle = s3d.at(s3d.circle(2 * MIDDLE_RADIUS), z=FIRST_HEIGHT)
+top = s3d.at(s3d.ellipse(2 * TOP_MAJOR_RADIUS, 2 * TOP_MINOR_RADIUS), z=HEIGHT)
+loft = s3d.loft("Loft", bottom, middle, top, follow=True)

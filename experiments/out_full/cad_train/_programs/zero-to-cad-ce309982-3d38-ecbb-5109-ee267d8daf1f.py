@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+BOX_LENGTH = 10
+BOX_WIDTH = 10
+BOX_HEIGHT = 10
+DIAMETER = 3
+CBORE_DIAMETER = 6
+CBORE_DEPTH = 4
+
+part = s3d.box("CounterboredBlock", BOX_LENGTH, BOX_WIDTH, BOX_HEIGHT)
+s3d.hole(part, DIAMETER, cbore=(CBORE_DIAMETER, CBORE_DEPTH))

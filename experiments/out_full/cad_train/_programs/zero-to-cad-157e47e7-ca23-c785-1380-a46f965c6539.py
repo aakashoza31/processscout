@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+FRAME_OUTER_LENGTH = 70.0
+FRAME_OUTER_WIDTH = 50.0
+FRAME_INNER_LENGTH = 50.0
+FRAME_INNER_WIDTH = 30.0
+FRAME_HEIGHT = 10.0
+INNER_FILLET_RADIUS = 2.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 5.0
+SLOT_DEPTH = 5.0
+SCREW_HOLE_DIAMETER = 3.2
+
+plate = s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+frame = s3d.at(s3d.extrude("frame", s3d.rect(FRAME_OUTER_LENGTH, FRAME_OUTER_WIDTH, r=INNER_FILLET_RADIUS), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(plate, frame)
+s3d.pocket(plate, s3d.rect(FRAME_INNER_LENGTH, FRAME_INNER_WIDTH, r=INNER_FILLET_RADIUS), depth=FRAME_HEIGHT, on=plate.face("top"))
+
+slot = s3d.extrude("slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), SLOT_DEPTH + 1.0)
+slot = s3d.at(slot, z=BASE_THICKNESS + FRAME_HEIGHT - SLOT_DEPTH)
+slot_a = s3d.at(s3d.copy(slot), y=-15.0)
+slot_b = s3d.at(s3d.copy(slot), y=15.0)
+s3d.delete(slot)
+s3d.cut(plate, slot_a, slot_b)
+
+s3d.hole(plate, SCREW_HOLE_DIAMETER, on=[(-FRAME_INNER_LENGTH / 2, -FRAME_INNER_WIDTH / 2), (-FRAME_INNER_LENGTH / 2, FRAME_INNER_WIDTH / 2), (FRAME_INNER_LENGTH / 2, -FRAME_INNER_WIDTH / 2), (FRAME_INNER_LENGTH / 2, FRAME_INNER_WIDTH / 2), (0, -FRAME_INNER_WIDTH / 2), (0, FRAME_INNER_WIDTH / 2), (-FRAME_INNER_LENGTH / 2, 0), (FRAME_INNER_LENGTH / 2, 0)])

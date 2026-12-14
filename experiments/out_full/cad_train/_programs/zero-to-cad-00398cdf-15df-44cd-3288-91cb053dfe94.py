@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+BLOCK_HEIGHT = 30.0
+WALL_THICKNESS = 4.0
+CENTRAL_HOLE_DIAMETER = 20.0
+MOUNTING_HOLE_DIAMETER = 6.0
+MOUNTING_HOLE_COUNTERSINK_DIAMETER = 10.0
+MOUNTING_HOLE_SPACING = 40.0
+MOUNTING_HOLE_OFFSET = 10.0
+STIFFENER_THICKNESS = 3.0
+STIFFENER_WIDTH = 10.0
+
+housing = s3d.at(s3d.cylinder("Housing", OUTER_DIAMETER, BLOCK_HEIGHT), z=BLOCK_HEIGHT / 2)
+cavity = s3d.at(s3d.cylinder("Cavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, BLOCK_HEIGHT - 2 * WALL_THICKNESS), z=BLOCK_HEIGHT / 2 + WALL_THICKNESS)
+s3d.cut(housing, cavity)
+s3d.hole(housing, CENTRAL_HOLE_DIAMETER)
+
+rib = s3d.box("Stiffener", STIFFENER_WIDTH, STIFFENER_THICKNESS, BLOCK_HEIGHT)
+rib = s3d.at(rib, x=OUTER_DIAMETER / 2 - WALL_THICKNESS - STIFFENER_THICKNESS / 2, y=-STIFFENER_THICKNESS / 2)
+ribs = [rib, s3d.transform(s3d.copy(rib), rz=90), s3d.transform(s3d.copy(rib), rz=180), s3d.transform(s3d.copy(rib), rz=270)]
+s3d.join(housing, ribs)
+
+mounts = s3d.grid(2, 2, MOUNTING_HOLE_SPACING, MOUNTING_HOLE_OFFSET * 2).move(z=BLOCK_HEIGHT * 1.5)
+s3d.hole(housing, MOUNTING_HOLE_DIAMETER, depth=BLOCK_HEIGHT / 2, csk=(MOUNTING_HOLE_COUNTERSINK_DIAMETER, 82), on=mounts)

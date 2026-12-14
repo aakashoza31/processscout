@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+INNER_RADIUS = 25.0
+HEIGHT = 50.0
+BOSS_RADIUS = INNER_RADIUS + 1.0
+SCREW_HOLE_DIAMETER = 5.5
+CHAMFER_DISTANCE = 1.0
+
+body = s3d.cylinder("body", 2 * BOSS_RADIUS, HEIGHT)
+HOLE_CENTRES = [(23.09, 9.51), (16.18, 19.02), (-24.27, 5.88), (-24.27, -5.88), (16.18, -19.02), (23.09, -9.51)]
+s3d.hole(body, SCREW_HOLE_DIAMETER, on=HOLE_CENTRES)
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="cut")

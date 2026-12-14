@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 10.0
+BOSS_WIDTH = 6.0
+BOSS_THICKNESS = 4.0
+BOSS_HEIGHT = 4.0
+
+arm = s3d.box("Arm", ARM_WIDTH, ARM_THICKNESS, ARM_LENGTH)
+boss = s3d.at(s3d.box("Boss", BOSS_WIDTH, BOSS_THICKNESS, BOSS_HEIGHT), z=ARM_LENGTH)
+s3d.join(arm, boss)

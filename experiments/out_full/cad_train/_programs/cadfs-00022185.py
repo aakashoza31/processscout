@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 5.0
+OUTER_HALF_HEIGHT = 5.0
+CORNER_RADIUS = 0.5
+INNER_RADIUS = 4.25
+EXTRUSION_LENGTH = 500.0
+
+outer = s3d.rect(OUTER_HALF_WIDTH * 2, OUTER_HALF_HEIGHT * 2, r=CORNER_RADIUS)
+tube = s3d.extrude("RoundedTube", outer, EXTRUSION_LENGTH)
+s3d.hole(tube, INNER_RADIUS * 2)

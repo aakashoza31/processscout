@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BODY_WIDTH = 30.0
+BODY_HEIGHT = 19.0
+BODY_DEPTH = 4.0
+CORNER_RADIUS = 1.0
+BOSS_WIDTH = 10.0
+BOSS_HEIGHT = 11.0
+BOSS_DEPTH = 11.9
+BOSS_X = (BODY_WIDTH - BOSS_WIDTH) / 2.0
+BOSS_Y = 3.0
+MOUNT_HOLE_RADIUS = 2.25
+MOUNT_HOLE_PITCH = BODY_WIDTH - 10.0
+MOUNT_HOLE_Y = 0.0
+CROSS_HOLE_RADIUS = 3.3
+CROSS_HOLE_Z = BODY_DEPTH + BOSS_DEPTH - 1.9
+
+body = s3d.extrude("body", s3d.rect(BODY_WIDTH, BODY_HEIGHT, r=CORNER_RADIUS), BODY_DEPTH)
+boss = s3d.at(s3d.box("boss", BOSS_WIDTH, BOSS_HEIGHT, BOSS_DEPTH), x=0, y=BOSS_Y + BOSS_HEIGHT / 2.0 - BODY_HEIGHT / 2.0, z=BODY_DEPTH)
+s3d.join(body, boss)
+s3d.hole(body, MOUNT_HOLE_RADIUS * 2.0, on=s3d.grid(2, 1, MOUNT_HOLE_PITCH, 0))
+cross_hole = s3d.at(s3d.cylinder("cross_hole", CROSS_HOLE_RADIUS * 2.0, BOSS_HEIGHT + 2.0), x=0, y=BOSS_Y + BOSS_HEIGHT / 2.0 - BODY_HEIGHT / 2.0, z=CROSS_HOLE_Z, rx=90)
+s3d.cut(body, cross_hole)

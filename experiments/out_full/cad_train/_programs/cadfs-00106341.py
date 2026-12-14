@@ -1,0 +1,9 @@
+import sand3d as s3d
+LENGTH = 145.0086
+OUTER_DIAMETER = 17.78
+INNER_DIAMETER = 11.8872
+COUNTERBORE_DIAMETER = 15.24
+COUNTERBORE_DEPTH = 12.7
+body = s3d.tube("counterbored_tube", OUTER_DIAMETER, INNER_DIAMETER, LENGTH)
+s3d.hole(body, COUNTERBORE_DIAMETER, depth=COUNTERBORE_DEPTH, on=body.face("bottom"))
+s3d.hole(body, COUNTERBORE_DIAMETER, depth=COUNTERBORE_DEPTH, on=body.face("top"))

@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 10.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET_X = 30.0
+HOLE_OFFSET_Y = 20.0
+CABLE_SLOT_WIDTH = 8.0
+CABLE_SLOT_LENGTH = 40.0
+CLAMP_ARM_WIDTH = 12.0
+CLAMP_ARM_HEIGHT = 6.0
+CLAMP_ARM_SPACING = 20.0
+CLAMP_FILLET_RADIUS = 2.0
+RIB_HEIGHT = 3.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 15.0
+OUTER_FILLET_RADIUS = 1.0
+
+plate = s3d.at(s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), PLATE_THICKNESS), z=RIB_HEIGHT)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))
+s3d.pocket(plate, s3d.rect(CABLE_SLOT_LENGTH, CABLE_SLOT_WIDTH), depth=PLATE_THICKNESS / 2)
+s3d.pocket(plate, s3d.rect(CABLE_SLOT_LENGTH, CLAMP_ARM_WIDTH), depth=CLAMP_ARM_HEIGHT, on=s3d.grid(1, 2, 0, CLAMP_ARM_SPACING, on=plate.face("top")))
+ribs = s3d.at(s3d.box("Rib", RIB_THICKNESS, PLATE_WIDTH - 2 * HOLE_OFFSET_Y, RIB_HEIGHT), on=s3d.grid(5, 1, RIB_SPACING).move(x=-RIB_SPACING / 6), z=0)
+s3d.join(plate, ribs)
+s3d.fillet(plate, CLAMP_FILLET_RADIUS, edges="all")
+s3d.fillet(plate, OUTER_FILLET_RADIUS, edges="all")

@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+TOP_HEIGHT = 31.75
+EXTRUSION_DEPTH = 25.4
+UPPER_WIDTH = 25.4
+LOWER_EXTENSION = 19.05
+HOLE_DIAMETER = 6.35
+HOLE_DEPTH = TOP_HEIGHT
+
+body = s3d.extrude("Wedge", s3d.poly([(0, 0), (0, TOP_HEIGHT), (-UPPER_WIDTH, TOP_HEIGHT), (-(UPPER_WIDTH + LOWER_EXTENSION), 0)]), EXTRUSION_DEPTH)
+s3d.hole(body, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.Frame((-UPPER_WIDTH / 2, TOP_HEIGHT / 2, EXTRUSION_DEPTH / 2), normal=(0, 1, 0), up=(0, 0, 1)))

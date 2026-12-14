@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+GEAR_DIAMETER = 80.0
+GEAR_THICKNESS = 10.0
+HUB_DIAMETER = 30.0
+CENTRAL_SPLINE_RADIUS = 20.0
+TOOTH_DEPTH = 6.0
+NUM_TEETH = 12
+HOLE_DIAMETER = 8.0
+CHAMFER_DISTANCE = 1.0
+
+GEAR_RADIUS = GEAR_DIAMETER / 2.0
+TOOTH_WIDTH = (2 * math.pi * GEAR_RADIUS) / NUM_TEETH * 0.6
+TOOTH_ARRAY_RADIUS = GEAR_RADIUS - TOOTH_DEPTH / 2.0
+CUTTER_DEPTH = GEAR_THICKNESS * 2
+
+gear = s3d.cylinder("Gear", GEAR_DIAMETER, GEAR_THICKNESS)
+s3d.chamfer(gear, CHAMFER_DISTANCE, edges="all", angle=30)
+s3d.hole(gear, HOLE_DIAMETER)
+notch = s3d.extrude("tooth cut", s3d.rect(TOOTH_WIDTH, TOOTH_DEPTH), CUTTER_DEPTH)
+notch = s3d.at(notch, z=-GEAR_THICKNESS / 2.0)
+s3d.cut(gear, s3d.at(notch, on=s3d.ring(NUM_TEETH, TOOTH_ARRAY_RADIUS)))

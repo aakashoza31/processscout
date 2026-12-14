@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 40.0
+PLATE_THICKNESS = 6.0
+SLOT_LENGTH = 50.0
+SLOT_WIDTH = 12.0
+RELIEF_DIAMETER = 28.0
+RELIEF_DEPTH = 2.0
+BOSS_RADIUS = 8.0
+BOSS_HEIGHT = 6.0
+CHAMFER_SIZE = 0.8
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_CBORE_DIAMETER = 6.5
+MOUNT_HOLE_CBORE_DEPTH = 3.0
+MOUNT_HOLE_OFFSET_X = 20.0
+MOUNT_HOLE_OFFSET_Y = 0.0
+MOUNT_HOLE_COUNT = 2
+CORNER_RADIUS = BOSS_RADIUS * 0.6
+BOOLEAN_EXTRA_DEPTH = PLATE_THICKNESS + BOSS_HEIGHT + RELIEF_DEPTH
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, r=CORNER_RADIUS), PLATE_THICKNESS)
+plate = s3d.chamfer(plate, CHAMFER_SIZE, edges="top")
+slot_tool = s3d.box("slot_tool", SLOT_LENGTH, SLOT_WIDTH, BOOLEAN_EXTRA_DEPTH)
+slot_tool = s3d.at(slot_tool, z=PLATE_THICKNESS / 2 - BOOLEAN_EXTRA_DEPTH / 2)
+plate = s3d.cut(plate, slot_tool)
+plate = s3d.pocket(plate, s3d.circle(RELIEF_DIAMETER), depth=RELIEF_DEPTH, on=plate.face("bottom").move(y=-PLATE_DEPTH / 4))
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=PLATE_THICKNESS)
+plate = s3d.join(plate, boss)

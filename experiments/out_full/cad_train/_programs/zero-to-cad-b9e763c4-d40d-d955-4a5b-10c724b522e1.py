@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+COVER_LENGTH = 80
+COVER_WIDTH = 80
+COVER_THICKNESS = 8
+RIB_WIDTH = 4
+RIB_HEIGHT = 3
+VENT_HOLE_DIAMETER = 6
+VENT_SPACING = 12
+EDGE_CHAMFER = 3
+
+base = s3d.box("base", COVER_LENGTH, COVER_WIDTH, COVER_THICKNESS)
+s3d.chamfer(base, EDGE_CHAMFER)
+rim = s3d.box("rim", COVER_LENGTH, COVER_WIDTH, RIB_HEIGHT)
+opening = s3d.box("opening", COVER_LENGTH - 2 * RIB_WIDTH, COVER_WIDTH - 2 * RIB_WIDTH, RIB_HEIGHT + 2 * EDGE_CHAMFER)
+s3d.cut(rim, opening)
+s3d.at(rim, z=COVER_THICKNESS)
+s3d.join(base, rim)
+s3d.hole(base, VENT_HOLE_DIAMETER, on=s3d.grid(6, 6, VENT_SPACING, VENT_SPACING))

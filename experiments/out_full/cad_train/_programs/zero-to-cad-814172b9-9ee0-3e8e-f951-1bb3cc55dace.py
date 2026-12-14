@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+JAW_LENGTH = 60.0
+JAW_WIDTH = 30.0
+JAW_THICKNESS = 8.0
+RIB_HEIGHT = 12.0
+RIB_THICKNESS = 6.0
+RIB_OFFSET = 2.0
+CHAMFER_SIZE = 1.0
+
+jaw = s3d.extrude("jaw", s3d.rect(JAW_WIDTH, JAW_LENGTH, chamfer=CHAMFER_SIZE), JAW_THICKNESS)
+rib = s3d.at(s3d.extrude("rib", s3d.rect(RIB_THICKNESS, RIB_THICKNESS, chamfer=CHAMFER_SIZE), RIB_HEIGHT), x=RIB_OFFSET + RIB_THICKNESS / 2, y=RIB_OFFSET + RIB_THICKNESS / 2)
+s3d.join(jaw, rib)

@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+LEAF_LENGTH = 80.0
+LEAF_WIDTH = 30.0
+LEAF_THICKNESS = 5.0
+BOSS_DIAMETER = 15.0
+BOSS_HEIGHT = 4.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 12.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 48.0
+EDGE_CHAMFER = 2.0
+RIB_HEIGHT = 2.0
+RIB_THICKNESS = 3.0
+RIB_WIDTH = 12.0
+RIB_OFFSET = 6.0
+
+leaf = s3d.extrude("Leaf", s3d.rect(LEAF_LENGTH, LEAF_WIDTH, chamfer=EDGE_CHAMFER), LEAF_THICKNESS)
+slot_tool = s3d.at(s3d.extrude("Slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH, chamfer=EDGE_CHAMFER), LEAF_THICKNESS * 3), z=-LEAF_THICKNESS)
+s3d.cut(leaf, slot_tool)
+s3d.hole(leaf, HOLE_DIAMETER, on=s3d.grid(3, 2, HOLE_SPACING_X, HOLE_SPACING_Y * 2))
+boss = s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.join(leaf, boss)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), on=[s3d.Frame((-LEAF_LENGTH/2 + RIB_OFFSET + RIB_WIDTH/2, 0, LEAF_THICKNESS)), s3d.Frame((LEAF_LENGTH/2 - RIB_OFFSET - RIB_WIDTH/2, 0, LEAF_THICKNESS))])
+s3d.join(leaf, ribs)

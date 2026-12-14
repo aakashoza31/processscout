@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+BLANK_THICKNESS = 12.0
+WALL_THICKNESS = 2.0
+HUB_DIAMETER = 30.0
+HUB_HEIGHT = 12.0
+SPOKE_WIDTH = 20.0
+SPOKE_LENGTH = 60.0
+HOLE_DIAMETER = 6.0
+HOLE_COUNT = 10
+HOLE_PATTERN_RADIUS = 40.0
+CHAMFER_DISTANCE = 1.0
+
+base = s3d.cylinder("GearBlank", OUTER_DIAMETER, BLANK_THICKNESS)
+spoke = s3d.at(s3d.box("SpokePrism", SPOKE_WIDTH, SPOKE_LENGTH, BLANK_THICKNESS), z=0)
+s3d.join(base, spoke)
+cavity = s3d.at(s3d.cylinder("ShellCavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, BLANK_THICKNESS - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(base, cavity)
+hub = s3d.cylinder("Hub", HUB_DIAMETER, HUB_HEIGHT)
+s3d.join(base, hub)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_PATTERN_RADIUS), depth=BLANK_THICKNESS + 2 * WALL_THICKNESS)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)

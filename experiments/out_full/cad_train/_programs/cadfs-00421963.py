@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+HEIGHT = 42.96
+OVERALL_WIDTH = 59.0
+LEFT_INNER_OFFSET = 40.67
+RIGHT_INNER_OFFSET = 17.57
+NOTCH_HEIGHT = 14.13
+EXTRUSION_DEPTH = 50.8
+
+profile = s3d.poly([
+    (0, HEIGHT),
+    (0, 0),
+    (-OVERALL_WIDTH, 0),
+    (-OVERALL_WIDTH, HEIGHT),
+    (-LEFT_INNER_OFFSET, HEIGHT),
+    (-LEFT_INNER_OFFSET, NOTCH_HEIGHT),
+    (-RIGHT_INNER_OFFSET, NOTCH_HEIGHT),
+    (-RIGHT_INNER_OFFSET, HEIGHT),
+])
+part = s3d.extrude("ExtrudedProfile", profile, EXTRUSION_DEPTH)

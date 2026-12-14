@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+TOOTH_COUNT = 24
+GEAR_THICKNESS = 8.0
+SHAFT_RADIUS = 4.0
+LOWER_SHAFT_LENGTH = 4.0
+UPPER_SHAFT_LENGTH = 25.0
+GEAR_MODULE = 1.59
+
+gear = s3d.gear("gear", TOOTH_COUNT, GEAR_MODULE, GEAR_THICKNESS)
+gear = s3d.at(gear, z=LOWER_SHAFT_LENGTH)
+shaft = s3d.cylinder("shaft", 2 * SHAFT_RADIUS, LOWER_SHAFT_LENGTH + GEAR_THICKNESS + UPPER_SHAFT_LENGTH)
+s3d.join(gear, shaft)

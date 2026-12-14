@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+MAX_DIM = 100.0
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 8.0
+T_SPINE_WIDTH = 12.0
+T_SPINE_HEIGHT = 30.0
+BEAM_LENGTH = 50.0
+BEAM_WIDTH = 12.0
+FRAME_HEIGHT = 12.0
+SCREW_HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 20.0
+HOLE_ROWS = 2
+HOLE_COLS = 7
+CHAMFER_SIZE = 1.0
+
+base = s3d.extrude("Base", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_SIZE), BASE_THICKNESS)
+s3d.hole(base, SCREW_HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))
+spine = s3d.at(s3d.extrude("Spine", s3d.rect(T_SPINE_WIDTH, T_SPINE_HEIGHT), FRAME_HEIGHT), z=BASE_THICKNESS)
+beam = s3d.at(s3d.extrude("Beam", s3d.rect(BEAM_LENGTH, BEAM_WIDTH), FRAME_HEIGHT), z=BASE_THICKNESS)
+frame = s3d.join(spine, beam)
+s3d.chamfer(frame, CHAMFER_SIZE, edges="side")
+s3d.join(base, frame)

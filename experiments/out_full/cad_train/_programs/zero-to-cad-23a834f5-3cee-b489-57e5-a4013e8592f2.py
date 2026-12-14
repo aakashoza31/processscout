@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_HEIGHT = 12.0
+FRAME_OUTER_RADIUS = 28.0
+FRAME_THICKNESS = 5.0
+RECESS_RADIUS = 10.0
+RECESS_DEPTH = 6.0
+SCREW_HOLE_DIAMETER = 4.0
+GRID_ROWS = 3
+GRID_COLS = 4
+EDGE_MARGIN = 15.0
+CHAMFER_SIZE = 0.5
+
+plate = s3d.box("result", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+outer = s3d.at(s3d.extrude("outer hex", s3d.polygon(6, FRAME_OUTER_RADIUS), FRAME_HEIGHT), z=BASE_THICKNESS, rz=30)
+s3d.join(plate, outer)
+inner = s3d.at(s3d.extrude("inner hex", s3d.polygon(6, FRAME_OUTER_RADIUS - FRAME_THICKNESS), FRAME_HEIGHT + BASE_THICKNESS), z=BASE_THICKNESS / 2, rz=30)
+s3d.cut(plate, inner)
+s3d.hole(plate, RECESS_RADIUS * 2, depth=RECESS_DEPTH, on=s3d.Frame((0, 0, BASE_THICKNESS + FRAME_HEIGHT)))
+s3d.hole(plate, SCREW_HOLE_DIAMETER, on=s3d.grid(GRID_COLS, GRID_ROWS, (BASE_LENGTH - 2 * EDGE_MARGIN) / (GRID_COLS - 1), (BASE_WIDTH - 2 * EDGE_MARGIN) / (GRID_ROWS - 1)))
+s3d.chamfer(plate, CHAMFER_SIZE, angle=80)

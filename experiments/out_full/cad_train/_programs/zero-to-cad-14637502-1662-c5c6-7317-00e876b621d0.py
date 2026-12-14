@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+HEIGHT_TOTAL = 70.0
+OUTER_RADIUS = 25.0
+WALL_THICKNESS = 2.0
+INLET_RADIUS = 8.0
+INLET_DEPTH = 12.0
+INLET_CHAMFER = 1.0
+SNAP_GROOVE_RADIUS = 6.0
+SNAP_GROOVE_WIDTH = 2.0
+SNAP_GROOVE_DEPTH = 0.8
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 40.0
+
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+CAVITY_HEIGHT = HEIGHT_TOTAL - 2 * WALL_THICKNESS
+CUTTER_EXTRA_DEPTH = WALL_THICKNESS + 2 * INLET_CHAMFER
+
+housing = s3d.cylinder("Housing", 2 * OUTER_RADIUS, HEIGHT_TOTAL)
+cavity = s3d.cylinder("Cavity", 2 * INNER_RADIUS, CAVITY_HEIGHT)
+s3d.at(cavity, z=WALL_THICKNESS)
+s3d.cut(housing, cavity)
+
+inlet = s3d.cylinder("Inlet", 2 * INLET_RADIUS, INLET_DEPTH + CUTTER_EXTRA_DEPTH)
+s3d.at(inlet, x=OUTER_RADIUS - WALL_THICKNESS - INLET_DEPTH / 2, z=HEIGHT_TOTAL, ry=90)
+s3d.cut(housing, inlet)
+
+groove = s3d.cylinder("Groove", 2 * (INNER_RADIUS - SNAP_GROOVE_DEPTH), SNAP_GROOVE_WIDTH)
+s3d.at(groove, z=HEIGHT_TOTAL - SNAP_GROOVE_WIDTH)
+s3d.cut(housing, groove)
+
+mount_holes = s3d.at(s3d.cylinder("Mount hole tools", MOUNT_HOLE_DIAMETER, HEIGHT_TOTAL + 2 * WALL_THICKNESS), z=-WALL_THICKNESS, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))
+s3d.cut(housing, mount_holes)

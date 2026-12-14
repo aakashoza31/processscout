@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 8.0
+RIB_WIDTH = 35.0
+RIB_DEPTH = 12.0
+RIB_HEIGHT = 4.0
+HOLE_DIAMETER = 4.0
+HOLE_CLEARANCE = 2.0
+HOLE_ROWS = 3
+HOLE_COLS = 3
+HOLE_MARGIN = 12.0
+CHAMFER = 1.0
+RIB_FILLET = 0.8
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, chamfer=CHAMFER), PLATE_THICKNESS)
+rib = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_WIDTH, RIB_DEPTH), RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.fillet(rib, RIB_FILLET, edges="top")
+s3d.join(plate, rib)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, (PLATE_WIDTH - 2 * HOLE_MARGIN) / (HOLE_COLS - 1), (PLATE_DEPTH - 2 * HOLE_MARGIN) / (HOLE_ROWS - 1)))

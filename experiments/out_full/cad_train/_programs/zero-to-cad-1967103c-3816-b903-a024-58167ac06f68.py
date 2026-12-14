@@ -1,0 +1,20 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 40.0
+CAP_HEIGHT = 30.0
+WALL_THICKNESS = 5.0
+GROOVE_DEPTH = 3.0
+VENT_HOLE_DIAMETER = 4.0
+VENT_RING_RADIUS1 = 25.0
+VENT_RING_RADIUS2 = 30.0
+CHAMFER_DISTANCE = 1.0
+SLOT_WIDTH = 8.0
+SLOT_HEIGHT = 15.0
+base = s3d.extrude("Cap", s3d.circle(OUTER_DIAMETER), CAP_HEIGHT)
+s3d.hole(base, INNER_DIAMETER, depth=CAP_HEIGHT)
+s3d.pocket(base, s3d.circle(OUTER_DIAMETER - WALL_THICKNESS), depth=GROOVE_DEPTH, on=base.face("top"))
+slot = s3d.at(s3d.box("Side slot", WALL_THICKNESS + 0.2, SLOT_WIDTH, SLOT_HEIGHT), x=OUTER_DIAMETER / 2 - WALL_THICKNESS - SLOT_WIDTH / 2 + (WALL_THICKNESS + 0.2) / 2, y=0, z=CAP_HEIGHT / 2 - SLOT_HEIGHT / 2)
+s3d.cut(base, slot)
+s3d.hole(base, VENT_HOLE_DIAMETER, on=s3d.ring(6, VENT_RING_RADIUS1))
+s3d.hole(base, VENT_HOLE_DIAMETER, on=s3d.ring(6, VENT_RING_RADIUS2))
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")

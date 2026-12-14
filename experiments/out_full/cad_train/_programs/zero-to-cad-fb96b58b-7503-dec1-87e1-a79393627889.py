@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_SIZE = 100
+PLATE_THICKNESS = 10
+CHAMFER_SIZE = 10
+SQUARE_CUTOUT_SIZE = 70
+CUTOUT_DEPTH = PLATE_THICKNESS / 2
+OCTAGON_RADIUS = 20
+HOLE_DIAMETER = 5
+HOLE_OFFSET = 20
+BACK_RIB_THICKNESS = 4
+BACK_RIB_WIDTH = PLATE_SIZE - 30
+
+plate = s3d.extrude("Plate", s3d.poly([(-PLATE_SIZE / 2 + CHAMFER_SIZE, -PLATE_SIZE / 2), (PLATE_SIZE / 2 - CHAMFER_SIZE, -PLATE_SIZE / 2), (PLATE_SIZE / 2, -PLATE_SIZE / 2 + CHAMFER_SIZE), (PLATE_SIZE / 2, PLATE_SIZE / 2 - CHAMFER_SIZE), (PLATE_SIZE / 2 - CHAMFER_SIZE, PLATE_SIZE / 2), (-PLATE_SIZE / 2 + CHAMFER_SIZE, PLATE_SIZE / 2), (-PLATE_SIZE / 2, PLATE_SIZE / 2 - CHAMFER_SIZE), (-PLATE_SIZE / 2, -PLATE_SIZE / 2 + CHAMFER_SIZE)]), PLATE_THICKNESS)
+plate = s3d.at(plate, z=8)
+s3d.hole(plate, HOLE_DIAMETER, depth=PLATE_THICKNESS, on=s3d.grid(2, 2, PLATE_SIZE - 2 * HOLE_OFFSET, PLATE_SIZE - 2 * HOLE_OFFSET).move(z=PLATE_THICKNESS + 8))
+s3d.pocket(plate, s3d.rect(SQUARE_CUTOUT_SIZE, SQUARE_CUTOUT_SIZE), depth=PLATE_THICKNESS)
+central_rib = s3d.at(s3d.extrude("CentralRib", s3d.polygon(8, OCTAGON_RADIUS * 2), 5), z=3)
+horizontal_rib = s3d.at(s3d.box("HorizontalBackRib", BACK_RIB_WIDTH, BACK_RIB_THICKNESS, BACK_RIB_THICKNESS), z=4)
+vertical_rib = s3d.at(s3d.box("VerticalBackRib", BACK_RIB_THICKNESS, BACK_RIB_WIDTH, BACK_RIB_THICKNESS), z=0)
+s3d.join(plate, central_rib, horizontal_rib, vertical_rib)

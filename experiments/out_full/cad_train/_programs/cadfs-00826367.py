@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+HALF_WIDTH = 200.0
+HALF_HEIGHT = 175.0
+PLATE_THICKNESS = 19.0
+HOLE_DIAMETER = 59.66
+HOLE_CENTER_X = -153.16
+HOLE_CENTER_Y = -136.1
+CORNER_RADIUS = 25.0
+
+plate = s3d.extrude("ParametricPlate", s3d.poly([
+    (-153.55, -175.0), (-200.0, -139.63), (-200.0, HALF_HEIGHT),
+    (136.68, HALF_HEIGHT), (200.0, 128.64), (200.0, -175.0),
+], fillet=CORNER_RADIUS), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=(HOLE_CENTER_X, HOLE_CENTER_Y))

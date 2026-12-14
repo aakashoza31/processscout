@@ -1,0 +1,44 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_HEIGHT = 30.0
+SHOULDER_OFFSET = 10.0
+SHOULDER_HEIGHT = 15.0
+SHELL_THICKNESS = 2.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH_MARGIN = 2.0
+NOTCH_WIDTH = 8.0
+NOTCH_DEPTH = 20.0
+SIDE_RIB_WIDTH = 5.0
+SIDE_RIB_THICKNESS = 2.0
+SHOULDER_LENGTH = BASE_LENGTH - 2 * SHOULDER_OFFSET
+SHOULDER_WIDTH = BASE_WIDTH - 2 * SHOULDER_OFFSET
+TOTAL_HEIGHT = BASE_HEIGHT + SHOULDER_HEIGHT
+INTERIOR_HEIGHT = TOTAL_HEIGHT - 2 * SHELL_THICKNESS
+HOLE_DEPTH = INTERIOR_HEIGHT - HOLE_DEPTH_MARGIN
+OFFSET = SHOULDER_LENGTH / 4
+CUTTER_EXTRA = SHELL_THICKNESS + 0.5
+BOOLEAN_EPSILON = 0.01
+
+def side_rib(x):
+    rib = s3d.box("Side rib", SIDE_RIB_THICKNESS, SIDE_RIB_WIDTH, BASE_HEIGHT)
+    return s3d.at(rib, x=x, z=BASE_HEIGHT / 2)
+
+base = s3d.extrude("Base", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_DISTANCE), BASE_HEIGHT)
+base_void = s3d.extrude("Base cavity", s3d.rect(BASE_LENGTH - 2 * SHELL_THICKNESS, BASE_WIDTH - 2 * SHELL_THICKNESS, chamfer=CHAMFER_DISTANCE), BASE_HEIGHT - 2 * SHELL_THICKNESS)
+base_void = s3d.at(base_void, z=SHELL_THICKNESS)
+base = s3d.cut(base, base_void)
+shoulder = s3d.extrude("Shoulder", s3d.rect(SHOULDER_LENGTH, SHOULDER_WIDTH, chamfer=CHAMFER_DISTANCE), SHOULDER_HEIGHT)
+shoulder = s3d.at(shoulder, z=BASE_HEIGHT)
+shoulder_void = s3d.extrude("Shoulder cavity", s3d.rect(SHOULDER_LENGTH - 2 * SHELL_THICKNESS, SHOULDER_WIDTH - 2 * SHELL_THICKNESS, chamfer=CHAMFER_DISTANCE), SHOULDER_HEIGHT - 2 * SHELL_THICKNESS)
+shoulder_void = s3d.at(shoulder_void, z=BASE_HEIGHT + SHELL_THICKNESS)
+shoulder = s3d.cut(shoulder, shoulder_void)
+assembly = s3d.join(base, shoulder)
+ribs = [side_rib(BASE_LENGTH / 2 + SIDE_RIB_THICKNESS / 2 - BOOLEAN_EPSILON), side_rib(-BASE_LENGTH / 2 - SIDE_RIB_THICKNESS / 2 + BOOLEAN_EPSILON)]
+assembly = s3d.join(assembly, ribs)
+notch = s3d.box("Notch cutter", CUTTER_EXTRA, NOTCH_WIDTH, NOTCH_DEPTH)
+notch = s3d.at(notch, x=BASE_LENGTH / 2 + SIDE_RIB_THICKNESS - CUTTER_EXTRA / 2 + BOOLEAN_EPSILON, z=BASE_HEIGHT / 2)
+assembly = s3d.cut(assembly, notch)
+s3d.hole(assembly, HOLE_DIAMETER, depth=HOLE_DEPTH, on=[(0, 0), (OFFSET, 0), (-OFFSET, 0), (0, OFFSET), (0, -OFFSET)])

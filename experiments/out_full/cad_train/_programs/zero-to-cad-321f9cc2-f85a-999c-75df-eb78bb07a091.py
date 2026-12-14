@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 50.0
+THICKNESS = 4.0
+RADIUS = 5.0
+FILLET = 1.5
+CHAMFER = 1.0
+RECESS_DEPTH = 2.0
+RECESS_MARGIN = 5.0
+HOLE_DIAMETER = 4.0
+HOLE_CBORE_DIAMETER = 6.5
+HOLE_CBORE_DEPTH = 2.5
+HOLE_ROWS = 2
+HOLE_COLS = 3
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 15.0
+
+cover = s3d.extrude("Cover", s3d.rect(WIDTH, DEPTH), THICKNESS)
+s3d.fillet(cover, FILLET, edges="side")
+s3d.chamfer(cover, CHAMFER)
+s3d.pocket(cover, s3d.rect(WIDTH - 2 * RECESS_MARGIN, DEPTH - 2 * RECESS_MARGIN), depth=THICKNESS, on=cover.face("top"))
+hole_frames = s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=HOLE_OFFSET_X + (HOLE_COLS - 1) * HOLE_SPACING_X / 2, y=HOLE_OFFSET_Y + (HOLE_ROWS - 1) * HOLE_SPACING_Y / 2)
+s3d.hole(cover, HOLE_DIAMETER, on=hole_frames, cbore=(HOLE_CBORE_DIAMETER, HOLE_CBORE_DEPTH))

@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+GUSSET_HEIGHT = 30.0
+GUSSET_BASE = 20.0
+GUSSET_CHAMFER = 0.5
+HOLE_DIAMETER = 6.0
+HOLE_SPACING_X = 40.0
+HOLE_SPACING_Y = 20.0
+EDGE_CHAMFER = 1.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 4.0
+RIB_SPACING = 20.0
+LINKAGE_ARM_LENGTH = 30.0
+LINKAGE_ARM_WIDTH = 10.0
+LINKAGE_ARM_THICKNESS = 5.0
+LINKAGE_OFFSET = 10.0
+
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_WIDTH, RIB_HEIGHT + 0.5), on=s3d.grid(2, 2, RIB_SPACING, RIB_SPACING), z=PLATE_THICKNESS - 0.5)
+linkage_x = -PLATE_LENGTH / 2 + LINKAGE_OFFSET + LINKAGE_ARM_WIDTH / 2
+linkage = s3d.at(s3d.box("linkage", LINKAGE_ARM_WIDTH, LINKAGE_ARM_LENGTH, LINKAGE_ARM_THICKNESS + 0.5), x=linkage_x, z=PLATE_THICKNESS - 0.5)
+gx = PLATE_LENGTH / 2 - GUSSET_BASE / 2
+frame = s3d.Frame((gx, 0, 0), normal=(1, 0, 0), up=(0, 0, 1))
+gusset = s3d.extrude("gusset", s3d.poly([(0, 0), (GUSSET_BASE, 0), (0, GUSSET_HEIGHT)]), PLATE_THICKNESS, on=frame)
+s3d.join(plate, ribs, linkage, gusset)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.chamfer(plate, EDGE_CHAMFER)

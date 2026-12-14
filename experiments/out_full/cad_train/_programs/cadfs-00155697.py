@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 7.0
+OUTER_DEPTH = 7.0
+BODY_LENGTH = 27.0
+CORNER_RADIUS = 0.75
+POCKET_WIDTH = 4.3
+POCKET_LENGTH = 20.3
+POCKET_DEPTH = 4.3
+
+body = s3d.extrude("Body", s3d.rect(OUTER_WIDTH, OUTER_DEPTH, r=CORNER_RADIUS), BODY_LENGTH)
+s3d.pocket(body, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=POCKET_DEPTH, on=body.face("+Y").move(y=BODY_LENGTH / 2))

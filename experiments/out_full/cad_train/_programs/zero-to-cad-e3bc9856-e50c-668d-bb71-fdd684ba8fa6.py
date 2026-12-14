@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 10.0
+RIB_SIZE = 40.0
+RIB_HEIGHT = 30.0
+FILLET_RADIUS = 2.0
+SHELL_THICKNESS = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_INSET = 30.0
+
+base = s3d.extrude("base", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+rib = s3d.at(s3d.extrude("rib", s3d.rect(RIB_SIZE, RIB_SIZE, r=FILLET_RADIUS), RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(base, rib)
+inner_base = s3d.extrude("inner base", s3d.rect(PLATE_LENGTH - 2 * SHELL_THICKNESS, PLATE_WIDTH - 2 * SHELL_THICKNESS, r=FILLET_RADIUS - SHELL_THICKNESS), PLATE_THICKNESS - 2 * SHELL_THICKNESS, both=False, on=s3d.Frame((0, 0, SHELL_THICKNESS)))
+inner_rib = s3d.at(s3d.extrude("inner rib", s3d.rect(RIB_SIZE - 2 * SHELL_THICKNESS, RIB_SIZE - 2 * SHELL_THICKNESS, r=FILLET_RADIUS - SHELL_THICKNESS), RIB_HEIGHT), z=PLATE_THICKNESS - SHELL_THICKNESS)
+s3d.join(inner_base, inner_rib)
+s3d.cut(base, inner_base)
+s3d.hole(base, HOLE_DIAMETER, depth=PLATE_THICKNESS + RIB_HEIGHT + 2 * SHELL_THICKNESS, on=s3d.ring(4, PLATE_LENGTH / 2 - HOLE_INSET).turn(rz=45))

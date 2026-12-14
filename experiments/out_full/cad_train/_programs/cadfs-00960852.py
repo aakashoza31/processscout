@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 50.0
+INNER_RING_RADIUS = 41.0
+OUTER_RING_RADIUS = 48.0
+BASE_DEPTH = 2.0
+RAISED_RING_DEPTH = 3.0
+BASE_OFFSET = 25.0
+CENTRAL_HOLE_RADIUS = 10.0
+VENT_HOLE_RADIUS = 0.95
+VENT_CIRCLE_RADIUS = 45.5
+VENT_COUNT = 10
+SEGMENT_COUNT = 192
+BOOLEAN_DEPTH = BASE_DEPTH + RAISED_RING_DEPTH + 20.0
+
+base = s3d.at(s3d.cylinder("Base", OUTER_RADIUS * 2, BASE_DEPTH), z=BASE_OFFSET)
+ring_outer = s3d.at(s3d.cylinder("RingOuter", OUTER_RING_RADIUS * 2, RAISED_RING_DEPTH), z=BASE_OFFSET + BASE_DEPTH)
+ring_tool = s3d.cylinder("RingInnerTool", INNER_RING_RADIUS * 2, BOOLEAN_DEPTH)
+ring = s3d.cut(ring_outer, s3d.at(ring_tool, z=BASE_OFFSET))
+s3d.join(base, ring)
+s3d.hole(base, CENTRAL_HOLE_RADIUS * 2, depth=BOOLEAN_DEPTH, on=s3d.Frame((0, 0, BASE_OFFSET)))
+s3d.hole(base, VENT_HOLE_RADIUS * 2, depth=BOOLEAN_DEPTH, on=s3d.ring(VENT_COUNT, VENT_CIRCLE_RADIUS, start=90).move(z=BASE_OFFSET))

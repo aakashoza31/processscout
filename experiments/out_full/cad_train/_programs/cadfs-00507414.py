@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+TOTAL_WIDTH = 30.0
+TOTAL_HEIGHT = 30.0
+STEP_WIDTH = 15.0
+STEP_HEIGHT = 15.0
+DEPTH = 50.0
+
+part = s3d.extrude("SteppedExtrusion", s3d.poly([(0, 0), (0, TOTAL_HEIGHT), (STEP_WIDTH, TOTAL_HEIGHT), (STEP_WIDTH, STEP_HEIGHT), (TOTAL_WIDTH, STEP_HEIGHT), (TOTAL_WIDTH, 0)]), DEPTH)

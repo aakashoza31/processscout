@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_HEIGHT = 20.0
+ARM_WIDTH = 8.0
+NOTCH_WIDTH = 15.0
+NOTCH_HEIGHT = 10.0
+TRIANGLE_SIDE = 10.0
+TRIANGLE_SPACING = 12.0
+HOLE_DIAMETER = 6.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = ARM_HEIGHT / 2
+CHAMFER_DISTANCE = 1.0
+SLOT_WIDTH = 5.0
+SLOT_HEIGHT = 12.0
+
+arm = s3d.extrude("Arm", s3d.poly([(-ARM_LENGTH / 2, -15), (ARM_LENGTH / 2, -15), (ARM_LENGTH / 2, 5), (ARM_LENGTH / 2 - NOTCH_WIDTH, 5), (ARM_LENGTH / 2 - NOTCH_WIDTH / 2, 15), (ARM_LENGTH / 2 - 2 * NOTCH_WIDTH, 5), (-ARM_LENGTH / 2, 5)]), ARM_WIDTH)
+slot = s3d.at(s3d.box("Slot", SLOT_WIDTH, SLOT_HEIGHT, ARM_WIDTH * 3), x=ARM_LENGTH * 0.15 - ARM_LENGTH / 2, y=HOLE_OFFSET_Y - 15, z=-ARM_WIDTH)
+s3d.cut(arm, slot)
+cols = int((ARM_LENGTH - 2 * HOLE_OFFSET_X) // TRIANGLE_SPACING)
+frames = s3d.grid(cols, 2, TRIANGLE_SPACING, TRIANGLE_SIDE + 2, on=s3d.Frame((HOLE_OFFSET_X + TRIANGLE_SPACING / 2 + (cols - 1) * TRIANGLE_SPACING / 2 - ARM_LENGTH / 2, HOLE_OFFSET_Y - TRIANGLE_SIDE / 2 - 15 + (TRIANGLE_SIDE + 2) / 2, 0)))
+triangles = s3d.at(s3d.extrude("Triangle", s3d.polygon(3, TRIANGLE_SIDE), ARM_WIDTH * 3), on=frames, z=-ARM_WIDTH, rz=90)
+s3d.cut(arm, triangles)
+s3d.hole(arm, HOLE_DIAMETER, on=s3d.Frame((HOLE_OFFSET_X - ARM_LENGTH / 2, HOLE_OFFSET_Y - 15, 0)))
+s3d.chamfer(arm, CHAMFER_DISTANCE, angle=1)

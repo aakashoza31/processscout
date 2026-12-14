@@ -1,0 +1,19 @@
+import sand3d as s3d
+PLATE_LENGTH = 630
+PLATE_WIDTH = 315
+PLATE_THICKNESS = 10
+HOLE_SPACING = 145
+HOLE_RADIUS = 110
+RIM_OUTER_RADIUS = 120
+RIM_HEIGHT = 5
+EDGE_STRIP_WIDTH = 20
+EDGE_STRIP_OFFSET = 10
+EDGE_STRIP_DEPTH = 10
+
+plate = s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+rims = s3d.at(s3d.cylinder("Rim", RIM_OUTER_RADIUS * 2, RIM_HEIGHT), on=s3d.ring(2, HOLE_SPACING), z=PLATE_THICKNESS)
+s3d.join(plate, rims)
+s3d.hole(plate, HOLE_RADIUS * 2, on=s3d.ring(2, HOLE_SPACING).move(z=PLATE_THICKNESS + RIM_HEIGHT), depth=PLATE_THICKNESS + RIM_HEIGHT)
+strips = s3d.at(s3d.box("Underside strip", PLATE_LENGTH, EDGE_STRIP_WIDTH, EDGE_STRIP_DEPTH), y=PLATE_WIDTH / 2 - EDGE_STRIP_OFFSET, z=-EDGE_STRIP_DEPTH)
+lower_strip = s3d.at(s3d.copy(strips), y=-(PLATE_WIDTH / 2 - EDGE_STRIP_OFFSET))
+s3d.join(plate, strips, lower_strip)

@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_LENGTH = 70.0
+FRAME_WIDTH = 50.0
+FRAME_HEIGHT = 8.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 3.0
+HOLE_DIAMETER = 3.0
+PAIR_SPACING = 30.0
+HOLE_PAIR_OFFSET = 15.0
+CHAMFER_SIZE = 0.5
+FILLET_EDGE = 1.0
+
+FRAME_OPENING_LENGTH = FRAME_LENGTH - 12.0
+FRAME_OPENING_WIDTH = FRAME_WIDTH - 12.0
+RIB_LENGTH = BASE_LENGTH + 2 * RIB_THICKNESS
+RIB_WIDTH = BASE_WIDTH + 2 * RIB_THICKNESS
+TOP_OF_FRAME = BASE_THICKNESS + FRAME_HEIGHT
+TOP_OF_RIB = TOP_OF_FRAME + RIB_HEIGHT
+
+plate = s3d.extrude("base and frame", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_THICKNESS)
+frame = s3d.at(s3d.extrude("frame", s3d.rect(FRAME_LENGTH, FRAME_WIDTH), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(plate, frame)
+opening = s3d.at(s3d.extrude("frame opening", s3d.rect(FRAME_OPENING_LENGTH, FRAME_OPENING_WIDTH), FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.cut(plate, opening)
+rib = s3d.at(s3d.extrude("upper rib", s3d.rect(RIB_LENGTH, RIB_WIDTH), RIB_HEIGHT), z=TOP_OF_FRAME)
+s3d.join(plate, rib)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(3, 2, PAIR_SPACING, 2 * HOLE_PAIR_OFFSET))
+s3d.chamfer(plate, CHAMFER_SIZE, edges="all", angle=20.0)

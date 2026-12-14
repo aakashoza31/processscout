@@ -1,0 +1,29 @@
+import sand3d as s3d
+import math
+
+BODY_RADIUS = 26.9875
+BODY_DEPTH = 17.78
+DRAFT_ANGLE = 3.0
+OUTER_FILLET = 3.175
+BLIND_HOLE_CENTER_Y = -15.24
+BLIND_HOLE_RADIUS = 6.35
+BLIND_HOLE_DEPTH = 2.54
+BLIND_HOLE_FILLET = 5.08
+SLOT_HALF_WIDTH = 1.27
+SLOT_DEPTH = 12.7
+SLOT_LOWER_END_Y = 9.44
+SLOT_LOWER_MID_Y = -9.525
+SLOT_UPPER_END_Y = 23.78
+SLOT_UPPER_MID_Y = -23.8125
+D_HOLE_HALF_WIDTH = 2.64
+D_HOLE_BOTTOM_Y = -1.524
+D_HOLE_TOP_Y = 3.048
+D_HOLE_DEPTH = 15.24
+
+body = s3d.extrude("Drafted body", s3d.circle(2 * BODY_RADIUS), BODY_DEPTH, taper=-DRAFT_ANGLE)
+s3d.fillet(body, OUTER_FILLET, edges="top bottom")
+s3d.hole(body, 2 * BLIND_HOLE_RADIUS, depth=BLIND_HOLE_DEPTH, on=s3d.Frame((0, BLIND_HOLE_CENTER_Y, BODY_DEPTH)))
+slot_profile = s3d.spline([(-SLOT_HALF_WIDTH, SLOT_LOWER_END_Y), (0, SLOT_LOWER_MID_Y), (SLOT_HALF_WIDTH, SLOT_LOWER_END_Y), (SLOT_HALF_WIDTH, SLOT_UPPER_END_Y), (0, SLOT_UPPER_MID_Y), (-SLOT_HALF_WIDTH, SLOT_UPPER_END_Y)], closed=True)
+s3d.pocket(body, slot_profile, depth=SLOT_DEPTH, on=body.face("top"))
+d_profile = s3d.spline([(D_HOLE_HALF_WIDTH, D_HOLE_BOTTOM_Y), (0, D_HOLE_TOP_Y), (-D_HOLE_HALF_WIDTH, D_HOLE_BOTTOM_Y), (D_HOLE_HALF_WIDTH, D_HOLE_BOTTOM_Y)], closed=True)
+s3d.pocket(body, d_profile, depth=D_HOLE_DEPTH, on=body.face("top"))

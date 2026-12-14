@@ -1,0 +1,27 @@
+import sand3d as s3d
+OVERALL_ARM_LENGTH = 80
+ARM_WIDTH = 20
+THICKNESS = 5
+CENTRAL_HOLE_DIAMETER = 15
+VENT_SLOT_WIDTH = 2
+VENT_SLOT_LENGTH = 12
+VENT_SPACING = 5
+MARGIN_FROM_CENTER = 5
+CHAMFER_SIZE = 1
+ARM_EXTENSION = (OVERALL_ARM_LENGTH - ARM_WIDTH) / 2
+USABLE_ARM_LEN = ARM_EXTENSION - MARGIN_FROM_CENTER
+SLOT_PITCH = VENT_SLOT_LENGTH + VENT_SPACING
+NUM_SLOTS = int((USABLE_ARM_LEN - VENT_SLOT_LENGTH) / SLOT_PITCH) + 1
+RIGHT_OFFSET = ARM_WIDTH / 2 + ARM_EXTENSION / 2
+SLOT_SPAN = (NUM_SLOTS - 1) * SLOT_PITCH
+base = s3d.extrude("CrossPlate", s3d.rect(ARM_WIDTH, OVERALL_ARM_LENGTH), THICKNESS)
+bar = s3d.extrude("crossbar", s3d.rect(OVERALL_ARM_LENGTH, ARM_WIDTH), THICKNESS)
+s3d.join(base, bar)
+s3d.chamfer(base, CHAMFER_SIZE, edges="side")
+s3d.hole(base, CENTRAL_HOLE_DIAMETER)
+slots = s3d.at(s3d.extrude("vent", s3d.rect(VENT_SLOT_WIDTH, VENT_SLOT_LENGTH), THICKNESS * 3), z=-THICKNESS)
+frames = s3d.grid(NUM_SLOTS, 1, SLOT_PITCH, 0).move(x=RIGHT_OFFSET)
+frames += s3d.grid(NUM_SLOTS, 1, SLOT_PITCH, 0).move(x=-RIGHT_OFFSET)
+frames += s3d.grid(NUM_SLOTS, 1, SLOT_PITCH, 0).turn(rz=90).move(y=RIGHT_OFFSET)
+frames += s3d.grid(NUM_SLOTS, 1, SLOT_PITCH, 0).turn(rz=90).move(y=-RIGHT_OFFSET)
+s3d.cut(base, s3d.at(slots, on=frames))

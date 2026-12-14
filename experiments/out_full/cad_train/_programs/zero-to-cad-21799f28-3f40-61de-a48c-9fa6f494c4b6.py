@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+A_OUTER_RADIUS = 30.0
+B_WALL_THICKNESS = 5.0
+C_HOUSING_LENGTH = 80.0
+D_POCKET_WIDTH = 20.0
+E_POCKET_HEIGHT = 30.0
+F_POCKET_DEPTH = 8.0
+G_CHAMFER_SIZE = 1.0
+H_HOLE_DIAMETER = 4.0
+I_HOLE_SPACING = 25.0
+J_LATCH_NOTCH_WIDTH = 10.0
+K_LATCH_NOTCH_DEPTH = 3.0
+
+housing = s3d.cylinder("Housing", 2 * A_OUTER_RADIUS, C_HOUSING_LENGTH)
+cavity = s3d.at(s3d.cylinder("Cavity tool", 2 * (A_OUTER_RADIUS - B_WALL_THICKNESS), C_HOUSING_LENGTH - 2 * B_WALL_THICKNESS), z=B_WALL_THICKNESS)
+s3d.cut(housing, cavity)
+s3d.cut(housing, s3d.at(s3d.box("Top pocket tool", D_POCKET_WIDTH, E_POCKET_HEIGHT, F_POCKET_DEPTH + B_WALL_THICKNESS), z=C_HOUSING_LENGTH - F_POCKET_DEPTH))
+s3d.cut(housing, s3d.at(s3d.box("Latch notch tool", B_WALL_THICKNESS, K_LATCH_NOTCH_DEPTH, J_LATCH_NOTCH_WIDTH), x=A_OUTER_RADIUS - B_WALL_THICKNESS / 2, z=C_HOUSING_LENGTH / 2 - J_LATCH_NOTCH_WIDTH / 2))
+s3d.hole(housing, H_HOLE_DIAMETER, on=[s3d.Frame((-A_OUTER_RADIUS, 0, C_HOUSING_LENGTH / 2 - I_HOLE_SPACING / 2), normal=(1, 0, 0)), s3d.Frame((-A_OUTER_RADIUS, 0, C_HOUSING_LENGTH / 2 + I_HOLE_SPACING / 2), normal=(1, 0, 0))])
+s3d.chamfer(housing, G_CHAMFER_SIZE, angle=30)

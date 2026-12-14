@@ -1,0 +1,29 @@
+import sand3d as s3d
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 6.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 12.0
+FILLET_RADIUS = 3.0
+CLEARANCE_HOLE_DIA = 8.0
+MOUNTING_HOLE_DIA = 5.0
+MOUNTING_HOLE_OFFSET = 15.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 20.0
+CHAMFER_DISTANCE = 1.0
+POCKET_WIDTH = 10.0
+POCKET_LENGTH = 20.0
+POCKET_X = BOSS_DIAMETER / 2 + 5
+POCKET_DEPTH = PLATE_THICKNESS + BOSS_HEIGHT + 2
+NUM_RIBS = int((PLATE_LENGTH - 2 * MOUNTING_HOLE_OFFSET) / RIB_SPACING) + 1
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+plate = s3d.chamfer(plate, CHAMFER_DISTANCE, edges="bottom")
+plate = s3d.at(plate, z=RIB_HEIGHT)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=RIB_HEIGHT)
+ribs = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, PLATE_WIDTH - 2 * MOUNTING_HOLE_OFFSET), RIB_HEIGHT), on=s3d.grid(NUM_RIBS, 1, RIB_SPACING).move(x=-5), z=0)
+part = s3d.join(plate, boss, ribs)
+s3d.hole(part, CLEARANCE_HOLE_DIA)
+s3d.hole(part, MOUNTING_HOLE_DIA, on=s3d.grid(2, 2, 2*MOUNTING_HOLE_OFFSET, 2*MOUNTING_HOLE_OFFSET))
+pocket = s3d.at(s3d.box("pocket", POCKET_WIDTH, POCKET_LENGTH, POCKET_DEPTH), x=POCKET_X, z=0)
+s3d.cut(part, pocket)

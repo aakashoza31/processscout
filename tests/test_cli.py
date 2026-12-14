@@ -54,3 +54,15 @@ def test_census_batch_matches_single(tmp_path):
                       for r in map(json.loads, open(tmp_path / d / "parts.jsonl"))}
     assert load("one") == load("bat")
     assert load("bat")["b"][0] is False and load("bat")["a"][0] is True
+
+
+def test_census_parquet_with_entry_column(tmp_path):
+    import json
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from processscout.cli import main as cli_main
+    prog = "import sand3d as s3d\n\ndef make(w=40):\n    return s3d.box('blk', w, 30, 10)\n"
+    pq.write_table(pa.table({"id": ["p1"], "program": [prog], "entry": ["make"]}), str(tmp_path / "d.parquet"))
+    assert cli_main(["census", str(tmp_path / "d.parquet"), "--out", str(tmp_path / "o"), "--batch", "2"]) == 0
+    r = json.loads(open(tmp_path / "o" / "parts.jsonl").readline())
+    assert r["error"] is None and r["n_parts"] == 1

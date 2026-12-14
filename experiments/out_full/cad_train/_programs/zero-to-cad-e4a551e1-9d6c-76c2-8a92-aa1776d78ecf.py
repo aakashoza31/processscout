@@ -1,0 +1,37 @@
+import sand3d as s3d
+
+BEAM_LENGTH = 100.0
+BEAM_WIDTH = 20.0
+BEAM_HEIGHT = 30.0
+INITIAL_WALL = 5.0
+SHELL_THICKNESS = 2.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 10.0
+RIB_END_MARGIN = 5.0
+RIB_SPACING = 30.0
+CLEARANCE_HOLE_DIA = 8.0
+CLEARANCE_HOLE_OFFSET_Y = -BEAM_WIDTH / 2 + INITIAL_WALL + 5.0
+CHAMFER_SIZE = 1.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 12.0
+SLOT_PITCH_X = 20.0
+SLOT_PITCH_Z = 12.0
+SLOT_ROWS = 2
+SLOT_COLUMNS = 2
+SLOT_MARGIN_X = 10.0
+SLOT_MARGIN_Z = 10.0
+
+rib_length = BEAM_LENGTH - 2 * RIB_END_MARGIN
+num_ribs = int((BEAM_LENGTH - 2 * RIB_END_MARGIN) / RIB_SPACING) + 1
+rib_y_center = -BEAM_WIDTH / 2 + SHELL_THICKNESS + RIB_THICKNESS / 2.0
+
+beam = s3d.at(s3d.box("Beam", BEAM_LENGTH, SHELL_THICKNESS, BEAM_HEIGHT), y=-BEAM_WIDTH / 2 + SHELL_THICKNESS / 2)
+bottom = s3d.box("Bottom", BEAM_LENGTH, BEAM_WIDTH, SHELL_THICKNESS)
+s3d.join(beam, bottom)
+ribs = s3d.at(s3d.box("Rib", rib_length, RIB_THICKNESS, RIB_HEIGHT), y=rib_y_center, z=SHELL_THICKNESS)
+ribs = s3d.at(ribs, on=s3d.grid(num_ribs, 1, RIB_SPACING))
+s3d.join(beam, ribs)
+slots = s3d.at(s3d.box("Slot cutter", SLOT_LENGTH, BEAM_WIDTH + 2.0, SLOT_WIDTH), x=-BEAM_LENGTH / 2 + SLOT_MARGIN_X, z=SLOT_MARGIN_Z + SLOT_WIDTH / 2)
+slots = s3d.at(slots, on=s3d.grid(SLOT_COLUMNS, SLOT_ROWS, SLOT_PITCH_X, SLOT_PITCH_Z))
+s3d.cut(beam, slots)
+s3d.chamfer(beam, CHAMFER_SIZE, angle=30)

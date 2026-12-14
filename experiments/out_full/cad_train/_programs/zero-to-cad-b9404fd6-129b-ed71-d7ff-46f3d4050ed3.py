@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+MODULE = 2.0
+NUM_TEETH = 32
+GEAR_THICKNESS = 10.0
+BORE_DIAMETER = 12.0
+SHOULDER_DIAMETER = 20.0
+SHOULDER_LENGTH = 5.0
+CHAMFER_DISTANCE = 0.5
+
+PITCH_RADIUS = MODULE * NUM_TEETH / 2
+TOOTH_WIDTH = math.pi * MODULE / 2
+TOOTH_DEPTH = MODULE
+TOOTH_OVERLAP = CHAMFER_DISTANCE
+
+gear = s3d.cylinder("gear", 2 * PITCH_RADIUS, GEAR_THICKNESS)
+tooth = s3d.extrude("tooth", s3d.rect(TOOTH_DEPTH + TOOTH_OVERLAP, TOOTH_WIDTH), GEAR_THICKNESS)
+teeth = s3d.at(tooth, x=PITCH_RADIUS + TOOTH_DEPTH / 2 - TOOTH_OVERLAP / 2, on=s3d.ring(NUM_TEETH, 0))
+s3d.join(gear, teeth)
+s3d.hole(gear, BORE_DIAMETER)
+s3d.chamfer(gear, CHAMFER_DISTANCE, edges="side")

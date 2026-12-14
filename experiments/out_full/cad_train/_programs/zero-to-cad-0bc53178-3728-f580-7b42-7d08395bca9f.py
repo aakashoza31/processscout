@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+CUTOUT_WIDTH = 30.0
+CUTOUT_HEIGHT = 20.0
+CUTOUT_CORNER_RADIUS = 3.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET = 5.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 3.0
+RIB_OFFSET = 8.0
+BOSS_RADIUS = 6.0
+BOSS_HEIGHT = 4.0
+VENT_SLOT_WIDTH = 4.0
+VENT_SLOT_HEIGHT = 15.0
+VENT_SLOTS_PER_SIDE = 3
+VENT_SPACING = 10.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="top", angle=45)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_OFFSET, PLATE_WIDTH - 2 * HOLE_OFFSET))
+s3d.pocket(plate, s3d.rect(CUTOUT_WIDTH, CUTOUT_HEIGHT, r=CUTOUT_CORNER_RADIUS), depth=PLATE_THICKNESS, on=plate.face("top"))
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=0)
+s3d.join(plate, boss)
+rib = s3d.at(s3d.box("rib", PLATE_LENGTH - 2 * RIB_OFFSET, PLATE_WIDTH - 2 * RIB_OFFSET, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(plate, rib)
+vent_start_y = -PLATE_WIDTH / 2 + 2 * RIB_OFFSET
+vents = s3d.at(s3d.box("vent", VENT_SLOT_WIDTH, VENT_SLOT_HEIGHT, PLATE_THICKNESS / 2), x=PLATE_LENGTH / 2 - RIB_OFFSET / 2, y=vent_start_y, z=0)
+s3d.cut(plate, s3d.at(vents, on=s3d.grid(1, VENT_SLOTS_PER_SIDE, 0, VENT_SLOT_HEIGHT + VENT_SPACING)))

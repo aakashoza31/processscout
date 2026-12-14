@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+X_START = -60.75
+X_END = 40.85
+INNER_RADIUS = 38.1
+OUTER_RADIUS = 44.45
+LENGTH = X_END - X_START
+
+s3d.at(s3d.tube("Tube", OUTER_RADIUS * 2, INNER_RADIUS * 2, LENGTH), x=-LENGTH / 2, z=OUTER_RADIUS, ry=90)

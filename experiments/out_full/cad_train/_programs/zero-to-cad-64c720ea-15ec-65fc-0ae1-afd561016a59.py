@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 80.0
+BASE_THICKNESS = 6.0
+FRAME_OUTER_RADIUS = 35.0
+FRAME_INNER_RADIUS = 30.0
+FRAME_HEIGHT = 8.0
+GROOVE_WIDTH = 2.0
+GROOVE_DEPTH = 2.0
+SCREW_HOLE_DIAMETER = 3.0
+HOLE_CIRCLE_RADIUS = 32.5
+NUM_SCREW_HOLES = 12
+CHAMFER_SIZE = 0.5
+BOTTOM_FILLET = 1.0
+
+base = s3d.box("Parametric frame plate", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+s3d.fillet(base, BOTTOM_FILLET, edges="bottom")
+s3d.chamfer(base, CHAMFER_SIZE, edges="side")
+frame = s3d.at(s3d.tube("raised annular frame", FRAME_OUTER_RADIUS * 2, FRAME_INNER_RADIUS * 2, FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, frame)
+groove = s3d.at(s3d.tube("annular groove cutter", FRAME_OUTER_RADIUS * 2, (FRAME_OUTER_RADIUS - GROOVE_WIDTH) * 2, GROOVE_DEPTH), z=BASE_THICKNESS + FRAME_HEIGHT - GROOVE_DEPTH)
+s3d.cut(base, groove)
+s3d.hole(base, SCREW_HOLE_DIAMETER, depth=BASE_THICKNESS + FRAME_HEIGHT + GROOVE_DEPTH, on=s3d.ring(NUM_SCREW_HOLES, HOLE_CIRCLE_RADIUS))

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 5.0
+BEARING_DIAMETER = 30.0
+BEARING_DEPTH = 4.0
+FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 60.0
+MOUNT_HOLE_OFFSET = 20.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 20.0
+BOSS_MARGIN = 2.0
+BOSS_HEIGHT = 2.0
+
+plate = s3d.extrude("base_plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.circle(BEARING_DIAMETER), depth=BEARING_DEPTH, on=plate.face("top"))
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 3, 2 * MOUNT_HOLE_OFFSET, MOUNT_HOLE_SPACING / 2))
+ribs = s3d.at(s3d.box("rib", PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, RIB_WIDTH, RIB_HEIGHT), x=0, z=PLATE_THICKNESS, on=s3d.grid(1, 2, 0, 2 * RIB_SPACING))
+s3d.join(plate, ribs)
+boss = s3d.at(s3d.cylinder("bearing_seat_boss", BEARING_DIAMETER - 2 * BOSS_MARGIN, BOSS_HEIGHT), z=PLATE_THICKNESS - BEARING_DEPTH)
+s3d.join(plate, boss)

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OVERALL_LENGTH = 80.0
+OVERALL_WIDTH = 60.0
+FRAME_THICKNESS = 8.0
+WALL_THICKNESS = 4.0
+CORNER_BEVEL = 1.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 20.0
+SLOT_DEPTH = 4.5
+SLOT_SPACING_X = 15.0
+SLOT_SPACING_Y = 25.0
+NUM_SLOTS_X = 3
+NUM_SLOTS_Y = 2
+MOUNTING_HOLE_DIA = 5.0
+MOUNTING_HOLE_OFFSET = 10.0
+EDGE_CHAMFER = 0.5
+
+frame = s3d.extrude("Frame", s3d.rect(OVERALL_LENGTH, OVERALL_WIDTH), FRAME_THICKNESS)
+s3d.cut(frame, s3d.extrude("Interior", s3d.rect(OVERALL_LENGTH - 2 * WALL_THICKNESS, OVERALL_WIDTH - 2 * WALL_THICKNESS), FRAME_THICKNESS + 2 * FRAME_THICKNESS, both=True))
+s3d.chamfer(frame, CORNER_BEVEL, edges="top")
+s3d.chamfer(frame, EDGE_CHAMFER, edges="top")
+rib = s3d.extrude("Stiffening rib", s3d.rect(WALL_THICKNESS, OVERALL_WIDTH - 2 * WALL_THICKNESS), FRAME_THICKNESS)
+s3d.join(frame, rib)

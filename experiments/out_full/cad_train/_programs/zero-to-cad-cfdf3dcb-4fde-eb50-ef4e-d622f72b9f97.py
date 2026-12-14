@@ -1,0 +1,19 @@
+import sand3d as s3d
+import math
+OUTER_DIAMETER = 70
+HEIGHT = 60
+WALL_THICKNESS = 5
+CENTRAL_BORE_DIAMETER = 20
+VENT_HOLE_DIAMETER = 5
+VENT_HOLE_COUNT = 12
+VENT_HOLE_RADIUS = OUTER_DIAMETER / 2 - WALL_THICKNESS - VENT_HOLE_DIAMETER
+FILLET_RADIUS = 2
+OUTER_APOTHEM = OUTER_DIAMETER / 2 * math.cos(math.pi / 6)
+INNER_APOTHEM = OUTER_APOTHEM - WALL_THICKNESS
+INNER_DIAMETER = 2 * INNER_APOTHEM / math.cos(math.pi / 6)
+CAVITY_HEIGHT = HEIGHT - 2 * WALL_THICKNESS
+housing = s3d.extrude("HexHousing", s3d.polygon(6, OUTER_DIAMETER), HEIGHT)
+cavity = s3d.at(s3d.extrude("Interior", s3d.polygon(6, INNER_DIAMETER), CAVITY_HEIGHT), z=WALL_THICKNESS)
+s3d.cut(housing, cavity)
+s3d.hole(housing, CENTRAL_BORE_DIAMETER + 2 * WALL_THICKNESS, depth=HEIGHT)
+s3d.fillet(housing, FILLET_RADIUS, edges="side")

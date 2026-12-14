@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 57.15
+INNER_RADIUS = 27.432
+THICKNESS = 15.24
+HOLE_DIAMETER = 3.7973
+BOLT_CIRCLE_RADIUS = 53.34
+HOLE_X = 46.19
+HOLE_Y = 26.67
+
+plate = s3d.cylinder("Annular plate", OUTER_RADIUS * 2, THICKNESS)
+s3d.hole(plate, INNER_RADIUS * 2)
+s3d.hole(plate, HOLE_DIAMETER, on=[(-HOLE_X, -HOLE_Y), (0, -BOLT_CIRCLE_RADIUS), (HOLE_X, -HOLE_Y), (-HOLE_X, HOLE_Y), (0, BOLT_CIRCLE_RADIUS), (HOLE_X, HOLE_Y)])

@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 30.0
+TOP_ROUND_RADIUS = 8.0
+SPLIT_GAP = 2.0
+POCKET_WIDTH = 10.0
+POCKET_DEPTH = 6.0
+POCKET_HEIGHT = 12.0
+POCKET_SPACING = 20.0
+CHAMFER_DIST = 0.5
+
+part = s3d.box("Part", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+s3d.fillet(part, TOP_ROUND_RADIUS, edges="top")
+s3d.chamfer(part, CHAMFER_DIST, edges="bottom")
+s3d.pocket(part, s3d.rect(POCKET_WIDTH, POCKET_DEPTH), depth=POCKET_HEIGHT, on=s3d.grid(4, 1, POCKET_SPACING).move(z=BLOCK_HEIGHT))

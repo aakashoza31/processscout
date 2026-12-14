@@ -1,0 +1,17 @@
+import sand3d as s3d
+HEX_FLAT_DISTANCE = 40.0
+CAP_HEIGHT = 20.0
+WALL_THICKNESS = 4.0
+CENTRAL_DIAMETER = 12.0
+THREAD_PITCH = 2.0
+CHAMFER_DISTANCE = 2.0
+GROOVE_RADIUS = 8.0
+GROOVE_WIDTH = 3.0
+GROOVE_DEPTH = 1.5
+TOP_RECESS_DEPTH = 2.0
+TOP_RECESS_WIDTH = 20.0
+INNER_HEX_FLAT = HEX_FLAT_DISTANCE - 2 * WALL_THICKNESS
+outer = s3d.extrude("outer hex", s3d.polygon(6, HEX_FLAT_DISTANCE), CAP_HEIGHT)
+inner = s3d.extrude("inner hex tool", s3d.polygon(6, INNER_HEX_FLAT), CAP_HEIGHT)
+s3d.cut(outer, inner)
+s3d.chamfer(outer, CHAMFER_DISTANCE, edges="side")

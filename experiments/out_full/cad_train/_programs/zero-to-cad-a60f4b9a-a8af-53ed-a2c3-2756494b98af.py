@@ -1,0 +1,25 @@
+import sand3d as s3d
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+CUTOUT_RADIUS = 20.0
+RIM_OUTER_RADIUS = 45.0
+RIM_INNER_RADIUS = 30.0
+RIM_HEIGHT = 8.0
+HOLE_DIAMETER = 6.0
+HOLE_COUNT = 11
+HOLE_CIRCLE_RADIUS = (RIM_OUTER_RADIUS + RIM_INNER_RADIUS) / 2.0
+RIB_THICKNESS = 2.0
+RIB_WIDTH = 10.0
+RIB_LENGTH = PLATE_LENGTH - 20.0
+BOOLEAN_EXTRA_DEPTH = PLATE_THICKNESS + RIM_HEIGHT + 2.0
+
+plate = s3d.box("Result", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.hole(plate, CUTOUT_RADIUS * 2.0)
+ribs = s3d.at(s3d.box("Rib", RIB_LENGTH, RIB_WIDTH, RIB_THICKNESS), on=s3d.grid(1, 2, 0, PLATE_WIDTH / 2.0))
+s3d.join(plate, ribs)
+rim_outer = s3d.at(s3d.cylinder("RimOuter", RIM_OUTER_RADIUS * 2.0, RIM_HEIGHT), z=PLATE_THICKNESS)
+rim_inner = s3d.at(s3d.cylinder("RimInner", RIM_INNER_RADIUS * 2.0, RIM_HEIGHT + 0.1), z=PLATE_THICKNESS)
+s3d.cut(rim_outer, rim_inner)
+s3d.join(plate, rim_outer)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_CIRCLE_RADIUS))

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BASE_HALF_LENGTH = 241.3
+BASE_HALF_WIDTH = 73.47
+BASE_DEPTH = 19.05
+TAB_DEPTH = 9.525
+TAB_HALF_THICKNESS = 4.7625
+TAB_Y_LEFT = -63.94
+TAB_Y_RIGHT = 73.47
+OTHER_TAB_Y_LEFT = -73.47
+OTHER_TAB_Y_RIGHT = 63.94
+WEDGE_TIP_Y = -78.93
+OVERLAP = 0.001
+Y_SHIFT = (BASE_HALF_WIDTH + WEDGE_TIP_Y) / 2
+
+base = s3d.box("base", 2 * BASE_HALF_LENGTH, 2 * BASE_HALF_WIDTH, BASE_DEPTH)
+s3d.at(base, y=Y_SHIFT)
+negative_tab = s3d.box("negative end tab", TAB_DEPTH + OVERLAP, TAB_Y_RIGHT - TAB_Y_LEFT, 2 * TAB_HALF_THICKNESS)
+s3d.at(negative_tab, x=-BASE_HALF_LENGTH - TAB_DEPTH / 2 + OVERLAP / 2, y=(TAB_Y_LEFT + TAB_Y_RIGHT) / 2 + Y_SHIFT, z=BASE_DEPTH / 2)
+positive_tab = s3d.box("positive end tab", TAB_DEPTH + OVERLAP, OTHER_TAB_Y_RIGHT - OTHER_TAB_Y_LEFT, 2 * TAB_HALF_THICKNESS)
+s3d.at(positive_tab, x=BASE_HALF_LENGTH + TAB_DEPTH / 2 - OVERLAP / 2, y=(OTHER_TAB_Y_LEFT + OTHER_TAB_Y_RIGHT) / 2 + Y_SHIFT, z=BASE_DEPTH / 2)
+s3d.join(base, negative_tab, positive_tab)

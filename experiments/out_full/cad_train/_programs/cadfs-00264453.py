@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+INNER_RADIUS = 1.6256
+OUTER_RADIUS = 26.9875
+DEPTH = 12.7
+SEGMENT_COUNT = 128
+
+ring = s3d.tube("ExtrudedRing", OUTER_RADIUS * 2, INNER_RADIUS * 2, DEPTH)

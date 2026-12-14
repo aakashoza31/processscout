@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+TEETH_COUNT = 26
+MODULE = 2.0
+GEAR_THICKNESS = 10.0
+BORE_DIA = 12.0
+SET_SCREW_DIA = 4.0
+CBORE_DIA = 8.0
+CBORE_DEPTH = 4.0
+FILLET_RADIUS = 0.5
+OVERLAP = 0.5
+
+PITCH_RADIUS = MODULE * TEETH_COUNT / 2
+DEDENDUM = 1.25 * MODULE
+BASE_RADIUS = PITCH_RADIUS - DEDENDUM
+CYLINDER_RADIUS = BASE_RADIUS + OVERLAP
+TOOTH_WIDTH = math.pi * MODULE / 2
+
+body = s3d.cylinder("Gear", CYLINDER_RADIUS * 2, GEAR_THICKNESS)
+teeth = s3d.at(s3d.box("Tooth", MODULE, TOOTH_WIDTH, GEAR_THICKNESS), on=s3d.ring(TEETH_COUNT, 0), x=BASE_RADIUS + MODULE / 2, z=GEAR_THICKNESS / 2)
+teeth = s3d.at(teeth, on=s3d.ring(TEETH_COUNT, 0))
+s3d.join(body, teeth)
+s3d.hole(body, BORE_DIA)
+s3d.fillet(body, FILLET_RADIUS, edges="top")

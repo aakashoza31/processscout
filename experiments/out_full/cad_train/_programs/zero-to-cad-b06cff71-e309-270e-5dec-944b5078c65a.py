@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BOX_WIDTH = 5
+BOX_DEPTH = 5
+BOX_HEIGHT = 2
+CYLINDER_RADIUS = 1
+CYLINDER_HEIGHT = 2
+
+box = s3d.box("Result", BOX_WIDTH, BOX_DEPTH, BOX_HEIGHT)
+s3d.hole(box, 2 * CYLINDER_RADIUS)

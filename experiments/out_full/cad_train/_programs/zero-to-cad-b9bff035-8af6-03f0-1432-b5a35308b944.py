@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BASE_WIDTH = 60
+BASE_LENGTH = 80
+BASE_HEIGHT = 8
+POCKET_WIDTH = 20
+POCKET_LENGTH = 4
+
+base = s3d.box("base", BASE_WIDTH, BASE_LENGTH, BASE_HEIGHT)
+s3d.pocket(base, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=BASE_HEIGHT)

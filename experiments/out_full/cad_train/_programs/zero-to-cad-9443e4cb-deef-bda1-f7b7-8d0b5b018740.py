@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 90
+PLATE_DEPTH = 70
+PLATE_THICKNESS = 4
+RIB_WIDTH = 30
+RIB_THICKNESS = 10
+RIB_HEIGHT = 6
+HOLE_DIAMETER = 5
+SLOT_WIDTH = 4
+SLOT_LENGTH = 15
+NUM_RINGS = 2
+HOLES_PER_RING = 8
+RING_SPACING = 12
+EDGE_FILLET = 3
+
+plate = s3d.box("plate", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+s3d.fillet(plate, EDGE_FILLET, edges="side")
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, rib)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.ring(HOLES_PER_RING, RING_SPACING))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.ring(HOLES_PER_RING, 2 * RING_SPACING))
+slots = s3d.slot(SLOT_LENGTH, SLOT_WIDTH)
+s3d.pocket(plate, slots, depth=PLATE_THICKNESS, on=s3d.ring(HOLES_PER_RING, RING_SPACING, start=180 / HOLES_PER_RING).move(z=PLATE_THICKNESS + RIB_HEIGHT))

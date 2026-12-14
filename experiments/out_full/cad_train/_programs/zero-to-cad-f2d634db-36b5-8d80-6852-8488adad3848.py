@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+PITCH_DIAMETER = 80.0
+THICKNESS = 12.0
+HUB_DIAMETER = 30.0
+HOLE_DIAMETER = 10.0
+NUMBER_OF_TEETH = 32
+TOOTH_WIDTH = 4.0
+TOOTH_HEIGHT = 6.0
+TOOTH_DEPTH = 8.0
+CHAMFER_DISTANCE = 1.0
+
+gear = s3d.extrude("Gear", s3d.circle(PITCH_DIAMETER), THICKNESS)
+s3d.hole(gear, HUB_DIAMETER)
+pocket = s3d.extrude("pocket", s3d.rect(TOOTH_WIDTH, TOOTH_HEIGHT, chamfer=CHAMFER_DISTANCE), TOOTH_DEPTH + THICKNESS)
+s3d.at(pocket, z=THICKNESS-TOOTH_DEPTH)
+s3d.cut(gear, s3d.at(pocket, on=s3d.ring(NUMBER_OF_TEETH, PITCH_DIAMETER/2-TOOTH_DEPTH/2)))

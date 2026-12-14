@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+
+NUM_TEETH = 22
+MODULE = 2.0
+GEAR_THICKNESS = 12.0
+BOSS_RADIUS = 8.0
+BOSS_EXTRA = 4.0
+MOUNT_HOLE_DIAMETER = 3.0
+CHAMFER_DISTANCE = 0.8
+
+PITCH_RADIUS = NUM_TEETH * MODULE / 2.0
+ROOT_RADIUS = PITCH_RADIUS - 1.25 * MODULE
+INNER_TOOTH_RADIUS = ROOT_RADIUS - 0.2
+OUTER_RADIUS = PITCH_RADIUS + MODULE
+TOOTH_WIDTH = 0.6 * math.pi * MODULE
+BOSS_HEIGHT = GEAR_THICKNESS + BOSS_EXTRA
+MOUNT_HOLE_DISTANCE = BOSS_RADIUS - 2.0
+
+gear = s3d.extrude("parametric_gear", s3d.circle(2 * ROOT_RADIUS), GEAR_THICKNESS)
+tooth = s3d.extrude("tooth", s3d.poly([(INNER_TOOTH_RADIUS, -TOOTH_WIDTH / 2), (OUTER_RADIUS, -TOOTH_WIDTH / 2), (OUTER_RADIUS, TOOTH_WIDTH / 2), (INNER_TOOTH_RADIUS, TOOTH_WIDTH / 2)]), GEAR_THICKNESS)
+toothed = s3d.at(tooth, on=s3d.ring(NUM_TEETH, 0))
+s3d.join(gear, toothed)
+boss = s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_HEIGHT)
+s3d.join(gear, boss)
+s3d.hole(gear, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, MOUNT_HOLE_DISTANCE, start=0))

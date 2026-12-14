@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+HALF_WIDTH = 220.5
+BOTTOM_Y = -42.61
+TOP_Y = BOTTOM_Y + 100
+NOTCH_TOP_Y = BOTTOM_Y + 50
+NOTCH_OUTER_X = 201.5
+NOTCH_INNER_X = 166.5
+THICKNESS = 19
+
+profile = s3d.poly([
+    (-HALF_WIDTH, BOTTOM_Y),
+    (-HALF_WIDTH, TOP_Y),
+    ( HALF_WIDTH, TOP_Y),
+    ( HALF_WIDTH, BOTTOM_Y),
+    ( NOTCH_OUTER_X, BOTTOM_Y),
+    ( NOTCH_OUTER_X, NOTCH_TOP_Y),
+    ( NOTCH_INNER_X, NOTCH_TOP_Y),
+    ( NOTCH_INNER_X, BOTTOM_Y),
+    (-NOTCH_INNER_X, BOTTOM_Y),
+    (-NOTCH_INNER_X, NOTCH_TOP_Y),
+    (-NOTCH_OUTER_X, NOTCH_TOP_Y),
+    (-NOTCH_OUTER_X, BOTTOM_Y),
+])
+plate = s3d.extrude("Profile", profile, THICKNESS)
+s3d.at(plate, y=-(BOTTOM_Y + TOP_Y) / 2)

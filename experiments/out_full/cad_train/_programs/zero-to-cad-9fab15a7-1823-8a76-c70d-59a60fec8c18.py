@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+WIDTH = 60.0
+LENGTH = 40.0
+BASE_THICKNESS = 5.0
+TOP_EXTENSION = 15.0
+TOP_THICKNESS = 4.0
+HOLE_DIAMETER = 4.0
+HOLE_ROWS = 3
+HOLE_COLS = 4
+HOLE_SPACING_X = 12.0
+HOLE_SPACING_Y = 12.0
+BOTTOM_FILLET = 1.0
+TOP_FILLET = 0.8
+TAB_WIDTH = 10.0
+TAB_HEIGHT = 6.0
+TAB_THICKNESS = 3.0
+
+base = s3d.box("base", WIDTH, LENGTH, BASE_THICKNESS)
+extension = s3d.at(s3d.box("extension", WIDTH, TOP_EXTENSION, TOP_THICKNESS), z=BASE_THICKNESS)
+tab = s3d.at(s3d.box("tab", TAB_THICKNESS, TAB_WIDTH, TAB_HEIGHT), y=LENGTH / 2 - TAB_WIDTH / 2, z=BASE_THICKNESS)
+s3d.join(base, extension, tab)
+s3d.hole(base, HOLE_DIAMETER, depth=BASE_THICKNESS + max(TOP_THICKNESS, TAB_HEIGHT) + 2 * BOTTOM_FILLET + 2 * TOP_FILLET, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.fillet(base, BOTTOM_FILLET, edges="bottom")
+s3d.fillet(base, TOP_FILLET, edges="top")

@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 60.0
+BLOCK_THICKNESS = 10.0
+CORNER_RADIUS = 5.0
+SLOT_LENGTH = 20.0
+SLOT_WIDTH = 5.0
+PAD_LENGTH = 30.0
+PAD_WIDTH = 30.0
+PAD_HEIGHT = 5.0
+PAD_CORNER_RADIUS = 3.0
+HOLE_DIAMETER = 10.0
+HOLE_OFFSET = 20.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_OFFSET = 10.0
+CHAMFER_DIST = 1.0
+FILLET_RADIUS = 0.5
+RIB_WIDTH = 5.0
+RIB_THICKNESS = 2.0
+
+base = s3d.at(s3d.extrude("Base", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, chamfer=CHAMFER_DIST), BLOCK_THICKNESS), z=RIB_THICKNESS)
+slots = s3d.at(s3d.box("Slot", SLOT_LENGTH, SLOT_WIDTH, BLOCK_THICKNESS), on=[s3d.Frame((0, BLOCK_WIDTH / 2 - SLOT_WIDTH / 2, RIB_THICKNESS)), s3d.Frame((0, -BLOCK_WIDTH / 2 + SLOT_WIDTH / 2, RIB_THICKNESS))])
+s3d.cut(base, slots)
+pad = s3d.at(s3d.extrude("Pad", s3d.rect(PAD_LENGTH, PAD_WIDTH, r=PAD_CORNER_RADIUS), PAD_HEIGHT), z=BLOCK_THICKNESS + RIB_THICKNESS)
+s3d.join(base, pad)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET, 2 * HOLE_OFFSET))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, BLOCK_LENGTH - 2 * MOUNT_HOLE_OFFSET, BLOCK_WIDTH - 2 * MOUNT_HOLE_OFFSET))
+rib_length = BLOCK_LENGTH - 2 * MOUNT_HOLE_OFFSET
+rib_x = s3d.box("Long rib", rib_length, RIB_WIDTH, RIB_THICKNESS)
+rib_y = s3d.box("Cross rib", RIB_WIDTH, rib_length, RIB_THICKNESS)
+s3d.join(base, rib_x, rib_y)

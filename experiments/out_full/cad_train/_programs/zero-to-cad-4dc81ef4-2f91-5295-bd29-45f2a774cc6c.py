@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 8.0
+BLIND_HOLE_DIAMETER = 6.0
+BLIND_HOLE_DEPTH = 5.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 30.0
+MOUNTING_HOLE_DIAMETER = 4.0
+MOUNTING_HOLE_OFFSET = 10.0
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 12.0
+CHAMFER_SIZE = 0.8
+
+plate = s3d.extrude("Bracket", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH), BRACKET_THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="all", angle=45)
+s3d.hole(plate, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=s3d.Frame((0, 0, BRACKET_THICKNESS)).offset(-BLIND_HOLE_DEPTH))
+s3d.hole(plate, MOUNTING_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * MOUNTING_HOLE_OFFSET, 2 * MOUNTING_HOLE_OFFSET))
+slot_x = BRACKET_LENGTH / 2 - MOUNTING_HOLE_OFFSET - SLOT_LENGTH / 2
+slot = s3d.extrude("slot cutter", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), BRACKET_THICKNESS + 4 * CHAMFER_SIZE)
+slot = s3d.at(slot, x=slot_x, z=-2 * CHAMFER_SIZE)
+s3d.cut(plate, slot)
+rib_count = 5
+ribs = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, BRACKET_WIDTH - 2 * MOUNTING_HOLE_OFFSET), RIB_HEIGHT), on=s3d.grid(rib_count, 1, RIB_SPACING), z=BRACKET_THICKNESS)
+s3d.join(plate, ribs)

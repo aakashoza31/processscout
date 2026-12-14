@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+CLAMP_HEIGHT = 30.0
+INNER_RADIUS = 15.0
+WALL_THICKNESS = 5.0
+GROOVE_DEPTH = 2.0
+GROOVE_WIDTH = 4.0
+GROOVE_POSITION = 25.0
+BORE_DIAMETER = 4.0
+BORE_COUNTERSINK_DIAMETER = 8.0
+BORE_COUNTERSINK_ANGLE = 45.0
+BORE_DEPTH = 10.0
+MOUNTING_COUNT = 4
+MOUNTING_DIAMETER = 3.0
+MOUNTING_RADIUS = 22.0
+CHAMFER_SIZE = 0.5
+
+outer_radius = INNER_RADIUS + WALL_THICKNESS
+groove_inner_radius = outer_radius - GROOVE_WIDTH
+groove_top = GROOVE_POSITION + GROOVE_DEPTH
+clamp = s3d.revolve("Clamp", [(INNER_RADIUS, 0), (outer_radius, 0), (outer_radius, GROOVE_POSITION), (groove_inner_radius, GROOVE_POSITION), (groove_inner_radius, groove_top), (outer_radius, groove_top), (outer_radius, CLAMP_HEIGHT - CHAMFER_SIZE), (outer_radius - CHAMFER_SIZE, CLAMP_HEIGHT), (INNER_RADIUS + CHAMFER_SIZE, CLAMP_HEIGHT), (INNER_RADIUS, CLAMP_HEIGHT - CHAMFER_SIZE)])

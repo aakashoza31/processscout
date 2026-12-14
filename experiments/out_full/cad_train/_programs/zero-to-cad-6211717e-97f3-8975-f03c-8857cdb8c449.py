@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+OUTER_DIAMETER = 80
+INNER_DIAMETER = 20
+FLANGE_DIAMETER = 90
+BODY_LENGTH = 60
+FLANGE_THICKNESS = 5
+CONE_HEIGHT = 30
+CONE_TIP_RATIO = 0.3
+FILLET_RADIUS = 2
+MOUNT_HOLE_DIAMETER = 5
+MOUNT_HOLE_OFFSET = 20
+MOUNT_HOLE_COUNT = 4
+RIB_THICKNESS = 2
+RIB_HEIGHT = 15
+RELIEF_DIAMETER = 10
+RELIEF_DEPTH = 5
+body = s3d.cylinder("body", OUTER_DIAMETER, BODY_LENGTH)
+flange = s3d.at(s3d.cylinder("flange", FLANGE_DIAMETER, FLANGE_THICKNESS), z=BODY_LENGTH)
+body = s3d.join(body, flange)
+s3d.chamfer(body, FILLET_RADIUS, edges="all", angle=30)
+s3d.hole(body, INNER_DIAMETER, depth=BODY_LENGTH + FILLET_RADIUS, on=body.face("top"))
+cone_tool = s3d.at(s3d.cone("cone", 2 * CONE_HEIGHT, 2 * CONE_TIP_RATIO * INNER_DIAMETER, CONE_TIP_RATIO * INNER_DIAMETER), z=BODY_LENGTH)
+s3d.cut(body, cone_tool)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, depth=BODY_LENGTH + FLANGE_THICKNESS + 2 * FILLET_RADIUS, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_OFFSET))
+rib = s3d.box("rib", RIB_THICKNESS, RIB_HEIGHT, RIB_THICKNESS)
+ribs = s3d.at(rib, x=INNER_DIAMETER / 2 + RIB_THICKNESS / 2, z=BODY_LENGTH / 2, on=s3d.ring(4, INNER_DIAMETER / 2 + RIB_THICKNESS / 2))
+s3d.join(body, ribs)

@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BASE_LENGTH = 70
+BASE_WIDTH = 30
+BASE_THICKNESS = 5
+WEB_HEIGHT = 40
+WEB_THICKNESS = 5
+RIB_WIDTH = 3
+RIB_HEIGHT = 5
+RIB_SPACING = 10
+RIB_DEPTH = 2.5
+HOLE_DIAMETER = 4
+HOLE_EDGE_MARGIN = 8
+CHAMFER_DIST = 1
+
+base = s3d.box("Bracket", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+web = s3d.at(s3d.box("Web", WEB_THICKNESS, WEB_HEIGHT, BASE_THICKNESS), z=0)
+s3d.join(base, web)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 1, BASE_LENGTH / 2).move(y=BASE_WIDTH / 2 - HOLE_EDGE_MARGIN))
+s3d.chamfer(base, CHAMFER_DIST, angle=20)

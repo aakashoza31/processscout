@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+BAR_LENGTH = 95.0
+BAR_HEIGHT = 13.0
+BAR_THICKNESS = 11.0
+RECESS_LENGTH = 90.2
+RECESS_HEIGHT = 8.4
+RECESS_DEPTH = 7.0
+HOLE_RADIUS = 1.75
+HOLE_X = -30.0
+
+bar = s3d.box("Bar", BAR_LENGTH, BAR_HEIGHT, BAR_THICKNESS)
+s3d.pocket(bar, s3d.rect(RECESS_LENGTH, RECESS_HEIGHT), depth=RECESS_DEPTH, on=bar.face("top"))
+s3d.hole(bar, 2 * HOLE_RADIUS, on=(HOLE_X, 0))

@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+HUB_BASE_RADIUS = 20.0
+HUB_TOP_RADIUS = 30.0
+HUB_HEIGHT = 40.0
+RIM_OUTER_RADIUS = 45.0
+RIB_COUNT = 8
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 8.0
+BOLT_CIRCLE_RADIUS = 35.0
+BOLT_HOLE_DIAMETER = 4.0
+BOLT_COUNT = 6
+CHAMFER_DISTANCE = 1.0
+CENTRAL_BORE_DIAMETER = 6.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 5.0
+SLOT_WIDTH = 4.0
+SLOT_HEIGHT = RIB_HEIGHT
+SLOT_COUNT = 4
+
+rotor = s3d.cone("BrakeRotorHub", HUB_TOP_RADIUS * 2, HUB_HEIGHT, d2=RIM_OUTER_RADIUS * 2)
+s3d.chamfer(rotor, CHAMFER_DISTANCE, angle=30)
+s3d.pocket(rotor, s3d.rect(POCKET_WIDTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=rotor.face("top"))
+s3d.hole(rotor, CENTRAL_BORE_DIAMETER)
+ribs = s3d.at(s3d.cylinder("radial rib", RIB_THICKNESS, RIB_HEIGHT), on=s3d.ring(RIB_COUNT, HUB_TOP_RADIUS + (RIM_OUTER_RADIUS - HUB_TOP_RADIUS) * 0.5 - RIB_THICKNESS).offset(HUB_HEIGHT / 2))
+s3d.join(rotor, ribs)
+slots = s3d.at(s3d.box("radial slot cutter", SLOT_WIDTH, SLOT_HEIGHT, RIM_OUTER_RADIUS * 2), on=s3d.ring(SLOT_COUNT, RIM_OUTER_RADIUS / 2))
+s3d.cut(rotor, slots)
+s3d.hole(rotor, BOLT_HOLE_DIAMETER, on=s3d.ring(BOLT_COUNT, BOLT_CIRCLE_RADIUS))

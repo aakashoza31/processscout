@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 45.72
+OUTER_LENGTH = 71.12
+PLATE_THICKNESS = 3.175
+OPENING_WIDTH = 22.86
+OPENING_LENGTH = 36.195
+OPENING_RADIUS = 3.175
+CHAMFER_WIDTH = 0.889
+HOLE_RADIUS = 2.413
+HOLE_X = 18.0975
+HOLE_Y_TOP = 31.115
+HOLE_Y_BOTTOM = -31.369
+
+plate = s3d.extrude("Plate", s3d.rect(OUTER_WIDTH, OUTER_LENGTH), PLATE_THICKNESS)
+opening = s3d.extrude("Opening cutter", s3d.rect(OPENING_WIDTH, OPENING_LENGTH, r=OPENING_RADIUS), PLATE_THICKNESS + 2, taper=-15.64)
+s3d.cut(plate, s3d.at(opening, z=-1))
+s3d.hole(plate, 2 * HOLE_RADIUS, on=[(-HOLE_X, HOLE_Y_TOP), (HOLE_X, HOLE_Y_TOP), (0, HOLE_Y_BOTTOM)])

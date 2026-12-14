@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 20.0
+ARM_THICKNESS = 10.0
+GUSSET_HEIGHT = 25.0
+GUSSET_THICKNESS = 12.0
+GUSSET_OVERLAP = 5.0
+HOLE_DIAMETER = 8.0
+HOLE_OFFSET = 15.0
+CHAMFER_DISTANCE = 1.5
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 6.0
+RIB_OFFSET = 30.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 12.0
+SLOT_OFFSET = 50.0
+
+arm = s3d.extrude("Arm", s3d.rect(ARM_LENGTH, ARM_WIDTH, chamfer=CHAMFER_DISTANCE), ARM_THICKNESS)
+s3d.pocket(arm, s3d.rect(RIB_WIDTH, RIB_HEIGHT), depth=ARM_THICKNESS / 2, on=arm.face("top").move(x=-ARM_LENGTH / 2 + RIB_OFFSET))
+slot_frame = s3d.Frame((-ARM_LENGTH / 2 + SLOT_OFFSET, -ARM_WIDTH / 2, ARM_THICKNESS), normal=(0, -1, 0), up=(0, 0, 1))
+s3d.pocket(arm, s3d.rect(SLOT_WIDTH, SLOT_LENGTH), depth=ARM_THICKNESS / 2, on=slot_frame)
+s3d.hole(arm, HOLE_DIAMETER, on=(ARM_LENGTH / 2 - HOLE_OFFSET, 0))

@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 50
+BODY_LENGTH = 70
+WALL_THICKNESS = 2
+STEP1_HEIGHT = 20
+STEP2_HEIGHT = 25
+STEP3_HEIGHT = BODY_LENGTH - STEP1_HEIGHT - STEP2_HEIGHT
+STEP1_DIA = 45
+STEP2_DIA = 35
+STEP3_DIA = 30
+VENT_HOLE_DIAMETER = 5
+VENT_HOLE_HEIGHT = BODY_LENGTH / 2
+VENT_HOLE_OFFSET = OUTER_DIAMETER / 2 - WALL_THICKNESS - 1
+CHAMFER_DISTANCE = 1
+
+body = s3d.cylinder("body", OUTER_DIAMETER, BODY_LENGTH)
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="top")
+bore = s3d.loft(
+    "stepped bore",
+    s3d.at(s3d.circle(OUTER_DIAMETER - 2 * WALL_THICKNESS), z=0),
+    s3d.at(s3d.circle(STEP1_DIA - 2 * WALL_THICKNESS), z=STEP1_HEIGHT),
+    s3d.at(s3d.circle(STEP2_DIA - 2 * WALL_THICKNESS), z=STEP1_HEIGHT + STEP2_HEIGHT),
+    s3d.at(s3d.circle(STEP3_DIA - 2 * WALL_THICKNESS), z=BODY_LENGTH),
+)
+s3d.cut(body, bore)
+vent_frames = s3d.ring(3, VENT_HOLE_OFFSET).move(z=VENT_HOLE_HEIGHT).turn(ry=90)
+s3d.hole(body, VENT_HOLE_DIAMETER, on=vent_frames)

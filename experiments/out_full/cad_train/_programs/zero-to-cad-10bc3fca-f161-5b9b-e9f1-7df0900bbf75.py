@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+VERTICAL_WIDTH = 2
+VERTICAL_LENGTH = 5
+HORIZONTAL_WIDTH = 8
+HORIZONTAL_LENGTH = 2
+EXTRUSION_HEIGHT = 10
+
+vertical = s3d.box("vertical", VERTICAL_WIDTH, VERTICAL_LENGTH, EXTRUSION_HEIGHT)
+horizontal = s3d.box("horizontal", HORIZONTAL_WIDTH, HORIZONTAL_LENGTH, EXTRUSION_HEIGHT)
+result = s3d.join(vertical, horizontal)

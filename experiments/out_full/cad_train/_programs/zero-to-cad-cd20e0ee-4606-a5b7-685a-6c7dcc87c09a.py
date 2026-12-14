@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 80.0
+RAIL_WIDTH = 20.0
+RAIL_HEIGHT = 15.0
+WALL_THICKNESS = 2.0
+RIB_HEIGHT = 6.0
+GROOVE_WIDTH = 4.0
+GROOVE_DEPTH = 3.0
+HOLE_DIAMETER = 3.0
+HOLE_SPACING = 12.0
+HOLE_COUNT = 5
+STOP_BEVEL_LENGTH = 5.0
+GLOBAL_CHAMFER = 0.5
+
+rail = s3d.at(s3d.box("Rail", RAIL_LENGTH, RAIL_WIDTH, RAIL_HEIGHT), x=-STOP_BEVEL_LENGTH / 2)
+cavity = s3d.at(s3d.box("Cavity cutter", RAIL_LENGTH - 2 * WALL_THICKNESS, RAIL_WIDTH + WALL_THICKNESS, RAIL_HEIGHT - RIB_HEIGHT), x=-STOP_BEVEL_LENGTH / 2, z=RIB_HEIGHT / 2)
+s3d.cut(rail, cavity)
+groove = s3d.at(s3d.box("Groove cutter", GROOVE_WIDTH, RAIL_LENGTH, GROOVE_DEPTH), x=-STOP_BEVEL_LENGTH / 2, z=RAIL_HEIGHT - GROOVE_DEPTH)
+s3d.cut(rail, groove)
+stop = s3d.at(s3d.box("Stop", STOP_BEVEL_LENGTH, RAIL_WIDTH, RAIL_HEIGHT), x=RAIL_LENGTH / 2)
+s3d.join(rail, stop)
+s3d.chamfer(rail, GLOBAL_CHAMFER, angle=1.0)

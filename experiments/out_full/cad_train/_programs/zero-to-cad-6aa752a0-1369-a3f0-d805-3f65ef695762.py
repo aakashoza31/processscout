@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80
+HUB_DIAMETER = 30
+THICKNESS = 10
+FILLET_RADIUS = 2
+GROOVE_WIDTH = 3
+GROOVE_DEPTH = 4
+KEYWAY_WIDTH = 6
+KEYWAY_DEPTH = 4
+SENSOR_SLOT_WIDTH = 20
+SENSOR_SLOT_HEIGHT = 8
+SENSOR_SLOT_DEPTH = 5
+SET_SCREW_DIAMETER = 3
+SET_SCREW_HEAD_DIA = 6
+SET_SCREW_HEAD_HEIGHT = 2
+
+pulley = s3d.cylinder("pulley", OUTER_DIAMETER, THICKNESS)
+s3d.fillet(pulley, FILLET_RADIUS, edges="all")
+s3d.hole(pulley, HUB_DIAMETER)
+s3d.pocket(pulley, s3d.circle(OUTER_DIAMETER - 2 * GROOVE_DEPTH), depth=GROOVE_WIDTH, on=pulley.face("top"))
+sensor_tool = s3d.at(s3d.box("sensor_tool", SENSOR_SLOT_DEPTH, SENSOR_SLOT_WIDTH, SENSOR_SLOT_HEIGHT), x=OUTER_DIAMETER / 2 - SENSOR_SLOT_DEPTH / 2, z=THICKNESS / 2 - SENSOR_SLOT_HEIGHT / 2 + 0.005)
+s3d.cut(pulley, sensor_tool)

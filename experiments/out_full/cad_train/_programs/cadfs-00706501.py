@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+HALF_LENGTH = 25
+HALF_WIDTH = 17
+THICKNESS = 9
+OFFSET_DISTANCE = 25
+CHAMFER_WIDTH = 1
+
+part = s3d.box("ChamferedPart", 2 * HALF_LENGTH, 2 * HALF_WIDTH, THICKNESS)
+s3d.chamfer(part, CHAMFER_WIDTH)

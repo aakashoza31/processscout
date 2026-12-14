@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+WIDTH = 100
+HEIGHT = 70
+THICKNESS = 5
+NUM_HOLES = 6
+HOLE_SPACING = 10
+HOLE_DIA = 4
+RIB_WIDTH = 12
+RIB_HEIGHT = 8
+RIB_THICKNESS = 2
+RIB_CHAMFER = 0.4
+X_CENTER = -WIDTH / 2 + 20
+START_Y = HEIGHT / 2 - 15
+
+plate = s3d.box("result", WIDTH, HEIGHT, THICKNESS)
+rib = s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS)
+s3d.chamfer(rib, RIB_CHAMFER)
+ribs = s3d.at(rib, x=X_CENTER, y=START_Y, z=RIB_THICKNESS / 2)
+ribs = s3d.at(s3d.copy(rib), x=X_CENTER, y=START_Y - HOLE_SPACING, z=RIB_THICKNESS / 2) if NUM_HOLES == 1 else ribs
+for y in [START_Y - HOLE_SPACING, START_Y - 2 * HOLE_SPACING, START_Y - 3 * HOLE_SPACING, START_Y - 4 * HOLE_SPACING, START_Y - 5 * HOLE_SPACING]:
+    ribs = [ribs, s3d.at(s3d.copy(rib), x=X_CENTER, y=y, z=RIB_THICKNESS / 2)]
+s3d.join(plate, ribs)
+s3d.hole(plate, HOLE_DIA, on=[(X_CENTER, START_Y), (X_CENTER, START_Y - HOLE_SPACING), (X_CENTER, START_Y - 2 * HOLE_SPACING), (X_CENTER, START_Y - 3 * HOLE_SPACING), (X_CENTER, START_Y - 4 * HOLE_SPACING), (X_CENTER, START_Y - 5 * HOLE_SPACING)])

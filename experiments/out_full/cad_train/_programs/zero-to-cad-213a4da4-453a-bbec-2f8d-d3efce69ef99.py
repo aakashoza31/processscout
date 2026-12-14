@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+FRAME_LENGTH = 80.0
+FRAME_WIDTH = 50.0
+FRAME_THICKNESS = 8.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 12.0
+HOLE_DIAMETER = 10.0
+CHAMFER_SIZE = 1.0
+MOUNT_TAB_LENGTH = 20.0
+MOUNT_TAB_WIDTH = 12.0
+MOUNT_TAB_OFFSET = 5.0
+
+RIB_COUNT = int((FRAME_WIDTH - RIB_SPACING) // (RIB_WIDTH + RIB_SPACING))
+MOUNT_TAB_Y = FRAME_WIDTH / 2 - MOUNT_TAB_WIDTH / 2 - MOUNT_TAB_OFFSET
+CUTTER_DEPTH = FRAME_THICKNESS + 2 * CHAMFER_SIZE
+
+plate = s3d.box("BasePlate", FRAME_LENGTH, FRAME_WIDTH, FRAME_THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE, angle=30)
+s3d.cut(plate, s3d.at(s3d.box("MountTabCutter", MOUNT_TAB_LENGTH, MOUNT_TAB_WIDTH, CUTTER_DEPTH), y=MOUNT_TAB_Y, z=FRAME_THICKNESS / 2 - CUTTER_DEPTH / 2))
+s3d.hole(plate, HOLE_DIAMETER)
+
+rib = s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT)
+rib = s3d.at(rib, z=-RIB_HEIGHT)
+s3d.join(plate, rib)
+for_index_ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(plate, s3d.at(for_index_ribs, on=s3d.grid(1, RIB_COUNT, RIB_WIDTH + RIB_SPACING).move(y=12)))

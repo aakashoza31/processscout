@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 101.6
+OUTER_DEPTH = 101.6
+OUTER_HEIGHT = 63.5
+HOLE_RADIUS = 6.35
+HOLE_DEPTH = 25.4
+CAVITY_WIDTH = 90.81
+CAVITY_DEPTH = 57.15
+FLOOR_THICKNESS = 6.35
+
+body = s3d.box("Body", OUTER_WIDTH, OUTER_DEPTH, OUTER_HEIGHT)
+cavity = s3d.at(s3d.box("Cavity", CAVITY_WIDTH, CAVITY_DEPTH, OUTER_HEIGHT - FLOOR_THICKNESS), y=-OUTER_DEPTH / 2 + CAVITY_DEPTH / 2, z=FLOOR_THICKNESS)
+s3d.cut(body, cavity)
+s3d.hole(body, 2 * HOLE_RADIUS, depth=HOLE_DEPTH, on=s3d.Frame((0, -OUTER_DEPTH / 2, OUTER_HEIGHT / 2), normal=(0, -1, 0), up=(0, 0, 1)))

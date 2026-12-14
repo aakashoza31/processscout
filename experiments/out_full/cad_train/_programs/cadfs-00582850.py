@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+HALF_LENGTH = 88.9
+BAR_LENGTH = 2 * HALF_LENGTH
+BAR_WIDTH = 6.35
+BAR_THICKNESS = 6.35
+HOLE_OFFSET = 82.55
+HOLE_RADIUS = 1.5875
+
+bar = s3d.box("Bar", BAR_LENGTH, BAR_WIDTH, BAR_THICKNESS)
+s3d.hole(bar, 2 * HOLE_RADIUS, on=s3d.grid(2, 1, 2 * HOLE_OFFSET))

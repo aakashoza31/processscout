@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+BASE_RADIUS = 30.0
+BASE_THICKNESS = 10.0
+GRIP_OUTER_RADIUS = 45.0
+GRIP_INNER_RADIUS = 25.0
+GRIP_HEIGHT = 12.0
+CAVITY_RADIUS = 8.0
+CAVITY_DEPTH = 12.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = BASE_THICKNESS * 0.8
+MOUNTING_HOLE_RADIUS = 3.0
+MOUNTING_HOLE_COUNT = 6
+MOUNTING_HOLE_CIRCLE_RADIUS = 25.0
+CHAMFER_SIZE = 1.0
+
+base = s3d.extrude("Base", s3d.circle(BASE_RADIUS * 2), BASE_THICKNESS)
+s3d.chamfer(base, CHAMFER_SIZE, edges="top", angle=30)
+s3d.pocket(base, s3d.slot(SLOT_LENGTH, SLOT_WIDTH), depth=SLOT_LENGTH, on=base.face("top"))
+s3d.hole(base, CAVITY_RADIUS * 2, depth=CAVITY_DEPTH)
+grip = s3d.extrude("Grip", s3d.circle(GRIP_OUTER_RADIUS * 2), GRIP_HEIGHT, on=s3d.Frame((0, 0, BASE_THICKNESS)))
+s3d.hole(grip, GRIP_INNER_RADIUS * 2)
+s3d.join(base, grip)
+s3d.hole(base, MOUNTING_HOLE_RADIUS * 2, depth=BASE_THICKNESS + GRIP_HEIGHT, on=s3d.ring(MOUNTING_HOLE_COUNT, MOUNTING_HOLE_CIRCLE_RADIUS))

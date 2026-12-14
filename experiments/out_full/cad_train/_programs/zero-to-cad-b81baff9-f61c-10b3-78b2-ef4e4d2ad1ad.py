@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_THICKNESS = 8.0
+FRAME_HEIGHT = 10.0
+CHAMFER_DIST = 1.0
+HOLE_DIAMETER = 4.0
+CBORE_DIAMETER = 7.0
+CBORE_ANGLE = 90.0
+HOLE_OFFSET_X = 30.0
+HOLE_OFFSET_Y = 20.0
+
+base = s3d.extrude("Base", s3d.rect(BASE_WIDTH, BASE_DEPTH, chamfer=CHAMFER_DIST), BASE_THICKNESS)
+vertical = s3d.at(s3d.box("FrameVertical", FRAME_THICKNESS, BASE_DEPTH, FRAME_HEIGHT), z=BASE_THICKNESS)
+horizontal = s3d.at(s3d.box("FrameHorizontal", BASE_WIDTH, FRAME_THICKNESS, FRAME_HEIGHT), z=BASE_THICKNESS)
+s3d.join(vertical, horizontal)
+s3d.join(base, vertical)
+s3d.hole(base, CBORE_DIAMETER, on=[(HOLE_OFFSET_X, HOLE_OFFSET_Y), (-HOLE_OFFSET_X, -HOLE_OFFSET_Y)])

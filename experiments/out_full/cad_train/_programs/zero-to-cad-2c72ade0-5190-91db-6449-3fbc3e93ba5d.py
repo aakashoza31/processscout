@@ -1,0 +1,43 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 60.0
+PANEL_THICKNESS = 5.0
+BOSS_RADIUS = 8.0
+BOSS_HEIGHT = 1.0
+POCKET_WIDTH = 40.0
+POCKET_HEIGHT = 30.0
+POCKET_DEPTH = 2.5
+HOLE_DIAMETER = 4.0
+COUNTERSINK_DIAMETER = 7.0
+COUNTERSINK_ANGLE = 82.0
+CHAMFER_DIST = 0.5
+CONNECTOR_HOLE_DIAMETER = 2.5
+CONNECTOR_SPACING = 10.0
+CONNECTOR_COUNT = 6
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = 15.0
+RIB_WIDTH = PANEL_WIDTH * 0.1
+RIB_THICKNESS = 1.0
+RIB_DEPTH_Y = PANEL_WIDTH * 0.05
+
+panel = s3d.box("panel", PANEL_WIDTH, PANEL_HEIGHT, PANEL_THICKNESS)
+boss = s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT)
+boss = s3d.at(boss, z=PANEL_THICKNESS)
+s3d.chamfer(boss, CHAMFER_DIST, angle=45)
+s3d.join(panel, boss)
+
+pocket_profile = s3d.rect(POCKET_WIDTH * 0.6, POCKET_HEIGHT * 0.6)
+pocket_frames = [s3d.Frame((-HOLE_OFFSET_X, -HOLE_OFFSET_Y, PANEL_THICKNESS)), s3d.Frame((HOLE_OFFSET_X, -HOLE_OFFSET_Y, PANEL_THICKNESS)), s3d.Frame((-HOLE_OFFSET_X, HOLE_OFFSET_Y, PANEL_THICKNESS)), s3d.Frame((HOLE_OFFSET_X, HOLE_OFFSET_Y, PANEL_THICKNESS))]
+s3d.pocket(panel, pocket_profile, depth=POCKET_DEPTH, on=pocket_frames)
+
+mount_frames = [s3d.Frame((-HOLE_OFFSET_X, -HOLE_OFFSET_Y, PANEL_THICKNESS)), s3d.Frame((HOLE_OFFSET_X, -HOLE_OFFSET_Y, PANEL_THICKNESS)), s3d.Frame((-HOLE_OFFSET_X, HOLE_OFFSET_Y, PANEL_THICKNESS)), s3d.Frame((HOLE_OFFSET_X, HOLE_OFFSET_Y, PANEL_THICKNESS))]
+s3d.hole(panel, HOLE_DIAMETER, on=mount_frames, csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))
+
+connector_y = -PANEL_HEIGHT / 2 + 5.0
+connector_frames = s3d.grid(CONNECTOR_COUNT, 1, CONNECTOR_SPACING, 0).move(y=connector_y)
+s3d.hole(panel, CONNECTOR_HOLE_DIAMETER, on=connector_frames)
+
+rib_frames = [s3d.Frame((0, -PANEL_HEIGHT / 4, 0)), s3d.Frame((0, 0, 0)), s3d.Frame((0, PANEL_HEIGHT / 4, 0))]
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_DEPTH_Y, RIB_THICKNESS), on=rib_frames, z=-RIB_THICKNESS)
+s3d.join(panel, ribs)

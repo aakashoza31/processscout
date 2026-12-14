@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 5.0
+BORDER_CHAMFER = 1.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 30.0
+SLOT_SPACING_X = 20.0
+SLOT_SPACING_Y = 20.0
+SLOT_COUNT_X = 3
+SLOT_COUNT_Y = 2
+RIB_HEIGHT = 2.0
+RIB_THICKNESS = 3.0
+RIB_SPACING_X = 15.0
+RIB_SPACING_Y = 20.0
+RIB_ROWS = 3
+RIB_COLS = 2
+CENTRAL_POCKET_DIA = 20.0
+CENTRAL_POCKET_DEPTH = 2.0
+
+plate = s3d.at(s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=BORDER_CHAMFER), PLATE_THICKNESS), z=RIB_THICKNESS)
+ribs = s3d.box("Rib", RIB_THICKNESS, RIB_HEIGHT, RIB_THICKNESS)
+ribs = s3d.at(ribs, on=s3d.grid(RIB_COLS, RIB_ROWS, RIB_SPACING_X, RIB_SPACING_Y))
+s3d.join(plate, ribs)
+slots = s3d.grid(SLOT_COUNT_X, SLOT_COUNT_Y, SLOT_SPACING_X, SLOT_SPACING_Y).move(z=RIB_THICKNESS + PLATE_THICKNESS)
+s3d.pocket(plate, s3d.slot(SLOT_LENGTH, SLOT_WIDTH), depth=PLATE_THICKNESS, on=slots)
+pocket_frame = s3d.Frame((0, 0, 0), normal=(0, 0, 1))
+s3d.pocket(plate, s3d.circle(CENTRAL_POCKET_DIA), depth=CENTRAL_POCKET_DEPTH, on=pocket_frame)

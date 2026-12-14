@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+
+PLATE_WIDTH = 80
+PLATE_HEIGHT = 50
+PLATE_THICKNESS = 8
+BOSS_RADIUS = 12
+BOSS_HEIGHT = 10
+COUNTERSINK_ANGLE = 90
+DRILL_HOLE_DIA = 6
+CSK_HOLE_DIA = 10
+HOLE_PATTERN_RADIUS = 25
+NUM_HOLES = 6
+MOUNT_HOLE_DIA = 8
+MOUNT_HOLE_OFFSET = 30
+RIB_WIDTH = 6
+RIB_HEIGHT = 4
+RIB_SPACING = 20
+CHAMFER_DIST = 1
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, chamfer=CHAMFER_DIST), PLATE_THICKNESS)
+boss = s3d.extrude("Boss", s3d.polygon(6, BOSS_RADIUS * 2), BOSS_HEIGHT)
+s3d.join(plate, boss)
+s3d.hole(plate, DRILL_HOLE_DIA, on=s3d.ring(NUM_HOLES, HOLE_PATTERN_RADIUS))
+s3d.hole(plate, MOUNT_HOLE_DIA, on=[(MOUNT_HOLE_OFFSET, 0), (-MOUNT_HOLE_OFFSET, 0)])
+ribs = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_WIDTH, PLATE_HEIGHT - 10), RIB_HEIGHT), on=s3d.grid(4, 1, RIB_SPACING))
+s3d.join(plate, ribs)

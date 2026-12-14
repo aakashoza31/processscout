@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 50.0
+BASE_HEIGHT = 20.0
+SQUARE_SIZE = 20.0
+RECESS_DEPTH = 15.0
+CORNER_RADIUS = 3.0
+CHAMFER_DISTANCE = 1.5
+INSERT_DIAMETER = 12.0
+INSERT_DEPTH = 12.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_OFFSET = 8.0
+
+base = s3d.extrude("Base", s3d.rect(BASE_LENGTH, BASE_WIDTH, chamfer=CHAMFER_DISTANCE), BASE_HEIGHT)
+recess = s3d.extrude("Recess cutter", s3d.poly([
+    (-SQUARE_SIZE / 2, -SQUARE_SIZE / 2),
+    (SQUARE_SIZE / 2, -SQUARE_SIZE / 2),
+    s3d.arc(center=(SQUARE_SIZE / 2 - CORNER_RADIUS, SQUARE_SIZE / 2 - CORNER_RADIUS), r=CORNER_RADIUS, start=0, end=90),
+    (-SQUARE_SIZE / 2, SQUARE_SIZE / 2),
+]), RECESS_DEPTH, on=s3d.Frame((0, 0, BASE_HEIGHT - RECESS_DEPTH)))
+s3d.cut(base, recess)
+s3d.hole(base, INSERT_DIAMETER, depth=INSERT_DEPTH, on=s3d.Frame((0, 0, BASE_HEIGHT - RECESS_DEPTH)))
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, BASE_LENGTH - 2 * MOUNT_OFFSET, BASE_WIDTH - 2 * MOUNT_OFFSET))

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BASE_RADIUS = 28.0
+BASE_THICKNESS = 12.0
+RIM_OUTER_RADIUS = 34.0
+RIM_HEIGHT = 6.0
+CENTRAL_HOLE_DIA = 8.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_SPACING = 20.0
+NUM_TEETH = 22
+TOOTH_WIDTH = 4.0
+TOOTH_HEIGHT = 5.0
+TOOTH_DEPTH = 3.0
+BEVEL_ANGLE = 30.0
+CHAMFER_SIZE = 0.5
+
+base = s3d.cylinder("base", BASE_RADIUS * 2, BASE_THICKNESS)
+rim = s3d.at(s3d.cylinder("rim", RIM_OUTER_RADIUS * 2, RIM_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, rim)
+s3d.hole(base, CENTRAL_HOLE_DIA)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))
+s3d.chamfer(base, CHAMFER_SIZE, edges="top")

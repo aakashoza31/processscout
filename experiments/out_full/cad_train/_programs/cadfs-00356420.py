@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+STEP = 12.7
+NOTCH_HEIGHT = STEP / 2.0
+EXTRUSION_DEPTH = 25.4
+PEAK_HEIGHT = 31.3
+PART_WIDTH = STEP * 3.0
+
+part = s3d.extrude("ExtrudedPart", s3d.poly([(0, 0), (STEP, 0), (STEP, NOTCH_HEIGHT), (STEP * 2, NOTCH_HEIGHT), (STEP * 2, 0), (PART_WIDTH, 0), (STEP * 2, PEAK_HEIGHT), (STEP, PEAK_HEIGHT)]), EXTRUSION_DEPTH)

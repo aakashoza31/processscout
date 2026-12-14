@@ -1,0 +1,21 @@
+import sand3d as s3d
+OUTER_RADIUS = 60.0
+INNER_RADIUS = 57.6
+THICKNESS = 5.8
+OUTER_CHAMFER = 3.0
+OPENING_HALF_WIDTH = 16.75
+OPENING_HALF_HEIGHT = 33.5
+OPENING_CORNER_RADIUS = 2.0
+OPENING_CHAMFER = 2.0
+MOUNT_HOLE_Y = 48.4
+MOUNT_HOLE_RADIUS = 2.1
+MOUNT_HOLE_CHAMFER = 1.5
+SEGMENTS = 96
+CORNER_SEGMENTS = 12
+
+base = s3d.cylinder("Main body", OUTER_RADIUS * 2, THICKNESS)
+s3d.chamfer(base, OUTER_CHAMFER, edges=["top", "bottom"])
+opening = s3d.at(s3d.extrude("Opening cutter", s3d.rect(OPENING_HALF_WIDTH * 2, OPENING_HALF_HEIGHT * 2, r=OPENING_CORNER_RADIUS), THICKNESS + 4.0), z=-2.0)
+s3d.cut(base, opening)
+s3d.hole(base, MOUNT_HOLE_RADIUS * 2, on=[(0, -MOUNT_HOLE_Y), (0, MOUNT_HOLE_Y)])
+s3d.chamfer(base, min(MOUNT_HOLE_CHAMFER, OPENING_CHAMFER) * 0.45, edges="cut", angle=45)

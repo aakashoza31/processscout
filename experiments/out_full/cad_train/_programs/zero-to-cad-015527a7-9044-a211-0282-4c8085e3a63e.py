@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+BODY_OUTER_DIA = 80.0
+BODY_LENGTH = 60.0
+FLANGE_DIA = 90.0
+FLANGE_THICKNESS = 8.0
+BORE_DIA = 30.0
+BOSS_DIA = 45.0
+BOSS_HEIGHT = 12.0
+GROOVE_DIA = 40.0
+GROOVE_WIDTH = 5.0
+PORT_DIA = 20.0
+PORT_OFFSET = 15.0
+MOUNTING_HOLE_DIA = 6.0
+MOUNTING_HOLE_SPACING = 60.0
+CHAMFER_SIZE = 2.0
+FILLET_RADIUS = 1.5
+
+part = s3d.cylinder("Part", BODY_OUTER_DIA, FLANGE_THICKNESS)
+s3d.at(part, z=BODY_LENGTH - FLANGE_THICKNESS)
+flange = s3d.at(s3d.cylinder("Flange", FLANGE_DIA, FLANGE_THICKNESS), z=BODY_LENGTH)
+s3d.join(part, flange)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIA, BOSS_HEIGHT), z=BODY_LENGTH + FLANGE_THICKNESS)
+s3d.join(part, boss)
+s3d.hole(part, BORE_DIA)
+s3d.hole(part, MOUNTING_HOLE_DIA, on=s3d.grid(2, 2, MOUNTING_HOLE_SPACING, MOUNTING_HOLE_SPACING))
+s3d.hole(part, PORT_DIA, on=(PORT_OFFSET, 0))
+s3d.fillet(part, FILLET_RADIUS, edges="all")

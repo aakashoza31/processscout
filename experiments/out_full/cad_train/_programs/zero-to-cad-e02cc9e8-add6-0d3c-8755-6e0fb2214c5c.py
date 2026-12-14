@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 40.0
+BASE_THICKNESS = 8.0
+BASE_EDGE_CHAMFER = 0.8
+MOUNT_DIAMETER = 5.0
+MOUNT_EDGE_OFFSET = 10.0
+BEARING_OUTER_DIA = 32.0
+BEARING_INNER_DIA = 15.0
+BEARING_SEAT_DEPTH = 5.0
+SOCKET_WIDTH = 20.0
+SOCKET_HEIGHT = 6.0
+SOCKET_DEPTH = 12.0
+SOCKET_OFFSET_X = 30.0
+SOCKET_OFFSET_Z = 2.0
+SOCKET_CHAMFER = 0.5
+RETAINER_HEIGHT = 12.0
+RETAINER_OUTER_DIA = 36.0
+RETAINER_SET_SCREW_DIA = 3.0
+
+base = s3d.at(s3d.box("PillowBlock", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS), x=-9.0, y=-9.0)
+s3d.chamfer(base, BASE_EDGE_CHAMFER, angle=45)
+s3d.hole(base, MOUNT_DIAMETER, on=s3d.grid(2, 2, BASE_WIDTH - 2 * MOUNT_EDGE_OFFSET, BASE_DEPTH - 2 * MOUNT_EDGE_OFFSET).move(x=-9.0, y=-9.0))
+s3d.pocket(base, s3d.circle(BEARING_OUTER_DIA), depth=BEARING_SEAT_DEPTH, on=s3d.Frame((31.0, 11.0, BASE_THICKNESS)))
+s3d.hole(base, BEARING_INNER_DIA, on=(31.0, 11.0))
+socket = s3d.at(s3d.box("socket cutter", SOCKET_WIDTH, SOCKET_HEIGHT, SOCKET_DEPTH), x=31.0, y=-3.0, z=-4.0)
+s3d.cut(base, socket)
+boss = s3d.at(s3d.cylinder("bearing retainer", RETAINER_OUTER_DIA, RETAINER_HEIGHT), x=31.0, y=11.0, z=BASE_THICKNESS)
+s3d.join(base, boss)
+s3d.hole(base, RETAINER_SET_SCREW_DIA, depth=RETAINER_HEIGHT + BASE_THICKNESS, on=(31.0, 11.0))

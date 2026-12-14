@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+OVERALL_DIAMETER = 80.0
+WIDTH = 15.0
+HUB_DIAMETER = 30.0
+BEARING_SEAT_DIAMETER = 20.0
+BEARING_SEAT_DEPTH = 5.0
+GROOVE_RADIUS_1 = 45.0
+GROOVE_RADIUS_2 = 55.0
+GROOVE_RADIAL_WIDTH = 2.0
+KEYWAY_WIDTH = 4.0
+KEYWAY_DEPTH = 6.0
+CHAMFER_DISTANCE = 0.8
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 8.0
+
+plate = s3d.cylinder("Parametric disc", OVERALL_DIAMETER, WIDTH)
+s3d.hole(plate, BEARING_SEAT_DIAMETER, depth=BEARING_SEAT_DEPTH, on=plate.face("top"))
+keyway = s3d.at(s3d.box("keyway cutter", KEYWAY_DEPTH, KEYWAY_WIDTH, WIDTH), x=HUB_DIAMETER / 2 + KEYWAY_DEPTH / 2, z=0)
+s3d.cut(plate, keyway)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, OVERALL_DIAMETER / 2 - MOUNT_HOLE_OFFSET, angle=360).turn(rz=45))
+s3d.chamfer(plate, CHAMFER_DISTANCE, angle=30)

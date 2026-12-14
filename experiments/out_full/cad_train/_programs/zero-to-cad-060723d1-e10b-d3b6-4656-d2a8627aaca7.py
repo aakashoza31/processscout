@@ -1,0 +1,14 @@
+import sand3d as s3d
+LEG_THICKNESS = 10.0
+VERTICAL_LEG_LENGTH = 70.0
+HORIZONTAL_LEG_WIDTH = 50.0
+HORIZONTAL_LEG_THICKNESS = 10.0
+BRACKET_THICKNESS = 8.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 15.0
+SLOT_MARGIN = 15.0
+CHAMFER_DISTANCE = 1.0
+
+profile = s3d.poly([(-30, 0), (-30, 70), (-20, 70), (-20, 80), (30, 80), (30, 0)])
+bracket = s3d.extrude("LBracketMount", profile, BRACKET_THICKNESS)
+s3d.chamfer(bracket, CHAMFER_DISTANCE)

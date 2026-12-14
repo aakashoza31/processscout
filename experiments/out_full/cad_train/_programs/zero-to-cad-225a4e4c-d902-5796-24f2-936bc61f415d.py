@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100
+PLATE_WIDTH = 80
+PLATE_THICKNESS = 5
+EDGE_CHAMFER = 1
+
+plate = s3d.box("ChamferedPlate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.chamfer(plate, EDGE_CHAMFER)

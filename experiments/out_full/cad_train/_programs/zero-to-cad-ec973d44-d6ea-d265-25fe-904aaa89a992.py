@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 100.0
+OVERALL_HEIGHT = 70.0
+PLATE_THICKNESS = 8.0
+POCKET_MARGIN = 5.0
+POCKET_DEPTH = 3.0
+CHAMFER_DIM = 1.0
+MOUNT_HOLE_DIAMETER = 6.0
+MOUNT_HOLE_OFFSET = 12.0
+VENT_OUTER_RADIUS = 6.0
+VENT_ANGLE_DEG = 60.0
+VENT_DEPTH = PLATE_THICKNESS - 2.0
+VENT_SPACING = 15.0
+NUM_VENTS = 5
+
+plate = s3d.extrude("Plate", s3d.rect(OVERALL_WIDTH, OVERALL_HEIGHT, chamfer=CHAMFER_DIM), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(OVERALL_WIDTH - 2 * POCKET_MARGIN, OVERALL_HEIGHT - 2 * POCKET_MARGIN), depth=POCKET_DEPTH)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET, 2 * MOUNT_HOLE_OFFSET))
+vent_profile = s3d.poly([(0, 0), s3d.arc(center=(0, 0), r=VENT_OUTER_RADIUS, start=-VENT_ANGLE_DEG / 2, end=VENT_ANGLE_DEG / 2)])
+vent_tool = s3d.at(s3d.extrude("Vent", vent_profile, VENT_DEPTH), z=PLATE_THICKNESS - POCKET_DEPTH - VENT_DEPTH)
+vents = s3d.at(vent_tool, on=s3d.grid(NUM_VENTS, 1, VENT_SPACING))
+s3d.cut(plate, vents)

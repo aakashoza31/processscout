@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BASE_OUTER_RADIUS = 45
+BASE_THICKNESS = 10
+BOSS_BASE_RADIUS = 12
+BOSS_TOP_RADIUS = 8
+BOSS_HEIGHT = 20
+CHAMFER_SIZE = 1
+HOLE_CENTER_RADIUS = 30
+TAPPED_HOLE_DIAMETER = 4
+CENTRAL_HOLE_DIAMETER = 6
+POCKET_WIDTH = 20
+POCKET_LENGTH = 30
+POCKET_DEPTH = 8
+
+base = s3d.extrude("hex_base", s3d.polygon(6, 2 * BASE_OUTER_RADIUS), BASE_THICKNESS)
+s3d.chamfer(base, CHAMFER_SIZE, edges="all")
+boss = s3d.at(s3d.cone("boss", 2 * BOSS_BASE_RADIUS, BOSS_HEIGHT, d2=2 * BOSS_TOP_RADIUS), z=BASE_THICKNESS)
+s3d.chamfer(boss, CHAMFER_SIZE, edges="all")
+s3d.join(base, boss)
+s3d.hole(base, CENTRAL_HOLE_DIAMETER)

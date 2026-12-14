@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 20.0
+BOSS_LENGTH = 30.0
+BOSS_WIDTH = 20.0
+BOSS_HEIGHT = 15.0
+HOLE_DIAMETER = 10.0
+CHAMFER_DISTANCE = 1.5
+FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 20.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 5.0
+RIB_SPACING = 15.0
+CLEARANCE = 2.0
+
+base = s3d.box("Part", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+boss = s3d.at(s3d.box("Boss", BOSS_LENGTH, BOSS_WIDTH, BOSS_HEIGHT), z=BLOCK_HEIGHT)
+s3d.join(base, boss)
+s3d.hole(base, HOLE_DIAMETER, depth=BLOCK_HEIGHT + BOSS_HEIGHT + 2 * CLEARANCE, on=s3d.Frame((0, 0, BLOCK_HEIGHT + BOSS_HEIGHT)))
+side_holes = s3d.at(s3d.cylinder("mount hole cutter", MOUNT_HOLE_DIAMETER, BLOCK_LENGTH + 2 * CLEARANCE), on=s3d.grid(1, 2, 0, MOUNT_HOLE_SPACING).move(z=BLOCK_HEIGHT).turn(ry=90))
+s3d.cut(base, side_holes)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top", angle=45)

@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+X_MIN = -19.77
+X_MAX = -4.77
+Y_MIN = -4.17
+Y_MAX = 10.83
+DEPTH = 15.0
+
+BOX_LENGTH = X_MAX - X_MIN
+BOX_WIDTH = Y_MAX - Y_MIN
+BOX_HEIGHT = DEPTH
+WEDGE_LENGTH = DEPTH
+TRIANGLE_RUN = 10.83
+TRIANGLE_Y_HIGH = Y_MAX
+TRIANGLE_Y_LOW = TRIANGLE_Y_HIGH - TRIANGLE_RUN
+OVERALL_X_MIN = X_MIN - WEDGE_LENGTH
+OVERALL_X_CENTER = (OVERALL_X_MIN + X_MAX) / 2
+Y_CENTER = (Y_MIN + Y_MAX) / 2
+
+base = s3d.box("BaseExtrusion", BOX_LENGTH, BOX_WIDTH, BOX_HEIGHT)
+s3d.at(base, x=(X_MIN + X_MAX) / 2 - OVERALL_X_CENTER)
+wedge = s3d.extrude("TriangularAddition", s3d.poly([(0, TRIANGLE_Y_HIGH - Y_CENTER), (0, TRIANGLE_Y_LOW - Y_CENTER), (-WEDGE_LENGTH, TRIANGLE_Y_LOW - Y_CENTER)]), WEDGE_LENGTH)
+wedge = s3d.at(wedge, ry=90)
+wedge = s3d.at(wedge, x=X_MIN - OVERALL_X_CENTER - WEDGE_LENGTH)
+s3d.join(base, wedge)

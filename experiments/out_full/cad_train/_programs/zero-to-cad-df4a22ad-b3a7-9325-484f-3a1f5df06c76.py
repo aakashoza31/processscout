@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+CLAMP_WIDTH = 80.0
+CLAMP_HEIGHT = 30.0
+CLAMP_THICKNESS = 12.0
+SLOT_WIDTH = 20.0
+BOSS_WIDTH = 30.0
+BOSS_DEPTH = 20.0
+BOSS_HEIGHT = 5.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 40.0
+CHAMFER_DIST = 1.0
+
+base = s3d.box("Clamp", CLAMP_WIDTH, CLAMP_HEIGHT, CLAMP_THICKNESS)
+s3d.cut(base, s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, CLAMP_HEIGHT, CLAMP_THICKNESS + BOSS_HEIGHT), z=0))
+boss = s3d.at(s3d.box("Boss", BOSS_WIDTH, BOSS_DEPTH, BOSS_HEIGHT), z=CLAMP_THICKNESS)
+s3d.join(base, boss)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, depth=CLAMP_HEIGHT, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(z=CLAMP_THICKNESS).turn(rx=90))
+s3d.chamfer(base, CHAMFER_DIST, edges="side")

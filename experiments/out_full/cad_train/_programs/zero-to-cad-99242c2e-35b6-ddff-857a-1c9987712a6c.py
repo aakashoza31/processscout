@@ -1,0 +1,37 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_HEIGHT = 50.0
+THICKNESS = 5.0
+RIB_WIDTH = 20.0
+RIB_HEIGHT = 4.0
+RIB_OFFSET = 5.0
+POCKET_WIDTH = 30.0
+POCKET_HEIGHT = 20.0
+POCKET_DEPTH = 2.5
+VENT_SLOT_WIDTH = 3.0
+VENT_SLOT_HEIGHT = 15.0
+VENT_SPACING_X = 15.0
+VENT_SPACING_Y = 20.0
+VENT_ROWS = 2
+VENT_COLS = 3
+MOUNT_TAB_WIDTH = 10.0
+MOUNT_TAB_HEIGHT = 8.0
+MOUNT_TAB_THICKNESS = 3.0
+MOUNT_HOLE_DIA = 3.0
+CHAMFER_DIST = 0.5
+
+body = s3d.box("Plate", OUTER_WIDTH, OUTER_HEIGHT, THICKNESS)
+rib_y = OUTER_HEIGHT / 2 - RIB_OFFSET - RIB_HEIGHT / 2
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT), y=rib_y, z=THICKNESS)
+s3d.join(body, rib)
+vent_tool = s3d.box("Vent cutter", VENT_SLOT_WIDTH, VENT_SLOT_HEIGHT, THICKNESS + RIB_HEIGHT + 1.0)
+vent_tool = s3d.at(vent_tool, z=THICKNESS + RIB_HEIGHT - (THICKNESS + RIB_HEIGHT + 1.0) / 2)
+vent_tools = s3d.at(vent_tool, on=s3d.grid(VENT_COLS, VENT_ROWS, VENT_SPACING_X, VENT_SPACING_Y))
+s3d.cut(body, vent_tools)
+s3d.chamfer(body, CHAMFER_DIST, edges="side")
+tab = s3d.box("Mount tab", MOUNT_TAB_THICKNESS, MOUNT_TAB_WIDTH, MOUNT_TAB_HEIGHT)
+s3d.hole(tab, MOUNT_HOLE_DIA)
+tab_x = OUTER_WIDTH / 2 + MOUNT_TAB_THICKNESS / 2
+tab = s3d.at(tab, x=tab_x)
+s3d.join(body, tab)

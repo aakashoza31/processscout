@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+HALF_WIDTH = 183.8
+HALF_HEIGHT = 120.08
+PLATE_THICKNESS = 18.0
+LARGE_HALF_WIDTH = 127.0
+LARGE_OUTER_X = 165.1
+LARGE_TOP_Y = 101.38
+LARGE_BOTTOM_Y = -10.79
+LARGE_CORNER_RADIUS = 38.1
+SMALL_HALF_WIDTH = 165.1
+SMALL_TOP_Y = -54.195
+SMALL_BOTTOM_Y = -101.38
+SMALL_CORNER_RADIUS = 12.7
+GROOVE_LEFT = -190.85
+GROOVE_RIGHT = 190.15
+GROOVE_TOP_Y = -23.495
+GROOVE_BOTTOM_Y = -41.495
+GROOVE_DEPTH = 6.0
+
+plate = s3d.extrude("Plate", s3d.rect(2 * HALF_WIDTH, 2 * HALF_HEIGHT), PLATE_THICKNESS)
+large_opening = s3d.at(s3d.extrude("Large opening tool", s3d.rect(2 * LARGE_OUTER_X, LARGE_TOP_Y - LARGE_BOTTOM_Y, r=LARGE_CORNER_RADIUS), PLATE_THICKNESS + 2), y=(LARGE_TOP_Y + LARGE_BOTTOM_Y) / 2, z=-1)
+s3d.cut(plate, large_opening)
+small_opening = s3d.at(s3d.extrude("Small opening tool", s3d.rect(2 * SMALL_HALF_WIDTH, SMALL_TOP_Y - SMALL_BOTTOM_Y, r=SMALL_CORNER_RADIUS), PLATE_THICKNESS + 2), y=(SMALL_TOP_Y + SMALL_BOTTOM_Y) / 2, z=-1)
+s3d.cut(plate, small_opening)
+s3d.pocket(plate, s3d.rect(GROOVE_RIGHT - GROOVE_LEFT, GROOVE_TOP_Y - GROOVE_BOTTOM_Y), depth=GROOVE_DEPTH, on=plate.face("top").move(y=(GROOVE_TOP_Y + GROOVE_BOTTOM_Y) / 2))

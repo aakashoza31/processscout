@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+PLATE_RADIUS = 75
+PLATE_THICKNESS = 10
+PLATE_OFFSET = 25
+HOLE_RADIUS = 7
+HOLE_CENTER_X = 49.5
+HOLE_CENTER_Y = 49.5
+SQUARE_HOLE_SIDE = 8
+SQUARE_HOLE_RADIUS = 64
+DIAGONAL_HOLE_OFFSET = 45.25
+
+plate = s3d.cylinder("Plate", 2 * PLATE_RADIUS, PLATE_THICKNESS)
+s3d.at(plate, z=PLATE_OFFSET)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=[(-HOLE_CENTER_X, HOLE_CENTER_Y), (HOLE_CENTER_X, HOLE_CENTER_Y)])
+square_cutters = s3d.extrude("square openings", s3d.rect(SQUARE_HOLE_SIDE, SQUARE_HOLE_SIDE), PLATE_THICKNESS + 2)
+square_cutters = s3d.at(square_cutters, on=[s3d.Frame((SQUARE_HOLE_RADIUS, 0, 0)), s3d.Frame((-SQUARE_HOLE_RADIUS, 0, 0)), s3d.Frame((0, SQUARE_HOLE_RADIUS, 0)), s3d.Frame((0, -SQUARE_HOLE_RADIUS, 0)), s3d.Frame((DIAGONAL_HOLE_OFFSET, -DIAGONAL_HOLE_OFFSET, 0)), s3d.Frame((-DIAGONAL_HOLE_OFFSET, -DIAGONAL_HOLE_OFFSET, 0))], z=PLATE_OFFSET - 1)
+s3d.cut(plate, square_cutters)

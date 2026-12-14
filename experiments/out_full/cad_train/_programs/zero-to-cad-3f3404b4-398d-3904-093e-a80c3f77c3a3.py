@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+BODY_LENGTH = 80.0
+BODY_WIDTH = 40.0
+BODY_HEIGHT = 20.0
+WALL_THICKNESS = 4.0
+POCKET_LENGTH = 30.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 10.0
+HOLE_DIAMETER = 6.0
+COUNTERSINK_DIAMETER = 10.0
+COUNTERSINK_DEPTH = 2.0
+CHAMFER_SIZE = 1.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 6.0
+PORT_DIAMETER = 12.0
+ROW_SPACING = 12.0
+COL_SPACING = 15.0
+
+body = s3d.extrude("body", s3d.rect(BODY_WIDTH, BODY_LENGTH), BODY_HEIGHT)
+cavity = s3d.at(
+    s3d.extrude("cavity", s3d.rect(BODY_WIDTH - 2 * WALL_THICKNESS, BODY_LENGTH - 2 * WALL_THICKNESS), BODY_HEIGHT - WALL_THICKNESS),
+    z=WALL_THICKNESS,
+)
+s3d.cut(body, cavity)
+s3d.chamfer(body, CHAMFER_SIZE)
+ribs = s3d.at(
+    s3d.box("rib", RIB_THICKNESS, BODY_LENGTH - 2 * WALL_THICKNESS, RIB_HEIGHT),
+    x=-(BODY_WIDTH / 2 - WALL_THICKNESS - RIB_THICKNESS / 2),
+)
+other_rib = s3d.at(
+    s3d.copy(ribs),
+    x=BODY_WIDTH / 2 - WALL_THICKNESS - RIB_THICKNESS / 2,
+)
+s3d.join(body, ribs, other_rib)

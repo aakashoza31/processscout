@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+BASE_LEN = 80.0
+BASE_WID = 60.0
+BASE_THK = 5.0
+FRAME_OUTER_LEN = 70.0
+FRAME_OUTER_WID = 50.0
+FRAME_HEIGHT = 12.0
+FRAME_THK = 3.0
+RIB_COUNT = 3
+RIB_WIDTH = 2.0
+SCREW_HOLE_DIA = 4.0
+CHAMFER_SIZE = 0.5
+
+base = s3d.box("Part", BASE_LEN, BASE_WID, BASE_THK)
+outer = s3d.extrude("frame", s3d.poly([
+    (-FRAME_OUTER_LEN / 2 + CHAMFER_SIZE, -FRAME_OUTER_WID / 2),
+    ( FRAME_OUTER_LEN / 2 - CHAMFER_SIZE, -FRAME_OUTER_WID / 2),
+    ( FRAME_OUTER_LEN / 2, -FRAME_OUTER_WID / 2 + CHAMFER_SIZE),
+    ( FRAME_OUTER_LEN / 2, FRAME_OUTER_WID / 2 - CHAMFER_SIZE),
+    ( FRAME_OUTER_LEN / 2 - CHAMFER_SIZE, FRAME_OUTER_WID / 2),
+    (-FRAME_OUTER_LEN / 2 + CHAMFER_SIZE, FRAME_OUTER_WID / 2),
+    (-FRAME_OUTER_LEN / 2, FRAME_OUTER_WID / 2 - CHAMFER_SIZE),
+    (-FRAME_OUTER_LEN / 2, -FRAME_OUTER_WID / 2 + CHAMFER_SIZE),
+]), FRAME_HEIGHT)
+outer = s3d.at(outer, z=BASE_THK)
+cavity = s3d.at(s3d.box("cavity", FRAME_OUTER_LEN - 2 * FRAME_THK, FRAME_OUTER_WID - 2 * FRAME_THK, FRAME_HEIGHT), z=BASE_THK)
+outer = s3d.cut(outer, cavity)
+s3d.join(base, outer)
+ribs = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, FRAME_OUTER_WID - 2 * FRAME_THK), FRAME_HEIGHT), on=s3d.grid(RIB_COUNT, 1, (FRAME_OUTER_LEN - 2 * FRAME_THK - RIB_COUNT * RIB_WIDTH) / (RIB_COUNT + 1) + RIB_WIDTH))
+ribs = s3d.at(ribs, z=BASE_THK)
+s3d.join(base, ribs)
+s3d.hole(base, SCREW_HOLE_DIA, on=s3d.grid(2, 2, FRAME_OUTER_LEN - 2 * FRAME_THK, FRAME_OUTER_WID - 2 * FRAME_THK))

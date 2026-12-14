@@ -1,0 +1,22 @@
+import sand3d as s3d
+GUIDE_LENGTH = 80.0
+OUTER_WIDTH = 30.0
+OUTER_HEIGHT = 40.0
+WALL_THICKNESS = 5.0
+POCKET_WIDTH = 12.0
+POCKET_LENGTH = 20.0
+POCKET_DEPTH = 15.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 20.0
+MOUNT_HOLE_OFFSET = 8.0
+body = s3d.box("guide", OUTER_WIDTH, OUTER_HEIGHT, GUIDE_LENGTH)
+s3d.chamfer(body, CHAMFER_DISTANCE)
+cavity = s3d.at(s3d.box("internal cavity", OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS, GUIDE_LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.fillet(cavity, FILLET_RADIUS)
+s3d.cut(body, cavity)
+pocket = s3d.at(s3d.box("front pocket", POCKET_WIDTH, POCKET_DEPTH, POCKET_LENGTH), y=-OUTER_HEIGHT / 2 + POCKET_DEPTH / 2, z=(GUIDE_LENGTH - POCKET_LENGTH) / 2)
+s3d.cut(body, pocket)
+hole_frames = [s3d.Frame((0, -MOUNT_HOLE_OFFSET, (GUIDE_LENGTH - MOUNT_HOLE_SPACING) / 2), normal=(1, 0, 0), up=(0, 0, 1)), s3d.Frame((0, -MOUNT_HOLE_OFFSET, (GUIDE_LENGTH + MOUNT_HOLE_SPACING) / 2), normal=(1, 0, 0), up=(0, 0, 1))]
+s3d.hole(body, MOUNT_HOLE_DIAMETER, depth=OUTER_WIDTH + 2 * WALL_THICKNESS, on=hole_frames)

@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 8.0
+BOSS_DIAMETER = 30.0
+POCKET_LENGTH = 60.0
+POCKET_WIDTH = 40.0
+POCKET_DEPTH = 5.0
+FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 6.0
+HOLE_SPACING = 30.0
+EDGE_CHAMFER = 1.0
+RIB_THICKNESS = 4.0
+RIB_WIDTH = 12.0
+RIB_LENGTH = PLATE_LENGTH - 20.0
+
+plate = s3d.at(s3d.extrude("base_plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=EDGE_CHAMFER), PLATE_THICKNESS), z=RIB_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, PLATE_THICKNESS), x=PLATE_LENGTH / 2 - BOSS_DIAMETER / 2, z=RIB_THICKNESS)
+s3d.join(plate, boss)
+pocket_tool = s3d.at(s3d.extrude("pocket_tool", s3d.rect(POCKET_LENGTH, POCKET_WIDTH, r=FILLET_RADIUS), PLATE_THICKNESS + POCKET_DEPTH), z=-RIB_THICKNESS)
+s3d.cut(plate, pocket_tool)
+s3d.hole(plate, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(2, 2, HOLE_SPACING, HOLE_SPACING).move(z=RIB_THICKNESS + PLATE_THICKNESS))
+ribs = s3d.at(s3d.box("rib", RIB_LENGTH, RIB_WIDTH, RIB_THICKNESS), z=0, on=s3d.grid(1, 2, 0, RIB_WIDTH + 10))
+s3d.join(plate, ribs)

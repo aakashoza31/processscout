@@ -1,0 +1,17 @@
+import sand3d as s3d
+OUTER_RADIUS = 52.451
+HOLE_RADIUS = 19.05
+THICKNESS = 25.4
+TOOTH_COUNT = 60
+CUT_OUTER_START_X = -1.44
+CUT_OUTER_START_Y = 52.43
+CUT_INNER_START_X = -0.83
+CUT_INNER_START_Y = 50.36
+CUT_INNER_END_X = 1.08
+CUT_INNER_END_Y = 50.36
+CUT_OUTER_END_X = 1.71
+CUT_OUTER_END_Y = 52.42
+annulus = s3d.extrude("serrated_annulus", s3d.circle(OUTER_RADIUS * 2), THICKNESS)
+s3d.hole(annulus, HOLE_RADIUS * 2)
+cut = s3d.extrude("tooth_cut", s3d.poly([(CUT_OUTER_START_X, CUT_OUTER_START_Y), (CUT_INNER_START_X, CUT_INNER_START_Y), (CUT_INNER_END_X, CUT_INNER_END_Y), (CUT_OUTER_END_X, CUT_OUTER_END_Y)]), THICKNESS - 0.1)
+s3d.cut(annulus, s3d.at(cut, z=0.05, on=s3d.ring(TOOTH_COUNT, 0)) )

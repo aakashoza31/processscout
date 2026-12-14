@@ -1,0 +1,16 @@
+import sand3d as s3d
+OUTER_RADIUS = 30.0
+BLOCK_LENGTH = 80.0
+WALL_THICKNESS = 5.0
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+FLANGE_THICKNESS = 2.0
+FLANGE_HEIGHT = 12.0
+TAP_HOLE_DIA = 8.0
+TAP_HOLE_DEPTH = FLANGE_HEIGHT + 4.0
+FILLET_RADIUS = 0.5
+CHAMFER_DIST = 0.5
+body = s3d.cylinder("Body", OUTER_RADIUS * 2, BLOCK_LENGTH)
+groove = s3d.at(s3d.tube("Groove cutter", INNER_RADIUS * 2, (INNER_RADIUS - FLANGE_THICKNESS) * 2, FLANGE_HEIGHT), z=BLOCK_LENGTH-FLANGE_HEIGHT)
+s3d.cut(body, groove)
+s3d.hole(body, TAP_HOLE_DIA, depth=TAP_HOLE_DEPTH, on=body.face("top"))
+s3d.fillet(body, FILLET_RADIUS, edges="all")

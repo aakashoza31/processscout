@@ -1,0 +1,20 @@
+import sand3d as s3d
+import math
+
+WIDTH = 70.0
+DEPTH = 12.0
+HEIGHT = 6.0
+FINGER_WIDTH = 20.0
+FINGER_DEPTH = 10.0
+FINGER_HEIGHT = 4.0
+HOLE_OFFSET = 20.0
+HOLE_DIAMETER = 4.0
+CSK_DIAMETER = 6.5
+CSK_ANGLE = 82
+CHAMFER = 0.8
+FILLET_RADIUS = 1.0
+
+base = s3d.extrude("base", s3d.poly([(-WIDTH/2, -DEPTH/2), (WIDTH/2, -DEPTH/2), (WIDTH/2, DEPTH/2-CHAMFER), (WIDTH/2-CHAMFER, DEPTH/2), (-(WIDTH/2-CHAMFER), DEPTH/2), (-WIDTH/2, DEPTH/2-CHAMFER)]), HEIGHT)
+finger = s3d.at(s3d.box("finger", FINGER_WIDTH, FINGER_DEPTH, FINGER_HEIGHT), z=HEIGHT)
+base = s3d.join(base, finger)
+s3d.hole(base, HOLE_DIAMETER, on=(-WIDTH/2 + HOLE_OFFSET, 0))

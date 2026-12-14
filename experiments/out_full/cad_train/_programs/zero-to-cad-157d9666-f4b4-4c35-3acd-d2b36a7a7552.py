@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+FLANGE_OUTER_RADIUS = 40.0
+FLANGE_THICKNESS = 10.0
+BOSS_HEIGHT = 6.0
+BOSS_RADIUS = 12.0
+CENTRAL_HOLE_DIA = 16.0
+COUNTERSINK_HOLE_DIA = 8.0
+COUNTERSINK_DIA = 12.0
+COUNTERSINK_DEPTH = 3.0
+CHAMFER_DIST = 1.0
+HOLE_OFFSET_RADIUS = FLANGE_OUTER_RADIUS - 5.0
+FILLET_RADIUS = 0.5
+
+flange = s3d.cylinder("flange", 2 * FLANGE_OUTER_RADIUS, FLANGE_THICKNESS)
+boss_lower = s3d.at(s3d.cylinder("boss lower", 2 * BOSS_RADIUS, BOSS_HEIGHT - CHAMFER_DIST), z=FLANGE_THICKNESS)
+boss_top = s3d.at(s3d.cone("boss chamfer", 2 * BOSS_RADIUS, CHAMFER_DIST, d2=2 * (BOSS_RADIUS - CHAMFER_DIST)), z=FLANGE_THICKNESS + BOSS_HEIGHT - CHAMFER_DIST)
+s3d.join(flange, boss_lower, boss_top)
+s3d.hole(flange, CENTRAL_HOLE_DIA)
+s3d.hole(flange, COUNTERSINK_HOLE_DIA, on=s3d.grid(2, 1, 2 * HOLE_OFFSET_RADIUS))
+sink = s3d.at(s3d.cone("countersink cutter", COUNTERSINK_DIA, COUNTERSINK_DEPTH, d2=COUNTERSINK_HOLE_DIA), on=s3d.grid(2, 1, 2 * HOLE_OFFSET_RADIUS), z=FLANGE_THICKNESS - COUNTERSINK_DEPTH)
+s3d.cut(flange, sink)
+s3d.soften(flange, FILLET_RADIUS, angle=30)

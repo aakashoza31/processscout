@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80
+BLOCK_WIDTH = 50
+BLOCK_HEIGHT = 15
+RIB_WIDTH = 10
+RIB_HEIGHT = 15
+BOSS_OFFSET = 8
+BOSS_DIAMETER = 12
+BOSS_HEIGHT = 20
+CAVITY_MARGIN = 5
+CAVITY_DEPTH = 8
+CHAMFER_DISTANCE = 0.5
+FILLET_RADIUS = 0.3
+HOLE_DIAMETER = 5
+HOLE_SPACING_X = 30
+HOLE_SPACING_Y = 20
+HOLE_OFFSET_X = 15
+HOLE_OFFSET_Y = 10
+
+base = s3d.box("base", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+rib = s3d.at(s3d.box("rib", BLOCK_LENGTH, RIB_WIDTH, RIB_HEIGHT), y=-BLOCK_WIDTH / 2 + RIB_WIDTH / 2)
+s3d.join(base, rib)
+boss_x = -BLOCK_LENGTH / 2 + BOSS_OFFSET
+boss_y = -BLOCK_WIDTH / 2 + BOSS_OFFSET
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), x=boss_x, y=boss_y)
+s3d.join(base, boss)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="side", angle=10)
+s3d.pocket(base, s3d.rect(BLOCK_LENGTH - 2 * CAVITY_MARGIN, BLOCK_WIDTH - 2 * CAVITY_MARGIN), depth=CAVITY_DEPTH)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=-BLOCK_LENGTH / 2 + HOLE_OFFSET_X + HOLE_SPACING_X / 2, y=-BLOCK_WIDTH / 2 + HOLE_OFFSET_Y + HOLE_SPACING_Y / 2))
+s3d.soften(base, FILLET_RADIUS, angle=10)

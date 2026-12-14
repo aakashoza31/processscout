@@ -1,0 +1,37 @@
+import sand3d as s3d
+import math
+
+OVERALL_WIDTH = 80.0
+OVERALL_HEIGHT = 30.0
+WALL_THICKNESS = 5.0
+FLANGE_THICKNESS = 6.0
+DEPTH = 100.0
+BEVEL = 2.0
+COUNTERSINK_DIA = 6.0
+COUNTERSINK_DEPTH = 3.0
+HOLE_DIA = 3.0
+HOLE_SPACING = 20.0
+HOLE_COUNT = 3
+HOLE_OFFSET = 12.0
+CUTTER_EXTENSION = 1.0
+
+outer = s3d.extrude("Outer", s3d.poly([
+    (-OVERALL_WIDTH / 2, -OVERALL_HEIGHT / 2),
+    (OVERALL_WIDTH / 2 - BEVEL, -OVERALL_HEIGHT / 2),
+    (OVERALL_WIDTH / 2, -OVERALL_HEIGHT / 2 + BEVEL),
+    (OVERALL_WIDTH / 2, OVERALL_HEIGHT / 2 - BEVEL),
+    (OVERALL_WIDTH / 2 - BEVEL, OVERALL_HEIGHT / 2),
+    (-OVERALL_WIDTH / 2, OVERALL_HEIGHT / 2),
+]), DEPTH)
+inner = s3d.at(s3d.extrude("InnerCutter", s3d.rect(
+    OVERALL_WIDTH - 2 * FLANGE_THICKNESS,
+    OVERALL_HEIGHT - 2 * WALL_THICKNESS,
+), DEPTH + 2 * CUTTER_EXTENSION), z=-CUTTER_EXTENSION)
+s3d.cut(outer, inner)
+s3d.hole(
+    outer,
+    HOLE_DIA,
+    depth=DEPTH,
+    csk=(COUNTERSINK_DIA, math.degrees(2 * math.atan((COUNTERSINK_DIA - HOLE_DIA) / (2 * COUNTERSINK_DEPTH)))),
+    on=s3d.grid(1, HOLE_COUNT, 0, HOLE_SPACING).move(y=HOLE_OFFSET - HOLE_SPACING * (HOLE_COUNT - 1) / 2).offset(DEPTH),
+)

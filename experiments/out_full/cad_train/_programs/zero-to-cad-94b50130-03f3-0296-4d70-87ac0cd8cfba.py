@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PITCH_DIAMETER = 80.0
+GEAR_THICKNESS = 12.0
+NUM_TEETH = 20
+ROOT_RADIUS = PITCH_DIAMETER / 2 - 2.0
+TOOTH_HEIGHT = 4.0
+TOOTH_WIDTH = 4.0
+KEY_WIDTH = 6.0
+KEY_DEPTH = GEAR_THICKNESS * 0.6
+HUB_RADIUS = ROOT_RADIUS - 8.0
+HOLE_DIAMETER = 3.0
+HOLE_CIRCLE_RADIUS = ROOT_RADIUS - 5.0
+HOLE_COUNT = 8
+CHAMFER_SIZE = 0.5
+
+gear = s3d.cylinder("Gear", PITCH_DIAMETER, GEAR_THICKNESS)
+tooth = s3d.box("tooth", TOOTH_HEIGHT, TOOTH_WIDTH, GEAR_THICKNESS)
+teeth = s3d.at(tooth, on=s3d.ring(NUM_TEETH, ROOT_RADIUS + TOOTH_HEIGHT / 2))
+s3d.join(gear, teeth)
+s3d.pocket(gear, s3d.rect(KEY_WIDTH, HUB_RADIUS * 2), depth=KEY_DEPTH, on=gear.face("top"))
+s3d.hole(gear, HOLE_DIAMETER, on=(HOLE_CIRCLE_RADIUS, 0))
+s3d.chamfer(gear, CHAMFER_SIZE, edges="top")

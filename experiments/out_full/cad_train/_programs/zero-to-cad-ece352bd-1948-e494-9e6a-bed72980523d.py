@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+CHANNEL_LENGTH = 80.0
+CHANNEL_WIDTH = 60.0
+CHANNEL_HEIGHT = 30.0
+WALL_THICKNESS = 1.0
+CHAMFER_DISTANCE = 0.5
+M5_CLEARANCE_DIAMETER = 5.5
+HOLE_SPACING = 40.0
+
+body = s3d.extrude("Channel", s3d.slot(CHANNEL_WIDTH, CHANNEL_HEIGHT), CHANNEL_LENGTH)
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="top bottom", angle=30)
+cavity = s3d.at(s3d.extrude("Interior cutter", s3d.slot(CHANNEL_WIDTH - 2 * WALL_THICKNESS, CHANNEL_HEIGHT - 2 * WALL_THICKNESS), CHANNEL_LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+s3d.hole(body, M5_CLEARANCE_DIAMETER, on=[(-HOLE_SPACING / 2, 0), (HOLE_SPACING / 2, 0)])

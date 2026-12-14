@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 75
+WALL_THICKNESS = 1
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+BODY_DEPTH = 50
+HOLE_DEPTH = 25
+LARGE_HOLE_RADIUS = 5
+LARGE_HOLE_PITCH_RADIUS = 15
+SMALL_HOLE_RADIUS = 2
+SMALL_HOLE_PITCH_RADIUS = 7
+HOLE_COUNT = 8
+
+body = s3d.cylinder("Perforated cylindrical shell", 2 * OUTER_RADIUS, BODY_DEPTH)
+cavity = s3d.at(s3d.cylinder("Interior cavity", 2 * INNER_RADIUS, BODY_DEPTH), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+s3d.hole(body, 2 * LARGE_HOLE_RADIUS, on=s3d.ring(HOLE_COUNT, LARGE_HOLE_PITCH_RADIUS))
+s3d.hole(body, 2 * SMALL_HOLE_RADIUS, on=s3d.ring(HOLE_COUNT, SMALL_HOLE_PITCH_RADIUS))

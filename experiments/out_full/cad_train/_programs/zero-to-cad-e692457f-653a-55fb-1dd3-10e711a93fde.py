@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80
+PANEL_HEIGHT = 60
+PANEL_THICKNESS = 5
+INDENT_WIDTH = 20
+INDENT_RADIUS = INDENT_WIDTH / 2
+
+panel = s3d.extrude("Panel", s3d.poly([
+    (-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, PANEL_HEIGHT / 2),
+    (INDENT_RADIUS, PANEL_HEIGHT / 2),
+    s3d.arc(center=(0, PANEL_HEIGHT / 2), r=INDENT_RADIUS, start=0, end=-180),
+    (-PANEL_WIDTH / 2, PANEL_HEIGHT / 2),
+]), PANEL_THICKNESS)

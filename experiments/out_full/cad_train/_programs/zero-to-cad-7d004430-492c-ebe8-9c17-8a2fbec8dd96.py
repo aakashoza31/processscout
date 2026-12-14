@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+BASE_WIDTH = 10
+BASE_DEPTH = 10
+BASE_HEIGHT = 5
+POCKET_WIDTH = 4
+POCKET_DEPTH = 2
+POCKET_CUT_DEPTH = 1
+
+block = s3d.box("Block", BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT)
+s3d.pocket(block, s3d.rect(POCKET_WIDTH, POCKET_DEPTH), depth=POCKET_CUT_DEPTH)

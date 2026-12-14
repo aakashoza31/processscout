@@ -1,0 +1,20 @@
+import sand3d as s3d
+OUTER_RADIUS = 26.0
+INNER_RADIUS = 15.28
+SMALL_HOLE_RADIUS = 1.4
+THICKNESS = 5.0
+FILLET_RADIUS = 2.0
+OUTER_CENTER_X = -44.87
+OUTER_CENTER_Y = 39.14
+INNER_CENTER_X = -46.89
+INNER_CENTER_Y = 44.01
+SMALL_HOLE_CENTER_X = -55.18
+SMALL_HOLE_CENTER_Y = 60.6
+part = s3d.cylinder("FilletedRing", OUTER_RADIUS * 2, THICKNESS)
+inner_x = INNER_CENTER_X - OUTER_CENTER_X
+inner_y = INNER_CENTER_Y - OUTER_CENTER_Y
+hole_x = SMALL_HOLE_CENTER_X - OUTER_CENTER_X
+hole_y = SMALL_HOLE_CENTER_Y - OUTER_CENTER_Y
+s3d.hole(part, INNER_RADIUS * 2, on=(inner_x, inner_y))
+s3d.hole(part, SMALL_HOLE_RADIUS * 2, on=(hole_x, hole_y))
+s3d.fillet(part, FILLET_RADIUS, edges="top bottom")

@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+X_RIGHT = -24.94
+X_LOWER_LEFT = -54.73
+X_LEFT = -73.15
+Y_UPPER_RIGHT = 58.53
+Y_LOWER_RIGHT = 27.2
+Y_LOWER_LEFT = 17.52
+Y_CENTER = 42.86
+Y_UPPER_LEFT = 68.21
+DEPTH = 25.4
+
+prism = s3d.extrude("Pentagonal prism", s3d.poly([(X_RIGHT, Y_UPPER_RIGHT), (X_RIGHT, Y_LOWER_RIGHT), (X_LOWER_LEFT, Y_LOWER_LEFT), (X_LEFT, Y_CENTER), (X_LOWER_LEFT, Y_UPPER_LEFT)]), DEPTH)
+s3d.at(prism, x=0, y=0)

@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80
+PLATE_WIDTH = 50
+PLATE_THICKNESS = 8
+SLOT_WIDTH = 6
+SLOT_LENGTH = 70
+SLOT_ANGLE = 45
+KEYWAY_WIDTH = 10
+KEYWAY_LENGTH = 30
+KEYWAY_DEPTH = 5
+HOLE_OFFSET = 10
+MOUNT_HOLE_DIAMETER = 6
+CHAMFER_SIZE = 0.8
+RIB_WIDTH = 6
+RIB_LENGTH = PLATE_LENGTH - 20
+RIB_HEIGHT = 12
+RIB_OFFSET = 12
+
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+slot = s3d.at(s3d.extrude("slot cutter", s3d.rect(SLOT_WIDTH, SLOT_LENGTH), PLATE_THICKNESS + 2 * CHAMFER_SIZE), rz=SLOT_ANGLE, z=-CHAMFER_SIZE)
+s3d.cut(plate, slot)
+s3d.pocket(plate, s3d.rect(KEYWAY_WIDTH, KEYWAY_LENGTH), depth=KEYWAY_DEPTH, on=s3d.Frame((0, 0, PLATE_THICKNESS)))
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_OFFSET, PLATE_WIDTH - 2 * HOLE_OFFSET))
+s3d.chamfer(plate, CHAMFER_SIZE, angle=1)
+rib = s3d.box("rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT)
+rib = s3d.at(rib, y=RIB_OFFSET, z=0)
+rib2 = s3d.at(s3d.copy(rib), y=-RIB_OFFSET)
+s3d.join(plate, rib, rib2)

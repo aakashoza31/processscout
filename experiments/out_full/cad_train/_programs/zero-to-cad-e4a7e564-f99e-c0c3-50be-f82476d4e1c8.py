@@ -1,0 +1,25 @@
+import sand3d as s3d
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_WALL = 5.0
+FRAME_HEIGHT = 12.0
+DOVETAIL_BOTTOM = 20.0
+DOVETAIL_TOP = 10.0
+DOVETAIL_SLOT_HEIGHT = 8.0
+CLEARANCE_HOLE_DIAM = 6.0
+CHAMFER_SIZE = 1.0
+CAVITY_LENGTH = BASE_LENGTH - 2 * FRAME_WALL
+CAVITY_WIDTH = BASE_WIDTH - 2 * FRAME_WALL
+TOTAL_HEIGHT = BASE_THICKNESS + FRAME_HEIGHT
+CUTTER_EXTRA = BASE_THICKNESS + FRAME_HEIGHT
+HOLE_OFFSET = BASE_WIDTH / 4
+
+part = s3d.extrude("Part", s3d.rect(BASE_LENGTH, BASE_WIDTH), TOTAL_HEIGHT)
+s3d.pocket(part, s3d.rect(CAVITY_LENGTH, CAVITY_WIDTH), depth=FRAME_HEIGHT, on=part.face("top"))
+slot_frame = s3d.Frame((0, BASE_WIDTH / 2 - FRAME_WALL, BASE_THICKNESS + FRAME_HEIGHT / 2), normal=(0, 1, 0), up=(0, 0, 1))
+slot = s3d.extrude("Dovetail slot cutter", s3d.poly([(-DOVETAIL_BOTTOM / 2, 0), (DOVETAIL_BOTTOM / 2, 0), (DOVETAIL_TOP / 2, DOVETAIL_SLOT_HEIGHT), (-DOVETAIL_TOP / 2, DOVETAIL_SLOT_HEIGHT)]), CUTTER_EXTRA, on=slot_frame)
+s3d.cut(part, slot)
+hole_frames = [s3d.Frame((0, y, TOTAL_HEIGHT - BASE_THICKNESS / 2), normal=(1, 0, 0)) for y in (HOLE_OFFSET, -HOLE_OFFSET)]
+s3d.hole(part, CLEARANCE_HOLE_DIAM, on=hole_frames)
+s3d.chamfer(part, CHAMFER_SIZE, edges="side")

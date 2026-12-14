@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+PANEL_HEIGHT = 1828.8
+PANEL_WIDTH = 685.8
+PANEL_OFFSET_START = 584.2
+PANEL_OFFSET_END = 1270.0
+PANEL_THICKNESS = 9.525
+SECOND_PANEL_OFFSET = 6.35
+ROD_RADIUS = 19.05
+ROD_CENTER_X = 4.7625
+ROD_CENTER_Z = 1842.15
+ROD_LENGTH = 1270.0
+
+first_panel = s3d.at(s3d.box("FirstPanel", PANEL_THICKNESS, PANEL_WIDTH, PANEL_HEIGHT), y=-292.1)
+second_panel = s3d.at(s3d.box("SecondPanel", PANEL_THICKNESS + SECOND_PANEL_OFFSET, PANEL_OFFSET_END - PANEL_OFFSET_START, PANEL_HEIGHT), x=-6.35, y=292.1)
+rod = s3d.at(s3d.cylinder("TopRod", 2 * ROD_RADIUS, ROD_LENGTH), x=0, y=-ROD_LENGTH / 2, z=ROD_CENTER_Z, rx=-90)
+mesh = s3d.join(first_panel, second_panel, rod)

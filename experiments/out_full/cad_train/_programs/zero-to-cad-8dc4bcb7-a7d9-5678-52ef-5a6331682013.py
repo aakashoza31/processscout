@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 70.0
+PLATE_DEPTH = 40.0
+PLATE_THICKNESS = 6.0
+BOSS_RADIUS = 12.0
+POCKET_DEPTH = 4.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 10.0
+ROWS = 2
+COLS = 2
+SPACING = 20.0
+DIAMETER = 3.0
+CBORE_DIAMETER = 5.5
+CBORE_DEPTH = 2.0
+CHAMFER_DISTANCE = 0.5
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, chamfer=CHAMFER_DISTANCE), PLATE_THICKNESS)
+pocket_tool = s3d.at(s3d.cylinder("underside_pocket_tool", BOSS_RADIUS * 2, PLATE_THICKNESS + POCKET_DEPTH), z=-PLATE_THICKNESS)
+s3d.cut(plate, pocket_tool)
+holes = s3d.grid(COLS, ROWS, SPACING, SPACING)
+s3d.hole(plate, DIAMETER, on=holes, cbore=(CBORE_DIAMETER, CBORE_DEPTH))

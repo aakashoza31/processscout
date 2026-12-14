@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 700
+PLATE_HEIGHT = 360
+HOLE_RADIUS = 138.5
+PLATE_THICKNESS = 15
+EXTRUSION_OFFSET = 25
+
+plate = s3d.box("Plate", PLATE_LENGTH, PLATE_THICKNESS, PLATE_HEIGHT)
+s3d.hole(plate, HOLE_RADIUS * 2, on=s3d.Frame((0, 0, PLATE_HEIGHT / 2), normal=(0, 1, 0)))
+s3d.at(plate, y=EXTRUSION_OFFSET + PLATE_THICKNESS / 2)

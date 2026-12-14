@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 100.0
+PANEL_THICKNESS = 6.0
+RIB_WIDTH = 70.0
+RIB_LENGTH = 90.0
+RIB_HEIGHT = 3.0
+BOSS_DIAMETER = 20.0
+BOSS_DEPTH = 2.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 40.0
+EDGE_CHAMFER = 0.5
+
+panel = s3d.extrude("panel_base", s3d.rect(PANEL_WIDTH, PANEL_HEIGHT, chamfer=EDGE_CHAMFER), PANEL_THICKNESS)
+rib = s3d.at(s3d.extrude("raised_rib", s3d.rect(RIB_WIDTH, RIB_LENGTH), RIB_HEIGHT), z=PANEL_THICKNESS)
+s3d.join(panel, rib)

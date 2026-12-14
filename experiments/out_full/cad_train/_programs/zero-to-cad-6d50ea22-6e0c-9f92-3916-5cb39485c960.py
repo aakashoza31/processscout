@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 40.0
+BASE_THICKNESS = 6.0
+RECESS_LENGTH = 50.0
+RECESS_WIDTH = 20.0
+RECESS_DEPTH = 3.0
+FILLET_RADIUS = 2.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 20.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_HOLE_SPACING = 30.0
+
+base = s3d.extrude("base", s3d.rect(BASE_LENGTH, BASE_WIDTH, r=FILLET_RADIUS), BASE_THICKNESS)
+window = s3d.extrude("window cutter", s3d.rect(RECESS_LENGTH, RECESS_WIDTH), BASE_THICKNESS + RIB_HEIGHT)
+s3d.cut(base, window)
+ribs = s3d.at(s3d.extrude("rib", s3d.rect(RIB_THICKNESS, BASE_WIDTH), RIB_HEIGHT), on=s3d.grid(2, 1, RIB_SPACING), z=BASE_THICKNESS)
+s3d.join(base, ribs)

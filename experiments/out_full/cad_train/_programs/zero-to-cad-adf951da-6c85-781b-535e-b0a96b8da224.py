@@ -1,0 +1,14 @@
+import sand3d as s3d
+OUTER_RADIUS = 40.0
+THICKNESS = 10.0
+CHAMFER_SIZE = 2.0
+POCKET_RADIUS = 15.0
+POCKET_DEPTH = 6.0
+HOLE_RADIUS = 3.0
+HOLE_DEPTH = 5.0
+HOLE_CENTER_RADIUS = OUTER_RADIUS - 8.0
+HOLE_COUNT = 6
+POLYGON_SIDES = 6
+flange = s3d.extrude("Flange", s3d.polygon(POLYGON_SIDES, OUTER_RADIUS * 2), THICKNESS)
+s3d.chamfer(flange, CHAMFER_SIZE, edges="side")
+s3d.hole(flange, HOLE_RADIUS * 2, on=s3d.ring(HOLE_COUNT, HOLE_CENTER_RADIUS))

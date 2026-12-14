@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BODY_OUTER_RADIUS = 20.0
+BODY_LENGTH = 60.0
+LIP_OUTER_RADIUS = 22.0
+LIP_INNER_RADIUS = 18.0
+LIP_LENGTH = 10.0
+LIP_THICKNESS = 3.0
+SOCKET_WIDTH = 15.0
+SOCKET_DEPTH = 12.0
+SOCKET_OFFSET = -5.0
+CABLE_DIAMETER = 8.0
+CABLE_DEPTH = 15.0
+
+body = s3d.at(s3d.cylinder("Cable gland body", BODY_OUTER_RADIUS * 2, BODY_LENGTH), rx=90, y=BODY_LENGTH / 2, z=BODY_OUTER_RADIUS)
+lip = s3d.cylinder("Lip", LIP_OUTER_RADIUS * 2, LIP_THICKNESS)
+lip = s3d.at(lip, y=BODY_LENGTH / 2 - LIP_LENGTH / 2, z=BODY_OUTER_RADIUS - LIP_THICKNESS / 2)
+s3d.hole(lip, LIP_INNER_RADIUS * 2)
+s3d.join(body, lip)
+s3d.hole(body, CABLE_DIAMETER, on=s3d.Frame((0, BODY_LENGTH / 2, BODY_OUTER_RADIUS), normal=(0, 0, -1)), depth=CABLE_DEPTH + 1)

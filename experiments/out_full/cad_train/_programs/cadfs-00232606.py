@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BODY_DEPTH = 52
+BEAM_WIDTH = 12
+SPAN = 75
+INNER_X = BEAM_WIDTH
+INNER_Y_LOW = 12
+INNER_Y_HIGH = 78
+OUTER_Y_LOW = 0
+OUTER_Y_HIGH = 90
+TAB_HEIGHT = 20
+TAB_X = 63
+HOLE_RADIUS = 2.75
+HOLE_X_POSITIONS = (6, 46)
+HOLE_Y_POSITIONS = (104, -14)
+
+part = s3d.extrude("Bracket", s3d.poly([(0, OUTER_Y_LOW), (TAB_X, OUTER_Y_LOW), (TAB_X, -TAB_HEIGHT), (SPAN, -TAB_HEIGHT), (SPAN, INNER_Y_LOW), (INNER_X, INNER_Y_LOW), (INNER_X, INNER_Y_HIGH), (SPAN, INNER_Y_HIGH), (SPAN, OUTER_Y_HIGH + TAB_HEIGHT), (TAB_X, OUTER_Y_HIGH + TAB_HEIGHT), (TAB_X, OUTER_Y_HIGH), (0, OUTER_Y_HIGH)]), BODY_DEPTH)
+hole_frames = s3d.grid(2, 2, 118, 40, on=s3d.Frame((TAB_X + BEAM_WIDTH / 2, 45, 26), normal=(1, 0, 0), up=(0, 0, 1)))
+s3d.hole(part, 2 * HOLE_RADIUS, depth=BEAM_WIDTH, on=hole_frames)

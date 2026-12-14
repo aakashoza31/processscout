@@ -1,0 +1,10 @@
+import sand3d as s3d
+BOX_LENGTH = 80
+BOX_WIDTH = 30
+BOX_HEIGHT = 8
+RECT_LENGTH = 10
+RECT_WIDTH = 30
+CUT_DEPTH = 2
+
+body = s3d.extrude("stepped_block", s3d.poly([(-BOX_LENGTH / 2, 0), (BOX_LENGTH / 2, 0), (BOX_LENGTH / 2, BOX_HEIGHT), (RECT_LENGTH / 2, BOX_HEIGHT), (RECT_LENGTH / 2, BOX_HEIGHT - CUT_DEPTH), (-RECT_LENGTH / 2, BOX_HEIGHT - CUT_DEPTH), (-RECT_LENGTH / 2, BOX_HEIGHT), (-BOX_LENGTH / 2, BOX_HEIGHT)]), BOX_WIDTH)
+body = s3d.at(body, y=BOX_WIDTH / 2, rx=90)

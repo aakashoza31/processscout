@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 25.4
+OUTER_HALF_HEIGHT = 12.7
+INNER_HALF_WIDTH = 24.257
+INNER_HALF_HEIGHT = 11.557
+EXTRUSION_OFFSET = 25.4
+INNER_DEPTH = 101.6
+OUTER_DEPTH = 22.86
+
+outer = s3d.extrude("outer", s3d.rect(2 * OUTER_HALF_WIDTH, 2 * OUTER_HALF_HEIGHT), OUTER_DEPTH)
+inner = s3d.at(s3d.extrude("inner", s3d.rect(2 * INNER_HALF_WIDTH, 2 * INNER_HALF_HEIGHT), INNER_DEPTH - OUTER_DEPTH), z=OUTER_DEPTH)
+solid = s3d.join(outer, inner)
+s3d.at(solid, z=EXTRUSION_OFFSET)

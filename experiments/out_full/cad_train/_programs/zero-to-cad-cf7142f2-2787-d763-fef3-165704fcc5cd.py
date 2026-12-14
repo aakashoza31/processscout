@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_HEIGHT = 30.0
+BASE_WIDTH = 12.0
+RIB_DEPTH = 3.0
+RIB_PITCH = 8.0
+PILOT_HOLE_DIAMETER = 4.0
+FILLET_RADIUS = 0.5
+CHAMFER_SIZE = 0.5
+
+rail = s3d.extrude("Rail", s3d.poly([(-BASE_WIDTH / 2, RAIL_HEIGHT / 2), (-BASE_WIDTH / 2, -RAIL_HEIGHT / 2), (-BASE_WIDTH / 2 + RIB_PITCH / 2, -RAIL_HEIGHT / 2 - RIB_DEPTH), (-BASE_WIDTH / 2 + RIB_PITCH, -RAIL_HEIGHT / 2), (BASE_WIDTH / 2, -RAIL_HEIGHT / 2 - RIB_DEPTH), (BASE_WIDTH / 2, -RAIL_HEIGHT / 2), (BASE_WIDTH / 2, RAIL_HEIGHT / 2)]), RAIL_LENGTH)
+s3d.hole(rail, PILOT_HOLE_DIAMETER, on=rail.face("top"))
+s3d.fillet(rail, FILLET_RADIUS, edges="top")
+s3d.chamfer(rail, CHAMFER_SIZE, edges="bottom")

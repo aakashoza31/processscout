@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+HALF_LENGTH = 50000
+HALF_WIDTH = 8000
+EXTRUSION_DEPTH = 25
+EXTRUSION_OFFSET = 25
+
+plate = s3d.box("ExtrudedSketch", 2 * HALF_LENGTH, 2 * HALF_WIDTH, EXTRUSION_DEPTH)
+s3d.at(plate, z=EXTRUSION_OFFSET)

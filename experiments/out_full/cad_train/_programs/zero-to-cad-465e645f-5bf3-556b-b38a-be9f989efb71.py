@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+INNER_RADIUS = 20.0
+HEIGHT = 60.0
+FILLET_RADIUS = 2.0
+SLOT_WIDTH = 12.0
+SLOT_DEPTH = 8.0
+SLOT_ANGLE = 45.0
+
+profile = s3d.poly([(OUTER_RADIUS, 0), (OUTER_RADIUS, HEIGHT), (INNER_RADIUS, HEIGHT), (INNER_RADIUS, FILLET_RADIUS), s3d.arc(center=(INNER_RADIUS + FILLET_RADIUS, FILLET_RADIUS), r=FILLET_RADIUS, start=180, end=270), (OUTER_RADIUS, 0)])
+body = s3d.revolve("revolved_body", profile)

@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+INNER_RADIUS = 38.0
+MIDDLE_RADIUS = 42.0
+OUTER_RADIUS = 46.0
+RAISED_HEIGHT = 6.0
+OUTER_RING_HEIGHT = 3.0
+CHAMFER_WIDTH = 1.0
+OUTER_FILLET_RADIUS = 5.0
+
+body = s3d.revolve("ParametricSolid", [
+    (0, 0),
+    (MIDDLE_RADIUS - 1, 0),
+    s3d.arc(center=(MIDDLE_RADIUS - 1, 1), r=1, start=-90, end=0),
+    s3d.arc(center=(MIDDLE_RADIUS - 1, 2), r=1, start=0, end=90),
+    (MIDDLE_RADIUS, OUTER_RING_HEIGHT),
+    (INNER_RADIUS, OUTER_RING_HEIGHT),
+    (INNER_RADIUS, RAISED_HEIGHT - CHAMFER_WIDTH),
+    (INNER_RADIUS - CHAMFER_WIDTH, RAISED_HEIGHT),
+    (0, RAISED_HEIGHT),
+])

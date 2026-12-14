@@ -1,0 +1,40 @@
+import sand3d as s3d
+
+COVER_WIDTH = 80.0
+COVER_LENGTH = 60.0
+COVER_THICKNESS = 8.0
+WALL_THICKNESS = 1.2
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 6.0
+EDGE_RADIUS = 4.0
+VENT_HOLE_DIAMETER = 3.0
+VENT_SPACING = 10.0
+VENT_ROWS = 4
+VENT_COLUMNS = 5
+TAB_WIDTH = 6.0
+TAB_LENGTH = 20.0
+TAB_DEPTH = WALL_THICKNESS + 0.2
+CABLE_POCKET_WIDTH = 10.0
+CABLE_POCKET_HEIGHT = 15.0
+CABLE_POCKET_DEPTH = WALL_THICKNESS + 0.3
+
+INNER_WIDTH = COVER_WIDTH - 2 * WALL_THICKNESS
+INNER_LENGTH = COVER_LENGTH - 2 * WALL_THICKNESS
+INNER_HEIGHT = COVER_THICKNESS - 2 * WALL_THICKNESS
+INNER_RADIUS = EDGE_RADIUS - WALL_THICKNESS
+CUTTER_EXTRA = WALL_THICKNESS
+CUTTER_DEPTH = COVER_THICKNESS + 2 * CUTTER_EXTRA
+CUTTER_START_Z = -CUTTER_EXTRA
+
+cover = s3d.extrude("cover", s3d.rect(COVER_WIDTH, COVER_LENGTH, r=EDGE_RADIUS), COVER_THICKNESS)
+cavity = s3d.at(s3d.extrude("shell cavity", s3d.rect(INNER_WIDTH, INNER_LENGTH, r=INNER_RADIUS), INNER_HEIGHT), z=WALL_THICKNESS)
+s3d.cut(cover, cavity)
+# Opposed shallow mounting recesses on the X sides.
+slot_tool = s3d.at(s3d.box("mount slot cutter", TAB_DEPTH + CUTTER_EXTRA, TAB_LENGTH, TAB_WIDTH), x=COVER_WIDTH / 2 - TAB_DEPTH / 2, z=(COVER_THICKNESS - TAB_WIDTH) / 2)
+s3d.cut(cover, s3d.at(s3d.copy(slot_tool), x=-(COVER_WIDTH / 2 - TAB_DEPTH / 2)))
+s3d.cut(cover, slot_tool)
+# Cable pocket opening through the negative-Y side wall.
+cable_tool = s3d.at(s3d.box("cable pocket cutter", CABLE_POCKET_WIDTH, CABLE_POCKET_DEPTH + CUTTER_EXTRA, CABLE_POCKET_HEIGHT), y=-COVER_LENGTH / 2 + CABLE_POCKET_DEPTH / 2, z=(COVER_THICKNESS - CABLE_POCKET_HEIGHT) / 2)
+s3d.cut(cover, cable_tool)
+# The centered rectangular array of through-holes.
+s3d.hole(cover, VENT_HOLE_DIAMETER, on=s3d.grid(VENT_COLUMNS, VENT_ROWS, VENT_SPACING, VENT_SPACING))

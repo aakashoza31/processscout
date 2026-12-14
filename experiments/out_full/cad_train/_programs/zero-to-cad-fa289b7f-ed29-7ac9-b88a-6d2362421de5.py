@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_HEIGHT = 30.0
+BLOCK_THICKNESS = 12.0
+PIN_RADIUS = 2.5
+PIN_CLEARANCE = 0.5
+HOLE_DIAMETER = (PIN_RADIUS + PIN_CLEARANCE) * 2
+CHAMFER_SIZE = 0.5
+RIB_HEIGHT = 3.0
+RIB_WIDTH = 20.0
+RIB_THICKNESS = 4.0
+
+base = s3d.box("Base", BLOCK_LENGTH, BLOCK_HEIGHT, BLOCK_THICKNESS)
+s3d.chamfer(base, CHAMFER_SIZE, edges="top bottom", angle=45)
+s3d.hole(base, HOLE_DIAMETER)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), z=BLOCK_THICKNESS)
+s3d.join(base, rib)

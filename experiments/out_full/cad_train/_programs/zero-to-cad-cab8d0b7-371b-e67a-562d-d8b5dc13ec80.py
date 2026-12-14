@@ -1,0 +1,8 @@
+import sand3d as s3d
+BASE_WIDTH = 50
+BASE_LENGTH = 50
+PLATE_THICKNESS = 5
+HOLE_DIAMETER = 5
+HOLE_DEPTH = 6
+plate = s3d.extrude("Plate", s3d.rect(BASE_WIDTH, BASE_LENGTH), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, depth=HOLE_DEPTH)

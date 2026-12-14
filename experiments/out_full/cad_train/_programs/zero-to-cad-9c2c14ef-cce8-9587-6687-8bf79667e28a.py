@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 100.0
+PANEL_THICKNESS = 4.0
+CHAMFER_SIZE = 1.0
+
+panel = s3d.box("ChamferedPanel", PANEL_WIDTH, PANEL_HEIGHT, PANEL_THICKNESS)
+s3d.chamfer(panel, CHAMFER_SIZE)

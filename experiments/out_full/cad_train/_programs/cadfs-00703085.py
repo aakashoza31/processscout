@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+HALF_WIDTH = 38.15
+HALF_HEIGHT = 24.35
+BASE_Z = 25.0
+WALL_HEIGHT = 5.0
+WALL_THICKNESS = 2.5
+CORNER_RADIUS = 2.66
+HOLE_DIAMETER = 3.3
+
+WIDTH = 2 * HALF_WIDTH
+HEIGHT = 2 * HALF_HEIGHT
+INNER_WIDTH = WIDTH - 2 * WALL_THICKNESS
+INNER_HEIGHT = HEIGHT - 2 * WALL_THICKNESS
+INNER_CORNER_RADIUS = CORNER_RADIUS - WALL_THICKNESS
+# Sketch hole centres, rounded to 0.01 mm.
+HOLE_LOCATIONS = [
+    (-27.84, 14.93),
+    (-27.84, -14.84),
+    (27.46, -14.84),
+    (27.46, 14.93),
+]
+
+tray = s3d.extrude("Tray", s3d.rect(WIDTH, HEIGHT, r=CORNER_RADIUS), WALL_HEIGHT)
+cavity = s3d.at(
+    s3d.extrude("Cavity", s3d.rect(INNER_WIDTH, INNER_HEIGHT, r=INNER_CORNER_RADIUS), WALL_HEIGHT),
+    z=WALL_THICKNESS,
+)
+s3d.cut(tray, cavity)
+s3d.hole(tray, HOLE_DIAMETER, on=HOLE_LOCATIONS)

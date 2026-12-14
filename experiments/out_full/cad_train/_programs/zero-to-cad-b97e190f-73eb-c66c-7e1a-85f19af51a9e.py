@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+CYLINDER_DIAMETER = 60.0
+CYLINDER_HEIGHT = 30.0
+VENT_WIDTH = 5.0
+VENT_HEIGHT = 15.0
+VENT_DEPTH = 2.0
+SHELL_THICKNESS = 1.5
+HOLE_DIAMETER = 4.0
+HOLE_COUNT = 4
+HOLE_CIRCLE_RADIUS = 20.0
+CHAMFER_SIZE = 0.5
+RECESS_DEPTH = 2.0
+RECESS_RADIUS = 25.0
+
+outer = s3d.cylinder("shell", CYLINDER_DIAMETER, CYLINDER_HEIGHT)
+inner = s3d.at(s3d.cylinder("cavity", CYLINDER_DIAMETER - 2 * SHELL_THICKNESS, CYLINDER_HEIGHT - 2 * SHELL_THICKNESS), z=SHELL_THICKNESS)
+s3d.cut(outer, inner)
+s3d.cut(outer, s3d.at(s3d.box("vent", VENT_DEPTH + 2 * SHELL_THICKNESS, VENT_WIDTH, VENT_HEIGHT), x=CYLINDER_DIAMETER / 2 + VENT_DEPTH / 2, z=(CYLINDER_HEIGHT - VENT_HEIGHT) / 2))
+s3d.hole(outer, HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT, 1, HOLE_CIRCLE_RADIUS), depth=CYLINDER_HEIGHT)
+s3d.pocket(outer, s3d.circle(2 * RECESS_RADIUS), depth=RECESS_DEPTH, on=outer.face("bottom"))
+s3d.chamfer(outer, CHAMFER_SIZE, edges="vent.side", angle=45)

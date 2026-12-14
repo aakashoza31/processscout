@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 120.0
+PANEL_THICKNESS = 3.0
+HOLE_DIAMETER = 9.0
+COUNTERSINK_DIAMETER = 12.0
+COUNTERSINK_DEPTH = 2.0
+NUM_HOLES = 7
+CHAMFER_DISTANCE = 0.3
+TAB_WIDTH = 20.0
+TAB_HEIGHT = 30.0
+SLOT_WIDTH = 5.0
+SLOT_HEIGHT = 10.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 40.0
+RIB_SPACING = 15.0
+
+panel = s3d.at(s3d.box("panel", PANEL_WIDTH, PANEL_HEIGHT, PANEL_THICKNESS), x=-TAB_WIDTH / 2)
+tab = s3d.at(s3d.box("tab", TAB_WIDTH, TAB_HEIGHT, PANEL_THICKNESS), x=PANEL_WIDTH / 2)
+s3d.join(panel, tab)
+slot = s3d.at(s3d.box("slot cutter", SLOT_WIDTH, SLOT_HEIGHT, PANEL_THICKNESS + 0.1), x=PANEL_WIDTH / 2)
+s3d.cut(panel, slot)
+s3d.hole(panel, COUNTERSINK_DIAMETER, on=s3d.grid(1, NUM_HOLES, 0, PANEL_HEIGHT / (NUM_HOLES + 1)).move(x=-TAB_WIDTH / 2))
+s3d.chamfer(panel, CHAMFER_DISTANCE, edges="all")

@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60.0
+CAP_THICKNESS = 12.0
+TAB_WIDTH = 15.0
+BORE_DIAMETER = 8.0
+COUNTERBORE_DIAMETER = 12.0
+COUNTERBORE_DEPTH = 4.0
+CHAMFER_DISTANCE = 1.5
+KNURL_COUNT = 12
+KNURL_WIDTH = 2.0
+KNURL_DEPTH = 1.0
+KNURL_HEIGHT = 2.0
+KNURL_MARGIN = 2.0
+
+cap = s3d.cylinder("Cap", OUTER_DIAMETER, CAP_THICKNESS)
+tab = s3d.extrude("Tab", s3d.poly([(16.5, -6), (28.5, -6), (30, -4.5), (30, 4.5), (28.5, 6), (16.5, 6), (15, 4.5), (15, -4.5)]), CAP_THICKNESS)
+s3d.join(cap, tab)
+s3d.hole(cap, BORE_DIAMETER, cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))
+knurls = s3d.at(s3d.box("Knurl", KNURL_WIDTH, KNURL_DEPTH, KNURL_HEIGHT), on=s3d.ring(KNURL_COUNT, OUTER_DIAMETER / 2 - KNURL_MARGIN), z=CAP_THICKNESS)
+s3d.join(cap, knurls)

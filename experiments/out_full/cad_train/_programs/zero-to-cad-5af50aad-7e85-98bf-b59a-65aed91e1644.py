@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+LEG_THICKNESS = 10.0
+LEG_WIDTH = 8.0
+VERTICAL_HEIGHT = 70.0
+HORIZONTAL_LENGTH = 60.0
+GUSSET_WIDTH = 15.0
+GUSSET_HEIGHT = 20.0
+BOSS_OFFSET_X = 20.0
+BOSS_OFFSET_Z = 30.0
+BOSS_DIAMETER = 12.0
+BOSS_CBORE_DIA = 6.0
+BOSS_CBORE_DEPTH = 4.0
+MOUNT_PATTERN_SPACING = 40.0
+MOUNT_SCREW_DIA = 5.0
+MOUNT_CBORE_DIA = 8.0
+MOUNT_CBORE_DEPTH = 3.0
+INNER_FILLET_RADIUS = 2.0
+OUTER_CHAMFER = 1.0
+
+horizontal_y = VERTICAL_HEIGHT / 2 - LEG_THICKNESS / 2
+gusset_y = VERTICAL_HEIGHT / 2 - LEG_THICKNESS
+vertical = s3d.at(s3d.box("Vertical leg", LEG_THICKNESS, VERTICAL_HEIGHT, LEG_WIDTH), y=-LEG_THICKNESS / 2)
+horizontal = s3d.at(s3d.box("Horizontal leg", HORIZONTAL_LENGTH, LEG_THICKNESS, LEG_WIDTH), y=horizontal_y - LEG_THICKNESS / 2)
+gusset = s3d.extrude("Gusset", s3d.poly([(0, gusset_y - LEG_THICKNESS / 2), (GUSSET_WIDTH, gusset_y - LEG_THICKNESS / 2), (0, gusset_y - LEG_THICKNESS / 2 + GUSSET_HEIGHT)]), LEG_WIDTH)
+bracket = s3d.join(vertical, horizontal, gusset)

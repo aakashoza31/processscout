@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 8.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 12.0
+REAR_CHAMFER = 0.5
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET_X = 20.0
+HOLE_OFFSET_Y = BRACKET_WIDTH / 4.0
+
+rib_count = int((BRACKET_LENGTH - 2 * RIB_SPACING) / RIB_SPACING) + 1
+plate = s3d.box("Bracket", BRACKET_LENGTH, BRACKET_WIDTH, BRACKET_THICKNESS)
+s3d.chamfer(plate, REAR_CHAMFER, edges="side")
+ribs = s3d.at(
+    s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT),
+    on=s3d.grid(rib_count, 1, RIB_SPACING).move(x=-HOLE_OFFSET_X / 5, z=BRACKET_THICKNESS),
+)
+s3d.join(plate, ribs)
+s3d.hole(plate, HOLE_DIAMETER, on=[(-BRACKET_LENGTH / 2 + HOLE_OFFSET_X, -HOLE_OFFSET_Y), (-BRACKET_LENGTH / 2 + HOLE_OFFSET_X, HOLE_OFFSET_Y)])

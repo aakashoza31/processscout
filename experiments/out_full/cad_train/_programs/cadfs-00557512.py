@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BLOCK_WIDTH = 50.0
+BLOCK_DEPTH = 50.0
+BLOCK_HEIGHT = 50.0
+HOLE_SPACING = 12.5
+HOLE_DIAMETER = 8.4
+
+part = s3d.box("Part", BLOCK_WIDTH, BLOCK_DEPTH, BLOCK_HEIGHT)
+s3d.hole(part, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_SPACING, 2 * HOLE_SPACING))

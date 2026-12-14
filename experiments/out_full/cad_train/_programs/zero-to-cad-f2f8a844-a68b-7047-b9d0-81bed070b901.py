@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 30.0
+TOTAL_THICKNESS = 8.0
+BOSS_HEIGHT = 3.0
+BOSS_DIAMETER = 20.0
+HEX_FLAT_DISTANCE = 12.0
+CHAMFER_SIZE = 0.8
+RIB_HEIGHT = 1.0
+RIB_WIDTH = 2.0
+
+body = s3d.cylinder("Body", OUTER_DIAMETER, TOTAL_THICKNESS)
+s3d.hole(body, INNER_DIAMETER)
+rib = s3d.at(s3d.box("Rib", OUTER_DIAMETER, RIB_WIDTH, RIB_HEIGHT), z=TOTAL_THICKNESS)
+s3d.join(body, rib)
+s3d.chamfer(body, CHAMFER_SIZE, edges="top")

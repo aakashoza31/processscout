@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+GEAR_OUTER_DIAMETER = 80.0
+GEAR_THICKNESS = 12.0
+NUM_TEETH = 24
+TOOTH_WIDTH = 3.0
+TOOTH_DEPTH = 6.0
+HUB_DIAMETER = 30.0
+HUB_HEIGHT = 8.0
+FLANGE_DIAMETER = 60.0
+FLANGE_THICKNESS = 4.0
+SHAFT_DIAMETER = 10.0
+BOLT_HOLE_DIAMETER = 4.0
+BOLT_CIRCLE_DIAMETER = 48.0
+NUM_BOLTS = 6
+CHAMFER_SIZE = 0.5
+KEYWAY_WIDTH = 4.0
+KEYWAY_DEPTH = 3.0
+
+gear = s3d.cylinder("gear", GEAR_OUTER_DIAMETER, GEAR_THICKNESS)
+tooth_tool = s3d.at(s3d.box("tooth space", TOOTH_DEPTH + 2 * CHAMFER_SIZE, TOOTH_WIDTH, GEAR_THICKNESS + 2 * CHAMFER_SIZE), z=-CHAMFER_SIZE)
+tooth_tools = s3d.at(tooth_tool, on=s3d.ring(NUM_TEETH, GEAR_OUTER_DIAMETER / 2 - TOOTH_DEPTH / 2))
+s3d.cut(gear, tooth_tools)
+hub = s3d.cylinder("hub", HUB_DIAMETER, HUB_HEIGHT)
+flange = s3d.at(s3d.cylinder("flange", FLANGE_DIAMETER, FLANGE_THICKNESS), z=HUB_HEIGHT)
+s3d.join(hub, flange)
+s3d.join(gear, hub)
+keyway = s3d.at(s3d.box("keyway", KEYWAY_DEPTH + 2 * CHAMFER_SIZE, KEYWAY_WIDTH, HUB_HEIGHT + CHAMFER_SIZE), x=HUB_DIAMETER / 2 - KEYWAY_DEPTH / 2, z=-CHAMFER_SIZE)
+s3d.cut(gear, keyway)
+s3d.hole(gear, SHAFT_DIAMETER, depth=GEAR_THICKNESS + 2 * CHAMFER_SIZE, on=(0, 0))
+s3d.hole(gear, BOLT_HOLE_DIAMETER, depth=GEAR_THICKNESS + 2 * CHAMFER_SIZE, on=s3d.ring(NUM_BOLTS, BOLT_CIRCLE_DIAMETER / 2))
+s3d.chamfer(gear, CHAMFER_SIZE, angle=45)

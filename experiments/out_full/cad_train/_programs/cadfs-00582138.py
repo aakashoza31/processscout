@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+WIDTH = 100.0
+HEIGHT = 100.0
+DEPTH = 30.0
+LONGITUDINAL_FILLET_RADIUS = 10.0
+FRONT_FILLET_RADIUS = 3.0
+EXTRUSION_OFFSET = 25.0
+
+solid = s3d.extrude("FilletedSolid", s3d.rect(WIDTH, HEIGHT, r=LONGITUDINAL_FILLET_RADIUS), DEPTH)
+s3d.fillet(solid, FRONT_FILLET_RADIUS, edges="bottom")

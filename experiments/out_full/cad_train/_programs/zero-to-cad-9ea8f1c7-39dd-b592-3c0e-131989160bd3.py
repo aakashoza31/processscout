@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 30.0
+HEIGHT = 20.0
+WALL_THICKNESS = 3.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 8.0
+RIB_COUNT = 6
+SLOT_WIDTH = 4.0
+SLOT_HEIGHT = 6.0
+SLOT_COUNT = 8
+CHAMFER_DIST = 1.0
+FEATURE_RADIUS = OUTER_RADIUS - WALL_THICKNESS / 2.0
+
+body = s3d.revolve("Knob", [(0, 0), (OUTER_RADIUS, 0), (OUTER_RADIUS, HEIGHT - CHAMFER_DIST), (OUTER_RADIUS - CHAMFER_DIST, HEIGHT), (0, HEIGHT)])
+cavity = s3d.revolve("Cavity", [(0, WALL_THICKNESS), (OUTER_RADIUS - WALL_THICKNESS, WALL_THICKNESS), (OUTER_RADIUS - WALL_THICKNESS, HEIGHT - WALL_THICKNESS), (0, HEIGHT - WALL_THICKNESS)])
+s3d.cut(body, cavity)
+
+rib = s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, WALL_THICKNESS)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, FEATURE_RADIUS), z=-WALL_THICKNESS)
+s3d.join(body, ribs)
+
+slot = s3d.box("Slot", SLOT_WIDTH, SLOT_HEIGHT, HEIGHT)
+slots = s3d.at(slot, on=s3d.ring(SLOT_COUNT, FEATURE_RADIUS), z=0)
+s3d.cut(body, slots)

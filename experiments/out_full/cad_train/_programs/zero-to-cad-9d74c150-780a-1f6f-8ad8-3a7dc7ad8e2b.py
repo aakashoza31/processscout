@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 10.0
+NUM_STEPS = 5
+STEP_HEIGHT = PLATE_THICKNESS / (NUM_STEPS - 1)
+OUTER_MARGIN_START = 5.0
+OUTER_MARGIN_END = 10.0
+BOSS_RADIUS = 8.0
+BOSS_HEIGHT = 5.0
+SLOT_RADIUS = 12.0
+FILLET_RADIUS = 1.5
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_RADIUS = 30.0
+
+plate = s3d.extrude("PressurePlate", s3d.rect(PLATE_LENGTH - 2 * OUTER_MARGIN_START, PLATE_WIDTH - 2 * OUTER_MARGIN_START), PLATE_THICKNESS, taper=math.degrees(math.atan((OUTER_MARGIN_END - OUTER_MARGIN_START) / PLATE_THICKNESS)))
+boss = s3d.at(s3d.cylinder("Boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+s3d.hole(plate, 2 * SLOT_RADIUS, depth=PLATE_THICKNESS, on=plate.face("top"))
+s3d.fillet(plate, FILLET_RADIUS, edges="top")
+s3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.ring(4, MOUNT_HOLE_RADIUS))

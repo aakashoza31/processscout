@@ -1,0 +1,24 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 30.0
+WALL_THICKNESS = 4.0
+CHUTE_LENGTH = 80.0
+GROOVE_WIDTH = 30.0
+GROOVE_DEPTH = 2.0
+CHAMFER_ANGLE = 30.0
+CHAMFER_HEIGHT = 2.0
+
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+
+chute = s3d.revolve("Chute", [
+    (OUTER_RADIUS, 0.0),
+    (OUTER_RADIUS, CHUTE_LENGTH),
+    (INNER_RADIUS + GROOVE_DEPTH, CHUTE_LENGTH),
+    (INNER_RADIUS + GROOVE_DEPTH, CHUTE_LENGTH - GROOVE_WIDTH),
+    (INNER_RADIUS, CHUTE_LENGTH - GROOVE_WIDTH),
+    (INNER_RADIUS, 0.0),
+])
+cut_tool = s3d.extrude("AngledCut", s3d.rect(2.0 * OUTER_RADIUS, 2.0 * OUTER_RADIUS), CHAMFER_HEIGHT, both=True)
+cut_tool = s3d.at(cut_tool, z=-CHAMFER_HEIGHT / 2.0, ry=CHAMFER_ANGLE)
+s3d.cut(chute, cut_tool)

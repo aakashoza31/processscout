@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80.0
+JAW_HEIGHT = 30.0
+JAW_THICKNESS = 12.0
+CURVE_RADIUS = 3.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 10.0
+BLIND_HOLE_DIAMETER = 8.0
+BLIND_HOLE_DEPTH = 20.0
+CHAMFER_DIST = 1.0
+
+body = s3d.extrude("Jaw", s3d.rect(JAW_HEIGHT, JAW_THICKNESS, r=CURVE_RADIUS), JAW_LENGTH)
+pocket_tool = s3d.at(s3d.box("Pocket tool", POCKET_WIDTH, POCKET_DEPTH + JAW_THICKNESS, POCKET_DEPTH), y=-JAW_THICKNESS / 2 + POCKET_DEPTH / 2, z=JAW_LENGTH / 2 - POCKET_DEPTH / 2)
+s3d.cut(body, pocket_tool)
+s3d.hole(body, BLIND_HOLE_DIAMETER, depth=BLIND_HOLE_DEPTH, on=body.face("top"))

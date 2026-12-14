@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 30.0
+OUTER_HEIGHT = 15.0
+CONDUIT_LENGTH = 80.0
+WALL_THICKNESS = 1.0
+CENTRAL_HOLE_DIAMETER = 3.0
+CLEARANCE_HOLE_DIAMETER = 5.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 2.0
+CHAMFER_WIDTH = 0.5
+
+body = s3d.box("Conduit", OUTER_WIDTH, OUTER_HEIGHT, CONDUIT_LENGTH)
+body = s3d.cut(body, s3d.at(s3d.box("Cavity", OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS, CONDUIT_LENGTH - 2 * WALL_THICKNESS), z=CONDUIT_LENGTH / 2))
+s3d.hole(body, CENTRAL_HOLE_DIAMETER, on=s3d.Frame((OUTER_WIDTH / 2, 0, CONDUIT_LENGTH / 2), normal=(1, 0, 0)))
+s3d.hole(body, CLEARANCE_HOLE_DIAMETER, on=[s3d.Frame((OUTER_WIDTH / 2, OUTER_HEIGHT / 4, CONDUIT_LENGTH / 2), normal=(1, 0, 0)), s3d.Frame((OUTER_WIDTH / 2, -OUTER_HEIGHT / 4, CONDUIT_LENGTH / 2), normal=(1, 0, 0))])
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, CONDUIT_LENGTH, RIB_HEIGHT), z=CONDUIT_LENGTH)
+body = s3d.join(body, rib)
+s3d.chamfer(body, CHAMFER_WIDTH, edges="side")

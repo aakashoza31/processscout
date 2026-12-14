@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_HEIGHT = 15.0
+TOP_BEVEL = 2.0
+PENTAGON_SIDE = 5.0
+GRID_ROWS = 4
+GRID_COLS = 5
+GRID_SPACING_X = 12.0
+GRID_SPACING_Y = 12.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 8.0
+BOSS_DIAMETER = 10.0
+BOSS_HEIGHT = 5.0
+
+base = s3d.extrude("Part", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_HEIGHT)
+s3d.chamfer(base, TOP_BEVEL, edges="top")
+rib = s3d.at(s3d.box("Rib", BASE_LENGTH, RIB_THICKNESS, RIB_HEIGHT), y=BASE_WIDTH / 2 - RIB_THICKNESS / 2, z=BASE_HEIGHT - RIB_HEIGHT)
+s3d.join(base, rib)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=BASE_HEIGHT - BOSS_HEIGHT / 2)
+s3d.join(base, boss)

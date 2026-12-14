@@ -1,0 +1,31 @@
+import sand3d as s3d
+import math
+
+MODULE = 2.0
+NUM_TEETH = 20
+GEAR_WIDTH = 8.0
+ADDENDUM = MODULE
+DEDENDUM = 1.25 * MODULE
+PITCH_DIAMETER = MODULE * NUM_TEETH
+PITCH_RADIUS = PITCH_DIAMETER / 2.0
+ROOT_RADIUS = PITCH_RADIUS - DEDENDUM
+OUTER_RADIUS = PITCH_RADIUS + ADDENDUM
+TOOTH_ANGLE = 360.0 / NUM_TEETH
+THICKNESS_ANGLE = TOOTH_ANGLE * 0.5
+KEY_WIDTH = MODULE * 0.6
+KEY_OFFSET = ROOT_RADIUS * 0.5
+KEY_DEPTH = ROOT_RADIUS * 0.8
+CHAMFER_DIST = 0.5
+HALF_THICKNESS_ANGLE = THICKNESS_ANGLE / 2.0
+ROOT_X = ROOT_RADIUS * math.cos(math.radians(HALF_THICKNESS_ANGLE))
+ROOT_Y = ROOT_RADIUS * math.sin(math.radians(HALF_THICKNESS_ANGLE))
+OUTER_X = OUTER_RADIUS * math.cos(math.radians(HALF_THICKNESS_ANGLE))
+OUTER_Y = OUTER_RADIUS * math.sin(math.radians(HALF_THICKNESS_ANGLE))
+
+gear = s3d.cylinder("Gear", 2 * ROOT_RADIUS, GEAR_WIDTH)
+tooth = s3d.extrude("tooth", s3d.poly([(ROOT_X, -ROOT_Y), (OUTER_X, -OUTER_Y), (OUTER_X, OUTER_Y), (ROOT_X, ROOT_Y)]), GEAR_WIDTH)
+teeth = s3d.at(tooth, on=s3d.ring(NUM_TEETH, 0, angle=360))
+s3d.join(gear, teeth)
+slot = s3d.at(s3d.box("slot", KEY_WIDTH, KEY_DEPTH, GEAR_WIDTH + 2), x=KEY_OFFSET, z=-1)
+s3d.cut(gear, slot)
+s3d.chamfer(gear, CHAMFER_DIST, edges="side")

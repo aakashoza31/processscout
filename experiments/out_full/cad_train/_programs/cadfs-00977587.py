@@ -1,0 +1,9 @@
+import sand3d as s3d
+OUTER_DIAMETER = 25.0
+INNER_DIAMETER = 23.0
+HEIGHT = 11.0
+BOTTOM_THICKNESS = 2.0
+FILLET_RADIUS = 2.0
+cup = s3d.cylinder("Cup", OUTER_DIAMETER, HEIGHT)
+s3d.hole(cup, INNER_DIAMETER, depth=HEIGHT - BOTTOM_THICKNESS, on=(0, 0, BOTTOM_THICKNESS))
+s3d.fillet(cup, FILLET_RADIUS, edges="bottom")

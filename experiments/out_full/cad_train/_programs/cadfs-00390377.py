@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BASE_WIDTH = 76.2
+BASE_DEPTH = 76.2
+BASE_HEIGHT = 76.2
+HOLE_DIAMETER = 25.4
+BOSS_WIDTH = 25.4
+BOSS_DEPTH = 25.4
+BOSS_HEIGHT = 25.4
+BASE_X_MIN = -34.27
+BASE_X_MAX = 41.93
+BOSS_X_MIN = -9.4
+BOSS_X_MAX = 16.0
+BOSS_Z_MIN = 37.16
+
+body = s3d.at(s3d.box("MainBody", BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT), y=-BOSS_DEPTH / 2)
+s3d.hole(body, HOLE_DIAMETER, on=(0, -BOSS_DEPTH / 2))
+boss = s3d.at(s3d.box("CapFeature", BOSS_WIDTH, BOSS_HEIGHT, BOSS_DEPTH), x=(BOSS_X_MIN + BOSS_X_MAX) / 2 - (BASE_X_MIN + BASE_X_MAX) / 2, y=BASE_DEPTH / 2, z=BOSS_Z_MIN)
+s3d.join(body, boss)

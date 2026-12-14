@@ -1,0 +1,16 @@
+import sand3d as s3d
+OUTER_DIAMETER = 60.0
+INNER_DIAMETER = 40.0
+HOUSING_LENGTH = 30.0
+BLIND_HOLE_DIAMETER = 20.0
+BLIND_HOLE_DEPTH = 20.0
+GROOVE_WIDTH = 4.0
+GROOVE_DEPTH = 2.0
+MOUNT_HOLE_DIA = 6.0
+MOUNT_HOLE_OFFSET = 8.0
+housing = s3d.cylinder("Housing", OUTER_DIAMETER, HOUSING_LENGTH)
+s3d.hole(housing, INNER_DIAMETER)
+groove = s3d.tube("Groove cutter", OUTER_DIAMETER, OUTER_DIAMETER - 2 * GROOVE_WIDTH, GROOVE_DEPTH)
+groove = s3d.at(groove, z=HOUSING_LENGTH / 2)
+s3d.cut(housing, groove)
+s3d.hole(housing, MOUNT_HOLE_DIA, on=s3d.ring(2, OUTER_DIAMETER / 2 - MOUNT_HOLE_OFFSET, angle=180))

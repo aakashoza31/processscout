@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+KNOB_OUTER_RADIUS = 30.0
+KNOB_HEIGHT = 20.0
+RIB_COUNT = 6
+RIB_WIDTH = 5.0
+RIB_THICKNESS = 4.0
+CENTRAL_BORE_TOP_RADIUS = 3.0
+CENTRAL_BORE_BOTTOM_RADIUS = 6.0
+CENTRAL_BORE_DEPTH = 15.0
+CHAMFER_SIZE = 0.8
+
+body = s3d.cylinder("Knob", KNOB_OUTER_RADIUS * 2, KNOB_HEIGHT)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, KNOB_HEIGHT), on=s3d.ring(RIB_COUNT, KNOB_OUTER_RADIUS + RIB_THICKNESS / 2))
+s3d.join(body, ribs)
+s3d.chamfer(body, CHAMFER_SIZE, edges="top")

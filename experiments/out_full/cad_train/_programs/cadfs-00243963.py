@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BODY_RADIUS = 25
+BODY_LENGTH = 420
+FRONT_BORE_RADIUS = 15.875
+FRONT_BORE_DEPTH = 70
+REAR_BORE_RADIUS = 20
+REAR_BORE_DEPTH = 60
+SIDE_HOLE_RADIUS_1 = 3
+SIDE_HOLE_RADIUS_2 = 3.09
+SIDE_HOLE_POSITION_1 = -390
+SIDE_HOLE_POSITION_2 = -368
+SIDE_HOLE_DEPTH = 48.2
+SLOT_HALF_LENGTH = 49.35
+SLOT_HALF_WIDTH = 5
+SLOT_DEPTH = 0.8
+
+body = s3d.cylinder("body", 2 * BODY_RADIUS, BODY_LENGTH)
+s3d.hole(body, 2 * FRONT_BORE_RADIUS, depth=FRONT_BORE_DEPTH, on=body.face("top"))
+s3d.hole(body, 2 * REAR_BORE_RADIUS, depth=REAR_BORE_DEPTH, on=body.face("bottom"))
+s3d.hole(body, 2 * SIDE_HOLE_RADIUS_1, depth=SIDE_HOLE_DEPTH, on=s3d.Frame((BODY_RADIUS, 0, BODY_LENGTH + SIDE_HOLE_POSITION_1), normal=(-1, 0, 0), up=(0, 0, 1)))
+s3d.hole(body, 2 * SIDE_HOLE_RADIUS_2, depth=SIDE_HOLE_DEPTH, on=s3d.Frame((BODY_RADIUS, 0, BODY_LENGTH + SIDE_HOLE_POSITION_2), normal=(-1, 0, 0), up=(0, 0, 1)))
+slot = s3d.at(s3d.box("shallow_slot", SLOT_DEPTH, 2 * SLOT_HALF_WIDTH, 2 * SLOT_HALF_LENGTH), x=BODY_RADIUS - SLOT_DEPTH / 2, z=BODY_LENGTH - SLOT_HALF_LENGTH)
+s3d.cut(body, slot)

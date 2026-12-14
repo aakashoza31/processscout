@@ -1,0 +1,22 @@
+import sand3d as s3d
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 50.0
+PLATE_THICKNESS = 8.0
+WALL_THICKNESS = 4.0
+RIB_HEIGHT = 12.0
+RIB_WIDTH = 6.0
+SLOT_LENGTH = 40.0
+SLOT_WIDTH = 12.0
+SLOT_OFFSET = 5.0
+HOLE_DIA = 6.0
+HOLE_SPACING = 30.0
+HOLE_OFFSET_Y = 10.0
+CHAMFER_SIZE = 0.5
+BOSS_RADIUS = 8.0
+base = s3d.box("base", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, PLATE_THICKNESS), x=-PLATE_LENGTH / 2 + WALL_THICKNESS + BOSS_RADIUS)
+rib_y = PLATE_WIDTH / 2 - WALL_THICKNESS / 2
+ribs = s3d.at(s3d.box("ribs", RIB_WIDTH, RIB_HEIGHT, PLATE_THICKNESS), on=s3d.grid(1, 2, 0, 2 * rib_y))
+s3d.join(base, boss, ribs)
+s3d.hole(base, HOLE_DIA, on=s3d.grid(2, 2, HOLE_SPACING, 2 * HOLE_OFFSET_Y))
+s3d.chamfer(base, CHAMFER_SIZE)

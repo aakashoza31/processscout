@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 20.0
+ARM_THICKNESS = 8.0
+PIVOT_HOLE_DIAM = 6.0
+FLANGE_LENGTH = 30.0
+FLANGE_WIDTH = 40.0
+BOLT_HOLE_DIAM = 5.0
+MOUNT_HOLE_DIAM = 4.0
+MOUNT_HOLE_SPACING = 20.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 2.0
+CHAMFER_SIZE = 1.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 24.0
+POCKET_WIDTH = 12.0
+POCKET_LENGTH = 40.0
+
+base = s3d.extrude("arm", s3d.poly([(-ARM_LENGTH / 2 - 35, -ARM_WIDTH / 2), (ARM_LENGTH / 2 - 35, -ARM_WIDTH / 2), (ARM_LENGTH / 2 - 35, -FLANGE_WIDTH / 2), (ARM_LENGTH / 2 + FLANGE_LENGTH - 35, -FLANGE_WIDTH / 2), (ARM_LENGTH / 2 + FLANGE_LENGTH - 35, FLANGE_WIDTH / 2), (ARM_LENGTH / 2 - 35, FLANGE_WIDTH / 2), (ARM_LENGTH / 2 - 35, ARM_WIDTH / 2), (-ARM_LENGTH / 2 - 35, ARM_WIDTH / 2)]), ARM_THICKNESS)
+s3d.hole(base, PIVOT_HOLE_DIAM, on=(-3, 0))
+s3d.cut(base, s3d.at(s3d.extrude("slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), ARM_THICKNESS + RIB_HEIGHT + 2 * CHAMFER_SIZE), x=21, z=-CHAMFER_SIZE))
+s3d.pocket(base, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=ARM_THICKNESS / 2, on=s3d.Frame((5, 0, ARM_THICKNESS)))
+rib = s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, ARM_WIDTH - 4), RIB_HEIGHT), x=5, z=ARM_THICKNESS)
+s3d.join(base, rib)
+s3d.chamfer(base, CHAMFER_SIZE, edges="top")

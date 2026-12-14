@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+TROUGH_LENGTH = 80.0
+START_WIDTH = 60.0
+START_HEIGHT = 30.0
+END_WIDTH = 40.0
+PLATE_THICKNESS = 5.0
+WALL_THICKNESS = 2.0
+CHAMFER_SIZE = 1.0
+RIB_THICKNESS = 3.0
+RIB_WIDTH = 10.0
+
+outer = s3d.loft("Outer", s3d.at(s3d.rect(START_WIDTH, START_HEIGHT), z=PLATE_THICKNESS), s3d.at(s3d.circle(END_WIDTH), z=PLATE_THICKNESS + TROUGH_LENGTH))
+inner = s3d.loft("Inner", s3d.at(s3d.rect(START_WIDTH - 2 * WALL_THICKNESS, START_HEIGHT - 2 * WALL_THICKNESS), z=PLATE_THICKNESS), s3d.at(s3d.circle(END_WIDTH - 2 * WALL_THICKNESS), z=PLATE_THICKNESS + TROUGH_LENGTH))
+trough = s3d.cut(outer, inner)
+rib_depth = START_WIDTH / 2 - WALL_THICKNESS
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, rib_depth, RIB_THICKNESS), y=-rib_depth / 2, z=TROUGH_LENGTH / 2 - RIB_THICKNESS / 2)

@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+INNER_RADIUS = 50.8
+AXIS_OFFSET = 596.9
+WALL_HEIGHT = 69.8
+AXIAL_MIN = -120.6
+AXIAL_MAX = 95.2
+RECESS_RADIUS = 228.6
+RECESS_DEPTH = 25.4
+OUTER_RADIUS = AXIS_OFFSET + WALL_HEIGHT
+AXIAL_LENGTH = AXIAL_MAX - AXIAL_MIN
+
+body = s3d.at(s3d.cylinder("Body", 2 * OUTER_RADIUS, AXIAL_LENGTH), x=-AXIAL_LENGTH / 2, z=OUTER_RADIUS, ry=90)
+cutter = s3d.at(s3d.cylinder("Central recess tool", 2 * RECESS_RADIUS, RECESS_DEPTH), x=AXIAL_LENGTH / 2 - RECESS_DEPTH, z=OUTER_RADIUS, ry=90)
+s3d.cut(body, cutter)

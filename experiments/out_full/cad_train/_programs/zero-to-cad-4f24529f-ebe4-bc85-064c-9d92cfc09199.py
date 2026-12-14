@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+SHOULDER_HEIGHT = 10.0
+EXTRA_HEIGHT = 20.0
+BODY_HEIGHT = SHOULDER_HEIGHT + EXTRA_HEIGHT
+POCKET_RADIUS = 12.0
+POCKET_DEPTH = 5.0
+FILLET_RADIUS = 2.0
+HOLE_RADIUS = 2.5
+HOLE_SPACING = 35.0
+CUTTER_CLEARANCE = 1.0
+CUTTER_DEPTH = EXTRA_HEIGHT + 2 * CUTTER_CLEARANCE
+
+body = s3d.at(s3d.cylinder("Knob", 2 * OUTER_RADIUS, EXTRA_HEIGHT), z=SHOULDER_HEIGHT)
+s3d.pocket(body, s3d.circle(2 * POCKET_RADIUS), depth=POCKET_DEPTH, on=body.face("top"))
+s3d.hole(body, 2 * HOLE_RADIUS, depth=CUTTER_DEPTH, on=s3d.grid(2, 1, HOLE_SPACING, on=body.face("top")))
+s3d.fillet(body, FILLET_RADIUS, edges="all")

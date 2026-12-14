@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 6.0
+DATUM_HOLE_DIA = 5.0
+CHAMFER_SIZE = 0.5
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_SIZE), PLATE_THICKNESS)
+s3d.hole(plate, DATUM_HOLE_DIA)

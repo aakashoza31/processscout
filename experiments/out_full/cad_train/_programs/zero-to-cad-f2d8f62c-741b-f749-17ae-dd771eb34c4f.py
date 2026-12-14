@@ -1,0 +1,14 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 30.0
+PULLEY_THICKNESS = 12.0
+GROOVE_DEPTH1 = 1.5
+GROOVE_DEPTH2 = 0.8
+GROOVE_WIDTH1 = 4.0
+GROOVE_WIDTH2 = 2.0
+THREADED_INSERT_DIAMETER = 10.0
+THREADED_INSERT_LENGTH = 8.0
+pulley = s3d.cylinder("Pulley", OUTER_DIAMETER, PULLEY_THICKNESS)
+s3d.hole(pulley, INNER_DIAMETER)
+s3d.pocket(pulley, s3d.circle(OUTER_DIAMETER - 2 * GROOVE_DEPTH1), depth=GROOVE_WIDTH1, on=pulley.face("top"))
+s3d.pocket(pulley, s3d.circle(OUTER_DIAMETER - 2 * (GROOVE_DEPTH1 + GROOVE_DEPTH2)), depth=GROOVE_WIDTH1 + GROOVE_WIDTH2, on=pulley.face("top"))

@@ -1,0 +1,19 @@
+import sand3d as s3d
+import math
+
+HOUSING_LENGTH = 80.0
+OUTER_RADIUS = 45.0
+INNER_RADIUS = 30.0
+INLET_DIAMETER = 20.0
+WALL_FILLET = 3.0
+SOCKET_WIDTH = 12.0
+SOCKET_DEPTH = 6.0
+SOCKET_HEIGHT = 8.0
+SOCKET_CHAMFER = 0.8
+
+housing = s3d.revolve("PumpImpellerHousing", [(INNER_RADIUS, 0), (OUTER_RADIUS, 0), (OUTER_RADIUS, HOUSING_LENGTH - WALL_FILLET), s3d.arc(center=(OUTER_RADIUS - WALL_FILLET, HOUSING_LENGTH - WALL_FILLET), r=WALL_FILLET, start=0, end=90), (INNER_RADIUS + WALL_FILLET, HOUSING_LENGTH), s3d.arc(center=(INNER_RADIUS + WALL_FILLET, HOUSING_LENGTH - WALL_FILLET), r=WALL_FILLET, start=90, end=180), (INNER_RADIUS, 0)])
+
+socket_tool = s3d.box("SocketCutter", SOCKET_WIDTH, SOCKET_DEPTH, SOCKET_HEIGHT)
+s3d.chamfer(socket_tool, SOCKET_CHAMFER)
+socket_tool = s3d.at(socket_tool, x=OUTER_RADIUS - SOCKET_WIDTH / 2, y=SOCKET_DEPTH / 2, z=SOCKET_HEIGHT / 2)
+s3d.cut(housing, socket_tool)

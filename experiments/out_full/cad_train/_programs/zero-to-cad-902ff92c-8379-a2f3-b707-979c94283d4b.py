@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+HUB_RADIUS = 15.0
+HUB_HEIGHT = 8.0
+FLANGE_RADIUS = 35.0
+FLANGE_THICKNESS = 10.0
+SHAFT_RADIUS = 5.0
+THREAD_HOLE_DIA = 5.0
+THREAD_HOLE_DEPTH = FLANGE_THICKNESS
+THREAD_HOLE_DISTANCE = FLANGE_RADIUS - 8.0
+CHAMFER_SIZE = 0.8
+
+flange = s3d.at(s3d.cylinder("flange", 2 * FLANGE_RADIUS, FLANGE_THICKNESS), z=HUB_HEIGHT)
+hub = s3d.cylinder("hub", 2 * HUB_RADIUS, HUB_HEIGHT)
+body = s3d.join(flange, hub)
+s3d.hole(body, 2 * SHAFT_RADIUS, depth=HUB_HEIGHT + FLANGE_THICKNESS)
+s3d.hole(body, THREAD_HOLE_DIA, depth=THREAD_HOLE_DEPTH, on=s3d.ring(3, THREAD_HOLE_DISTANCE).move(z=HUB_HEIGHT))
+s3d.chamfer(body, CHAMFER_SIZE)

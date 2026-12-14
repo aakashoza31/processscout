@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+TOTAL_HEIGHT = 60.0
+BASE_RADIUS = 20.0
+MID_FACTOR = 1.25
+TOP_FACTOR = 0.9
+WALL_THICKNESS = 2.0
+VENT_DIAMETER = 8.0
+FLANGE_THICKNESS = 5.0
+FLANGE_RADIUS = BASE_RADIUS * 1.3
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_RADIUS = FLANGE_RADIUS * 0.6
+BEAD_THICKNESS = 2.0
+MID_HEIGHT = TOTAL_HEIGHT / 2.0
+OUTER_BASE = BASE_RADIUS
+OUTER_MID = BASE_RADIUS * MID_FACTOR
+OUTER_TOP = BASE_RADIUS * TOP_FACTOR
+INNER_BASE = OUTER_BASE - WALL_THICKNESS
+INNER_MID = OUTER_MID - WALL_THICKNESS
+INNER_TOP = OUTER_TOP - WALL_THICKNESS
+
+base = s3d.cylinder("flange", FLANGE_RADIUS * 2, FLANGE_THICKNESS)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.ring(4, MOUNT_HOLE_RADIUS))
+outer = s3d.loft("outer", s3d.at(s3d.circle(OUTER_BASE * 2), on=s3d.Frame((0, 0, FLANGE_THICKNESS))), s3d.at(s3d.circle(OUTER_MID * 2), on=s3d.Frame((0, 0, FLANGE_THICKNESS + MID_HEIGHT))), s3d.at(s3d.circle(OUTER_TOP * 2), on=s3d.Frame((0, 0, FLANGE_THICKNESS + TOTAL_HEIGHT))))
+s3d.join(base, outer)
+bead = s3d.at(s3d.cylinder("bead", OUTER_TOP * 2.24, BEAD_THICKNESS), z=FLANGE_THICKNESS + TOTAL_HEIGHT)
+s3d.join(base, bead)
+inner = s3d.loft("inner", s3d.at(s3d.circle(INNER_BASE * 2), on=s3d.Frame((0, 0, FLANGE_THICKNESS))), s3d.at(s3d.circle(INNER_MID * 2), on=s3d.Frame((0, 0, FLANGE_THICKNESS + MID_HEIGHT))), s3d.at(s3d.circle(INNER_TOP * 2), on=s3d.Frame((0, 0, FLANGE_THICKNESS + TOTAL_HEIGHT))))
+s3d.cut(base, inner)
+s3d.hole(base, VENT_DIAMETER)

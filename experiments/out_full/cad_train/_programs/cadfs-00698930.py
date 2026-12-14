@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+X_MIN = -52.92
+X_MAX = 74.08
+Y_MIN = 23.12
+Y_MAX = 48.52
+Z_FRONT = 25.4
+BODY_DEPTH = 10.16
+WALL = 2.54
+PORT_COUNT = 6
+PORT_SPACING = 15.748
+PORT_X_RIGHT = 37.84
+PORT_Y = 35.66
+PORT_OUTER_RADIUS = 4.74
+PORT_INNER_RADIUS = 3.64
+PORT_DEPTH = 5.588
+
+BODY_WIDTH = X_MAX - X_MIN
+BODY_HEIGHT = Y_MAX - Y_MIN
+BODY_CENTER_X = (X_MIN + X_MAX) / 2
+BODY_CENTER_Y = (Y_MIN + Y_MAX) / 2
+CAVITY_DEPTH = BODY_DEPTH - WALL
+PORT_Z_START = BODY_DEPTH - PORT_DEPTH
+
+housing = s3d.box("housing", BODY_WIDTH, BODY_HEIGHT, BODY_DEPTH)
+cavity = s3d.box("cavity", BODY_WIDTH - 2 * WALL, BODY_HEIGHT - 2 * WALL, CAVITY_DEPTH + 0.02)
+s3d.at(cavity, z=0)
+s3d.cut(housing, cavity)
+
+ports = s3d.tube("ports", 2 * PORT_OUTER_RADIUS, 2 * PORT_INNER_RADIUS, PORT_DEPTH)
+ports_on = s3d.grid(PORT_COUNT, 1, PORT_SPACING).move(x=PORT_X_RIGHT - BODY_CENTER_X - (PORT_COUNT - 1) * PORT_SPACING / 2, y=PORT_Y - BODY_CENTER_Y, z=PORT_Z_START)
+s3d.join(housing, s3d.at(ports, on=ports_on))

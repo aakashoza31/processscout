@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 155.0
+PLATE_HEIGHT = 100.0
+PLATE_THICKNESS = 2.0
+CENTRAL_HOLE_RADIUS = 44.0
+EDGE_FILLET_RADIUS = 5.0
+MOUNT_HOLE_RADIUS = 1.5
+CORNER_OFFSET = 46.0
+SIDE_OFFSET_X = 72.5
+SIDE_OFFSET_Y = 35.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT), PLATE_THICKNESS)
+s3d.hole(plate, CENTRAL_HOLE_RADIUS * 2)
+s3d.hole(plate, MOUNT_HOLE_RADIUS * 2, on=s3d.grid(2, 2, CORNER_OFFSET * 2, CORNER_OFFSET * 2))
+s3d.hole(plate, MOUNT_HOLE_RADIUS * 2, on=s3d.grid(2, 2, SIDE_OFFSET_X * 2, SIDE_OFFSET_Y * 2))
+s3d.fillet(plate, 0.35, edges="all")

@@ -1,0 +1,26 @@
+import sand3d as s3d
+BRACKET_LEN = 70.0
+BRACKET_WID = 40.0
+BRACKET_THK = 5.0
+RIB_LEN = 30.0
+RIB_HT = 20.0
+RIB_THK = 4.0
+HOLE_DIA = 6.0
+CSK_ANGLE = 90.0
+HOLE_SPACING = 30.0
+NUM_HOLES = 2
+CHAMFER_DIST = 0.8
+SLOT_LEN = 20.0
+SLOT_WID = 6.0
+BASE = s3d.box("base", BRACKET_LEN, BRACKET_WID, BRACKET_THK)
+s3d.hole(BASE, HOLE_DIA, csk=(HOLE_DIA * 2, CSK_ANGLE), on=s3d.grid(NUM_HOLES, 1, HOLE_SPACING))
+SLOT = s3d.box("slot cutter", SLOT_LEN, BRACKET_THK * 2, SLOT_WID)
+SLOT = s3d.at(SLOT, y=BRACKET_WID / 2 - BRACKET_THK / 2, z=BRACKET_THK / 2)
+s3d.cut(BASE, SLOT)
+RIB = s3d.box("rib", RIB_LEN, RIB_THK, RIB_HT)
+RIB = s3d.at(RIB, x=BRACKET_LEN / 2 - RIB_LEN / 2, y=BRACKET_WID / 2 + RIB_THK / 2, z=BRACKET_THK / 2)
+s3d.join(BASE, RIB)
+RECESS = s3d.box("underside recess", BRACKET_LEN - 10, RIB_THK, 2.0)
+RECESS = s3d.at(RECESS, z=1.0)
+s3d.cut(BASE, RECESS)
+s3d.chamfer(BASE, CHAMFER_DIST, angle=1.0)

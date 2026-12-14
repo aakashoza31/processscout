@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BASE_RADIUS = 20.0
+OUTER_RADIUS = 35.0
+SHOULDER_RADIUS = 45.0
+BASE_HEIGHT = 20.0
+SHOULDER_HEIGHT = 15.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 10.0
+BLIND_HOLE_DIAMETER = 4.0
+BLIND_HOLE_DEPTH = 8.0
+HOLE_ROWS = 2
+HOLES_PER_ROW = 3
+HOLE_SPACING_VERTICAL = 10.0
+CHAMFER = 1.0
+
+base = s3d.cylinder("base", BASE_RADIUS * 2, BASE_HEIGHT)
+shoulder = s3d.at(s3d.cylinder("Part", SHOULDER_RADIUS * 2, SHOULDER_HEIGHT), z=BASE_HEIGHT)
+hole_tool = s3d.at(s3d.cylinder("blind hole cutter", BLIND_HOLE_DIAMETER, BLIND_HOLE_DEPTH + CHAMFER * 2), rx=90, y=SHOULDER_RADIUS - BLIND_HOLE_DEPTH / 2 + CHAMFER)
+hole_frames = s3d.grid(HOLES_PER_ROW, HOLE_ROWS, (BASE_RADIUS * 2) / (HOLES_PER_ROW + 1), HOLE_SPACING_VERTICAL).move(z=BASE_HEIGHT + SHOULDER_HEIGHT / 2 - HOLE_SPACING_VERTICAL / 2)
+s3d.cut(shoulder, s3d.at(hole_tool, on=hole_frames))
+s3d.chamfer(base, CHAMFER)
+s3d.chamfer(shoulder, CHAMFER)

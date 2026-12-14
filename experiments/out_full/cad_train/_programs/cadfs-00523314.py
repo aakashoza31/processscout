@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+WIDTH = 304.8
+HEIGHT = 190.5
+EXTRUSION_DEPTH = 622.3
+OFFSET_DISTANCE = 25.4
+
+body = s3d.box("GrinderBody", WIDTH, HEIGHT, EXTRUSION_DEPTH)

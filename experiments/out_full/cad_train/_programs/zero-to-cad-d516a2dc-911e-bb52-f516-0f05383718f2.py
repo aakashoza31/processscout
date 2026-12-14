@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80.0
+JAW_HEIGHT = 30.0
+JAW_THICKNESS = 8.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_SPACING = 40.0
+WEIGHT_HOLE_DIA = 6.0
+EDGE_CHAMFER = 1.5
+
+jaw = s3d.box("Jaw", JAW_LENGTH, JAW_HEIGHT, JAW_THICKNESS)
+s3d.hole(jaw, WEIGHT_HOLE_DIA)
+s3d.chamfer(jaw, EDGE_CHAMFER, angle=1)
+s3d.hole(jaw, MOUNT_HOLE_DIA, on=s3d.grid(3, 1, MOUNT_HOLE_SPACING))

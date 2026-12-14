@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 20.0
+ARM_THICKNESS = 10.0
+GROOVE_WIDTH = 6.0
+GROOVE_DEPTH = 4.0
+GROOVE_CENTER_X = 30.0
+FILLET_RADIUS = 1.0
+CLEARANCE_HOLE_DIA = 4.0
+CLEARANCE_HOLE_OFFSET_X = 60.0
+MOUNT_HOLE_DIA = 5.0
+RIB_WIDTH = 8.0
+RIB_LENGTH = 20.0
+RIB_HEIGHT = 2.0
+
+arm = s3d.box("Arm", ARM_LENGTH, ARM_WIDTH, ARM_THICKNESS)
+s3d.pocket(arm, s3d.rect(GROOVE_WIDTH, GROOVE_DEPTH), depth=GROOVE_DEPTH,
+           on=arm.face("+Y").move(x=GROOVE_CENTER_X-ARM_LENGTH/2))
+s3d.fillet(arm, FILLET_RADIUS, edges="side")
+s3d.hole(arm, CLEARANCE_HOLE_DIA, on=(CLEARANCE_HOLE_OFFSET_X-ARM_LENGTH/2, 0))
+s3d.hole(arm, MOUNT_HOLE_DIA, on=(0, 0))
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), z=ARM_THICKNESS)
+s3d.join(arm, rib)

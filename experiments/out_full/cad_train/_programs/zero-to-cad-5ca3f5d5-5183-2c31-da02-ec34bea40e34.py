@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80.0
+OUTER_RADIUS_START = 20.0
+OUTER_RADIUS_END = 40.0
+INNER_RADIUS_START = 5.0
+INNER_RADIUS_END = 5.0
+BLIND_HOLE_RADIUS = 6.0
+BLIND_HOLE_DEPTH = 12.0
+SIDE_SLOT_WIDTH = 8.0
+SIDE_SLOT_LENGTH = 30.0
+SIDE_SLOT_OFFSET = 12.0
+MOUNT_HOLE_RADIUS = 3.0
+MOUNT_HOLE_SPACING = 40.0
+MOUNT_HOLE_OFFSET = 15.0
+POCKET_WIDTH = 20.0
+POCKET_HEIGHT = 8.0
+POCKET_DEPTH = 5.0
+CHAMFER_SIZE = 1.5
+
+jaw = s3d.cone("jaw", 2 * OUTER_RADIUS_START, JAW_LENGTH, d2=2 * OUTER_RADIUS_END)
+inner = s3d.cone("inner", 2 * INNER_RADIUS_START, JAW_LENGTH + 2 * CHAMFER_SIZE, d2=2 * INNER_RADIUS_END)
+inner = s3d.at(inner, z=-CHAMFER_SIZE)
+s3d.cut(jaw, inner)
+s3d.hole(jaw, 2 * BLIND_HOLE_RADIUS, depth=BLIND_HOLE_DEPTH)
+slot = s3d.box("side slot", SIDE_SLOT_LENGTH, SIDE_SLOT_WIDTH, JAW_LENGTH + 2 * CHAMFER_SIZE)
+slot = s3d.at(slot, y=SIDE_SLOT_OFFSET, z=-CHAMFER_SIZE)
+s3d.cut(jaw, slot)
+pocket = s3d.box("pocket", POCKET_WIDTH, POCKET_HEIGHT, POCKET_DEPTH + CHAMFER_SIZE)
+pocket = s3d.at(pocket, z=JAW_LENGTH - POCKET_DEPTH)
+s3d.cut(jaw, pocket)
+mount = s3d.cylinder("mount hole", 2 * MOUNT_HOLE_RADIUS, JAW_LENGTH + 2 * CHAMFER_SIZE)
+mount = s3d.at(mount, x=-MOUNT_HOLE_SPACING / 2, y=MOUNT_HOLE_OFFSET, z=-CHAMFER_SIZE)
+s3d.cut(jaw, mount)
+s3d.chamfer(jaw, CHAMFER_SIZE, angle=30)

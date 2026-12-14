@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 80.0
+BASE_THICKNESS = 5.0
+FRAME_OUTER = 70.0
+FRAME_INNER = 50.0
+FRAME_HEIGHT = 10.0
+RIB_WIDTH = 12.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 8.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 20.0
+CHAMFER_SIZE = 0.5
+
+base = s3d.at(s3d.box("Base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS), z=RIB_HEIGHT)
+frame = s3d.at(s3d.extrude("Frame", s3d.rect(FRAME_OUTER, FRAME_OUTER), FRAME_HEIGHT), z=RIB_HEIGHT)
+opening = s3d.at(s3d.extrude("Frame opening", s3d.rect(FRAME_INNER, FRAME_INNER), FRAME_HEIGHT + CHAMFER_SIZE * 2), z=RIB_HEIGHT - CHAMFER_SIZE)
+s3d.cut(frame, opening)
+s3d.chamfer(frame, CHAMFER_SIZE, edges="top")
+rib = s3d.at(s3d.box("Underside rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), y=BASE_WIDTH / 2 - RIB_THICKNESS / 2)
+s3d.join(base, frame, rib)
+s3d.hole(base, HOLE_DIAMETER, depth=FRAME_HEIGHT + BASE_THICKNESS + RIB_HEIGHT + CHAMFER_SIZE * 2, on=s3d.grid(4, 2, HOLE_SPACING_X, HOLE_SPACING_Y).move(z=RIB_HEIGHT + BASE_THICKNESS))

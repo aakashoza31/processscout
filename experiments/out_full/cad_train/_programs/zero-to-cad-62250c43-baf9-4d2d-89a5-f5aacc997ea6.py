@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+COVER_LENGTH = 80.0
+COVER_WIDTH = 60.0
+COVER_THICKNESS = 4.0
+EDGE_CHAMFER = 0.5
+VENT_SPACING_X = 12.0
+VENT_SPACING_Y = 12.0
+VENT_DIAMETER = 4.0
+VENT_MARGIN = 6.0
+TAB_WIDTH = 30.0
+TAB_THICKNESS = 6.0
+TAB_HEIGHT = 8.0
+KNURL_PITCH_X = 5.0
+KNURL_PITCH_Y = 5.0
+KNURL_DEPTH = 0.8
+KNURL_MARGIN = 2.0
+
+cover = s3d.extrude("Cover", s3d.rect(COVER_LENGTH, COVER_WIDTH), COVER_THICKNESS)
+s3d.chamfer(cover, EDGE_CHAMFER)
+s3d.hole(cover, VENT_DIAMETER, on=s3d.grid(5, 4, VENT_SPACING_X, VENT_SPACING_Y))
+
+tab_y = -(COVER_WIDTH / 2 - TAB_THICKNESS / 2)
+tab = s3d.extrude("Tab", s3d.rect(TAB_WIDTH, TAB_THICKNESS), TAB_HEIGHT)
+tab = s3d.pocket(tab, s3d.rect(TAB_WIDTH - 2 * KNURL_MARGIN, TAB_THICKNESS - 2 * KNURL_MARGIN), KNURL_DEPTH, on=s3d.grid(5, 1, KNURL_PITCH_X, 0).offset(TAB_HEIGHT))
+tab = s3d.at(tab, y=tab_y, z=COVER_THICKNESS)
+s3d.join(cover, tab)

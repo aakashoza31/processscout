@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BOTTOM_RADIUS = 2000.0
+TOP_RADIUS = 1000.0
+HEIGHT = 65532.0
+WALL_THICKNESS = 50.8
+SEGMENT_COUNT = 128
+
+outer = s3d.cone("tapered_shell", BOTTOM_RADIUS * 2, HEIGHT, d2=TOP_RADIUS * 2)
+inner = s3d.cone("inner", (BOTTOM_RADIUS - (BOTTOM_RADIUS - TOP_RADIUS) * WALL_THICKNESS / HEIGHT - WALL_THICKNESS) * 2, HEIGHT - WALL_THICKNESS, d2=(TOP_RADIUS - WALL_THICKNESS) * 2)
+inner = s3d.at(inner, z=WALL_THICKNESS)
+s3d.cut(outer, inner)

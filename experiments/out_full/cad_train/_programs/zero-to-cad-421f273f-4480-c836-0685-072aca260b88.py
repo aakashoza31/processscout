@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BASE_RADIUS = 20
+BASE_HEIGHT = 10
+HOLE_COUNT = 5
+HOLE_CIRCLE_RADIUS = 15
+START_ANGLE = 0
+ARRAY_ANGLE = 72
+HOLE_DIAMETER = 2
+
+base = s3d.cylinder("Perforated disk", BASE_RADIUS * 2, BASE_HEIGHT)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_CIRCLE_RADIUS, start=START_ANGLE, angle=ARRAY_ANGLE))

@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+WIDTH = 60.0
+DEPTH = 40.0
+THICKNESS = 2.0
+NOTCH_WIDTH = 12.0
+NOTCH_DEPTH = 6.0
+RIB_WIDTH = 15.0
+RIB_HEIGHT = 3.0
+RIB_LENGTH = 40.0
+HOLE_DIAMETER = 4.5
+HOLE_SPACING_X = 35.0
+HOLE_SPACING_Y = 25.0
+CHAMFER = 0.4
+
+base = s3d.extrude("Base", s3d.poly([
+    (-WIDTH / 2 + CHAMFER, -DEPTH / 2),
+    (WIDTH / 2 - CHAMFER, -DEPTH / 2),
+    (WIDTH / 2, -DEPTH / 2 + CHAMFER),
+    (WIDTH / 2, DEPTH / 2 - NOTCH_DEPTH - CHAMFER),
+    (WIDTH / 2 - CHAMFER, DEPTH / 2 - NOTCH_DEPTH + CHAMFER),
+    (WIDTH / 2 - NOTCH_WIDTH + CHAMFER, DEPTH / 2 - CHAMFER),
+    (WIDTH / 2 - NOTCH_WIDTH - CHAMFER, DEPTH / 2),
+    (-WIDTH / 2 + CHAMFER, DEPTH / 2),
+    (-WIDTH / 2, DEPTH / 2 - CHAMFER),
+]), THICKNESS)
+rib = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_LENGTH, RIB_WIDTH), RIB_HEIGHT), z=THICKNESS)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, depth=THICKNESS + RIB_HEIGHT, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y))

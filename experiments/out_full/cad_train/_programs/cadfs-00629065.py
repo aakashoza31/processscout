@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PLATE_HALF_WIDTH = 37
+PLATE_BOTTOM = -10
+PLATE_TOP = 28
+PLATE_HEIGHT = PLATE_TOP - PLATE_BOTTOM
+PLATE_THICKNESS = 3
+SLOT_WIDTH = 3
+SLOT_HEIGHT = 12
+SLOT_BOTTOM = 10
+NOTCH_DEPTH = 6
+NOTCH_BOTTOM = PLATE_BOTTOM
+NOTCH_TOP = NOTCH_BOTTOM + NOTCH_DEPTH
+SLOT_X_OFFSET = 30.5
+Y_CENTER = (PLATE_BOTTOM + PLATE_TOP) / 2
+
+plate = s3d.box("ParametricPlate", 2 * PLATE_HALF_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+slots = s3d.box("slot cutter", SLOT_WIDTH, SLOT_HEIGHT, 2 * PLATE_THICKNESS)
+slots = s3d.at(slots, on=s3d.grid(2, 1, 2 * SLOT_X_OFFSET).move(y=SLOT_BOTTOM + SLOT_HEIGHT / 2 - Y_CENTER), z=-PLATE_THICKNESS / 2)
+s3d.cut(plate, slots)
+notches = s3d.box("notch cutter", SLOT_WIDTH, NOTCH_DEPTH, 2 * PLATE_THICKNESS)
+notches = s3d.at(notches, on=s3d.grid(2, 1, 2 * SLOT_X_OFFSET).move(y=NOTCH_BOTTOM + NOTCH_DEPTH / 2 - Y_CENTER), z=-PLATE_THICKNESS / 2)
+s3d.cut(plate, notches)

@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 70.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 6.0
+RIB_WIDTH = 6
+RIB_DEPTH = 3
+RIB_HEIGHT = 3
+RIB_X = -BRACKET_LENGTH / 2
+
+bracket = s3d.box("Bracket", BRACKET_LENGTH, BRACKET_WIDTH, BRACKET_THICKNESS)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), x=RIB_X, z=0)
+s3d.join(bracket, rib)

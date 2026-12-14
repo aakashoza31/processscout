@@ -1,0 +1,13 @@
+import sand3d as s3d
+HUB_RADIUS = 30
+HUB_THICKNESS = 10
+CLEARANCE_HOLE_DIAMETER = 60
+TOOTH_HEIGHT = 15
+TOOTH_WIDTH = 10
+EMBED_DEPTH = 2
+NUM_TEETH = 4
+CHAMFER_DIST = 1
+hub = s3d.cylinder("hub", HUB_RADIUS * 2, HUB_THICKNESS)
+tooth = s3d.at(s3d.box("tooth", TOOTH_WIDTH, TOOTH_HEIGHT, HUB_THICKNESS), rz=90, on=s3d.ring(NUM_TEETH, HUB_RADIUS + TOOTH_HEIGHT / 2 - EMBED_DEPTH))
+s3d.join(hub, tooth)
+s3d.chamfer(hub, CHAMFER_DIST, angle=30)

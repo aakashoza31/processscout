@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+OUTLET_LENGTH = 80.0
+BASE_WIDTH = 40.0
+BASE_THICKNESS = 20.0
+OUTLET_HEIGHT = 30.0
+TAPER_ANGLE = 5.0
+VENT_SLOT_WIDTH = 6.0
+VENT_SLOT_LENGTH = 30.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 12.0
+CHAMFER_SIZE = 1.0
+
+base = s3d.box("Base", OUTLET_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+outlet = s3d.extrude("TaperedOutlet", s3d.rect(BASE_WIDTH, OUTLET_HEIGHT), OUTLET_LENGTH, taper=TAPER_ANGLE, on=s3d.Frame((0, 0, BASE_THICKNESS - 0.01 + OUTLET_HEIGHT / 2), normal=(1, 0, 0), up=(0, 0, 1)))
+s3d.join(base, outlet)
+s3d.cut(base, s3d.at(s3d.box("VentSlotCutter", VENT_SLOT_LENGTH, BASE_WIDTH / 2 + CHAMFER_SIZE, VENT_SLOT_WIDTH), y=BASE_WIDTH / 2 - (BASE_WIDTH / 2 + CHAMFER_SIZE) / 2, z=BASE_THICKNESS - 0.01 + OUTLET_HEIGHT / 2))
+px = OUTLET_LENGTH / 2 - MOUNT_HOLE_OFFSET
+py = BASE_WIDTH / 2 - MOUNT_HOLE_OFFSET
+s3d.hole(base, MOUNT_HOLE_DIAMETER, depth=BASE_THICKNESS + CHAMFER_SIZE * 2, on=s3d.grid(2, 2, 2 * px, 2 * py))
+s3d.chamfer(base, CHAMFER_SIZE, angle=30)

@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+CHANNEL_LENGTH = 80.0
+CHANNEL_WIDTH = 40.0
+CHANNEL_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+V_SIDE_HEIGHT = 5.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 3.0
+HOLE_COUNT = 5
+EDGE_MARGIN = 4.0
+
+profile = s3d.poly([(-CHANNEL_WIDTH / 2, CHANNEL_HEIGHT), (-CHANNEL_WIDTH / 2, V_SIDE_HEIGHT), (0, 0), (CHANNEL_WIDTH / 2, V_SIDE_HEIGHT), (CHANNEL_WIDTH / 2, CHANNEL_HEIGHT)])
+channel = s3d.extrude("Channel", profile, CHANNEL_LENGTH)
+channel = s3d.at(channel, x=-CHANNEL_LENGTH / 2, rx=90, rz=90)
+s3d.hole(channel, HOLE_DIAMETER, on=[(-36, 0), (-18, 0), (0, 0)])

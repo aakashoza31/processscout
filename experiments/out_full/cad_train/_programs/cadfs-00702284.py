@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 18
+HOLE_DIAMETER = 1.5
+THICKNESS = 7
+OFFSET_DISTANCE = 25
+HOLE_DEPTH = 19.1
+SEGMENT_COUNT = 128
+
+ring = s3d.extrude("AnnularExtrusion", s3d.circle(OUTER_DIAMETER), THICKNESS)
+s3d.hole(ring, HOLE_DIAMETER)
+s3d.at(ring, z=OFFSET_DISTANCE)

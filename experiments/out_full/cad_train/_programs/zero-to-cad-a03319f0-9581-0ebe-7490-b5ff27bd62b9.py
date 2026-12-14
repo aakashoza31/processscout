@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 30.0
+PILOT_RADIUS = 5.0
+BASE_THICKNESS = 8.0
+RIB_HEIGHT = 3.0
+RIB_THICKNESS = 2.0
+FILLET_RADIUS = 0.5
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_DEPTH = BASE_THICKNESS
+MOUNT_HOLE_OFFSET_RADIUS = OUTER_RADIUS * 0.6
+MOUNT_HOLE_COUNT = 4
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 10.0
+SLOT_DEPTH = BASE_THICKNESS / 2
+
+spacer = s3d.extrude("Spacer", s3d.circle(OUTER_RADIUS * 2), BASE_THICKNESS)
+rib = s3d.at(s3d.extrude("Outer rib", s3d.circle((OUTER_RADIUS + RIB_HEIGHT) * 2), RIB_THICKNESS), z=BASE_THICKNESS - RIB_THICKNESS)
+s3d.join(spacer, rib)
+s3d.fillet(spacer, FILLET_RADIUS, edges="all")
+s3d.hole(spacer, PILOT_RADIUS * 2)
+s3d.hole(spacer, MOUNT_HOLE_DIAMETER, depth=MOUNT_HOLE_DEPTH, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_OFFSET_RADIUS))
+slot = s3d.at(s3d.box("Slot", SLOT_LENGTH, SLOT_WIDTH, SLOT_DEPTH), z=BASE_THICKNESS - SLOT_DEPTH)
+s3d.cut(spacer, slot)

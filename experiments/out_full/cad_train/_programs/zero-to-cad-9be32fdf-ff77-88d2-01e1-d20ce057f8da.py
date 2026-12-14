@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+TOTAL_LENGTH = 80.0
+TOTAL_WIDTH = 50.0
+PLATE_THICKNESS = 12.0
+CENTRAL_CYL_DIAMETER = 20.0
+CENTRAL_CYL_HEIGHT = 20.0
+SLOT_WIDTH = 8.0
+SLOT_LENGTH = 30.0
+SLOT_OFFSET = 20.0
+CORNER_PADDING = 10.0
+CORNER_HOLE_DIAMETER = 6.0
+CBORE_RADIUS = 3.0
+CBORE_OUTER_RADIUS = 5.0
+CBORE_DEPTH = 2.0
+EDGE_FILLET_RADIUS = 4.0
+TOP_CHAMFER_SIZE = 0.8
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 10.0
+RIB_SPACING = 30.0
+
+plate = s3d.extrude("MountingBlock", s3d.rect(TOTAL_LENGTH, TOTAL_WIDTH, r=EDGE_FILLET_RADIUS), PLATE_THICKNESS)
+boss = s3d.at(s3d.cylinder("CentralBoss", CENTRAL_CYL_DIAMETER, CENTRAL_CYL_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)
+slots = s3d.at(s3d.box("SlotCutter", SLOT_LENGTH, SLOT_WIDTH, PLATE_THICKNESS + CENTRAL_CYL_HEIGHT), on=s3d.grid(2, 1, 2 * SLOT_OFFSET))
+s3d.cut(plate, slots)
+holes = s3d.ring(4, 1)
+hole_frames = s3d.grid(2, 2, TOTAL_LENGTH - 2 * CORNER_PADDING, TOTAL_WIDTH - 2 * CORNER_PADDING)
+s3d.hole(plate, CBORE_RADIUS, on=hole_frames, cbore=(CBORE_OUTER_RADIUS, CBORE_DEPTH))
+ribs = s3d.at(s3d.box("Rib", RIB_THICKNESS, TOTAL_WIDTH - 2 * CORNER_PADDING, RIB_HEIGHT), on=s3d.grid(2, 1, RIB_SPACING), z=0)
+s3d.join(plate, ribs)
+s3d.chamfer(plate, TOP_CHAMFER_SIZE, angle=30)

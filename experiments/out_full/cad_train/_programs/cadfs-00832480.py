@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+X_LEFT = -50.75
+X_RIGHT = 46.92
+X_INNER_LEFT = -27.5
+X_INNER_RIGHT = 23.67
+Y_FRONT = -26.68
+Y_INNER = 4.24
+Y_BACK = 37.35
+EXTRUSION_DEPTH = 63.5
+EXTRUSION_OFFSET = 25.4
+Z_BOTTOM = -EXTRUSION_OFFSET
+Z_TOP = Z_BOTTOM + EXTRUSION_DEPTH
+NOTCH_HEIGHT = 22.25
+NOTCH_DEPTH = 25.4
+
+profile = s3d.poly([
+    (X_LEFT, Y_FRONT),
+    (X_RIGHT, Y_FRONT),
+    (X_RIGHT, Y_BACK),
+    (X_INNER_RIGHT, Y_BACK),
+    (X_INNER_RIGHT, Y_INNER),
+    (X_INNER_LEFT, Y_INNER),
+    (X_INNER_LEFT, Y_BACK),
+    (X_LEFT, Y_BACK),
+])
+body = s3d.extrude("U_shaped_body", profile, EXTRUSION_DEPTH)
+s3d.at(body, z=0)
+s3d.cut(body, s3d.at(s3d.box("notch_cutter", X_RIGHT-X_INNER_RIGHT, NOTCH_DEPTH, 2*NOTCH_HEIGHT), x=(X_INNER_RIGHT+X_RIGHT)/2, y=Y_FRONT+NOTCH_DEPTH/2, z=EXTRUSION_DEPTH-NOTCH_HEIGHT))
+s3d.at(body, z=0)

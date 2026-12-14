@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BAR_WIDTH = 20.0
+BAR_LENGTH = 450.0
+EXTRUSION_DEPTH = 50.0
+FILLET_RADIUS = 12.0
+
+section = s3d.poly([(-BAR_WIDTH / 2, -EXTRUSION_DEPTH / 2), (BAR_WIDTH / 2, -EXTRUSION_DEPTH / 2), (BAR_WIDTH / 2, EXTRUSION_DEPTH / 2), (-BAR_WIDTH / 2 + FILLET_RADIUS, EXTRUSION_DEPTH / 2), s3d.arc(center=(-BAR_WIDTH / 2 + FILLET_RADIUS, EXTRUSION_DEPTH / 2 - FILLET_RADIUS), r=FILLET_RADIUS, start=90, end=180)])
+bar = s3d.extrude("RoundedBar", section, BAR_LENGTH)
+bar = s3d.at(bar, rx=90, y=BAR_LENGTH / 2, z=EXTRUSION_DEPTH / 2)

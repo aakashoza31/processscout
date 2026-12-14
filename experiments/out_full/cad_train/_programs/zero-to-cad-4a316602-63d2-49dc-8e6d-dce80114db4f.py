@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 50.0
+PLATE_THICKNESS = 8.0
+SLOT_WIDTH = 12.0
+TAB_LENGTH = 20.0
+TAB_WIDTH = 10.0
+MOUNT_HOLE_DIAMETER = 4.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 25.0
+RIB_COUNT = 3
+CHAMFER_DIST = 0.8
+
+plate = s3d.box("base plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+slot = s3d.at(s3d.box("slot cutter", PLATE_LENGTH + PLATE_THICKNESS, SLOT_WIDTH, PLATE_THICKNESS - 1.0 + PLATE_THICKNESS), z=PLATE_THICKNESS - (PLATE_THICKNESS - 1.0))
+s3d.cut(plate, slot)
+tab = s3d.at(s3d.box("tab", TAB_LENGTH, TAB_WIDTH, PLATE_THICKNESS), x=PLATE_LENGTH / 2 - TAB_LENGTH / 2)
+s3d.join(plate, tab)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH / 2, SLOT_WIDTH + 10))
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, SLOT_WIDTH, RIB_HEIGHT + 0.5), on=s3d.grid(RIB_COUNT, 1, RIB_SPACING).move(x=-PLATE_LENGTH / 2 + RIB_SPACING))
+s3d.join(plate, ribs)

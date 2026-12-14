@@ -1,0 +1,17 @@
+import sand3d as s3d
+X_LEFT = -43.22
+X_RIGHT = 41.26
+Y_BOTTOM = -44.06
+Y_SHOULDER = 42.66
+X_ROOF_LEFT = -85.74
+X_ROOF_RIGHT = 85.88
+Y_PEAK = 103.75
+HOLE_X = 0.0
+HOLE_Y = 25.44
+HOLE_RADIUS = 15.11
+DEPTH = 25.0
+SHELL_THICKNESS = 2.5
+outline = [(X_LEFT, Y_BOTTOM), (X_RIGHT, Y_BOTTOM), (X_RIGHT, Y_SHOULDER), (X_ROOF_RIGHT, Y_SHOULDER), (0.0, Y_PEAK), (X_ROOF_LEFT, Y_SHOULDER), (X_LEFT, Y_SHOULDER)]
+body = s3d.extrude("ProfilePrism", s3d.poly(outline), DEPTH)
+s3d.hole(body, HOLE_RADIUS * 2, on=(HOLE_X, HOLE_Y))
+s3d.at(body, x=-(X_ROOF_LEFT + X_ROOF_RIGHT) / 2, y=-(Y_BOTTOM + Y_PEAK) / 2)

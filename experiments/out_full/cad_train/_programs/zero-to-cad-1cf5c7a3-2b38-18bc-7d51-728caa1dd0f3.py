@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 30.0
+BRACKET_THICKNESS = 8.0
+CLAMP_DEPTH = 12.0
+HALF_ROUND_RADIUS = 6.0
+SCREW_HOLE_DIA = 5.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_SPACING = 60.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+CHAMFER_SIZE = 1.0
+FILLET_RADIUS = 0.5
+
+base = s3d.extrude("base", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH), BRACKET_THICKNESS)
+relief = s3d.at(s3d.cylinder("half_round_cut", 2 * HALF_ROUND_RADIUS, BRACKET_WIDTH), x=BRACKET_LENGTH / 2 - HALF_ROUND_RADIUS, rx=90)
+s3d.cut(base, relief)
+s3d.hole(base, SCREW_HOLE_DIA)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_SPACING))
+s3d.chamfer(base, FILLET_RADIUS, angle=45)

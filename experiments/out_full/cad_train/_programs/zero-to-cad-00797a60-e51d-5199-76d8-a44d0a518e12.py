@@ -1,0 +1,25 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80
+FLANGE_RADIUS = 10
+HUB_LENGTH = 30
+WALL_THICKNESS = 4
+SHAFT_DIAMETER = 12
+KEYWAY_WIDTH = 4
+KEYWAY_DEPTH = 6
+CHAMFER_DISTANCE = 1
+OUTER_RADIUS = OUTER_DIAMETER / 2
+OUTER_SHELL_RADIUS = OUTER_RADIUS + FLANGE_RADIUS
+INNER_SHELL_RADIUS = OUTER_SHELL_RADIUS - WALL_THICKNESS
+CUTTER_EXTRA_DEPTH = 2 * WALL_THICKNESS
+CUTTER_HEIGHT = HUB_LENGTH + CUTTER_EXTRA_DEPTH
+
+part = s3d.cylinder("Hub", OUTER_SHELL_RADIUS * 2, HUB_LENGTH)
+# Enclosed cavity between the two end walls
+cavity = s3d.at(s3d.cylinder("cavity", INNER_SHELL_RADIUS * 2, HUB_LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(part, cavity)
+s3d.hole(part, SHAFT_DIAMETER, depth=HUB_LENGTH)
+half_depth = KEYWAY_DEPTH / 2
+half_width = KEYWAY_WIDTH / 2
+keyway = s3d.extrude("keyway cutter", s3d.poly([(OUTER_RADIUS-half_depth+CHAMFER_DISTANCE,-half_width),(OUTER_RADIUS+half_depth-CHAMFER_DISTANCE,-half_width),(OUTER_RADIUS+half_depth,-half_width+CHAMFER_DISTANCE),(OUTER_RADIUS+half_depth,half_width-CHAMFER_DISTANCE),(OUTER_RADIUS+half_depth-CHAMFER_DISTANCE,half_width),(OUTER_RADIUS-half_depth+CHAMFER_DISTANCE,half_width),(OUTER_RADIUS-half_depth,half_width-CHAMFER_DISTANCE),(OUTER_RADIUS-half_depth,-half_width+CHAMFER_DISTANCE)]), CUTTER_HEIGHT)
+s3d.at(keyway, z=-WALL_THICKNESS)
+s3d.cut(part, keyway)

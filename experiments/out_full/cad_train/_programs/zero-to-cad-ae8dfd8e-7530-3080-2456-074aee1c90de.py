@@ -1,0 +1,23 @@
+import sand3d as s3d
+FRAME_LENGTH = 80
+FRAME_WIDTH = 60
+FRAME_THICKNESS = 8
+BORDER_THICKNESS = 6
+RIB_WIDTH = 12
+RIB_HEIGHT = 30
+RIB_THICKNESS = 6
+HOLE_DIAMETER = 4
+HOLE_SPACING_X = 20
+HOLE_SPACING_Y = 15
+HOLE_ROWS = 2
+HOLE_COLS = 2
+BLIND_HOLE_DEPTH = 5
+CHAMFER_SIZE = 0.8
+
+frame = s3d.extrude("frame", s3d.rect(FRAME_LENGTH, FRAME_WIDTH), FRAME_THICKNESS)
+opening = s3d.extrude("opening", s3d.rect(FRAME_LENGTH - 2 * BORDER_THICKNESS, FRAME_WIDTH - 2 * BORDER_THICKNESS), FRAME_THICKNESS)
+s3d.cut(frame, opening)
+rib_center_y = FRAME_WIDTH / 2 - BORDER_THICKNESS - RIB_WIDTH / 2
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), y=rib_center_y, z=FRAME_THICKNESS)
+s3d.join(frame, rib)
+s3d.chamfer(frame, CHAMFER_SIZE, edges="side")

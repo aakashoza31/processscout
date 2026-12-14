@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 13.85
+OUTER_HEIGHT = OUTER_WIDTH
+LENGTH = 100.0
+WALL_THICKNESS = 0.8
+HOLE_DIAMETER = 3.0
+HOLE_DEPTH = 25.0
+
+INNER_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+INNER_HEIGHT = OUTER_HEIGHT - 2 * WALL_THICKNESS
+
+tube = s3d.box("SquareTube", OUTER_WIDTH, OUTER_HEIGHT, LENGTH)
+s3d.cut(tube, s3d.at(s3d.box("cavity", INNER_WIDTH, INNER_HEIGHT, LENGTH + 2 * WALL_THICKNESS), z=-WALL_THICKNESS))
+hole_frames = [s3d.Frame((0, OUTER_HEIGHT / 2, z), normal=(0, -1, 0)) for z in (3.0, 15.0, 85.0, 97.0)]
+s3d.hole(tube, HOLE_DIAMETER, depth=HOLE_DEPTH, on=hole_frames)

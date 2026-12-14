@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 145.0
+PLATE_CORNER_RADIUS = 25.0
+PLATE_THICKNESS = 5.1
+TUBE_INNER_RADIUS = 65.5
+TUBE_OUTER_RADIUS = 68.5
+TUBE_TOTAL_HEIGHT = 51.0
+HOLE_RADIUS = 2.0
+HOLE_OFFSET = 56.46
+
+plate = s3d.extrude("Flanged tube", s3d.rect(PLATE_WIDTH, PLATE_WIDTH), PLATE_THICKNESS)
+s3d.fillet(plate, PLATE_CORNER_RADIUS, edges="side")
+s3d.hole(plate, HOLE_RADIUS * 2, on=s3d.grid(2, 2, 2 * HOLE_OFFSET, 2 * HOLE_OFFSET))
+tube = s3d.tube("Tube", TUBE_OUTER_RADIUS * 2, TUBE_INNER_RADIUS * 2, TUBE_TOTAL_HEIGHT - PLATE_THICKNESS)
+s3d.at(tube, z=PLATE_THICKNESS)
+s3d.join(plate, tube)

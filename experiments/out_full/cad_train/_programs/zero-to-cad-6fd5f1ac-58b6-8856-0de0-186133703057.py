@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+FLANGE_RADIUS = 45.0
+FLANGE_THICKNESS = 8.0
+POCKET_WIDTH = 30.0
+POCKET_HEIGHT = 20.0
+POCKET_DEPTH = 3.0
+HOLE_DIAMETER = 4.0
+HOLE_CIRCLE_RADIUS = 30.0
+HOLE_COUNT = 6
+CHAMFER = 1.0
+POCKET_CHAMFER = 0.5
+
+part = s3d.cylinder("Flange", FLANGE_RADIUS * 2, FLANGE_THICKNESS)
+pocket = s3d.at(s3d.extrude("pocket cutter", s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), FLANGE_THICKNESS + POCKET_DEPTH), z=FLANGE_THICKNESS - POCKET_DEPTH)
+part = s3d.cut(part, pocket)
+s3d.hole(part, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_CIRCLE_RADIUS))
+s3d.chamfer(part, POCKET_CHAMFER, edges="top")

@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BRACKET_WIDTH = 80
+BRACKET_DEPTH = 60
+BRACKET_THICKNESS = 10
+SOCKET_WIDTH = 30
+SOCKET_DEPTH = 20
+SOCKET_OFFSET_X = 40
+SOCKET_OFFSET_Y = 30
+KEY_WIDTH = 5
+KEY_DEPTH = 40
+KEY_OFFSET_X = 60
+KEY_OFFSET_Y = 20
+FILLET_RADIUS = 2
+
+plate = s3d.extrude("Bracket", s3d.rect(BRACKET_WIDTH, BRACKET_DEPTH), BRACKET_THICKNESS)
+socket = s3d.extrude("Socket cutter", s3d.rect(SOCKET_WIDTH, SOCKET_DEPTH), BRACKET_THICKNESS + 0.2)
+socket = s3d.at(socket, x=SOCKET_OFFSET_X, y=SOCKET_OFFSET_Y, z=-0.1)
+s3d.cut(plate, socket)
+s3d.chamfer(plate, FILLET_RADIUS, edges="side")

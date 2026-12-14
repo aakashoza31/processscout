@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 139.7
+PLATE_HEIGHT = 139.7
+PLATE_THICKNESS = 19.05
+HOLE_DIAMETER = 6.35
+HOLE_Y = 12.7
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=(0, HOLE_Y))

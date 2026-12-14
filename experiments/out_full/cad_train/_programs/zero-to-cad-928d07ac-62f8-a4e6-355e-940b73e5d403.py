@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+BRACE_LENGTH = 80.0
+BRACE_WIDTH = 30.0
+BRACE_THICKNESS = 8.0
+HOLE_DIAMETER = 6.0
+HOLE_DEPTH = 5.0
+RIB_WIDTH = 6.0
+RIB_DEPTH = 2.0
+RIB_SPACING = 12.0
+CHAMFER_DISTANCE = 0.8
+CENTER_HOLE_DIAMETER = 4.0
+
+brace = s3d.extrude("brace", s3d.rect(BRACE_WIDTH, BRACE_THICKNESS, chamfer=CHAMFER_DISTANCE), BRACE_LENGTH)
+s3d.hole(brace, CENTER_HOLE_DIAMETER)
+side_frames = s3d.grid(1, 5, 0, RIB_SPACING, on=s3d.Frame((0, -BRACE_THICKNESS/2, BRACE_LENGTH/2 - RIB_SPACING/3), normal=(0,-1,0), up=(0,0,1)))
+s3d.pocket(brace, s3d.rect(RIB_WIDTH, BRACE_THICKNESS), depth=RIB_DEPTH + CHAMFER_DISTANCE, on=side_frames)

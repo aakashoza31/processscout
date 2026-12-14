@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 35
+OUTER_DEPTH = 28
+OUTER_HEIGHT = 45.02
+OPENING_WIDTH = 22.3
+OPENING_HEIGHT = 23.59
+OPENING_BOTTOM = 11.14
+
+frame = s3d.box("FrameSolid", OUTER_WIDTH, OUTER_DEPTH, OUTER_HEIGHT)
+cutter = s3d.at(s3d.box("OpeningCutter", OPENING_WIDTH, OUTER_DEPTH * 2, OPENING_HEIGHT), z=OPENING_BOTTOM)
+s3d.cut(frame, cutter)

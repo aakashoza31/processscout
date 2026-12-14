@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+RIGHT_CENTER_X = 98.97
+LEFT_RADIUS = 33.29
+RIGHT_RADIUS = 18.61
+THICKNESS = 25.4
+HOLE_D = 6.35
+CSK_D = 12.7
+CSK_ANGLE = 90.0
+UPPER_LEFT_X = 5.06
+UPPER_LEFT_Y = 32.9
+UPPER_RIGHT_X = 98.04
+UPPER_RIGHT_Y = 18.59
+LOWER_LEFT_X = 5.04
+LOWER_LEFT_Y = -32.9
+LOWER_RIGHT_X = 98.33
+LOWER_RIGHT_Y = -18.6
+HOLE_CENTER_X = 101.0
+X_OFFSET = (RIGHT_CENTER_X + RIGHT_RADIUS - LEFT_RADIUS) / 2
+outline = s3d.poly([
+    s3d.arc(center=(-X_OFFSET, 0), r=LEFT_RADIUS, start=81.27, end=278.75),
+    (LOWER_RIGHT_X - X_OFFSET, LOWER_RIGHT_Y),
+    s3d.arc(center=(RIGHT_CENTER_X - X_OFFSET, 0), r=RIGHT_RADIUS, start=272, end=452.85),
+    (UPPER_LEFT_X - X_OFFSET, UPPER_LEFT_Y),
+])
+body = s3d.extrude("Body", outline, THICKNESS)
+s3d.hole(body, HOLE_D, depth=THICKNESS, csk=(CSK_D, CSK_ANGLE), on=body.face("top").move(x=HOLE_CENTER_X - X_OFFSET))

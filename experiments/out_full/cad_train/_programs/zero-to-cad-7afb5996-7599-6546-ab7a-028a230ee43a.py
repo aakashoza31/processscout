@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+TOTAL_LENGTH = 80.0
+START_WIDTH = 10.0
+START_HEIGHT = 8.0
+END_WIDTH = 50.0
+END_HEIGHT = 30.0
+SECTION_COUNT = 8
+PIVOT_HOLE_DIAMETER = 5.0
+CHAMFER_DISTANCE = 0.8
+TAB_WIDTH = 12.0
+TAB_HEIGHT = 8.0
+TAB_THICKNESS = 5.0
+
+body = s3d.loft("TaperedBody", s3d.rect(START_WIDTH, START_HEIGHT), s3d.at(s3d.rect(END_WIDTH, END_HEIGHT), z=TOTAL_LENGTH))
+body = s3d.chamfer(body, CHAMFER_DISTANCE, edges="end")
+tab = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_HEIGHT, TAB_THICKNESS), x=END_WIDTH/2-TAB_WIDTH/2, z=TOTAL_LENGTH)
+body = s3d.join(body, tab)
+s3d.hole(body, PIVOT_HOLE_DIAMETER, on=(0,0))

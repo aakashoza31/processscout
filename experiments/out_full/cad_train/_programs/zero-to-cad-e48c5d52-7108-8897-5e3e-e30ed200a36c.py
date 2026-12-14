@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+OUTER_BOTTOM_RADIUS = 45.0
+OUTER_TOP_RADIUS = 35.0
+HEIGHT = 12.0
+CENTRAL_BOTTOM_RADIUS = 8.0
+CENTRAL_TOP_RADIUS = 4.0
+SLOT_COUNT = 10
+SLOT_LENGTH = 18.0
+SLOT_WIDTH = 4.0
+SLOT_DEPTH = 6.0
+CHAMFER_SIZE = 1.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_OFFSET = 30.0
+CUTTER_EXTRA_DEPTH = 0.2
+body = s3d.extrude("body", s3d.circle(2 * OUTER_BOTTOM_RADIUS), HEIGHT, taper=math.degrees(math.atan((OUTER_BOTTOM_RADIUS - OUTER_TOP_RADIUS) / HEIGHT)))
+center_cut = s3d.extrude("center cut", s3d.circle(2 * CENTRAL_BOTTOM_RADIUS), HEIGHT + CUTTER_EXTRA_DEPTH, taper=math.degrees(math.atan((CENTRAL_BOTTOM_RADIUS - CENTRAL_TOP_RADIUS) / HEIGHT)))
+s3d.cut(body, center_cut)
+slot = s3d.box("slot", SLOT_LENGTH, SLOT_WIDTH, HEIGHT + CUTTER_EXTRA_DEPTH)
+slots = s3d.at(slot, x=OUTER_BOTTOM_RADIUS - SLOT_DEPTH / 2, z=HEIGHT / 2, on=s3d.ring(SLOT_COUNT, 0))
+s3d.cut(body, slots)
+s3d.hole(body, MOUNT_HOLE_DIA, depth=HEIGHT + CUTTER_EXTRA_DEPTH, on=[(MOUNT_OFFSET, MOUNT_OFFSET), (-MOUNT_OFFSET, MOUNT_OFFSET), (-MOUNT_OFFSET, -MOUNT_OFFSET), (MOUNT_OFFSET, -MOUNT_OFFSET)])
+s3d.chamfer(body, CHAMFER_SIZE, edges="slot.side")

@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+HALF_WIDTH = 40
+HALF_HEIGHT = 30
+BASE_DEPTH = 25
+UPPER_DEPTH = 30
+UPPER_WIDTH = 20
+SLOPE_X = 10
+
+base = s3d.extrude("Base", s3d.poly([(-HALF_WIDTH, -HALF_HEIGHT), (HALF_WIDTH, -HALF_HEIGHT), (HALF_WIDTH, 0), (SLOPE_X, HALF_HEIGHT), (-HALF_WIDTH, HALF_HEIGHT)]), BASE_DEPTH)
+upper = s3d.at(s3d.box("UpperExtrusion", UPPER_WIDTH, 2 * HALF_HEIGHT, UPPER_DEPTH), x=-HALF_WIDTH + UPPER_WIDTH / 2, z=BASE_DEPTH)
+s3d.join(base, upper)

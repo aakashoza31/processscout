@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+OUTER_DIAMETER = 70.0
+WALL_THICKNESS = 5.0
+CAP_LENGTH = 30.0
+POCKET_DIAMETER = 30.0
+POCKET_DEPTH = 10.0
+CHAMFER_DISTANCE = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 40.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 6.0
+RIB_THICKNESS = 3.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 8.0
+body = s3d.tube("cap", OUTER_DIAMETER, OUTER_DIAMETER - 2 * WALL_THICKNESS, CAP_LENGTH - 2 * WALL_THICKNESS)
+body = s3d.at(body, z=WALL_THICKNESS)
+s3d.join(body, s3d.cylinder("top", OUTER_DIAMETER, WALL_THICKNESS), s3d.at(s3d.cylinder("bottom", OUTER_DIAMETER, WALL_THICKNESS), z=CAP_LENGTH - WALL_THICKNESS))
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="bottom", angle=30)
+s3d.hole(body, POCKET_DIAMETER, depth=POCKET_DEPTH, on=s3d.Frame((0, 0, WALL_THICKNESS)))
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))
+boss = s3d.extrude("hex boss", s3d.polygon(6, BOSS_DIAMETER), BOSS_HEIGHT)
+boss = s3d.at(boss, x=OUTER_DIAMETER / 2 - WALL_THICKNESS / 2, z=CAP_LENGTH / 2 - BOSS_HEIGHT / 2)
+rib = s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS)
+rib = s3d.at(rib, x=OUTER_DIAMETER / 2 - WALL_THICKNESS / 2, z=CAP_LENGTH / 2 - RIB_HEIGHT / 2)
+s3d.join(body, boss, rib)

@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 30.0
+OUTER_HEIGHT = 30.0
+BOTTOM_FILLET_RADIUS = 2.0
+FILLET_SEGMENTS = 12
+
+outer = s3d.extrude("Outer", s3d.rect(OUTER_LENGTH, OUTER_WIDTH), OUTER_HEIGHT)
+s3d.fillet(outer, BOTTOM_FILLET_RADIUS, edges="bottom")

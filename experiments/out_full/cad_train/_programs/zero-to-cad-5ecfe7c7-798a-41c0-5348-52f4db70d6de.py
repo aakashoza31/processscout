@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+
+KNOB_RADIUS = 25.0
+KNOB_HEIGHT = 18.0
+GRIP_RECT_WIDTH = 30.0
+GRIP_RECT_HEIGHT = 8.0
+CENTRAL_BOSS_RADIUS = 8.0
+CENTRAL_BOSS_HEIGHT = 7.0
+SQUARE_POCKET_SIZE = 12.0
+SQUARE_POCKET_DEPTH = 5.0
+SHAFT_HOLE_RADIUS = 4.0
+SHAFT_HOLE_DEPTH = 12.0
+OUTER_FILLET_RADIUS = 1.0
+
+body = s3d.cylinder("Knob", 2 * KNOB_RADIUS, KNOB_HEIGHT)
+s3d.pocket(body, s3d.rect(SQUARE_POCKET_SIZE, SQUARE_POCKET_SIZE), depth=SQUARE_POCKET_DEPTH, on=body.face("top"))
+s3d.hole(body, 2 * SHAFT_HOLE_RADIUS, depth=SHAFT_HOLE_DEPTH)
+boss = s3d.cylinder("Central boss", 2 * CENTRAL_BOSS_RADIUS, CENTRAL_BOSS_HEIGHT)
+s3d.fillet(boss, OUTER_FILLET_RADIUS, edges="top")
+s3d.at(boss, z=KNOB_HEIGHT)
+s3d.join(body, boss)

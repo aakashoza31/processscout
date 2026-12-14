@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+BASE_WIDTH = 70.0
+BASE_DEPTH = 30.0
+PLATE_THICKNESS = 4.0
+WEB_HEIGHT = 25.0
+WEB_THICKNESS = 3.0
+RIB_SPACING = 6.0
+RIB_HEIGHT = 8.0
+RIB_THICKNESS = 1.0
+RIB_COUNT = 3
+CHAMFER = 0.5
+HOLE_COUNT = 4
+HOLE_DIAMETER = 4.0
+HOLE_CS_DIAMETER = 7.0
+HOLE_CS_ANGLE = 82.0
+HOLE_SPACING = 12.0
+HOLE_DEPTH = 4.0
+
+result = s3d.box("result", BASE_WIDTH + WEB_THICKNESS, BASE_DEPTH, PLATE_THICKNESS)
+web = s3d.at(s3d.box("web", WEB_THICKNESS, WEB_HEIGHT, PLATE_THICKNESS), x=BASE_WIDTH / 2 + WEB_THICKNESS / 2)
+s3d.join(result, web)
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_HEIGHT, PLATE_THICKNESS), x=BASE_WIDTH / 2 - RIB_THICKNESS / 2, y=-WEB_HEIGHT / 2 + RIB_SPACING)
+rib2 = s3d.at(s3d.copy(ribs), y=-WEB_HEIGHT / 2 + 2 * RIB_SPACING)
+rib3 = s3d.at(s3d.copy(ribs), y=-WEB_HEIGHT / 2 + 3 * RIB_SPACING)
+s3d.join(result, ribs, rib2, rib3)
+s3d.chamfer(result, CHAMFER, angle=1)
+s3d.hole(result, HOLE_DIAMETER, depth=HOLE_DEPTH, csk=(HOLE_CS_DIAMETER, HOLE_CS_ANGLE), on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING).move(x=BASE_WIDTH/2+WEB_THICKNESS, z=PLATE_THICKNESS/2).turn(ry=90))

@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+CAP_HEIGHT = 40.0
+WALL_THICKNESS = 3.0
+BASE_THICKNESS = 5.0
+RIB_PROFILE_WIDTH = 4.0
+RIB_PROFILE_DEPTH = 2.0
+RIB_VERTICAL_HEIGHT = 6.0
+RIB_SPACING_ANGLE = 30.0
+VENT_SLOT_WIDTH = 6.0
+VENT_SLOT_HEIGHT = 15.0
+VENT_SLOT_COUNT = 12
+VENT_ANGLE_SPACING = 360.0 / 12
+CHAMFER_DISTANCE = 1.0
+
+outer_radius = OUTER_DIAMETER / 2
+inner_radius = (OUTER_DIAMETER - 2 * WALL_THICKNESS) / 2
+rib_total_height = BASE_THICKNESS + RIB_VERTICAL_HEIGHT
+rib_center_radius = OUTER_DIAMETER / 2 + RIB_PROFILE_DEPTH / 2
+
+cap = s3d.revolve("Cap", [(0, 0), (outer_radius, 0), (outer_radius, CAP_HEIGHT - CHAMFER_DISTANCE), (outer_radius - CHAMFER_DISTANCE, CAP_HEIGHT), (inner_radius + CHAMFER_DISTANCE, CAP_HEIGHT), (inner_radius, CAP_HEIGHT - CHAMFER_DISTANCE), (inner_radius, BASE_THICKNESS), (0, BASE_THICKNESS)])
+ribs = s3d.at(s3d.box("Rib", RIB_PROFILE_WIDTH, RIB_PROFILE_DEPTH, rib_total_height), on=s3d.ring(int(360 / RIB_SPACING_ANGLE), rib_center_radius))
+s3d.join(cap, ribs)

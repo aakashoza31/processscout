@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+TAB_LENGTH = 20.0
+TAB_WIDTH = 30.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 10.0
+SLOT_COUNT = 4
+SLOT_SPACING = (PLATE_LENGTH - SLOT_LENGTH) / (SLOT_COUNT + 1)
+HOLE_DIAMETER = 4.0
+CHAMFER_SIZE = 2.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 8.0
+RIB_SPACING = 15.0
+NUM_RIBS = int((PLATE_LENGTH - RIB_SPACING) // RIB_SPACING) + 1
+CUTTER_EXTRA_DEPTH = PLATE_THICKNESS / 4
+CUTTER_DEPTH = PLATE_THICKNESS + CUTTER_EXTRA_DEPTH
+EDGE_FILLET_RADIUS = 0.5
+BEVEL_SEGMENTS = 2
+
+plate = s3d.extrude("plate", s3d.poly([(-40, -30), (60, -30), (60, 30), (-40, 30), (-40, 0), (-60, 0), (-60, -30)]), PLATE_THICKNESS)
+slots = s3d.extrude("slot cutters", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), CUTTER_DEPTH)
+slots = s3d.at(slots, on=[s3d.Frame((-11, 0, -CUTTER_EXTRA_DEPTH / 2)), s3d.Frame((3, 0, -CUTTER_EXTRA_DEPTH / 2)), s3d.Frame((17, 0, -CUTTER_EXTRA_DEPTH / 2)), s3d.Frame((31, 0, -CUTTER_EXTRA_DEPTH / 2))])
+s3d.cut(plate, slots)
+s3d.hole(plate, HOLE_DIAMETER, on=(-50, -15))
+s3d.soften(plate, EDGE_FILLET_RADIUS, angle=30)

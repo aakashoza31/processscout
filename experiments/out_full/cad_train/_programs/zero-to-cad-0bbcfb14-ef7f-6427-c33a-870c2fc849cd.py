@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+BASE_RADIUS = 40.0
+BASE_THICKNESS = 10.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 3.0
+BLIND_HOLE_RADIUS = 6.0
+BLIND_HOLE_DEPTH = 7.0
+CLEARANCE_HOLE_DIAMETER = 4.5
+HOLE_CENTER_RADIUS = 30.0
+CHAMFER_DISTANCE = 0.8
+FILLET_RADIUS = 0.5
+HOLE_COUNT = 6
+
+base = s3d.cylinder("base", BASE_RADIUS * 2, BASE_THICKNESS)
+rim = s3d.cylinder("outer rib", (BASE_RADIUS + RIB_WIDTH) * 2, RIB_HEIGHT)
+s3d.join(base, rim)
+s3d.hole(base, BLIND_HOLE_RADIUS * 2, depth=BLIND_HOLE_DEPTH, on=base.face("top"))
+s3d.hole(base, CLEARANCE_HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_CENTER_RADIUS))
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")

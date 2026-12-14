@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 60.0
+OUTER_HEIGHT = 30.0
+WALL_THICKNESS = 1.0
+CORNER_RADIUS = 4.0
+RECESS_LENGTH = 40.0
+RECESS_WIDTH = 30.0
+RECESS_DEPTH = 5.0
+MOUNT_HOLE_DIA = 3.0
+MOUNT_HOLE_OFFSET = 10.0
+
+shell = s3d.extrude("rounded_shell", s3d.rect(OUTER_LENGTH, OUTER_WIDTH, r=CORNER_RADIUS), OUTER_HEIGHT)
+s3d.pocket(shell, s3d.rect(OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS, r=CORNER_RADIUS - WALL_THICKNESS), depth=OUTER_HEIGHT, on=shell.face("top"))
+holes = s3d.grid(1, 2, 0, OUTER_WIDTH - 2 * MOUNT_HOLE_OFFSET).move(y=0, z=MOUNT_HOLE_OFFSET).turn(ry=90)
+s3d.hole(shell, MOUNT_HOLE_DIA, on=holes)
+holes = s3d.grid(1, 2, 0, OUTER_WIDTH - 2 * MOUNT_HOLE_OFFSET).move(y=0, z=OUTER_HEIGHT - MOUNT_HOLE_OFFSET).turn(ry=90)
+s3d.hole(shell, MOUNT_HOLE_DIA, on=holes)

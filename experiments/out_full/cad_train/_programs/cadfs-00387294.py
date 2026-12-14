@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+CELL = 25.4
+DEPTH = CELL
+EXTENSION = 25.59
+HALF_WIDTH = CELL
+TOP_Y = CELL
+MIDDLE_Y = 0.0
+LOWER_MIDDLE_Y = -CELL
+BOTTOM_Y = -2.0 * CELL
+
+solid = s3d.extrude("ParametricSolid", s3d.poly([
+    (-(HALF_WIDTH + EXTENSION) / 2, BOTTOM_Y + CELL / 2),
+    ((HALF_WIDTH + EXTENSION) / 2, BOTTOM_Y + CELL / 2),
+    ((HALF_WIDTH + EXTENSION) / 2, LOWER_MIDDLE_Y + CELL / 2),
+    ((HALF_WIDTH + EXTENSION) / 2, MIDDLE_Y + CELL / 2),
+    ((HALF_WIDTH + EXTENSION) / 2, MIDDLE_Y + CELL / 2),
+    ((HALF_WIDTH + EXTENSION) / 2, TOP_Y + CELL / 2),
+    (-(HALF_WIDTH + EXTENSION) / 2, TOP_Y + CELL / 2),
+]), DEPTH)

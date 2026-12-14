@@ -1,0 +1,26 @@
+import sand3d as s3d
+import math
+
+MODULE = 2.0
+NUM_TEETH = 16
+GEAR_THICKNESS = 10.0
+TOOTH_HEIGHT = 4.0
+ROOT_REDUCTION = 0.5
+BEVEL = 0.5
+CHAMFER_WIDTH = 0.3
+BORE_DIAMETER = 10.0
+KEYWAY_WIDTH = 4.0
+KEYWAY_DEPTH = 2.0
+
+PITCH_DIAMETER = MODULE * NUM_TEETH
+PITCH_RADIUS = PITCH_DIAMETER / 2
+ROOT_RADIUS = PITCH_RADIUS - TOOTH_HEIGHT - ROOT_REDUCTION
+TOOTH_THICKNESS = MODULE * math.pi / 2
+
+gear = s3d.cylinder("gear", ROOT_RADIUS * 2, GEAR_THICKNESS)
+tooth_profile = s3d.poly([(0.3, 0), (TOOTH_THICKNESS - 0.3, 0), (TOOTH_THICKNESS, 0.3), (TOOTH_THICKNESS + BEVEL - 0.3, TOOTH_HEIGHT - 0.3), (TOOTH_THICKNESS + BEVEL - 0.3, TOOTH_HEIGHT), (-BEVEL + 0.3, TOOTH_HEIGHT), (-BEVEL, TOOTH_HEIGHT - 0.3), (-0.3, 0.3)])
+tooth = s3d.extrude("tooth", tooth_profile, GEAR_THICKNESS)
+tooth = s3d.at(tooth, x=ROOT_RADIUS)
+teeth = s3d.at(tooth, on=s3d.ring(NUM_TEETH, 0))
+s3d.join(gear, teeth)
+s3d.hole(gear, BORE_DIAMETER)

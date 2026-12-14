@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BOX_WIDTH = 10
+BOX_DEPTH = 10
+BOX_HEIGHT = 10
+CHAMFER_DISTANCE = 0.8
+CHAMFER_DISTANCE_2 = 0.8
+
+cube = s3d.box("Chamfered Cube", BOX_WIDTH, BOX_DEPTH, BOX_HEIGHT)
+s3d.chamfer(cube, CHAMFER_DISTANCE)

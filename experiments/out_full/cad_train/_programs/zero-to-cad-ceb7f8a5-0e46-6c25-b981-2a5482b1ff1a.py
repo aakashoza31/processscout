@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+BASE_HEIGHT = 20.0
+SHAFT_RADIUS = 10.0
+SHAFT_HEIGHT = 25.0
+FILLET_RADIUS = 2.0
+KNURL_DEPTH = 1.5
+KNURL_BAND_THICKNESS = 4.0
+KNURL_COUNT = 12
+SPRING_HOLE_DIAMETER = 5.0
+SPRING_HOLE_DEPTH = 12.0
+SLAB_WIDTH = OUTER_RADIUS * 1.5
+SLAB_HEIGHT = BASE_HEIGHT * 0.3
+SLAB_THICKNESS = BASE_HEIGHT * 0.3
+
+body = s3d.cylinder("Knob", OUTER_RADIUS * 2, BASE_HEIGHT)
+slab = s3d.at(s3d.extrude("Rounded slab", s3d.rect(SLAB_WIDTH, SLAB_THICKNESS, r=FILLET_RADIUS), SLAB_HEIGHT), z=-SLAB_HEIGHT)
+s3d.join(body, slab)
+shaft = s3d.at(s3d.cylinder("Shaft", SHAFT_RADIUS * 2, SHAFT_HEIGHT), z=BASE_HEIGHT)
+s3d.join(body, shaft)
+cutter = s3d.at(s3d.box("Knurl cutter", KNURL_DEPTH, KNURL_BAND_THICKNESS, KNURL_DEPTH), z=BASE_HEIGHT * 0.5 - KNURL_DEPTH)
+s3d.cut(body, s3d.at(cutter, on=s3d.ring(KNURL_COUNT, OUTER_RADIUS - KNURL_DEPTH / 2)))
+s3d.hole(body, SPRING_HOLE_DIAMETER, depth=SPRING_HOLE_DEPTH, on=s3d.Frame((0, 0, BASE_HEIGHT + SHAFT_HEIGHT)))

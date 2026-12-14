@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PART_LENGTH = 30.0
+PART_WIDTH = 20.0
+PART_HEIGHT = 20.0
+SLOPE_END_HEIGHT = 4.17
+FIRST_RECESS_LENGTH = 15.0
+FIRST_RECESS_Y_START = 5.0
+FIRST_RECESS_Y_END = 15.0
+FIRST_RECESS_BOTTOM = 10.0
+FIRST_RECESS_TOP = PART_HEIGHT
+SECOND_RECESS_LENGTH = 5.0
+SECOND_RECESS_BOTTOM = 5.0
+SECOND_RECESS_TOP = 15.0
+
+profile = s3d.poly([(-PART_LENGTH / 2, 0), (-PART_LENGTH / 2, PART_HEIGHT), (PART_LENGTH / 2, SLOPE_END_HEIGHT), (PART_LENGTH / 2, 0)])
+part = s3d.extrude("ParametricPart", profile, PART_WIDTH)
+part = s3d.transform(part, y=PART_WIDTH / 2, rx=90)
+first_tool = s3d.box("FirstRecess", FIRST_RECESS_LENGTH, FIRST_RECESS_Y_END - FIRST_RECESS_Y_START, FIRST_RECESS_TOP - FIRST_RECESS_BOTTOM)
+first_tool = s3d.at(first_tool, x=-PART_LENGTH / 4, y=0, z=FIRST_RECESS_BOTTOM)
+second_tool = s3d.box("SecondRecess", SECOND_RECESS_LENGTH, PART_WIDTH, SECOND_RECESS_TOP - SECOND_RECESS_BOTTOM)
+second_tool = s3d.at(second_tool, x=PART_LENGTH / 2 - SECOND_RECESS_LENGTH / 2, y=0, z=SECOND_RECESS_BOTTOM)
+s3d.cut(part, first_tool, second_tool)

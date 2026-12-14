@@ -1,0 +1,11 @@
+import sand3d as s3d
+PLATE_WIDTH = 40
+PLATE_DEPTH = 40
+PLATE_THICKNESS = 10
+TAB_WIDTH = 10
+TAB_HEIGHT = 10
+TAB_LENGTH = 5
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+tab = s3d.at(s3d.box("Tab", TAB_LENGTH, TAB_WIDTH, TAB_HEIGHT), x=PLATE_WIDTH / 2 + TAB_LENGTH / 2, z=PLATE_THICKNESS / 2 - TAB_HEIGHT / 2)
+s3d.join(plate, tab)

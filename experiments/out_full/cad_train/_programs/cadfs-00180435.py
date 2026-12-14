@@ -1,0 +1,38 @@
+import sand3d as s3d
+
+WALL = 100.0
+X_LEFT = -148.33
+X_INNER = X_LEFT + WALL
+Y_BOTTOM = -78.75
+Y_LEFT_TOP = 3221.25
+Y_INNER_TOP = Y_LEFT_TOP - WALL
+X_RIGHT_INNER = 4451.67
+X_RIGHT = X_RIGHT_INNER + WALL
+Y_RIGHT_BOTTOM = 821.25
+Y_RIGHT_TOP = 3121.25
+HEIGHT = 2450.0
+OPENING_LENGTH = 2330.0
+OPENING_HEIGHT = 1400.0
+OPENING_Y_START = 198.91
+OPENING_Z_BOTTOM = 1025.74
+
+CENTER_X = (X_LEFT + X_RIGHT) / 2
+CENTER_Y = (Y_BOTTOM + Y_LEFT_TOP) / 2
+
+body = s3d.extrude("Body", s3d.poly([
+    (X_LEFT, Y_BOTTOM),
+    (X_INNER, Y_BOTTOM),
+    (X_INNER, Y_INNER_TOP),
+    (X_RIGHT_INNER, Y_INNER_TOP),
+    (X_RIGHT_INNER, Y_RIGHT_BOTTOM),
+    (X_RIGHT, Y_RIGHT_BOTTOM),
+    (X_RIGHT, Y_RIGHT_TOP),
+    (X_LEFT, Y_LEFT_TOP),
+]), HEIGHT)
+body = s3d.transform(body, x=-CENTER_X, y=-CENTER_Y)
+opening = s3d.box("opening", WALL * 2, OPENING_LENGTH, OPENING_HEIGHT)
+opening = s3d.at(opening,
+    x=X_LEFT + WALL / 2 - CENTER_X,
+    y=OPENING_Y_START + OPENING_LENGTH / 2 - CENTER_Y,
+    z=OPENING_Z_BOTTOM)
+body = s3d.cut(body, opening)

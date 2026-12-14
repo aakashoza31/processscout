@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+MAJOR_RADIUS = 50.0
+MINOR_RADIUS = 25.0
+PLATE_DEPTH = 1.25
+SCALE_FACTOR = 0.05
+PAD_SIDE = 1.5
+PAD_OFFSET = 650.0
+PAD_INSET = 30.0
+PAD_HEIGHT = 0.05
+
+plate = s3d.extrude("EllipticalPlate", s3d.ellipse(2 * MAJOR_RADIUS, 2 * MINOR_RADIUS), PLATE_DEPTH)
+
+pads = s3d.at(s3d.extrude("RaisedPad", s3d.rect(PAD_SIDE, PAD_SIDE), PAD_HEIGHT), on=[
+    s3d.Frame((- (PAD_OFFSET - PAD_INSET / 2) * SCALE_FACTOR, (300.0 - PAD_INSET / 2) * SCALE_FACTOR, PLATE_DEPTH)),
+    s3d.Frame((- (PAD_OFFSET - PAD_INSET / 2) * SCALE_FACTOR, (-300.0 + PAD_INSET / 2) * SCALE_FACTOR, PLATE_DEPTH)),
+    s3d.Frame(((PAD_OFFSET - PAD_INSET / 2) * SCALE_FACTOR, (300.0 - PAD_INSET / 2) * SCALE_FACTOR, PLATE_DEPTH)),
+    s3d.Frame(((PAD_OFFSET - PAD_INSET / 2) * SCALE_FACTOR, (-300.0 + PAD_INSET / 2) * SCALE_FACTOR, PLATE_DEPTH)),
+])
+s3d.join(plate, pads)

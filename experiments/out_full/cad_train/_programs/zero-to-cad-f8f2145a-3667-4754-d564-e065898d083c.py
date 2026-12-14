@@ -1,0 +1,32 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 45.0
+WALL_THICKNESS = 3.0
+SHELL_HEIGHT = 30.0
+GROOVE_DEPTH = 5.0
+GROOVE_HEIGHT = 8.0
+GROOVE_START_Z = 10.0
+FILLET_RADIUS = 3.0
+CLEARANCE_HOLE_DIA = 5.0
+HOLE_SPACING = 20.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 5.0
+TAB_WIDTH = 12.0
+TAB_HEIGHT = 4.0
+TAB_THICKNESS = 2.0
+
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+TAB_RADIUS = OUTER_RADIUS - WALL_THICKNESS / 2 - TAB_THICKNESS / 2
+HOLE_DEPTH = SHELL_HEIGHT + 2 * WALL_THICKNESS
+
+body = s3d.cylinder("shell", 2 * OUTER_RADIUS, SHELL_HEIGHT)
+s3d.fillet(body, FILLET_RADIUS, edges="all")
+
+rib = s3d.tube("rib", 2 * OUTER_RADIUS, 2 * (OUTER_RADIUS - RIB_THICKNESS), RIB_HEIGHT)
+rib = s3d.at(rib, z=(SHELL_HEIGHT - RIB_HEIGHT) / 2)
+s3d.join(body, rib)
+
+tabs = s3d.at(s3d.box("tab", TAB_THICKNESS, TAB_WIDTH, TAB_HEIGHT), on=s3d.ring(2, TAB_RADIUS, start=0, angle=180), z=0)
+s3d.join(body, tabs)
+s3d.hole(body, CLEARANCE_HOLE_DIA, depth=HOLE_DEPTH, on=s3d.grid(2, 1, HOLE_SPACING))

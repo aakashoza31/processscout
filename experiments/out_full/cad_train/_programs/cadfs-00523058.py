@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+LENGTH = 2337
+WIDTH = 965.2
+THICKNESS = 19.05
+NOTCH_LENGTH = 500
+NOTCH_DEPTH = 265
+
+plate = s3d.extrude("stepped sheet", s3d.poly([(LENGTH / 2, -WIDTH / 2), (-LENGTH / 2, -WIDTH / 2), (-LENGTH / 2, WIDTH / 2), (LENGTH / 2 - NOTCH_LENGTH, WIDTH / 2), (LENGTH / 2 - NOTCH_LENGTH, WIDTH / 2 - NOTCH_DEPTH), (LENGTH / 2, WIDTH / 2 - NOTCH_DEPTH)]), THICKNESS)

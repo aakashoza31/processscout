@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+HEIGHT = 30.0
+BASE_FLANGE_DIAMETER = 100.0
+BASE_FLANGE_THICKNESS = 8.0
+WALL_THICKNESS = 2.0
+VENT_WIDTH = 6.0
+VENT_LENGTH = 20.0
+FILLET_RADIUS = 0.5
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 60.0
+MOUNT_HOLE_ROWS = 2
+MOUNT_HOLE_COLUMNS = 2
+
+flange = s3d.cylinder("Flange", BASE_FLANGE_DIAMETER, BASE_FLANGE_THICKNESS)
+housing = s3d.at(s3d.cylinder("Housing", OUTER_DIAMETER, HEIGHT), z=BASE_FLANGE_THICKNESS)
+body = s3d.join(housing, flange)
+s3d.fillet(body, FILLET_RADIUS, edges="top")
+body_cavity = s3d.at(s3d.cylinder("Body cavity", OUTER_DIAMETER - WALL_THICKNESS * 2, HEIGHT - WALL_THICKNESS * 2), z=BASE_FLANGE_THICKNESS + WALL_THICKNESS)
+s3d.cut(body, body_cavity)
+flange_cavity = s3d.at(s3d.cylinder("Flange cavity", BASE_FLANGE_DIAMETER - WALL_THICKNESS * 2, BASE_FLANGE_THICKNESS - WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(body, flange_cavity)
+vent = s3d.box("Vent cutter", VENT_WIDTH, VENT_LENGTH, WALL_THICKNESS * 2)
+vent = s3d.at(vent, x=OUTER_DIAMETER / 2 - WALL_THICKNESS, y=0, z=BASE_FLANGE_THICKNESS + HEIGHT / 2 - WALL_THICKNESS)
+s3d.cut(body, vent)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, depth=WALL_THICKNESS * 2, on=s3d.grid(MOUNT_HOLE_COLUMNS, MOUNT_HOLE_ROWS, MOUNT_HOLE_SPACING, MOUNT_HOLE_SPACING, on=body.face("bottom")))

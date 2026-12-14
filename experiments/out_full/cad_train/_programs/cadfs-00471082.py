@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+HALF_WIDTH = 355.6
+HALF_HEIGHT = 279.4
+OPENING_LEFT = -255.5875
+OPENING_RIGHT = 344.4875
+OPENING_BOTTOM = -228.6
+OPENING_TOP = 152.4
+DEPTH = 25.4
+
+outer = s3d.rect(2 * HALF_WIDTH, 2 * HALF_HEIGHT)
+opening = s3d.rect(OPENING_RIGHT - OPENING_LEFT, OPENING_TOP - OPENING_BOTTOM)
+frame = s3d.extrude("Frame", outer, DEPTH)
+s3d.pocket(frame, opening, depth=DEPTH, on=s3d.Frame(((OPENING_LEFT + OPENING_RIGHT) / 2, (OPENING_BOTTOM + OPENING_TOP) / 2, DEPTH)))

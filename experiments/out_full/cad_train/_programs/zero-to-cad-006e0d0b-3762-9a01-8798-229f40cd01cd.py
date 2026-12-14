@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 100.0
+FLANGE_THICKNESS = 8.0
+RECESSED_DIAMETER = 70.0
+RECESSED_DEPTH = 4.0
+COUNTERBORE_DIAMETER = 30.0
+COUNTERBORE_DEPTH = 6.0
+CHAMFER_DISTANCE = 1.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_PITCH = 80.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 20.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 3.0
+
+flange = s3d.cylinder("Flange", OUTER_DIAMETER, FLANGE_THICKNESS)
+ribs_x = s3d.at(s3d.box("Rib X", RIB_WIDTH, OUTER_DIAMETER - 2 * RIB_SPACING, FLANGE_THICKNESS), on=s3d.grid(5, 1, RIB_SPACING))
+ribs_y = s3d.at(s3d.box("Rib Y", OUTER_DIAMETER - 2 * RIB_SPACING, RIB_WIDTH, FLANGE_THICKNESS), on=s3d.grid(5, 1, RIB_SPACING).turn(rz=90))
+s3d.join(flange, ribs_x, ribs_y)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=FLANGE_THICKNESS - BOSS_HEIGHT)
+s3d.join(flange, boss)
+s3d.hole(flange, RECESSED_DIAMETER, on=flange.face("top"))
+s3d.hole(flange, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, MOUNT_HOLE_PITCH))

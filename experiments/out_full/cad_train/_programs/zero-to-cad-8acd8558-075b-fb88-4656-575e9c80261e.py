@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30.0
+KNOB_HEIGHT = 20.0
+HOLE_RADIUS = 5.0
+SKIRT_HEIGHT = 5.0
+SKIRT_THICKNESS = 3.0
+RIB_WIDTH = 2.0
+RIB_COUNT = 8
+CHAMFER_DISTANCE = 1.0
+PLATE_WIDTH = 12.0
+PLATE_DEPTH = 6.0
+PLATE_HEIGHT = 2.0
+SKIRT_OVERLAP = 0.2
+SKIRT_BOTTOM = KNOB_HEIGHT - SKIRT_OVERLAP
+SLOT_DEPTH = SKIRT_HEIGHT + 2.0
+SLOT_HEIGHT = SKIRT_THICKNESS + 2.0
+SLOT_CENTER_RADIUS = OUTER_RADIUS + SKIRT_THICKNESS / 2
+SLOT_CENTER_Z = SKIRT_BOTTOM + SLOT_HEIGHT / 2
+PLATE_CENTER_Z = KNOB_HEIGHT - PLATE_HEIGHT / 4
+PLATE_BOTTOM = PLATE_CENTER_Z - PLATE_HEIGHT / 2
+
+base = s3d.cylinder("Knob", OUTER_RADIUS * 2, KNOB_HEIGHT)
+skirt = s3d.tube("Skirt", (OUTER_RADIUS + SKIRT_THICKNESS) * 2, OUTER_RADIUS * 2, SKIRT_HEIGHT)
+skirt = s3d.at(skirt, z=SKIRT_BOTTOM)
+slot = s3d.extrude("Skirt slot cutter", s3d.rect(RIB_WIDTH, SLOT_DEPTH), SLOT_HEIGHT, both=True)
+slot = s3d.at(slot, on=s3d.ring(RIB_COUNT, SLOT_CENTER_RADIUS).move(z=SLOT_CENTER_Z))
+skirt = s3d.cut(skirt, slot)
+base = s3d.join(base, skirt)
+s3d.hole(base, HOLE_RADIUS * 2)
+plate = s3d.extrude("Top plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, chamfer=CHAMFER_DISTANCE), PLATE_HEIGHT)
+plate = s3d.at(plate, z=PLATE_BOTTOM)
+base = s3d.join(base, plate)

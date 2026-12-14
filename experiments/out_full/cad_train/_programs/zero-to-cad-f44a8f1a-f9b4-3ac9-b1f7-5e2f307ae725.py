@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 5.0
+RIB_LENGTH = PLATE_LENGTH - 20.0
+RIB_BASE_WIDTH = 15.0
+RIB_TOP_WIDTH = 8.0
+RIB_HEIGHT1 = 5.0
+RIB_HEIGHT2 = 8.0
+FILLET_RADIUS = 0.7
+CHAMFER_DISTANCE = 0.8
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 30.0
+HOLE_OFFSET_Y = 20.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 20.0
+SLOT_OFFSET_Y = -HOLE_OFFSET_Y
+POCKET_WIDTH = 20.0
+POCKET_HEIGHT = 20.0
+POCKET_DEPTH = 2.0
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_DISTANCE), PLATE_THICKNESS)
+base_rib = s3d.at(s3d.extrude("base rib", s3d.rect(RIB_LENGTH, RIB_BASE_WIDTH, r=FILLET_RADIUS), RIB_HEIGHT1), z=PLATE_THICKNESS)
+top_rib = s3d.at(s3d.extrude("top rib", s3d.rect(RIB_LENGTH, RIB_TOP_WIDTH, r=FILLET_RADIUS), RIB_HEIGHT2), z=PLATE_THICKNESS + RIB_HEIGHT1)
+s3d.join(plate, base_rib, top_rib)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING).move(y=HOLE_OFFSET_Y))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING).move(y=-HOLE_OFFSET_Y))
+s3d.pocket(plate, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=plate.face("top"))
+s3d.cut(plate, s3d.at(s3d.box("slot cutter", SLOT_LENGTH, SLOT_WIDTH, PLATE_THICKNESS), y=SLOT_OFFSET_Y))

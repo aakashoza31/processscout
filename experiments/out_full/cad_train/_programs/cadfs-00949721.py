@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+HALF_WIDTH = 76.2
+PROFILE_DEPTH = 63.4238
+END_OFFSET = 25.4
+EXTRUSION_DEPTH = 1342.9996
+OUTER_RADIUS = 7.874
+HALF_INNER_WIDTH = 53.98
+INNER_ARC_X = 63.12
+INNER_ARC_Y = 15.57
+OUTER_ARC_X = 70.65
+OUTER_ARC_Y = 58.76
+
+profile = s3d.poly([
+    (-HALF_WIDTH, PROFILE_DEPTH), (HALF_WIDTH, PROFILE_DEPTH), (HALF_WIDTH, 0),
+    s3d.arc(center=(HALF_WIDTH-OUTER_RADIUS, 0), r=OUTER_RADIUS, start=0, end=-90),
+    (INNER_ARC_X, PROFILE_DEPTH-INNER_ARC_Y),
+    s3d.arc(center=(HALF_INNER_WIDTH, PROFILE_DEPTH-OUTER_RADIUS), r=OUTER_RADIUS, start=-90, end=-180),
+    (-HALF_INNER_WIDTH, PROFILE_DEPTH-OUTER_RADIUS),
+    s3d.arc(center=(-HALF_INNER_WIDTH, PROFILE_DEPTH-OUTER_RADIUS), r=OUTER_RADIUS, start=-180, end=-270),
+    (-INNER_ARC_X, PROFILE_DEPTH-INNER_ARC_Y),
+    s3d.arc(center=(-HALF_WIDTH+OUTER_RADIUS, 0), r=OUTER_RADIUS, start=-90, end=-180),
+])
+rail = s3d.extrude("ParametricRail", profile, EXTRUSION_DEPTH, both=True)
+rail = s3d.at(rail, rx=90, rz=90)
+rail = s3d.at(rail, z=0)

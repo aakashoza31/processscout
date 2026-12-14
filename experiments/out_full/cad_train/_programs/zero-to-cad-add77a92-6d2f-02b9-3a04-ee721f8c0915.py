@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+LENGTH = 80
+WIDTH = 40
+BASE_THICKNESS = 7
+UPRIGHT_WIDTH = 12
+UPRIGHT_DEPTH = 7
+UPRIGHT_HEIGHT = 50
+
+base = s3d.box("base", LENGTH, WIDTH, BASE_THICKNESS)
+upright = s3d.at(s3d.box("upright", UPRIGHT_WIDTH, UPRIGHT_DEPTH, UPRIGHT_HEIGHT), x=-LENGTH / 2 + UPRIGHT_WIDTH / 2, y=0, z=BASE_THICKNESS)
+s3d.join(base, upright)

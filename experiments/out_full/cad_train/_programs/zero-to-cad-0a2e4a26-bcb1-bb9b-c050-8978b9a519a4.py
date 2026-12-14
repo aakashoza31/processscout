@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+BAR_LENGTH = 80.0
+BAR_WIDTH = 30.0
+BAR_HEIGHT = 10.0
+CORNER_FILLET = 2.0
+CBORE_POSITION = 20.0
+CBORE_DIAMETER = 4.0
+CBORE_COUNTERBORE_DIAMETER = 7.0
+CBORE_DEPTH = 5.0
+NOTCH_WIDTH = 12.0
+NOTCH_HEIGHT = 6.0
+NOTCH_OFFSET = 15.0
+NOTCH_DEPTH = 12.0
+ARC_CX = 16.0
+ARC_CY = 14.0
+ARC_R = math.sqrt(ARC_CX**2 + ARC_CY**2)
+ARC_START = math.degrees(math.atan2(BAR_WIDTH-ARC_CY, CORNER_FILLET-ARC_CX))
+ARC_END = math.degrees(math.atan2(-ARC_CY, -ARC_CX)) + 360.0
+X_SHIFT = (BAR_LENGTH + (ARC_CX + ARC_R)) / 2.0
+Y_SHIFT = BAR_WIDTH / 2.0
+bar = s3d.extrude("Bar", s3d.poly([(0.0, 0.0), (BAR_LENGTH, 0.0), (BAR_LENGTH, BAR_WIDTH), (CORNER_FILLET, BAR_WIDTH), s3d.arc(center=(ARC_CX, ARC_CY), r=ARC_R, start=ARC_START, end=ARC_END)]), BAR_HEIGHT)
+bar = s3d.at(bar, x=-X_SHIFT, y=-Y_SHIFT)
+notch = s3d.box("Notch cutter", NOTCH_WIDTH, NOTCH_DEPTH, NOTCH_HEIGHT)
+notch = s3d.at(notch, x=NOTCH_OFFSET-X_SHIFT, y=BAR_WIDTH/2-NOTCH_DEPTH/2, z=(BAR_HEIGHT-NOTCH_HEIGHT)/2)
+bar = s3d.cut(bar, notch)
+s3d.hole(bar, CBORE_DIAMETER, depth=BAR_HEIGHT, cbore=(CBORE_COUNTERBORE_DIAMETER, CBORE_DEPTH), on=(CBORE_POSITION-X_SHIFT, 0, BAR_HEIGHT))
+s3d.chamfer(bar, CORNER_FILLET, angle=30, edges="top")

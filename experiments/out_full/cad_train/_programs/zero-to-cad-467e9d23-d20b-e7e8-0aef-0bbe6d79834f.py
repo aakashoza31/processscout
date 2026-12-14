@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40.0
+WALL_THICKNESS = 3.0
+BASE_HEIGHT = 20.0
+RIB_WIDTH = 6.0
+RIB_DEPTH = 3.0
+RIB_HEIGHT = 4.0
+RIB_SPACING_X = 15.0
+RIB_SPACING_Y = 20.0
+RIB_ROWS = 2
+RIB_COLS = 3
+HOLE_DIAMETER = 5.0
+CBORE_DIAMETER = 8.0
+CBORE_DEPTH = 4.0
+CHAMFER_DISTANCE = 1.0
+
+base = s3d.cylinder("base", 2 * OUTER_RADIUS, BASE_HEIGHT)
+cavity = s3d.at(s3d.cylinder("cavity", 2 * (OUTER_RADIUS - WALL_THICKNESS), BASE_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(base, cavity)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(2, OUTER_RADIUS - WALL_THICKNESS - 5.0, start=0, angle=180), cbore=(CBORE_DIAMETER, CBORE_DEPTH))
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), on=s3d.grid(RIB_COLS, RIB_ROWS, RIB_SPACING_X, RIB_SPACING_Y), z=BASE_HEIGHT)
+s3d.join(base, ribs)

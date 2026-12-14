@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 250 * 2
+OUTER_HEIGHT = 150 * 2
+DEPTH = 220
+WALL_THICKNESS = 12
+INNER_WIDTH = 244 * 2
+RIB_HEIGHT = 6 * 2
+RIB_DEPTH = 208
+
+body = s3d.box("Body", OUTER_WIDTH, OUTER_HEIGHT, DEPTH)
+rib = s3d.box("InternalRib", INNER_WIDTH, RIB_HEIGHT, RIB_DEPTH)

@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_SIZE = 80
+BLOCK_HEIGHT = 80
+NOTCH_WIDTH = 15
+WALL_THICKNESS = 5
+BOSS_DIAMETER = 20
+BOSS_HEIGHT = BLOCK_HEIGHT
+PORT_DIAMETER = 12
+PORT_OFFSET_RADIUS = OUTER_SIZE / 4
+CHAMFER_SIZE = 2
+
+body = s3d.extrude("body", s3d.poly([(-OUTER_SIZE / 2, -OUTER_SIZE / 2), (OUTER_SIZE / 2, -OUTER_SIZE / 2), (OUTER_SIZE / 2, OUTER_SIZE / 2), (OUTER_SIZE / 2 - NOTCH_WIDTH, OUTER_SIZE / 2), (OUTER_SIZE / 2 - NOTCH_WIDTH, OUTER_SIZE / 2 - NOTCH_WIDTH), (-OUTER_SIZE / 2, OUTER_SIZE / 2 - NOTCH_WIDTH)]), BLOCK_HEIGHT)
+s3d.chamfer(body, CHAMFER_SIZE, angle=10)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=0)
+s3d.join(body, boss)
+ports = s3d.ring(3, PORT_OFFSET_RADIUS).turn(rx=90)
+s3d.hole(body, PORT_DIAMETER, depth=OUTER_SIZE + WALL_THICKNESS * 2, on=ports)

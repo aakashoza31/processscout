@@ -1,0 +1,34 @@
+import sand3d as s3d
+
+ENCLOSURE_LENGTH = 80.0
+ENCLOSURE_WIDTH = 50.0
+ENCLOSURE_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+CHAMFER_SIZE = 0.5
+VENT_HOLE_DIAMETER = 3.0
+VENT_HOLE_SPACING = 8.0
+VENT_ROWS = 2
+VENT_COLUMNS = 5
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING_X = 40.0
+MOUNT_HOLE_SPACING_Y = 20.0
+CABLE_SLOT_WIDTH = 10.0
+CABLE_SLOT_HEIGHT = 20.0
+CENTRAL_CUTOUT_DIAMETER = 12.0 * 2.0
+BOOLEAN_EXTENSION = ENCLOSURE_HEIGHT
+
+base = s3d.box("Enclosure", ENCLOSURE_LENGTH, ENCLOSURE_WIDTH, ENCLOSURE_HEIGHT)
+s3d.hole(base, CENTRAL_CUTOUT_DIAMETER, depth=ENCLOSURE_HEIGHT)
+slot_depth = WALL_THICKNESS + BOOLEAN_EXTENSION
+slot = s3d.box("Cable slot", slot_depth, CABLE_SLOT_WIDTH, CABLE_SLOT_HEIGHT)
+slot = s3d.at(slot, x=-ENCLOSURE_LENGTH / 2.0 + slot_depth / 2.0 - BOOLEAN_EXTENSION / 2.0, z=(ENCLOSURE_HEIGHT - CABLE_SLOT_HEIGHT) / 2.0)
+s3d.cut(base, slot)
+vent_depth = WALL_THICKNESS + BOOLEAN_EXTENSION
+vent_y = ENCLOSURE_WIDTH / 2.0 + vent_depth / 2.0 - BOOLEAN_EXTENSION / 2.0
+vent_frames = s3d.grid(VENT_COLUMNS, 1, VENT_HOLE_SPACING, 0).move(y=vent_y, z=ENCLOSURE_HEIGHT / 2.0 - VENT_HOLE_SPACING / 2.0) + s3d.grid(VENT_COLUMNS, 1, VENT_HOLE_SPACING, 0).move(y=vent_y, z=ENCLOSURE_HEIGHT / 2.0 + VENT_HOLE_SPACING / 2.0)
+vent_tool = s3d.cylinder("Vent tool", VENT_HOLE_DIAMETER, vent_depth)
+vent_tool = s3d.at(vent_tool, rx=90)
+s3d.cut(base, s3d.at(vent_tool, on=vent_frames))
+mount_frames = s3d.grid(2, 2, MOUNT_HOLE_SPACING_X, MOUNT_HOLE_SPACING_Y).move(z=ENCLOSURE_HEIGHT / 2.0)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=mount_frames)
+s3d.chamfer(base, CHAMFER_SIZE, edges="bottom", angle=45)

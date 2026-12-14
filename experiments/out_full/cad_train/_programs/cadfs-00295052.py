@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+HALF_WIDTH = 10.15
+HALF_HEIGHT = 10.25
+CORNER_X = 7.3
+CORNER_Y = 6.96
+LOBE_X = 10.595
+LOBE_HALF_HEIGHT = 2.315
+LOBE_OUTER_X = 12.91
+HEAD_DEPTH = 10
+SHAFT_RADIUS = 7.625
+SHAFT_LENGTH = 21
+OVERLAP = 0.01
+
+profile = s3d.poly([
+    (-HALF_WIDTH, CORNER_Y),
+    (-CORNER_X, HALF_HEIGHT),
+    (CORNER_X, HALF_HEIGHT),
+    (HALF_WIDTH, CORNER_Y),
+    (HALF_WIDTH, LOBE_HALF_HEIGHT),
+    (LOBE_X, LOBE_HALF_HEIGHT),
+    s3d.arc(center=(LOBE_X, 0), r=LOBE_HALF_HEIGHT, start=90, end=-90),
+    (HALF_WIDTH, -LOBE_HALF_HEIGHT),
+    (HALF_WIDTH, -CORNER_Y),
+    (CORNER_X, -HALF_HEIGHT),
+    (-CORNER_X, -HALF_HEIGHT),
+    (-HALF_WIDTH, -CORNER_Y),
+    (-HALF_WIDTH, -LOBE_HALF_HEIGHT),
+    (-LOBE_X, -LOBE_HALF_HEIGHT),
+    s3d.arc(center=(-LOBE_X, 0), r=LOBE_HALF_HEIGHT, start=270, end=90),
+    (-HALF_WIDTH, LOBE_HALF_HEIGHT),
+])
+head = s3d.extrude("Head", profile, HEAD_DEPTH)
+shaft = s3d.at(s3d.cylinder("Shaft", 2 * SHAFT_RADIUS, SHAFT_LENGTH + OVERLAP), z=HEAD_DEPTH - OVERLAP)
+s3d.join(head, shaft)

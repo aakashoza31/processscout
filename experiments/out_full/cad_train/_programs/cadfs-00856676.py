@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 400.0
+RAIL_OFFSET = 25.0
+HALF_WEB_WIDTH = 6.0
+HALF_LIP_WIDTH = 9.0
+WEB_TOP = 0.0
+LIP_TOP = 2.0
+LIP_BOTTOM = -2.0
+WEB_BOTTOM = -2.5
+HOLE_RADIUS = 1.6
+HOLE_FIRST = -15.0
+HOLE_PITCH = 39.0
+HOLE_COUNT = 10
+HOLE_CUT_DEPTH = 25.0
+
+rail = s3d.at(s3d.extrude("Rail", s3d.poly([
+    (0.0, WEB_TOP),
+    (-HALF_WEB_WIDTH, WEB_TOP),
+    (-HALF_WEB_WIDTH, LIP_TOP),
+    (-HALF_LIP_WIDTH, LIP_TOP),
+    (-HALF_LIP_WIDTH, LIP_BOTTOM),
+    (-4.0, LIP_BOTTOM),
+    (-4.0, WEB_BOTTOM),
+    (0.0, WEB_BOTTOM),
+    (4.0, WEB_BOTTOM),
+    (4.0, LIP_BOTTOM),
+    (HALF_LIP_WIDTH, LIP_BOTTOM),
+    (HALF_LIP_WIDTH, LIP_TOP),
+    (HALF_WEB_WIDTH, LIP_TOP),
+    (HALF_WEB_WIDTH, WEB_TOP),
+]), RAIL_LENGTH, both=True), rx=90, z=2.5)
+s3d.hole(rail, HOLE_RADIUS * 2, depth=HOLE_CUT_DEPTH, on=s3d.grid(1, HOLE_COUNT, 0, HOLE_PITCH).move(y=HOLE_FIRST - (HOLE_COUNT - 1) * HOLE_PITCH / 2, z=2.5))

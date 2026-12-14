@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_THICKNESS = 10.0
+SLOT_SIDE = 6.0
+SLOT_COUNT = 5
+SLOT_SPACING = 12.0
+SLOT_OFFSET_Y = 0.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 5.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_OFFSET_X = 20.0
+MOUNT_HOLE_OFFSET_Y = 15.0
+EDGE_CHAMFER = 1.0
+RIB_HEIGHT = 4.0
+RIB_THICKNESS = 3.0
+
+base = s3d.at(s3d.extrude("Base", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, chamfer=EDGE_CHAMFER), BLOCK_THICKNESS), x=-RIB_THICKNESS / 4.0, z=RIB_HEIGHT / 2.0)
+slots = s3d.extrude("Slots", s3d.polygon(5, SLOT_SIDE), BLOCK_THICKNESS + BOSS_HEIGHT + 2.0)
+s3d.cut(base, s3d.at(slots, on=s3d.grid(SLOT_COUNT, 1, SLOT_SPACING).move(x=-RIB_THICKNESS / 4.0, y=SLOT_OFFSET_Y), z=-1.0))
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), x=-RIB_THICKNESS / 4.0, z=BLOCK_THICKNESS + RIB_HEIGHT / 2.0)
+s3d.join(base, boss)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, 2 * MOUNT_HOLE_OFFSET_X, 2 * MOUNT_HOLE_OFFSET_Y).move(x=-RIB_THICKNESS / 4.0))
+rib = s3d.at(s3d.box("SideRib", RIB_THICKNESS, BLOCK_THICKNESS, RIB_HEIGHT), x=BLOCK_LENGTH / 2.0 - RIB_THICKNESS / 4.0)
+s3d.join(base, rib)

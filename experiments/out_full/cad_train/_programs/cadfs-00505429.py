@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+HALF_WIDTH = 101.6
+LOWER_DEPTH = 101.6
+ARC_MID_HEIGHT = 127.0
+THICKNESS = 50.8
+HOLE_CENTER_Y = 63.5
+HOLE_RADIUS = 12.7
+
+ARC_CENTER_Y = (ARC_MID_HEIGHT + HALF_WIDTH - HALF_WIDTH ** 2 / (ARC_MID_HEIGHT - HALF_WIDTH)) / 2
+ARC_RADIUS = math.sqrt(HALF_WIDTH ** 2 + (HALF_WIDTH - ARC_CENTER_Y) ** 2)
+RIGHT_ARC_ANGLE = math.degrees(math.atan2(HALF_WIDTH - ARC_CENTER_Y, HALF_WIDTH))
+LEFT_ARC_ANGLE = 180 - RIGHT_ARC_ANGLE
+
+profile = s3d.poly([
+    (-HALF_WIDTH, -LOWER_DEPTH),
+    (HALF_WIDTH, -LOWER_DEPTH),
+    (HALF_WIDTH, HALF_WIDTH),
+    s3d.arc(center=(0, ARC_CENTER_Y), r=ARC_RADIUS, start=RIGHT_ARC_ANGLE, end=LEFT_ARC_ANGLE),
+])
+part = s3d.extrude("Part", profile, THICKNESS)
+s3d.hole(part, HOLE_RADIUS * 2, on=(0, HOLE_CENTER_Y))

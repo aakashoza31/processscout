@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 7.5
+TOP_OPENING_RADIUS = 4.75
+HEIGHT = 20
+SEGMENT_COUNT = 96
+
+bore = s3d.revolve("Tapered_bore", [(TOP_OPENING_RADIUS, HEIGHT), (OUTER_RADIUS, HEIGHT), (OUTER_RADIUS, 0), (OUTER_RADIUS, 0)])

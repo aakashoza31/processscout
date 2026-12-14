@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 8.0
+BOSS_RADIUS = 10.0
+BOSS_HEIGHT = 20.0
+HEX_FLAT_DISTANCE = 6.0
+HEX_DEPTH = 8.0
+CHAMFER_DIST = 1.5
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 40.0
+RIB_WIDTH = 4.0
+RIB_DEPTH = 3.0
+RIB_SPACING = 20.0
+
+base = s3d.at(s3d.box("base", ARM_WIDTH, ARM_LENGTH, ARM_THICKNESS), z=RIB_DEPTH)
+rib = s3d.box("rib", RIB_WIDTH, ARM_LENGTH - 2 * RIB_SPACING, RIB_DEPTH)
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=RIB_DEPTH)
+s3d.chamfer(boss, CHAMFER_DIST, edges="top")
+s3d.join(base, boss, rib)

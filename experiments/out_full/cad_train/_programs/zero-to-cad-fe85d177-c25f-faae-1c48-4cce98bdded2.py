@@ -1,0 +1,31 @@
+import sand3d as s3d
+import math
+
+GEAR_DIAMETER = 80.0
+GEAR_WIDTH = 30.0
+TOOTH_COUNT = 20
+TOOTH_WIDTH = 3.0
+TOOTH_DEPTH = 5.0
+SHAFT_DIAMETER_BOTTOM = 20.0
+SHAFT_DIAMETER_TOP = 12.0
+TAPER_LENGTH = 25.0
+SET_SCREW_DIAMETER = 5.0
+SET_SCREW_COUNTERBORE_DIA = 9.0
+SET_SCREW_COUNTERBORE_DEPTH = 8.0
+SET_SCREW_OFFSET = 5.0
+SET_SCREW_ANGLE_DEG = 45.0
+BOLT_HOLE_DIA = 6.0
+BOLT_HOLE_RADIUS = GEAR_DIAMETER / 2 - 10.0
+BOLT_HOLE_COUNT = 4
+CHAMFER_SIZE = 1.0
+
+result = s3d.cylinder("gear", GEAR_DIAMETER, GEAR_WIDTH)
+tooth_tool = s3d.extrude("tooth root cutter", s3d.rect(TOOTH_WIDTH, GEAR_WIDTH), TOOTH_DEPTH)
+s3d.cut(result, s3d.at(tooth_tool, on=s3d.ring(TOOTH_COUNT, GEAR_DIAMETER / 2 - TOOTH_DEPTH / 2)))
+shaft = s3d.at(s3d.cone("tapered shaft", SHAFT_DIAMETER_TOP, TAPER_LENGTH, d2=SHAFT_DIAMETER_BOTTOM), z=-TAPER_LENGTH)
+s3d.join(result, shaft)
+set_x = (SHAFT_DIAMETER_TOP / 2 + SET_SCREW_OFFSET) * math.cos(math.radians(SET_SCREW_ANGLE_DEG))
+set_y = (SHAFT_DIAMETER_TOP / 2 + SET_SCREW_OFFSET) * math.sin(math.radians(SET_SCREW_ANGLE_DEG))
+s3d.hole(result, SET_SCREW_DIAMETER, on=(set_x, set_y), cbore=(SET_SCREW_COUNTERBORE_DIA, SET_SCREW_COUNTERBORE_DEPTH))
+s3d.hole(result, BOLT_HOLE_DIA, on=s3d.ring(BOLT_HOLE_COUNT, BOLT_HOLE_RADIUS))
+s3d.chamfer(result, CHAMFER_SIZE, angle=30)

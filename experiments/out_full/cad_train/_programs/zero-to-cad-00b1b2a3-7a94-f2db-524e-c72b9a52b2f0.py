@@ -1,0 +1,33 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 90.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 6.0
+RIB_WIDTH = 30.0
+RIB_THICKNESS = 12.0
+RIB_HEIGHT = 8.0
+RIB_FILLET_RADIUS = 1.5
+HOLE_DIAMETER = 6.0
+HOLE_OFFSET = 10.0
+CHAMFER_DISTANCE = 1.0
+STIFFENER_WIDTH = 6.0
+STIFFENER_THICKNESS = 3.0
+STIFFENER_HEIGHT = 8.0
+POCKET_DEPTH = 4.0
+POCKET_MARGIN = 12.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 20.0
+CUTTER_EXTRA = PLATE_THICKNESS + RIB_HEIGHT
+CUTTER_DEPTH = PLATE_THICKNESS + RIB_HEIGHT + CUTTER_EXTRA
+
+plate = s3d.extrude("base", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_DISTANCE), PLATE_THICKNESS)
+rib = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), z=PLATE_THICKNESS)
+s3d.fillet(rib, RIB_FILLET_RADIUS, edges="top")
+s3d.join(plate, rib)
+s3d.hole(plate, HOLE_DIAMETER, depth=CUTTER_DEPTH, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_OFFSET, PLATE_WIDTH - 2 * HOLE_OFFSET))
+stiffener = s3d.at(s3d.box("stiffener", STIFFENER_WIDTH, STIFFENER_THICKNESS, STIFFENER_HEIGHT), x=-PLATE_LENGTH / 2 + STIFFENER_WIDTH / 2, y=PLATE_WIDTH / 2 - STIFFENER_THICKNESS / 2)
+s3d.join(plate, stiffener, s3d.transform(s3d.copy(stiffener), mirror="y"))
+pocket_tool = s3d.at(s3d.box("underside pocket cutter", PLATE_LENGTH - 2 * POCKET_MARGIN, PLATE_WIDTH - 2 * POCKET_MARGIN, POCKET_DEPTH), z=0)
+s3d.cut(plate, pocket_tool)
+slot = s3d.at(s3d.box("slot tool", SLOT_LENGTH, CUTTER_DEPTH, SLOT_WIDTH), z=(PLATE_THICKNESS - SLOT_WIDTH) / 2, y=PLATE_WIDTH / 2 - CUTTER_DEPTH / 2)
+s3d.cut(plate, slot, s3d.transform(s3d.copy(slot), mirror="y"))

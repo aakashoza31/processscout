@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+TOTAL_HEIGHT = 80.0
+STEP_HEIGHT = 5.0
+SPINE_WIDTH = 15.0
+SPINE_THICKNESS = 10.0
+HEAD_WIDTH = 60.0
+HEAD_THICKNESS = 30.0
+GROWTH_FACTOR = 1.25
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 12.0
+CHAMFER_SIZE = 1.0
+
+body = s3d.loft("Model",
+    s3d.at(s3d.rect(SPINE_WIDTH, SPINE_THICKNESS, chamfer=CHAMFER_SIZE), z=0),
+    s3d.at(s3d.rect(SPINE_WIDTH, SPINE_THICKNESS, chamfer=CHAMFER_SIZE), z=STEP_HEIGHT),
+    s3d.at(s3d.rect(SPINE_WIDTH * GROWTH_FACTOR, SPINE_THICKNESS * GROWTH_FACTOR, chamfer=CHAMFER_SIZE), z=10),
+    s3d.at(s3d.rect(SPINE_WIDTH * GROWTH_FACTOR**2, SPINE_THICKNESS * GROWTH_FACTOR**2, chamfer=CHAMFER_SIZE), z=15),
+    s3d.at(s3d.rect(SPINE_WIDTH * GROWTH_FACTOR**3, SPINE_THICKNESS * GROWTH_FACTOR**3, chamfer=CHAMFER_SIZE), z=20),
+    s3d.at(s3d.rect(SPINE_WIDTH * GROWTH_FACTOR**4, SPINE_THICKNESS * GROWTH_FACTOR**4, chamfer=CHAMFER_SIZE), z=25),
+    s3d.at(s3d.rect(SPINE_WIDTH * GROWTH_FACTOR**5, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=30),
+    s3d.at(s3d.rect(SPINE_WIDTH * GROWTH_FACTOR**6, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=35),
+    s3d.at(s3d.rect(HEAD_WIDTH, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=40),
+    s3d.at(s3d.rect(HEAD_WIDTH, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=45),
+    s3d.at(s3d.rect(HEAD_WIDTH, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=50),
+    s3d.at(s3d.rect(HEAD_WIDTH, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=55),
+    s3d.at(s3d.rect(HEAD_WIDTH, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=60),
+    s3d.at(s3d.rect(HEAD_WIDTH, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=65),
+    s3d.at(s3d.rect(HEAD_WIDTH, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=70),
+    s3d.at(s3d.rect(HEAD_WIDTH, HEAD_THICKNESS, chamfer=CHAMFER_SIZE), z=75), follow=False)
+s3d.hole(body, 6.0, on=(0, 0))
+s3d.hole(body, HOLE_DIAMETER, on=s3d.grid(4, 1, HOLE_SPACING))

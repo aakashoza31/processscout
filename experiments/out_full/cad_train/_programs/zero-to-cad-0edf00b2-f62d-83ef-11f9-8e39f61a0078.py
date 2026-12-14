@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+CLAMP_LENGTH = 70
+BASE_WIDTH = 60
+BASE_HEIGHT = 30
+TOP_WIDTH = 40
+TOP_HEIGHT = 20
+RIB_THICKNESS = 5
+RIB_HEIGHT = 25
+RIB_WIDTH = 10
+FILLET_RADIUS = 2
+BLIND_HOLE_DIA = 4
+BLIND_HOLE_DEPTH = 8
+HOLE_SPACING_X = 20
+HOLE_SPACING_Y = 12
+
+body = s3d.loft("ClampBody",
+    s3d.at(s3d.rect(BASE_WIDTH, BASE_HEIGHT), z=0),
+    s3d.at(s3d.rect(TOP_WIDTH, TOP_HEIGHT), z=CLAMP_LENGTH))
+rib = s3d.extrude("Rib", s3d.rect(RIB_THICKNESS, RIB_HEIGHT, r=FILLET_RADIUS), RIB_WIDTH)
+rib = s3d.at(rib, z=CLAMP_LENGTH)
+s3d.join(body, rib)

@@ -1,0 +1,33 @@
+import sand3d as s3d
+BLOCK_WIDTH = 70.0
+BLOCK_DEPTH = 30.0
+BLOCK_HEIGHT = 10.0
+GROOVE_BOTTOM_WIDTH = 8.0
+GROOVE_TOP_WIDTH = 14.0
+GROOVE_DEPTH = 6.0
+GROOVE_LENGTH = 25.0
+PILOT_HOLE_DIAMETER = 3.0
+CBORE_POSITIONS = [20.0, 50.0]
+CBORE_HOLE_DIAMETER = 3.2
+CBORE_DIAMETER = 5.0
+CBORE_DEPTH = 4.0
+FILLET_RADIUS = 1.0
+RIB_WIDTH = 20.0
+RIB_LENGTH = 5.0
+RIB_HEIGHT = 2.0
+POCKET_WIDTH = 30.0
+POCKET_DEPTH = 5.0
+POCKET_CUT_DEPTH = 3.0
+CHAMFER_DISTANCE = 0.5
+part = s3d.box("Part", BLOCK_WIDTH, BLOCK_DEPTH, BLOCK_HEIGHT)
+s3d.at(part, x=5.0)
+groove_profile = s3d.poly([(-GROOVE_BOTTOM_WIDTH/2, -GROOVE_LENGTH/2), (-GROOVE_TOP_WIDTH/2, GROOVE_LENGTH/2), (GROOVE_TOP_WIDTH/2, GROOVE_LENGTH/2), (GROOVE_BOTTOM_WIDTH/2, -GROOVE_LENGTH/2)])
+groove = s3d.extrude("Groove tool", groove_profile, GROOVE_DEPTH, on=s3d.Frame((40.0, 0, BLOCK_HEIGHT/2), normal=(-1, 0, 0), up=(0, 0, 1)))
+s3d.cut(part, groove)
+s3d.hole(part, PILOT_HOLE_DIAMETER, on=(-30.0, 0))
+s3d.hole(part, CBORE_HOLE_DIAMETER, cbore=(CBORE_DIAMETER, CBORE_DEPTH), on=[(-10.0, 0), (20.0, 0)])
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), x=-30.0, z=BLOCK_HEIGHT)
+s3d.join(part, rib)
+pocket_tool = s3d.at(s3d.box("Pocket tool", POCKET_WIDTH, POCKET_CUT_DEPTH + BLOCK_HEIGHT, POCKET_DEPTH), x=-30.0, y=-15.0 + (POCKET_CUT_DEPTH + BLOCK_HEIGHT)/2, z=0)
+s3d.cut(part, pocket_tool)
+s3d.chamfer(part, CHAMFER_DISTANCE, edges="all", angle=30)

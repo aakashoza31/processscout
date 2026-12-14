@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 8.0
+SEAT_DIAMETER = 30.0
+SEAT_DEPTH = 6.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 60.0
+CHAMFER_SIZE = 1.0
+COUNTERBORE_RADIUS = 3.0
+COUNTERBORE_OUTER = 6.0
+COUNTERBORE_DEPTH = 2.0
+CORNER_PADDING = 15.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_SIZE), PLATE_THICKNESS)
+plate = s3d.at(plate, z=-PLATE_THICKNESS / 2)
+plate = s3d.cut(plate,
+    s3d.at(s3d.box("Horizontal slot", SLOT_LENGTH, SLOT_WIDTH, PLATE_THICKNESS / 2), z=-PLATE_THICKNESS / 2),
+    s3d.at(s3d.box("Vertical slot", SLOT_WIDTH, SLOT_LENGTH, PLATE_THICKNESS / 2), z=-PLATE_THICKNESS / 2))
+s3d.hole(plate, SEAT_DIAMETER)
+mounting_points = s3d.grid(2, 2, PLATE_LENGTH - 2 * CORNER_PADDING, PLATE_WIDTH - 2 * CORNER_PADDING)
+s3d.hole(plate, COUNTERBORE_RADIUS * 2, on=mounting_points, cbore=(COUNTERBORE_OUTER * 2, COUNTERBORE_DEPTH))

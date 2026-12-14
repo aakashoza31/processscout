@@ -1,0 +1,21 @@
+import sand3d as s3d
+import math
+
+FLANGE_SIZE = 80
+FLANGE_THICKNESS = 10
+CAVITY_WIDTH = 40
+HOLE_DIAMETER = 8
+HOLE_SPACING = 30
+CHAMFER_ANGLE = 30
+CHAMFER_DIST = FLANGE_THICKNESS * math.tan(math.radians(CHAMFER_ANGLE))
+RIM_CLEARANCE = 5
+RIB_WIDTH = 5
+RIB_THICKNESS = 2
+BOSS_DIAMETER = 20
+BOSS_HEIGHT = 5
+
+flange = s3d.extrude("flange", s3d.rect(FLANGE_SIZE, FLANGE_SIZE, chamfer=CHAMFER_DIST), FLANGE_THICKNESS)
+rib_x = s3d.at(s3d.box("rib_x", FLANGE_SIZE - 2 * RIM_CLEARANCE, RIB_WIDTH, RIB_THICKNESS), z=-RIB_THICKNESS)
+rib_y = s3d.at(s3d.box("rib_y", RIB_WIDTH, FLANGE_SIZE - 2 * RIM_CLEARANCE, RIB_THICKNESS), z=-RIB_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=-BOSS_HEIGHT)
+s3d.join(flange, rib_x, rib_y, boss)

@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+BASE_RADIUS = 40
+BASE_THICKNESS = 5
+HOLE_DIAMETER = 20
+KEYWAY_WIDTH = 12
+KEYWAY_LENGTH = 10
+KEYWAY_X = BASE_RADIUS - KEYWAY_WIDTH / 2
+
+part = s3d.cylinder("part", BASE_RADIUS * 2, BASE_THICKNESS)
+s3d.hole(part, HOLE_DIAMETER)
+keyway = s3d.at(s3d.box("keyway", KEYWAY_WIDTH, KEYWAY_LENGTH, BASE_THICKNESS / 2), x=KEYWAY_X)
+s3d.cut(part, keyway)

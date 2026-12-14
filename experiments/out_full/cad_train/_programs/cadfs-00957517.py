@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+HALF_WIDTH = 6.0
+TOP_END_Y = 9.8
+TOP_MID_Y = 7.59
+BOTTOM_END_Y = -9.63
+BOTTOM_MID_Y = -7.41
+BODY_DEPTH = 12.0
+BODY_OFFSET = 25.0
+GROOVE_RADIUS = 10.0
+GROOVE_CENTER_Y = 16.84
+GROOVE_DEPTH = 10.0
+SLOT_WIDTH = 5.0
+SLOT_HEIGHT = 2.0
+SLOT_TOP_Y = -4.63
+SLOT_BOTTOM_Y = -6.63
+SLOT_CENTER_Z1 = 28.0
+SLOT_CENTER_Z2 = 34.0
+
+TOP_ARC_CENTER_Y = 16.84
+TOP_ARC_RADIUS = 9.25
+BOTTOM_ARC_CENTER_Y = -16.594
+BOTTOM_ARC_RADIUS = 9.187
+SLOT_CENTER_Y = (SLOT_TOP_Y + SLOT_BOTTOM_Y) / 2
+profile = s3d.poly([
+    (-HALF_WIDTH, TOP_END_Y),
+    s3d.arc(center=(0, TOP_ARC_CENTER_Y), r=TOP_ARC_RADIUS, start=229.5, end=310.5),
+    (HALF_WIDTH, BOTTOM_END_Y),
+    s3d.arc(center=(0, BOTTOM_ARC_CENTER_Y), r=BOTTOM_ARC_RADIUS, start=49.25, end=130.75),
+    (-HALF_WIDTH, TOP_END_Y),
+])
+body = s3d.extrude("body", profile, BODY_DEPTH)
+s3d.cut(body, s3d.at(s3d.cylinder("groove", GROOVE_RADIUS * 2, GROOVE_DEPTH), y=GROOVE_CENTER_Y, z=BODY_DEPTH - GROOVE_DEPTH))
+slot_tool = s3d.box("slot", HALF_WIDTH * 4, SLOT_HEIGHT, SLOT_WIDTH)
+s3d.cut(body, s3d.at(slot_tool, y=SLOT_CENTER_Y, z=SLOT_CENTER_Z1 - BODY_OFFSET), s3d.at(s3d.copy(slot_tool), y=SLOT_CENTER_Y, z=SLOT_CENTER_Z2 - BODY_OFFSET))

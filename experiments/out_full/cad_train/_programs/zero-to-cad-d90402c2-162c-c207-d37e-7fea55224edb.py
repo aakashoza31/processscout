@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+TOTAL_HEIGHT = 40.0
+STEP_HEIGHT = 10.0
+OUTER_RADIUS = 30.0
+STEP_RADIUS = 25.0
+INNER_CYL_RADIUS = 20.0
+RECESS_DEPTH = STEP_HEIGHT
+FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIA = 5.0
+MOUNT_OFFSET = 20.0
+VENT_HOLE_DIA = 2.0
+VENT_GRID_SPACING = 15.0
+
+shoulder_height = TOTAL_HEIGHT - STEP_HEIGHT
+seat = s3d.revolve("Seat", [(0, 0), (OUTER_RADIUS, 0), (OUTER_RADIUS, shoulder_height - FILLET_RADIUS), s3d.arc(center=(OUTER_RADIUS - FILLET_RADIUS, shoulder_height - FILLET_RADIUS), r=FILLET_RADIUS, start=0, end=90), (STEP_RADIUS, shoulder_height), (STEP_RADIUS, TOTAL_HEIGHT), (0, TOTAL_HEIGHT)])
+seat = s3d.at(seat, rx=-90, y=-TOTAL_HEIGHT / 2, z=OUTER_RADIUS)
+recess = s3d.at(s3d.cylinder("RecessCutter", INNER_CYL_RADIUS * 2, RECESS_DEPTH + TOTAL_HEIGHT), y=-TOTAL_HEIGHT / 2, z=OUTER_RADIUS + RECESS_DEPTH / 2)
+s3d.cut(seat, recess)

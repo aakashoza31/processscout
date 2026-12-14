@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 50.0
+PLATE_THICKNESS = 8.0
+GROOVE_WIDTH = 10.0
+GROOVE_DEPTH = 4.0
+RIB_THICKNESS = 4.0
+RIB_SPACING = 20.0
+RIB_LENGTH = PLATE_HEIGHT - 2 * RIB_THICKNESS
+HOLE_DIAMETER = 5.0
+HOLE_ROWS = 3
+HOLE_COLS = 4
+HOLE_PITCH_X = 30.0
+HOLE_PITCH_Y = 25.0
+CHAMFER_SIZE = 1.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)
+groove = s3d.box("Groove cutter", GROOVE_WIDTH, PLATE_HEIGHT, GROOVE_DEPTH)
+plate = s3d.cut(plate, s3d.at(groove, z=0))
+
+def rib_at(x):
+    return s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_LENGTH, PLATE_THICKNESS), x=x)
+
+plate = s3d.join(plate, rib_at(-PLATE_WIDTH / 2 + RIB_THICKNESS), rib_at(-PLATE_WIDTH / 2 + RIB_THICKNESS + RIB_SPACING), rib_at(-PLATE_WIDTH / 2 + RIB_THICKNESS + 2 * RIB_SPACING), rib_at(-PLATE_WIDTH / 2 + RIB_THICKNESS + 3 * RIB_SPACING))
+holes = s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_PITCH_X, HOLE_PITCH_Y).move(x=-(HOLE_COLS - 1) * HOLE_PITCH_X / 2, y=-(HOLE_ROWS - 1) * HOLE_PITCH_Y / 2)
+s3d.hole(plate, HOLE_DIAMETER, on=holes)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="top")

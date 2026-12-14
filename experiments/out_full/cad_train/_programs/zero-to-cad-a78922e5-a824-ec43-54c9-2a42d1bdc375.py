@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+OVERALL_LENGTH = 80
+OVERALL_WIDTH = 40
+OVERALL_HEIGHT = 12
+NECK_WIDTH = 20
+NECK_HEIGHT = 30
+NECK_LENGTH = 30
+PILOT_HOLE_DIAMETER = 5
+MOUNT_HOLE_DIAMETER = 4
+MOUNT_HOLE_OFFSET = 6
+POCKET_DEPTH = 8
+POCKET_WIDTH = 30
+POCKET_HEIGHT = 20
+
+part = s3d.box("part", OVERALL_LENGTH, OVERALL_WIDTH, OVERALL_HEIGHT)
+neck = s3d.at(s3d.box("neck", NECK_LENGTH, NECK_WIDTH, NECK_HEIGHT), z=OVERALL_HEIGHT)
+s3d.join(part, neck)
+tab = s3d.at(s3d.box("tab", 10, NECK_WIDTH / 2, NECK_HEIGHT / 2), x=NECK_LENGTH / 2 + 5, z=OVERALL_HEIGHT + NECK_HEIGHT / 2)
+s3d.join(part, tab)
+s3d.hole(part, PILOT_HOLE_DIAMETER, depth=OVERALL_HEIGHT + NECK_HEIGHT, on=(0, 0))
+px = OVERALL_LENGTH / 2 - MOUNT_HOLE_OFFSET
+py = OVERALL_WIDTH / 2 - MOUNT_HOLE_OFFSET
+s3d.hole(part, MOUNT_HOLE_DIAMETER, depth=OVERALL_HEIGHT, on=[(-px, -py), (-px, py), (px, -py), (px, py)])
+pocket = s3d.at(s3d.box("pocket tool", POCKET_DEPTH, POCKET_WIDTH, POCKET_HEIGHT), x=-POCKET_DEPTH / 2, y=-OVERALL_WIDTH / 2, z=OVERALL_HEIGHT / 2)
+s3d.cut(part, pocket)

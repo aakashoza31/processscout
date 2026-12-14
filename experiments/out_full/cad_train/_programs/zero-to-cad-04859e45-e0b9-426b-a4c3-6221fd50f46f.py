@@ -1,0 +1,27 @@
+import sand3d as s3d
+OVERALL_LENGTH = 80.0
+OVERALL_WIDTH = 50.0
+BAR_WIDTH = 20.0
+THICKNESS = 10.0
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 0.8
+KEY_LENGTH = 30.0
+KEY_WIDTH = 8.0
+KEY_DEPTH = 4.0
+KEY_OFFSET_ALONG = 25.0
+HOLE_DIAMETER = 6.0
+HOLE_DEPTH = 6.0
+HOLE_OFFSET_ALONG = -20.0
+BOSS_RADIUS = 5.0
+BOSS_HEIGHT = 3.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_OFFSET = 30.0
+MOUNT_HOLE_SPACING = 10.0
+base = s3d.box("Cross base", OVERALL_LENGTH, BAR_WIDTH, THICKNESS)
+upright = s3d.box("Upright", BAR_WIDTH, OVERALL_WIDTH, THICKNESS)
+s3d.join(base, upright)
+s3d.fillet(base, FILLET_RADIUS, edges="side")
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")
+s3d.pocket(base, s3d.rect(KEY_LENGTH, KEY_WIDTH), depth=KEY_DEPTH, on=base.face("top").move(x=KEY_OFFSET_ALONG))
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=base.face("top").move(x=HOLE_OFFSET_ALONG))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.grid(1, 2, 0, MOUNT_HOLE_SPACING).move(x=MOUNT_HOLE_OFFSET))

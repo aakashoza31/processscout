@@ -1,0 +1,7 @@
+import sand3d as s3d
+OUTER_RADIUS = 175
+INNER_RADIUS = 172
+HEIGHT = 350
+SEGMENT_COUNT = 128
+
+wall = s3d.tube("ExtrudedAnnulus", 2 * OUTER_RADIUS, 2 * INNER_RADIUS, HEIGHT)

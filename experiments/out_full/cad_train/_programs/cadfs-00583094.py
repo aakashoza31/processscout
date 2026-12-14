@@ -1,0 +1,12 @@
+import sand3d as s3d
+LEFT_X = -55.75
+RIGHT_X = 55.4
+TOP_Y = 50.08
+BOTTOM_Y = -47.4
+EXTRUSION_DEPTH = 132.08
+EXTRUSION_OFFSET = 25.4
+EDGE_RADIUS = 5.08
+WIDTH = RIGHT_X - LEFT_X
+HEIGHT = TOP_Y - BOTTOM_Y
+part = s3d.box("ChamferedFilletedBlock", WIDTH, HEIGHT, EXTRUSION_DEPTH)
+s3d.fillet(part, EDGE_RADIUS, edges="all")

@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80
+BASE_DEPTH = 80
+EXTRUDE_HEIGHT = 15
+CUTOUT_RADIUS = 25
+
+result = s3d.box("Result", BASE_WIDTH, BASE_DEPTH, EXTRUDE_HEIGHT)
+s3d.hole(result, CUTOUT_RADIUS * 2, on=s3d.grid(2, 2, BASE_WIDTH, BASE_DEPTH))

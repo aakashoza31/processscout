@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+FLANGE_WIDTH = 80.0
+FLANGE_LENGTH = 60.0
+FLANGE_THICKNESS = 8.0
+HOLE_DIAMETER = 6.0
+HOLE_SPACING_X = FLANGE_WIDTH - 20.0
+HOLE_SPACING_Y = FLANGE_LENGTH - 20.0
+RIB_WIDTH = 8.0
+RIB_HEIGHT = 4.0
+RIB_CHAMFER = 2.0
+CENTRAL_BOSS_DIA = 20.0
+CENTRAL_BOSS_HEIGHT = 6.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 20.0
+EDGE_FILLET = 1.0
+SLOT_DEPTH = FLANGE_THICKNESS - RIB_HEIGHT + 1.0
+
+base = s3d.box("Base", FLANGE_WIDTH, FLANGE_LENGTH, FLANGE_THICKNESS)
+boss = s3d.cylinder("CentralBoss", CENTRAL_BOSS_DIA, CENTRAL_BOSS_HEIGHT)
+s3d.join(base, boss)
+rib = s3d.extrude("PeripheralRib", s3d.rect(FLANGE_WIDTH + 2 * RIB_WIDTH, FLANGE_LENGTH + 2 * RIB_WIDTH, chamfer=RIB_CHAMFER), RIB_HEIGHT)
+opening = s3d.box("RibOpening", FLANGE_WIDTH, FLANGE_LENGTH, RIB_HEIGHT + 2)
+s3d.at(opening, z=-1)
+s3d.cut(rib, opening)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y))
+slot = s3d.box("CableSlot", SLOT_DEPTH, SLOT_WIDTH, SLOT_LENGTH)
+s3d.at(slot, x=FLANGE_WIDTH / 2 + RIB_WIDTH - SLOT_DEPTH, y=RIB_WIDTH / 2 + SLOT_WIDTH / 2, z=RIB_HEIGHT / 2 - SLOT_LENGTH / 2)
+s3d.cut(base, slot)
+s3d.chamfer(base, EDGE_FILLET, angle=45)

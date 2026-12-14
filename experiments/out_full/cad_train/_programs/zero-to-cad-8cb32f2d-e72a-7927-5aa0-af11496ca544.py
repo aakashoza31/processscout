@@ -1,0 +1,22 @@
+import sand3d as s3d
+import math
+OVERALL_WIDTH = 80.0
+OVERALL_HEIGHT = 30.0
+LENGTH = 100.0
+WALL_THICKNESS = 5.0
+CHANNEL_DEPTH = 12.0
+RIB_HEIGHT = 6.0
+CLEARANCE = 3.0
+RIB_WIDTH = OVERALL_WIDTH - 2 * WALL_THICKNESS - 2 * CLEARANCE
+FILLET_RADIUS = 2.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET = 20.0
+base = s3d.box("Channel", OVERALL_WIDTH, OVERALL_HEIGHT, LENGTH)
+channel = s3d.at(s3d.box("Channel cutter", OVERALL_WIDTH - 2 * WALL_THICKNESS, CHANNEL_DEPTH, LENGTH), y=OVERALL_HEIGHT / 2 - WALL_THICKNESS - CHANNEL_DEPTH / 2, z=LENGTH / 2)
+s3d.cut(base, channel)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, LENGTH), y=OVERALL_HEIGHT / 2 - WALL_THICKNESS - CHANNEL_DEPTH + RIB_HEIGHT / 2)
+s3d.fillet(rib, FILLET_RADIUS, edges="side")
+s3d.join(base, rib)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")
+s3d.hole(base, HOLE_DIAMETER, depth=OVERALL_WIDTH + 2 * WALL_THICKNESS, on=[s3d.Frame((0, 0, -HOLE_OFFSET), (1, 0, 0)), s3d.Frame((0, 0, HOLE_OFFSET), (1, 0, 0))])

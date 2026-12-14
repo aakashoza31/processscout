@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BODY_WIDTH = 40.0
+BODY_LENGTH = 60.0
+BODY_HEIGHT = 12.0
+CUT_WIDTH = 30.0
+CUT_HEIGHT = 10.0
+CUT_DEPTH = 2.0
+CUT_CENTER_HEIGHT = 6.0
+BOSS_RADIUS = 5.5
+BOSS_LENGTH = 20.0
+BOSS_CENTER_HEIGHT = 6.0
+
+body = s3d.at(s3d.box("Body", BODY_WIDTH, BODY_LENGTH, BODY_HEIGHT), y=-BOSS_LENGTH / 2)
+recess = s3d.at(s3d.box("Recess", CUT_WIDTH, CUT_DEPTH, CUT_HEIGHT), y=-BODY_LENGTH / 2 - BOSS_LENGTH / 2 + CUT_DEPTH / 2, z=CUT_CENTER_HEIGHT)
+s3d.cut(body, recess)
+boss = s3d.at(s3d.cylinder("Boss", 2 * BOSS_RADIUS, BOSS_LENGTH), y=BODY_LENGTH / 2 + BOSS_LENGTH / 2, z=BOSS_CENTER_HEIGHT, rx=90)
+s3d.join(body, boss)

@@ -1,0 +1,19 @@
+import sand3d as s3d
+import math
+HANDLE_LENGTH = 80
+INNER_RADIUS = 20
+WALL_THICKNESS = 5
+OUTER_RADIUS = INNER_RADIUS + WALL_THICKNESS
+BOSS_DIAMETER = 12
+BOSS_HEIGHT = 10
+BOSS_HOLE_DIA = 6
+SIDE_HOLE_DIA = 4
+SIDE_HOLE_SPACING = 30
+CHAMFER_DIST = 2
+base = s3d.tube("handle", OUTER_RADIUS * 2, INNER_RADIUS * 2, HANDLE_LENGTH)
+s3d.chamfer(base, CHAMFER_DIST, angle=30)
+s3d.hole(base, SIDE_HOLE_DIA, on=[s3d.Frame((OUTER_RADIUS - WALL_THICKNESS / 2, 0, HANDLE_LENGTH / 2 - SIDE_HOLE_SPACING / 2), normal=(1, 0, 0)), s3d.Frame((OUTER_RADIUS - WALL_THICKNESS / 2, 0, HANDLE_LENGTH / 2 + SIDE_HOLE_SPACING / 2), normal=(1, 0, 0))])
+boss = s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.hole(boss, BOSS_HOLE_DIA)
+boss = s3d.at(boss, x=OUTER_RADIUS - BOSS_HEIGHT / 2, y=0, z=HANDLE_LENGTH / 2, ry=90)
+s3d.join(base, boss)

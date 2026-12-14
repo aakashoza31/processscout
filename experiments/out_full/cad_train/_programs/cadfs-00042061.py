@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 38.10
+INNER_DIAMETER = 34.90
+LENGTH = 660
+
+s3d.at(s3d.tube("Tube", OUTER_DIAMETER, INNER_DIAMETER, LENGTH), z=LENGTH / 2)

@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+WIDTH = 57.6
+HEIGHT = 30.71
+DEPTH = 25.0
+LOWER_STEP_X = 6.5
+LOWER_STEP_Y = 8.17
+INNER_STEP_X = 15.05
+MIDDLE_STEP_Y = 14.44
+UPPER_STEP_X = 6.64
+UPPER_STEP_Y = 21.71
+RIGHT_LEG_X = 46.97
+
+profile = s3d.poly([
+    (-WIDTH / 2, -HEIGHT / 2),
+    (LOWER_STEP_X - WIDTH / 2, -HEIGHT / 2),
+    (LOWER_STEP_X - WIDTH / 2, LOWER_STEP_Y - HEIGHT / 2),
+    (INNER_STEP_X - WIDTH / 2, LOWER_STEP_Y - HEIGHT / 2),
+    (INNER_STEP_X - WIDTH / 2, MIDDLE_STEP_Y - HEIGHT / 2),
+    (UPPER_STEP_X - WIDTH / 2, MIDDLE_STEP_Y - HEIGHT / 2),
+    (UPPER_STEP_X - WIDTH / 2, UPPER_STEP_Y - HEIGHT / 2),
+    (RIGHT_LEG_X - WIDTH / 2, UPPER_STEP_Y - HEIGHT / 2),
+    (RIGHT_LEG_X - WIDTH / 2, -HEIGHT / 2),
+    (WIDTH / 2, -HEIGHT / 2),
+    (WIDTH / 2, HEIGHT / 2),
+    (-WIDTH / 2, HEIGHT / 2),
+])
+part = s3d.extrude("Part", profile, DEPTH)

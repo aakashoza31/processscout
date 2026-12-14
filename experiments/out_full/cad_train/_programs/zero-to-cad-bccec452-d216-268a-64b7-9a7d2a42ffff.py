@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+BASE_RADIUS = 30
+BRACKET_HEIGHT = 20
+TOP_WIDTH = 50
+TOP_HEIGHT = 30
+POLYGON_SIDES = 6
+EXTRUSION_HEIGHT = 0.1
+
+prism = s3d.extrude("hexagonal_prism", s3d.polygon(POLYGON_SIDES, BASE_RADIUS), EXTRUSION_HEIGHT)

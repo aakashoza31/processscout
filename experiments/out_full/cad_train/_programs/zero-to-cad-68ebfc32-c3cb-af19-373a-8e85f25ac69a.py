@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_HEIGHT = 20.0
+RAIL_WIDTH = 20.0
+EDGE_CLEARANCE = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 30.0
+MOUNT_HOLE_OFFSET = 10.0
+LIGHTENING_SLOT_WIDTH = 8.0
+LIGHTENING_SLOT_DEPTH = 10.0
+RIB_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 20.0
+DOVETAIL_DEPTH = 8.0
+DOVETAIL_TOP_WIDTH = 12.0
+DOVETAIL_BOTTOM_WIDTH = 8.0
+CHAMFER_SIZE = 2.0
+
+rail = s3d.at(s3d.box("Rail", RAIL_WIDTH, RAIL_HEIGHT, RAIL_LENGTH), y=-6)
+rib = s3d.box("Rib", RIB_WIDTH, RAIL_WIDTH, RIB_HEIGHT)
+for i in range(5):
+    s3d.join(rail, s3d.at(s3d.copy(rib), y=6, z=MOUNT_HOLE_OFFSET+i*RIB_SPACING))
+s3d.delete(rib)
+slot = s3d.at(s3d.box("Slot cutter", RAIL_LENGTH, LIGHTENING_SLOT_DEPTH, LIGHTENING_SLOT_WIDTH), x=RAIL_LENGTH/2, y=RAIL_WIDTH/2-RIB_HEIGHT/2)
+s3d.cut(rail, slot)
+hole_frames = [s3d.Frame((RAIL_WIDTH/2, -6, MOUNT_HOLE_OFFSET+i*MOUNT_HOLE_SPACING), normal=(0,1,0), up=(0,0,1)) for i in range(3)]
+s3d.hole(rail, MOUNT_HOLE_DIAMETER, on=hole_frames, depth=RAIL_HEIGHT+RIB_HEIGHT+RAIL_WIDTH)
+s3d.chamfer(rail, CHAMFER_SIZE, edges="top")

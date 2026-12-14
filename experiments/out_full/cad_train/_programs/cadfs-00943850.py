@@ -1,0 +1,36 @@
+import sand3d as s3d
+
+LEFT_X = -135.03
+RIGHT_X = 141.2
+TOP_Y = 71.73
+BOTTOM_Y = -90.19
+PLATE_THICKNESS = 6.35
+PLATE_OFFSET = 25.4
+CORNER_CHAMFER = 4.4704
+HOLE_RADIUS = 1.016
+X_CENTER = (LEFT_X + RIGHT_X) / 2
+Y_CENTER = (TOP_Y + BOTTOM_Y) / 2
+
+# The eight through-hole centers relative to the centered plate, in millimetres.
+HOLE_CENTERS = [
+    (-134.81, 0.00),
+    (0.00, -77.66),
+    (0.00, 77.66),
+    (-132.92, 77.01),
+    (-132.92, -77.01),
+    (132.92, -77.01),
+    (134.81, 0.00),
+    (132.92, 77.01),
+]
+
+plate = s3d.extrude("Plate", s3d.poly([
+    (LEFT_X + CORNER_CHAMFER - X_CENTER, TOP_Y - Y_CENTER),
+    (RIGHT_X - CORNER_CHAMFER - X_CENTER, TOP_Y - Y_CENTER),
+    (RIGHT_X - X_CENTER, TOP_Y - CORNER_CHAMFER - Y_CENTER),
+    (RIGHT_X - X_CENTER, BOTTOM_Y + CORNER_CHAMFER - Y_CENTER),
+    (RIGHT_X - CORNER_CHAMFER - X_CENTER, BOTTOM_Y - Y_CENTER),
+    (LEFT_X + CORNER_CHAMFER - X_CENTER, BOTTOM_Y - Y_CENTER),
+    (LEFT_X - X_CENTER, BOTTOM_Y + CORNER_CHAMFER - Y_CENTER),
+    (LEFT_X - X_CENTER, TOP_Y - CORNER_CHAMFER - Y_CENTER),
+]), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_RADIUS * 2, on=HOLE_CENTERS)

@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80
+CAP_HEIGHT = 30
+WALL_THICKNESS = 5
+CHAMFER = 2
+DOVETAIL_WIDTH_TOP = 30
+DOVETAIL_WIDTH_BOTTOM = 20
+DOVETAIL_DEPTH = 6
+MOUNT_HOLE_DIAMETER = 6
+MOUNT_HOLE_SPACING = 40
+BOSS_DIAMETER = 20
+BOSS_HEIGHT = 8
+
+cap = s3d.cylinder("Cap", OUTER_DIAMETER, CAP_HEIGHT)
+s3d.cut(cap, s3d.at(s3d.cylinder("Cavity", OUTER_DIAMETER - 2 * WALL_THICKNESS, CAP_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS))
+s3d.chamfer(cap, CHAMFER, edges="top bottom", angle=30)
+s3d.hole(cap, MOUNT_HOLE_DIAMETER, on=[(-MOUNT_HOLE_SPACING / 2, 0), (MOUNT_HOLE_SPACING / 2, 0)])
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=WALL_THICKNESS)
+s3d.join(cap, boss)
+slot_profile = s3d.poly([(0, -DOVETAIL_WIDTH_BOTTOM / 2), (0, DOVETAIL_WIDTH_BOTTOM / 2), (CAP_HEIGHT, DOVETAIL_WIDTH_TOP / 2), (CAP_HEIGHT, -DOVETAIL_WIDTH_TOP / 2)])
+slot = s3d.at(s3d.extrude("Dovetail slot", slot_profile, DOVETAIL_DEPTH), x=OUTER_DIAMETER / 2 - WALL_THICKNESS, z=CAP_HEIGHT, ry=90)
+s3d.cut(cap, slot)

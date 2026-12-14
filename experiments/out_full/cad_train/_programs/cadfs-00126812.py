@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+X_LEFT = -268.11
+X_LEFT_INNER = -245.25
+X_RIGHT_INNER = 318.63
+X_RIGHT = 341.49
+Y_BOTTOM = -105.79
+Y_BOTTOM_STEP = -86.74
+Y_LOWER = -53.72
+Y_UPPER = -2.92
+Y_TOP = 30.1
+THICKNESS = 19.05
+CUT_DEPTH = 25.4
+SLOT_WIDTH = 152.4
+SLOT_HEIGHT = 19.05
+SLOT_CENTERS_X = (-115.71, 188.89)
+HOLE_RADIUS = 12.7
+HOLE_Y = -28.32
+HOLE_CENTERS_X = (-115.71, 189.09)
+
+outline = [(X_LEFT, Y_TOP), (X_RIGHT, Y_TOP), (X_RIGHT, Y_UPPER), (X_RIGHT_INNER, Y_UPPER), (X_RIGHT_INNER, Y_LOWER), (X_RIGHT, Y_LOWER), (X_RIGHT, Y_BOTTOM_STEP), (X_RIGHT, Y_BOTTOM), (X_LEFT, Y_BOTTOM), (X_LEFT, Y_BOTTOM_STEP), (X_LEFT_INNER, Y_BOTTOM_STEP), (X_LEFT, Y_LOWER), (X_LEFT_INNER, Y_LOWER), (X_LEFT_INNER, Y_UPPER), (X_LEFT, Y_UPPER)]
+part = s3d.extrude("Part", s3d.poly(outline), THICKNESS)
+slots = s3d.extrude("slot tool", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), CUT_DEPTH)
+slot_frames = [s3d.Frame((SLOT_CENTERS_X[0], (Y_BOTTOM + Y_BOTTOM_STEP) / 2, 0)), s3d.Frame((SLOT_CENTERS_X[1], (Y_BOTTOM + Y_BOTTOM_STEP) / 2, 0))]
+slots = s3d.at(slots, on=slot_frames, z=(THICKNESS - CUT_DEPTH) / 2)
+part = s3d.cut(part, slots)
+s3d.hole(part, HOLE_RADIUS * 2, on=[s3d.Frame((HOLE_CENTERS_X[0], HOLE_Y, 0)), s3d.Frame((HOLE_CENTERS_X[1], HOLE_Y, 0))])

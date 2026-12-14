@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+LENGTH = 80.0
+HEIGHT = 30.0
+THICKNESS = 3.0
+RIB_WIDTH = 5.0
+RIB_HEIGHT = 10.0
+RIB_SPACING = 8.0
+RIB_THICKNESS = 2.0
+SLOT_WIDTH = 6.0
+SLOT_HEIGHT = 20.0
+SLOT_SPACING = 12.0
+EDGE_CHAMFER = 0.8
+HOOK_DEPTH = 10.0
+HOOK_WIDTH = 20.0
+
+base = s3d.at(s3d.box("Base", LENGTH, HEIGHT, THICKNESS), z=THICKNESS / 2 + RIB_THICKNESS / 2)
+hook = s3d.at(s3d.box("Hook cutter", HOOK_WIDTH, HOOK_DEPTH, THICKNESS + HOOK_DEPTH), y=HEIGHT / 2 - HOOK_DEPTH / 2, z=THICKNESS / 2 + RIB_THICKNESS / 2 - (THICKNESS + HOOK_DEPTH) / 2)
+s3d.cut(base, hook)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=s3d.grid(6, 1, RIB_WIDTH + RIB_SPACING, 0).move(y=-HEIGHT / 2 + RIB_SPACING + RIB_HEIGHT / 2), z=RIB_THICKNESS)
+s3d.join(base, ribs)
+slots = s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_HEIGHT, THICKNESS + RIB_THICKNESS), on=s3d.grid(3, 1, SLOT_WIDTH + SLOT_SPACING).move(x=-LENGTH / 2 + SLOT_SPACING + SLOT_WIDTH / 2), z=THICKNESS / 2 + RIB_THICKNESS / 2 + (THICKNESS + RIB_THICKNESS) / 2)
+s3d.cut(base, slots)
+s3d.chamfer(base, EDGE_CHAMFER, edges="side")

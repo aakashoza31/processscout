@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80
+BASE_WIDTH = 30
+TIP_WIDTH = 20
+JAW_THICKNESS = 10
+CHAMFER_DISTANCE = 2
+BOSS_WIDTH = 12
+BOSS_THICKNESS = 5
+HOLE_DIAMETER = 6
+HOLE_SPACING = 30
+
+jaw = s3d.loft("Jaw", s3d.at(s3d.rect(BASE_WIDTH, JAW_THICKNESS), z=0), s3d.at(s3d.rect(TIP_WIDTH, JAW_THICKNESS), z=JAW_LENGTH))
+s3d.chamfer(jaw, CHAMFER_DISTANCE)
+boss = s3d.at(s3d.box("Boss", BOSS_WIDTH, JAW_THICKNESS, BOSS_THICKNESS), z=JAW_LENGTH)
+s3d.join(jaw, boss)
+s3d.hole(jaw, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING))

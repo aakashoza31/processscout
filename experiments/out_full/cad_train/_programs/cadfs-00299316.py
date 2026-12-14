@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 31.0
+INNER_WIDTH = 25.0
+WALL_THICKNESS = (OUTER_WIDTH - INNER_WIDTH) / 2.0
+LENGTH = 500.0
+HOLE_RADIUS = 5.0
+HOLE_SPACING = 150.0
+FIRST_HOLE_HEIGHT = 20.0
+HOLE_COUNT = 4
+BOOLEAN_MARGIN = WALL_THICKNESS
+
+tube = s3d.box("SquareTube", OUTER_WIDTH, OUTER_WIDTH, LENGTH)
+inner = s3d.box("TubeInterior", INNER_WIDTH, INNER_WIDTH, LENGTH + 2.0 * BOOLEAN_MARGIN)
+inner = s3d.at(inner, z=-BOOLEAN_MARGIN)
+s3d.cut(tube, inner)
+hole_frames = s3d.grid(1, HOLE_COUNT, 0, HOLE_SPACING).turn(rx=90).move(y=OUTER_WIDTH / 2.0, z=FIRST_HOLE_HEIGHT + (HOLE_COUNT - 1) * HOLE_SPACING / 2.0)
+s3d.hole(tube, 2.0 * HOLE_RADIUS, depth=OUTER_WIDTH + 2.0 * BOOLEAN_MARGIN, on=hole_frames)

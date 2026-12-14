@@ -1,0 +1,37 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80
+PLATE_DEPTH = 60
+PLATE_THICKNESS = 5
+FILLET_RADIUS = 2
+HOLE_PITCH_X = 20
+HOLE_PITCH_Y = 20
+NUM_HOLES_X = 3
+NUM_HOLES_Y = 2
+HOLE_RADIUS = 4
+SLOT_LENGTH_FACTOR = 0.7
+SLOT_WIDTH = HOLE_RADIUS * 2
+BOSS_DIAMETER = 30
+BOSS_HEIGHT = 8
+KEY_WIDTH = 8
+KEY_LENGTH = 20
+CHAMFER_SIZE = 0.5
+
+SLOT_LENGTH = HOLE_PITCH_X * SLOT_LENGTH_FACTOR
+SLOT_STRAIGHT_LENGTH = SLOT_LENGTH - SLOT_WIDTH
+BOSS_HOLE_DIAMETER = HOLE_RADIUS * 2 * 1.2
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_RADIUS * 2, on=s3d.grid(NUM_HOLES_X, NUM_HOLES_Y, HOLE_PITCH_X, HOLE_PITCH_Y))
+slot = s3d.extrude("slot tool", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS + BOSS_HEIGHT + 2 * CHAMFER_SIZE)
+slot = s3d.at(slot, z=-CHAMFER_SIZE)
+s3d.cut(plate, s3d.at(slot, on=s3d.grid(NUM_HOLES_X - 1, 1, HOLE_PITCH_X)))
+
+boss = s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT)
+boss = s3d.at(boss, z=PLATE_THICKNESS)
+key = s3d.box("key", KEY_WIDTH, KEY_LENGTH, BOSS_HEIGHT)
+key = s3d.at(key, z=PLATE_THICKNESS)
+s3d.join(boss, key)
+s3d.chamfer(boss, CHAMFER_SIZE, angle=30)
+s3d.join(plate, boss)
+s3d.hole(plate, BOSS_HOLE_DIAMETER)

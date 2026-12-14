@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 8.0
+BOSS_DIAMETER = 30.0
+BOSS_DEPTH = 5.0
+BOSS_FILLET_RADIUS = 2.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 40.0
+SLOT_DEPTH = PLATE_THICKNESS / 2.0
+CHAMFER_DISTANCE = 2.0
+MOUNT_HOLE_DIA = 6.0
+MOUNT_HOLE_SPACING_X = 50.0
+MOUNT_HOLE_SPACING_Y = 40.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_SPACING = 15.0
+
+plate = s3d.extrude("BasePlate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=CHAMFER_DISTANCE), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.circle(BOSS_DIAMETER), depth=BOSS_DEPTH, on=plate.face("top"))
+s3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, MOUNT_HOLE_SPACING_X, MOUNT_HOLE_SPACING_Y))
+slot = s3d.at(s3d.box("SideSlot", SLOT_DEPTH + PLATE_THICKNESS / 2, SLOT_LENGTH, SLOT_WIDTH), x=PLATE_LENGTH / 2 - SLOT_DEPTH / 2, z=PLATE_THICKNESS / 2, ry=90)
+s3d.cut(plate, slot)
+num_ribs = int((PLATE_LENGTH - RIB_THICKNESS) / RIB_SPACING) + 1
+ribs = s3d.at(s3d.box("Rib", RIB_THICKNESS, PLATE_WIDTH - 2 * CHAMFER_DISTANCE, RIB_HEIGHT), on=s3d.grid(num_ribs, 1, RIB_SPACING).move(x=-0.5))
+s3d.join(plate, ribs)

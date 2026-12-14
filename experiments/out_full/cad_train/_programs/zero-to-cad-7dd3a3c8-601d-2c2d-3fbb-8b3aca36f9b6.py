@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+FLANGE_MAJOR = 80.0
+FLANGE_MINOR = 50.0
+FLANGE_THICKNESS = 8.0
+POCKET_MAJOR = 40.0
+POCKET_MINOR = 25.0
+POCKET_DEPTH = 5.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = FLANGE_THICKNESS - 1.0
+HOLE_COUNT = 12
+HOLE_OFFSET_RADIUS = 30.0
+TAB_WIDTH = 15.0
+TAB_HEIGHT = 12.0
+RIB_WIDTH = 6.0
+RIB_LENGTH = 30.0
+RIB_HEIGHT = 3.0
+FILLET_RADIUS = 0.8
+TAB_OVERLAP = 0.01
+
+flange = s3d.extrude("Flange", s3d.ellipse(FLANGE_MAJOR, FLANGE_MINOR), FLANGE_THICKNESS)
+tab = s3d.at(s3d.box("MountingTab", TAB_WIDTH, TAB_HEIGHT, FLANGE_THICKNESS), x=FLANGE_MAJOR / 2 + TAB_WIDTH / 2 - TAB_OVERLAP)
+s3d.join(flange, tab)
+s3d.pocket(flange, s3d.ellipse(POCKET_MAJOR, POCKET_MINOR), depth=POCKET_DEPTH, on=flange.face("top"))
+s3d.hole(flange, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.ring(HOLE_COUNT, HOLE_OFFSET_RADIUS, angle=360 / HOLE_COUNT))
+rib = s3d.at(s3d.box("UndersideRib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), x=-FLANGE_MAJOR / 2 + RIB_WIDTH / 2 + 5, z=-RIB_HEIGHT)
+s3d.join(flange, rib)
+s3d.fillet(flange, FILLET_RADIUS)

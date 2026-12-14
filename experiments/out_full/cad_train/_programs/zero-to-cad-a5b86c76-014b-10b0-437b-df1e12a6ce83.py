@@ -1,0 +1,16 @@
+import sand3d as s3d
+OUTER_DIAMETER = 100.0
+PLATE_THICKNESS = 5.0
+HUB_DIAMETER = 30.0
+VENT_COUNT = 12
+VENT_WIDTH = 6.0
+VENT_DEPTH = 12.0
+CHAMFER_DISTANCE = 0.5
+MOUNT_HOLE_DIAMETER = 5.0
+VENT_CENTER_RADIUS = HUB_DIAMETER / 2 + (OUTER_DIAMETER / 2 - HUB_DIAMETER / 2) / 2
+MOUNT_HOLE_RADIUS = HUB_DIAMETER / 2 * 0.6
+plate = s3d.cylinder("Perforated plate", OUTER_DIAMETER, PLATE_THICKNESS)
+vent_tool = s3d.extrude("Vent cutter", s3d.rect(VENT_WIDTH, VENT_DEPTH, chamfer=CHAMFER_DISTANCE), PLATE_THICKNESS)
+vent_copies = s3d.at(vent_tool, on=s3d.ring(VENT_COUNT, VENT_CENTER_RADIUS))
+s3d.cut(plate, vent_copies)
+s3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, MOUNT_HOLE_RADIUS))

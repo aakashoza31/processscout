@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+SIDE_LENGTH = 25.4
+EXTRUSION_DEPTH = 25.4
+FILLET_RADIUS = 5.08
+FILLET_SEGMENTS = 8
+
+block = s3d.box("FilletedBlock", SIDE_LENGTH, EXTRUSION_DEPTH, SIDE_LENGTH)

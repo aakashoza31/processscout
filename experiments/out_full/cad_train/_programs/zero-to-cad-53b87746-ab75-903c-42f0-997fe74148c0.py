@@ -1,0 +1,26 @@
+import sand3d as s3d
+OUTER_RADIUS = 45.0
+INNER_RADIUS = 30.0
+HEIGHT = 60.0
+CHAMFER_DIST = 2.0
+MOUNT_HOLE_DIA = 8.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 30.0
+SLOT_DEPTH = 5.0
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 20.0
+RIB_DEPTH = 8.0
+BOSS_DIA = 12.0
+BOSS_HEIGHT = 6.0
+shell = s3d.revolve("shell", s3d.poly([(INNER_RADIUS, 0), (OUTER_RADIUS - CHAMFER_DIST, 0), (OUTER_RADIUS, CHAMFER_DIST), (OUTER_RADIUS, HEIGHT), s3d.arc(center=((OUTER_RADIUS + INNER_RADIUS) / 2, HEIGHT), r=(OUTER_RADIUS - INNER_RADIUS) / 2, start=0, end=180), (INNER_RADIUS, 0)]))
+s3d.transform(shell, x=-3)
+s3d.hole(shell, MOUNT_HOLE_DIA, depth=OUTER_RADIUS - INNER_RADIUS + 2, on=[s3d.Frame((OUTER_RADIUS - (OUTER_RADIUS-INNER_RADIUS)/2 + ((OUTER_RADIUS-INNER_RADIUS+2)/2)-3, HEIGHT/3, 0), normal=(1,0,0)), s3d.Frame((OUTER_RADIUS - (OUTER_RADIUS-INNER_RADIUS)/2 + ((OUTER_RADIUS-INNER_RADIUS+2)/2)-3, 2*HEIGHT/3, 0), normal=(1,0,0))])
+slot = s3d.box("slot", SLOT_DEPTH + 0.01, SLOT_LENGTH, SLOT_WIDTH)
+slot = s3d.at(slot, x=OUTER_RADIUS-(OUTER_RADIUS-INNER_RADIUS)/2+(SLOT_DEPTH+0.01)/2-3, y=HEIGHT/2, z=-SLOT_WIDTH/2)
+s3d.cut(shell, slot)
+rib = s3d.box("rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT)
+rib = s3d.at(rib, x=INNER_RADIUS+RIB_WIDTH/2-3, y=-RIB_DEPTH/2, z=HEIGHT/2-RIB_HEIGHT/2)
+s3d.join(shell, rib)
+boss = s3d.cylinder("boss", BOSS_DIA, BOSS_HEIGHT)
+boss = s3d.at(boss, x=OUTER_RADIUS-3, y=-BOSS_HEIGHT/2, z=HEIGHT/4, rx=90)
+s3d.join(shell, boss)

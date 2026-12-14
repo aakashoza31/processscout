@@ -1,0 +1,23 @@
+import sand3d as s3d
+LENGTH = 85
+BASE_FRONT = -40
+BASE_BACK = 23
+BASE_WIDTH = BASE_BACK - BASE_FRONT
+BASE_THICKNESS = 3
+WALL_THICKNESS = 3
+WALL_WIDTH = 23
+FIRST_WALL_HEIGHT = 24
+SECOND_WALL_HEIGHT = 25
+WALL_HEIGHT = FIRST_WALL_HEIGHT + SECOND_WALL_HEIGHT
+HOLE_RADIUS = 4
+HOLE_Y = WALL_WIDTH / 2
+HOLE_HEIGHT = 13.5
+
+plate = s3d.box("Bracket", LENGTH, BASE_WIDTH, BASE_THICKNESS)
+left_wall = s3d.box("Wall", WALL_THICKNESS, WALL_WIDTH, WALL_HEIGHT)
+left_wall = s3d.at(left_wall, x=-LENGTH / 2 + WALL_THICKNESS / 2, y=HOLE_Y - (BASE_FRONT + BASE_BACK) / 2, z=BASE_THICKNESS)
+right_wall = s3d.box("Wall", WALL_THICKNESS, WALL_WIDTH, WALL_HEIGHT)
+right_wall = s3d.at(right_wall, x=LENGTH / 2 - WALL_THICKNESS / 2, y=HOLE_Y - (BASE_FRONT + BASE_BACK) / 2, z=BASE_THICKNESS)
+s3d.hole(left_wall, HOLE_RADIUS * 2, on=s3d.Frame((-LENGTH / 2 + WALL_THICKNESS / 2, HOLE_Y - (BASE_FRONT + BASE_BACK) / 2, BASE_THICKNESS + HOLE_HEIGHT), normal=(1, 0, 0)))
+s3d.hole(right_wall, HOLE_RADIUS * 2, on=s3d.Frame((LENGTH / 2 - WALL_THICKNESS / 2, HOLE_Y - (BASE_FRONT + BASE_BACK) / 2, BASE_THICKNESS + HOLE_HEIGHT), normal=(1, 0, 0)))
+bracket = s3d.join(plate, left_wall, right_wall)

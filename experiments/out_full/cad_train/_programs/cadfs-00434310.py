@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+TOP_X = 181.71
+TOP_Z = 192.74
+BOTTOM_Z = -420.93
+BOTTOM_EXTENSION_Z = -476.44
+INNER_X = 153.65
+INNER_TOP_Z = 105.58
+INNER_BOTTOM_Z = -476.8
+LEFT_X = -292.37
+LEFT_INNER_X = -253.1
+FRONT_DEPTH = 25.4
+BACK_DEPTH = 281.94
+THICKNESS = FRONT_DEPTH + BACK_DEPTH
+FILLET_WIDTH = 12.12
+
+profile = s3d.poly([(TOP_X, TOP_Z), (TOP_X, BOTTOM_Z), (TOP_X, BOTTOM_EXTENSION_Z), (INNER_X, INNER_BOTTOM_Z), (INNER_X, INNER_TOP_Z), (LEFT_INNER_X, BOTTOM_Z), (LEFT_X, BOTTOM_Z)])
+body = s3d.extrude("ProfileBody", profile, THICKNESS, on=s3d.Frame((-THICKNESS/2, 0, -BOTTOM_EXTENSION_Z), normal=(1,0,0), up=(0,0,1)))
+body = s3d.at(body, y=-(TOP_X+LEFT_X)/2)
+s3d.chamfer(body, FILLET_WIDTH, edges="side", angle=30)

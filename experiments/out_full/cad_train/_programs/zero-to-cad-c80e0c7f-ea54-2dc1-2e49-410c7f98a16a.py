@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_LENGTH = 60.0
+OUTER_HEIGHT = 10.0
+SHELL_THICKNESS = 2.0
+HOLE_RADIUS = 3.0
+HOLE_DEPTH = 5.0
+HOLE_COUNT = 8
+HOLE_PATTERN_RADIUS = 20.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 30.0
+SLOT_OFFSET_X = 10.0
+SLOT_OFFSET_Y = 0.0
+SLOT_DEPTH = 6.0
+CHAMFER_SIZE = 0.4
+RIB_HEIGHT = 2.0
+RIB_WIDTH = 10.0
+RIB_SPACING = 15.0
+
+tray = s3d.box("tray", OUTER_WIDTH, OUTER_LENGTH, OUTER_HEIGHT)
+s3d.pocket(tray, s3d.rect(OUTER_WIDTH - 2 * SHELL_THICKNESS, OUTER_LENGTH - 2 * SHELL_THICKNESS), depth=OUTER_HEIGHT - SHELL_THICKNESS, on=tray.face("top"))
+rib = s3d.box("rib", RIB_WIDTH, OUTER_LENGTH - 2 * SHELL_THICKNESS, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.grid(6, 1, RIB_SPACING).move(x=-0.5), z=1)
+s3d.join(tray, ribs)
+s3d.chamfer(tray, CHAMFER_SIZE, edges="top")

@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 50.0
+BASE_THICKNESS = 8.0
+FRONT_CHAMFER = 1.2
+NOTCH_WIDTH = 20.0
+NOTCH_DEPTH = 10.0
+NOTCH_OFFSET_X = 30.0
+NOTCH_OFFSET_Y = 0.0
+BOSS_DIAMETER = 25.0
+BOSS_HEIGHT = 20.0
+COUNTERBORE_DIAMETER = 12.0
+COUNTERBORE_DEPTH = 5.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 8.0
+
+base = s3d.at(s3d.box("MountSocket", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS), x=-6.25, y=-6.25)
+s3d.chamfer(base, FRONT_CHAMFER, edges="top", angle=45)
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), x=33.75, y=18.75)
+s3d.join(base, boss)
+s3d.hole(base, COUNTERBORE_DIAMETER, depth=COUNTERBORE_DEPTH, on=(33.75, 18.75, 20))
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=[(-38.25, -23.25), (25.75, -23.25), (-38.25, 10.75), (25.75, 10.75)])

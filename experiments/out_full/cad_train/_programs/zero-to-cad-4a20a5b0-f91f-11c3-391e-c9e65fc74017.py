@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BAR_WIDTH = 15
+BAR_LENGTH = 80
+BAR_THICKNESS = 12
+TAB_WIDTH = 30
+TAB_HEIGHT = 20
+TAB_THICKNESS = 8
+CHAMFER_SIZE = 2
+HOLE_DIAMETER = 8
+HOLE_SPACING = 40
+POCKET_WIDTH = 20
+POCKET_DEPTH = 10
+
+base = s3d.box("Base", BAR_LENGTH, BAR_WIDTH, BAR_THICKNESS)
+other_bar = s3d.at(s3d.box("VerticalBar", BAR_WIDTH, BAR_LENGTH, BAR_THICKNESS))
+s3d.join(base, other_bar)
+s3d.cut(base, s3d.at(s3d.box("Notch", TAB_WIDTH, TAB_THICKNESS, BAR_THICKNESS + BAR_THICKNESS), z=-BAR_THICKNESS / 2))
+s3d.chamfer(base, CHAMFER_SIZE, edges="side")
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(2, BAR_LENGTH / 2 - HOLE_SPACING / 2).turn(rz=90))
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(2, BAR_LENGTH / 2 - HOLE_SPACING / 2))
+s3d.cut(base, s3d.at(s3d.box("SidePocket", POCKET_WIDTH, POCKET_DEPTH + BAR_THICKNESS, POCKET_DEPTH), y=BAR_WIDTH / 2 - BAR_THICKNESS, z=(BAR_THICKNESS - POCKET_DEPTH) / 2))
+s3d.cut(base, s3d.at(s3d.box("BottomPocket", POCKET_WIDTH, POCKET_WIDTH, POCKET_DEPTH + BAR_THICKNESS), z=-BAR_THICKNESS))
+tab = s3d.at(s3d.box("Tab", TAB_THICKNESS + TAB_THICKNESS / 2, TAB_WIDTH, TAB_HEIGHT), x=BAR_LENGTH / 2 + (TAB_THICKNESS - TAB_THICKNESS / 2) / 2, z=(BAR_THICKNESS - TAB_HEIGHT) / 2)
+s3d.join(base, tab)

@@ -1,0 +1,31 @@
+import sand3d as s3d
+import math
+
+BASE_RADIUS = 9.4996
+BASE_DEPTH = 5.461
+UPPER_EXTENSION = 7.2136
+THIN_CAP = 0.0254
+TAPER_OFFSET = 12.7
+TAPER_TOP_RADIUS = 6.23
+TAPER_BOTTOM_RADIUS = 9.52
+TAPER_SIDES = 6
+LARGE_HOLE_X = 5.8801
+LARGE_HOLE_RADIUS = 2.8321
+SMALL_HOLE_X = 5.969
+SMALL_HOLE_RADIUS = 1.6002
+SQUARE_HALF_WIDTH = 1.905
+SQUARE_CUT_DEPTH = 17.78
+
+TOTAL_CYL_HEIGHT = BASE_DEPTH + UPPER_EXTENSION
+TAPER_BOTTOM_Z = TOTAL_CYL_HEIGHT + THIN_CAP
+TOTAL_HEIGHT = TAPER_BOTTOM_Z + TAPER_OFFSET
+TAPER_ANGLE = math.degrees(math.atan((TAPER_BOTTOM_RADIUS - TAPER_TOP_RADIUS) / TAPER_OFFSET))
+main = s3d.cylinder("lower_body", 2 * BASE_RADIUS, TOTAL_CYL_HEIGHT)
+taper = s3d.extrude("hexagonal_taper", s3d.polygon(TAPER_SIDES, 2 * TAPER_BOTTOM_RADIUS), TAPER_OFFSET, taper=TAPER_ANGLE)
+taper = s3d.at(taper, z=TAPER_BOTTOM_Z, rz=30)
+s3d.hole(main, 2 * LARGE_HOLE_RADIUS, on=s3d.grid(2, 1, 2 * LARGE_HOLE_X))
+s3d.hole(taper, 2 * LARGE_HOLE_RADIUS, on=s3d.grid(2, 1, 2 * LARGE_HOLE_X))
+square_tool = s3d.box("square_top_cut", 2 * SQUARE_HALF_WIDTH, 2 * SQUARE_HALF_WIDTH, SQUARE_CUT_DEPTH)
+square_tool = s3d.at(square_tool, z=TOTAL_HEIGHT - SQUARE_CUT_DEPTH)
+main = s3d.cut(main, s3d.copy(square_tool))
+taper = s3d.cut(taper, square_tool)

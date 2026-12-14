@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+GEAR_DIAMETER = 80.0
+GEAR_THICKNESS = 15.0
+BOSS_DIAMETER = 40.0
+BOSS_HEIGHT = 10.0
+VENT_HOLE_DIAMETER = 4.0
+VENT_HOLE_COUNT = 8
+VENT_CIRCLE_RADIUS = 12.0
+CHAMFER_DISTANCE = 0.8
+
+gear = s3d.extrude("Gear", s3d.polygon(6, GEAR_DIAMETER), GEAR_THICKNESS)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=GEAR_THICKNESS)
+s3d.join(gear, boss)
+s3d.hole(gear, VENT_HOLE_DIAMETER, on=s3d.ring(VENT_HOLE_COUNT, VENT_CIRCLE_RADIUS))
+s3d.chamfer(gear, CHAMFER_DISTANCE, edges="top")

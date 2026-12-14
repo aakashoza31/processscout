@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 40.0
+RETTAINER_HEIGHT = 20.0
+OUTER_FILLET_RADIUS = 2.0
+RIB_THICKNESS = 3.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = RETTAINER_HEIGHT * 0.6
+EDGE_CLEARANCE = 5.0
+
+base = s3d.extrude("retainer", s3d.circle(OUTER_DIAMETER), RETTAINER_HEIGHT)
+s3d.hole(base, INNER_DIAMETER)
+s3d.fillet(base, OUTER_FILLET_RADIUS, edges="all")
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=s3d.ring(4, OUTER_DIAMETER / 2 - RIB_THICKNESS / 2), rz=90, z=RETTAINER_HEIGHT / 2 - RIB_HEIGHT / 2 + RIB_THICKNESS / 2)
+s3d.join(base, ribs)

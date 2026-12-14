@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_HEIGHT = 60.0
+PLATE_THICKNESS = 5.0
+OUTER_CHAMFER = 1.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 8.0
+CUTOUT_WIDTH = 12.0
+CUTOUT_HEIGHT = 18.0
+CUTOUT_SPACING_X = 30.0
+CUTOUT_SPACING_Y = 20.0
+FILLET_RADIUS = 0.8
+CUTTER_EXTRA_DEPTH = 0.2
+CUTTER_DEPTH = PLATE_THICKNESS + CUTTER_EXTRA_DEPTH
+
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT), PLATE_THICKNESS)
+s3d.chamfer(plate, OUTER_CHAMFER, edges="top bottom", angle=30)
+boss = s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.join(plate, boss)
+s3d.pocket(plate, s3d.rect(CUTOUT_WIDTH, CUTOUT_HEIGHT), depth=CUTTER_DEPTH, on=s3d.grid(2, 2, CUTOUT_SPACING_X, CUTOUT_SPACING_Y).move(z=BOSS_HEIGHT))
+s3d.fillet(plate, FILLET_RADIUS, edges="top")

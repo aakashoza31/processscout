@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BOTTOM_LENGTH = 80.0
+BOTTOM_WIDTH = 50.0
+TOP_LENGTH = 60.0
+TOP_WIDTH = 30.0
+BLOCK_HEIGHT = 30.0
+POCKET_DEPTH = 12.0
+POCKET_MARGIN = 8.0
+FILLET_RADIUS = 1.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING = 20.0
+HOLE_EDGE_OFFSET = 10.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 8.0
+RIB_SPACING = 15.0
+
+block = s3d.loft("Block", s3d.rect(BOTTOM_WIDTH, BOTTOM_LENGTH), s3d.at(s3d.rect(TOP_WIDTH, TOP_LENGTH), z=BLOCK_HEIGHT))
+pocket = s3d.at(s3d.extrude("Pocket", s3d.rect(TOP_WIDTH - 2 * POCKET_MARGIN, TOP_LENGTH - 2 * POCKET_MARGIN), POCKET_DEPTH), z=BLOCK_HEIGHT - POCKET_DEPTH)
+s3d.cut(block, pocket)
+hole_rows = s3d.grid(1, 4, 0, HOLE_SPACING, on=s3d.Frame((0, 0, BLOCK_HEIGHT / 2), normal=(1, 0, 0), up=(0, 1, 0)))
+s3d.hole(block, HOLE_DIAMETER, on=hole_rows, depth=BOTTOM_WIDTH + 2 * BLOCK_HEIGHT)

@@ -1,0 +1,19 @@
+import sand3d as s3d
+OUTER_RADIUS = 15.0
+BODY_HEIGHT = 50.0
+SQUARE_HALF_WIDTH = 6.0
+ROUND_CUT_RADIUS = SQUARE_HALF_WIDTH
+ROUND_CUT_DEPTH = 25.0
+SQUARE_CUT_DEPTH = 20.0
+HEX_HALF_WIDTH = 9.5
+HEX_CIRCUMRADIUS = HEX_HALF_WIDTH / 0.866
+HEX_CUT_DEPTH = 15.0
+HEX_SIDES = 6
+BOOLEAN_MARGIN = 1.0
+body = s3d.cylinder("Body", OUTER_RADIUS * 2, BODY_HEIGHT)
+round_tool = s3d.at(s3d.cylinder("RoundCut", ROUND_CUT_RADIUS * 2, ROUND_CUT_DEPTH + BOOLEAN_MARGIN), z=BODY_HEIGHT - ROUND_CUT_DEPTH)
+s3d.cut(body, round_tool)
+square_tool = s3d.at(s3d.extrude("SquareCut", s3d.rect(SQUARE_HALF_WIDTH * 2, SQUARE_HALF_WIDTH * 2), SQUARE_CUT_DEPTH + BOOLEAN_MARGIN), z=BODY_HEIGHT - SQUARE_CUT_DEPTH)
+s3d.cut(body, square_tool)
+hex_tool = s3d.at(s3d.extrude("HexCut", s3d.at(s3d.polygon(HEX_SIDES, HEX_CIRCUMRADIUS * 2), rz=90), HEX_CUT_DEPTH + BOOLEAN_MARGIN), z=BODY_HEIGHT - HEX_CUT_DEPTH)
+s3d.cut(body, hex_tool)

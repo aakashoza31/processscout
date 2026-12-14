@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+KNOB_DIAMETER = 30.0
+KNOB_HEIGHT = 15.0
+PIN_HOLE_DIAMETER = 6.0
+BOTTOM_FILLET_RADIUS = 2.0
+KNURL_COUNT = 12
+KNURL_WIDTH = 1.2
+KNURL_HEIGHT = 4.0
+KNURL_DEPTH = 0.8
+
+base = s3d.cylinder("Knob", KNOB_DIAMETER, KNOB_HEIGHT)
+s3d.hole(base, PIN_HOLE_DIAMETER)
+s3d.fillet(base, BOTTOM_FILLET_RADIUS, edges="bottom")
+knurls = s3d.at(s3d.box("Knurl", KNURL_WIDTH, KNURL_DEPTH, KNURL_HEIGHT), on=s3d.ring(KNURL_COUNT, KNOB_DIAMETER / 2 + KNURL_DEPTH / 2), z=(KNOB_HEIGHT - KNURL_HEIGHT) / 2)
+s3d.join(base, knurls)

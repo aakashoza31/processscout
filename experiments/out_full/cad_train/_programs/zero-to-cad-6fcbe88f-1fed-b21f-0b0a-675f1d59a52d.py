@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60
+INNER_DIAMETER = 40
+COLLAR_HEIGHT = 20
+BEARING_SEAT_RADIUS = 8
+BEARING_SEAT_DEPTH = 5
+GROOVE_WIDTH = 5
+GROOVE_DEPTH = 3
+CHAMFER_SIZE = 0.5
+
+collar = s3d.tube("collar", OUTER_DIAMETER, INNER_DIAMETER, COLLAR_HEIGHT)
+groove_tool = s3d.box("groove tool", GROOVE_DEPTH + CHAMFER_SIZE, GROOVE_WIDTH, COLLAR_HEIGHT + 2 * CHAMFER_SIZE)
+groove_tool = s3d.at(groove_tool, x=OUTER_DIAMETER / 2 - GROOVE_DEPTH / 2 + CHAMFER_SIZE / 2, z=COLLAR_HEIGHT / 2)
+s3d.cut(collar, groove_tool)
+s3d.chamfer(collar, CHAMFER_SIZE)

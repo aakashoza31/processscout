@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+CONDUIT_LENGTH = 100.0
+OUTER_MAJOR = 80.0
+OUTER_MINOR = 40.0
+WALL_THICKNESS = 2.0
+RIB_WIDTH = 70.0
+RIB_THICKNESS = 6.0
+RIB_HEIGHT = 5.0
+HOLE_DIAMETER = 5.5
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Z = 20.0
+HOLE_COLS = 2
+HOLE_ROWS = 3
+CHAMFER_SIZE = 0.5
+
+conduit = s3d.extrude("Conduit", s3d.ellipse(OUTER_MAJOR, OUTER_MINOR), CONDUIT_LENGTH)
+cavity = s3d.at(s3d.extrude("Cavity", s3d.ellipse(OUTER_MAJOR - 2 * WALL_THICKNESS, OUTER_MINOR - 2 * WALL_THICKNESS), CONDUIT_LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(conduit, cavity)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_THICKNESS, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(conduit, rib)
+s3d.chamfer(conduit, CHAMFER_SIZE, angle=30)
+s3d.hole(conduit, HOLE_DIAMETER, depth=OUTER_MAJOR + 2 * WALL_THICKNESS, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Z).move(z=CONDUIT_LENGTH / 2))

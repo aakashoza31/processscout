@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+THICKNESS = 10
+PLATE_WIDTH = 80
+PLATE_DEPTH = 80
+HOLE_RADIUS = 8
+HOLE_Y = -20
+HOLE_DEPTH_POSITION = 40
+
+plate = s3d.box("Plate", THICKNESS, PLATE_WIDTH, PLATE_DEPTH)
+s3d.hole(plate, HOLE_RADIUS * 2, on=s3d.Frame((0, HOLE_Y, PLATE_DEPTH - HOLE_DEPTH_POSITION), normal=(1, 0, 0)))

@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 30.0
+WALL_THICKNESS = 1.5
+INNER_DIAMETER = OUTER_DIAMETER - 2 * WALL_THICKNESS
+COLLAR_LENGTH = 20.0
+KEY_SLOT_WIDTH = 3.0
+KEY_SLOT_LENGTH = 12.0
+CHAMFER_SIZE = 0.5
+MOUNT_HOLE_DIAMETER = 2.0
+MOUNT_HOLE_CIRCLE_RADIUS = 10.0
+RIB_HEIGHT = 1.5
+RIB_WIDTH = 1.0
+
+collar = s3d.cylinder("collar", OUTER_DIAMETER, COLLAR_LENGTH)
+s3d.cut(collar, s3d.at(s3d.cylinder("cavity", INNER_DIAMETER, COLLAR_LENGTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS))
+slot_radial_center = OUTER_DIAMETER / 2 - WALL_THICKNESS / 2 + KEY_SLOT_LENGTH / 2
+slot = s3d.at(s3d.box("key slot", KEY_SLOT_LENGTH, WALL_THICKNESS, KEY_SLOT_WIDTH), x=slot_radial_center, z=COLLAR_LENGTH / 2 - KEY_SLOT_LENGTH / 2)
+s3d.cut(collar, slot)
+s3d.hole(collar, MOUNT_HOLE_DIAMETER, depth=COLLAR_LENGTH, on=s3d.ring(4, MOUNT_HOLE_CIRCLE_RADIUS, start=0, angle=360).move(z=COLLAR_LENGTH))
+rib = s3d.at(s3d.cylinder("internal rib", INNER_DIAMETER + RIB_WIDTH, RIB_HEIGHT), z=COLLAR_LENGTH / 2 - RIB_HEIGHT / 2)
+s3d.join(collar, rib)

@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 7.95
+OUTER_HALF_LENGTH = 16.45
+INNER_HALF_WIDTH = 7.15
+INNER_HALF_LENGTH = 15.65
+OUTER_CORNER_RADIUS = 2.0
+INNER_CORNER_RADIUS = 1.2
+THICKNESS = 0.15
+
+outer = s3d.rect(2 * OUTER_HALF_WIDTH, 2 * OUTER_HALF_LENGTH, r=OUTER_CORNER_RADIUS)
+inner = s3d.rect(2 * INNER_HALF_WIDTH, 2 * INNER_HALF_LENGTH, r=INNER_CORNER_RADIUS)
+ring_profile = s3d.cut(s3d.extrude("outer", outer, THICKNESS), s3d.extrude("inner_tool", inner, THICKNESS))

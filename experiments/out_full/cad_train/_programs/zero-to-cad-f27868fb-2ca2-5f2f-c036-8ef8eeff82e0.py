@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 100.0
+TAPER_OFFSET = 20.0
+PANEL_THICKNESS = 5.0
+HOLE_DIAMETER = 16.4
+HOLE_SPACING = 15.0
+NUM_HOLES = 5
+RIB_WIDTH = 10.0
+RIB_HEIGHT = 30.0
+RIB_THICKNESS = 3.0
+
+panel = s3d.extrude("Panel", s3d.poly([(-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2), (PANEL_WIDTH / 2, -PANEL_HEIGHT / 2), (PANEL_WIDTH / 2, PANEL_HEIGHT / 2), (TAPER_OFFSET - PANEL_WIDTH / 2, PANEL_HEIGHT / 2)]), PANEL_THICKNESS)
+rib_spacing = (PANEL_WIDTH - RIB_WIDTH) / 3
+
+def rib(x):
+    return s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), x=x - PANEL_WIDTH / 2, y=0, z=PANEL_THICKNESS)
+
+s3d.join(panel, [rib(RIB_WIDTH / 2), rib(rib_spacing + RIB_WIDTH / 2), rib(2 * rib_spacing + RIB_WIDTH / 2)])
+s3d.hole(panel, HOLE_DIAMETER, on=[(PANEL_WIDTH / 2, 2.5), (PANEL_WIDTH / 2, 17.5), (PANEL_WIDTH / 2, 32.5), (PANEL_WIDTH / 2, 47.5), (PANEL_WIDTH / 2, 62.5)])

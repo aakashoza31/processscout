@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+BOX_WIDTH = 40
+BOX_DEPTH = 40
+BOX_HEIGHT = 10
+HOLE_RADIUS_FROM_CENTER = 12
+HOLE_COUNT = 8
+START_ANGLE = 0
+ARRAY_ANGLE = 45
+HOLE_DIAMETER = 2
+
+plate = s3d.box("plate", BOX_WIDTH, BOX_DEPTH, BOX_HEIGHT)
+hole_frames = s3d.ring(HOLE_COUNT, HOLE_RADIUS_FROM_CENTER, start=START_ANGLE, angle=ARRAY_ANGLE)
+s3d.hole(plate, HOLE_DIAMETER, on=hole_frames)

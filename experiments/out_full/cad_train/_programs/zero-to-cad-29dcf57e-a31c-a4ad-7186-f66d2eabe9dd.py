@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+RAIL_LENGTH = 100.0
+RAIL_WIDTH = 20.0
+RAIL_HEIGHT = 15.0
+GROOVE_WIDTH = 12.0
+GROOVE_DEPTH = 6.0
+FILLET_RADIUS = 2.0
+HOLE_DIAMETER = 3.0
+HOLE_SPACING = 20.0
+HOLE_OFFSET = 15.0
+HOLE_COUNT = 4
+
+rail = s3d.box("Rail", RAIL_LENGTH, RAIL_WIDTH, RAIL_HEIGHT)
+groove_tool = s3d.at(s3d.box("Groove cutter", GROOVE_WIDTH, GROOVE_DEPTH + RAIL_HEIGHT, RAIL_HEIGHT * 2), y=-RAIL_WIDTH / 2 + GROOVE_DEPTH / 2, z=-RAIL_HEIGHT / 2)
+s3d.cut(rail, groove_tool)
+s3d.fillet(rail, FILLET_RADIUS, edges="side")
+s3d.hole(rail, HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING).move(x=HOLE_OFFSET - (RAIL_LENGTH - (HOLE_COUNT - 1) * HOLE_SPACING) / 2))

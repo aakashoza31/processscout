@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+BORDER_OFFSET = 5.0
+BORDER_HEIGHT = 4.0
+HOLE_DIAMETER = 4.0
+HOLE_DEPTH = 5.0
+RIB_WIDTH = 8.0
+CHAMFER_SIZE = 0.8
+FILLET_RADIUS = 1.0
+
+INNER_LENGTH = BASE_LENGTH - 2 * BORDER_OFFSET
+INNER_WIDTH = BASE_WIDTH - 2 * BORDER_OFFSET
+UPPER_TOP = BASE_THICKNESS + BORDER_HEIGHT
+CUTTER_EXTRA_DEPTH = CHAMFER_SIZE + FILLET_RADIUS
+HOLE_SPACING_X = INNER_LENGTH / 3
+HOLE_SPACING_Y = INNER_WIDTH / 3
+
+base = s3d.extrude("base", s3d.rect(BASE_LENGTH, BASE_WIDTH), BASE_THICKNESS)
+s3d.chamfer(base, CHAMFER_SIZE, edges="bottom")
+upper = s3d.at(s3d.box("upper", BASE_LENGTH, BASE_WIDTH, BORDER_HEIGHT), z=BASE_THICKNESS)
+s3d.join(base, upper)
+pocket = s3d.at(s3d.extrude("pocket", s3d.rect(INNER_LENGTH, INNER_WIDTH, r=FILLET_RADIUS), BORDER_HEIGHT + CUTTER_EXTRA_DEPTH), z=BASE_THICKNESS)
+s3d.cut(base, pocket)
+s3d.hole(base, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(3, 3, HOLE_SPACING_X, HOLE_SPACING_Y).move(z=UPPER_TOP))
+long_groove = s3d.at(s3d.box("long underside groove", BASE_LENGTH + 2 * CUTTER_EXTRA_DEPTH, RIB_WIDTH, BASE_THICKNESS), z=-CUTTER_EXTRA_DEPTH)
+cross_groove = s3d.at(s3d.box("cross underside groove", RIB_WIDTH, BASE_WIDTH + 2 * CUTTER_EXTRA_DEPTH, BASE_THICKNESS), z=-CUTTER_EXTRA_DEPTH)
+s3d.cut(base, long_groove, cross_groove)

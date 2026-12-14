@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+KNOB_LENGTH = 70.0
+KNOB_HEIGHT = 20.0
+BASE_THICKNESS = 4.0
+RIB_HEIGHT = 3.0
+WALL_THICKNESS = 2.0
+SLOT_WIDTH = 6.0
+SLOT_DEPTH = 3.0
+FILLET_RADIUS = 0.5
+MOUNT_HOLE_DIA = 3.0
+MOUNT_HOLE_SPACING = 30.0
+CENTRAL_HOLE_DIA = 10.0
+
+base = s3d.at(s3d.box("knob_base", KNOB_LENGTH, BASE_THICKNESS, KNOB_HEIGHT), y=BASE_THICKNESS / 2 - (BASE_THICKNESS - RIB_HEIGHT) / 2)
+rib = s3d.at(s3d.box("knob_rib", KNOB_LENGTH - 10, RIB_HEIGHT, SLOT_WIDTH), y=-RIB_HEIGHT / 2 - (BASE_THICKNESS - RIB_HEIGHT) / 2, z=(KNOB_HEIGHT - SLOT_WIDTH) / 2)
+s3d.join(base, rib)
+s3d.fillet(base, FILLET_RADIUS)
+s3d.cut(base, s3d.at(s3d.box("slot_cutter", SLOT_DEPTH, BASE_THICKNESS + RIB_HEIGHT + 2, SLOT_WIDTH), x=-KNOB_LENGTH / 2 + 15, y=0, z=(KNOB_HEIGHT - SLOT_WIDTH) / 2))
+s3d.hole(base, CENTRAL_HOLE_DIA, on=s3d.Frame((0, 0, KNOB_HEIGHT / 2), normal=(0, 1, 0)))
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(y=0, z=KNOB_HEIGHT / 2).turn(rx=90))

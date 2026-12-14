@@ -1,0 +1,35 @@
+import sand3d as s3d
+
+HUB_RADIUS = 30.0
+HUB_THICKNESS = 10.0
+CENTRAL_HOLE_DIAMETER = 10.0
+BLADE_LENGTH = 40.0
+BLADE_ROOT_WIDTH = 12.0
+BLADE_TIP_WIDTH = 4.0
+BLADE_THICKNESS = 5.0
+BLADE_CHAMFER = 0.8
+BLADE_ROOT_OVERLAP = 2.0
+NUMBER_OF_BLADES = 8
+BOSS_RADIUS = 6.0
+BOSS_HEIGHT = 8.0
+BOSS_OFFSET = 12.0
+POCKET_WIDTH = 20.0
+POCKET_LENGTH = 30.0
+POCKET_DEPTH = 4.0
+EDGE_FILLET = 1.0
+
+hub = s3d.cylinder("Hub", HUB_RADIUS * 2, HUB_THICKNESS)
+s3d.hole(hub, CENTRAL_HOLE_DIAMETER)
+s3d.pocket(hub, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=POCKET_DEPTH, on=hub.face("bottom"))
+boss = s3d.at(s3d.cylinder("Boss", BOSS_RADIUS * 2, BOSS_HEIGHT), x=BOSS_OFFSET, on=hub.face("top"))
+s3d.join(hub, boss)
+blade_profile = s3d.poly([
+    (HUB_RADIUS - BLADE_ROOT_OVERLAP, -BLADE_ROOT_WIDTH / 2),
+    (HUB_RADIUS - BLADE_ROOT_OVERLAP + BLADE_LENGTH, -BLADE_TIP_WIDTH / 2),
+    (HUB_RADIUS - BLADE_ROOT_OVERLAP + BLADE_LENGTH, BLADE_TIP_WIDTH / 2),
+    (HUB_RADIUS - BLADE_ROOT_OVERLAP, BLADE_ROOT_WIDTH / 2),
+])
+blade = s3d.extrude("Blade", blade_profile, BLADE_THICKNESS)
+s3d.chamfer(blade, BLADE_CHAMFER)
+blades = s3d.at(blade, on=s3d.ring(NUMBER_OF_BLADES, 0).move(z=(HUB_THICKNESS - BLADE_THICKNESS) / 2))
+s3d.join(hub, blades)

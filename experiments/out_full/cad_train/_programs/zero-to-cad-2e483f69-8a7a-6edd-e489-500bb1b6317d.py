@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BOARD_LENGTH = 80
+BOARD_WIDTH = 60
+BOARD_THICKNESS = 6
+EDGE_MARGIN = 5
+RIB_THICKNESS = 2
+RIB_HEIGHT = 4
+RIB_SPACING = 15
+SLOT_LENGTH = 20
+SLOT_WIDTH = 5
+SLOT_OFFSET_FROM_CENTER = 25
+EDGE_CHAMFER = 1
+
+plate = s3d.box("Plate", BOARD_LENGTH, BOARD_WIDTH, BOARD_THICKNESS)
+slots = s3d.extrude("slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), BOARD_THICKNESS)
+s3d.cut(plate, s3d.at(slots, y=SLOT_OFFSET_FROM_CENTER), s3d.at(s3d.copy(slots), y=-SLOT_OFFSET_FROM_CENTER))
+s3d.chamfer(plate, EDGE_CHAMFER)

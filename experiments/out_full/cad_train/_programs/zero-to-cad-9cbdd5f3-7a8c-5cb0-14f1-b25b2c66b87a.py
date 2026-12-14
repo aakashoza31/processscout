@@ -1,0 +1,21 @@
+import sand3d as s3d
+import math
+
+OUTER_RADIUS = 30
+STEP_RADIUS = 20
+STEP_LENGTH = 15
+BODY_LENGTH = 25
+FILLET_RADIUS = 2
+RING_OUTER_RADIUS = 32
+RING_HEIGHT = 10
+THREAD_PITCH = 3
+THREAD_PROFILE_WIDTH = 1.2
+THREAD_PROFILE_HEIGHT = 0.6
+
+body = s3d.revolve("SocketBody", [(0, 0), (STEP_RADIUS, 0), (STEP_RADIUS, STEP_LENGTH), (OUTER_RADIUS, STEP_LENGTH), (OUTER_RADIUS, STEP_LENGTH + BODY_LENGTH), (0, STEP_LENGTH + BODY_LENGTH)])
+s3d.fillet(body, FILLET_RADIUS, edges="all")
+ring = s3d.at(s3d.cylinder("AdjustmentRing", 2 * RING_OUTER_RADIUS, RING_HEIGHT), z=STEP_LENGTH + BODY_LENGTH)
+path = s3d.helix(2 * (RING_OUTER_RADIUS + THREAD_PROFILE_HEIGHT / 2) - THREAD_PROFILE_HEIGHT, THREAD_PITCH, RING_HEIGHT)
+ridge = s3d.sweep("ThreadRidge", s3d.polygon(3, THREAD_PROFILE_WIDTH), path)
+s3d.at(ridge, z=STEP_LENGTH + BODY_LENGTH)
+s3d.join(body, ring, ridge)

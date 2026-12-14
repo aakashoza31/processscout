@@ -1,0 +1,17 @@
+import sand3d as s3d
+import math
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 80.0
+PLATE_THICKNESS = 5.0
+WALL_THICKNESS = 2.0
+INNER_DIAMETER = 30.0
+CONICAL_LENGTH = 10.0
+CHAMFER_ANGLE = 30.0
+CHAMFER_DEPTH = 1.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET = 20.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+s3d.pocket(plate, s3d.circle(INNER_DIAMETER), depth=WALL_THICKNESS, on=plate.face("top"))
+s3d.chamfer(plate, CHAMFER_DEPTH, edges="top", angle=CHAMFER_ANGLE)

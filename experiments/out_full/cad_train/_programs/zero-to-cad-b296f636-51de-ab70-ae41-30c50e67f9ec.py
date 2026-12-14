@@ -1,0 +1,17 @@
+import sand3d as s3d
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 20.0
+WALL_THICKNESS = 2.0
+BOSS_DIAMETER = 6.0
+SCREW_DIAMETER = 2.0
+CABLE_HOLE_DIAMETER = 8.0
+TOP_ACCESS_LENGTH = 60.0
+TOP_ACCESS_WIDTH = 30.0
+TOP_ACCESS_DEPTH = 2.0
+EDGE_CHAMFER = 0.5
+
+shell = s3d.extrude("Enclosure", s3d.rect(OUTER_LENGTH, OUTER_WIDTH, chamfer=EDGE_CHAMFER), OUTER_HEIGHT)
+interior = s3d.extrude("Interior", s3d.rect(OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS), OUTER_HEIGHT)
+s3d.cut(shell, interior)
+s3d.hole(shell, CABLE_HOLE_DIAMETER, on=s3d.at(s3d.Frame((0, 0, OUTER_HEIGHT / 2), normal=(0, 1, 0), up=(0, 0, 1))))

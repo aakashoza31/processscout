@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 80.0
+BRACKET_THICKNESS = 10.0
+WALL_THICKNESS = 6.0
+RIB_WIDTH = 8.0
+RIB_SPACING = 20.0
+HOLE_PITCH_X = 20.0
+HOLE_PITCH_Y = 20.0
+HOLE_DIAMETER = 6.0
+CHAMFER_DIST = 1.0
+
+INNER_LENGTH = BRACKET_LENGTH - 2 * WALL_THICKNESS
+INNER_WIDTH = BRACKET_WIDTH - 2 * WALL_THICKNESS
+RIB_COUNT_Y = int((INNER_WIDTH - RIB_WIDTH) // RIB_SPACING) + 1
+HOLE_COLS = int(INNER_LENGTH // HOLE_PITCH_X) + 1
+HOLE_ROWS = int(INNER_WIDTH // HOLE_PITCH_Y) + 1
+
+plate = s3d.box("Bracket", BRACKET_LENGTH, BRACKET_WIDTH, BRACKET_THICKNESS)
+rib = s3d.box("rib", RIB_WIDTH, INNER_LENGTH, BRACKET_THICKNESS)
+ribs = s3d.at(rib, on=s3d.grid(1, RIB_COUNT_Y, py=RIB_SPACING))
+s3d.join(plate, ribs)
+s3d.chamfer(plate, CHAMFER_DIST, edges="all")
+cutter = s3d.extrude("dodecagonal cutter", s3d.polygon(12, HOLE_DIAMETER), BRACKET_THICKNESS + 2 * CHAMFER_DIST + 2.0)
+cutters = s3d.at(cutter, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_PITCH_X, HOLE_PITCH_Y).move(z=-CHAMFER_DIST - 1.0))
+s3d.cut(plate, cutters)

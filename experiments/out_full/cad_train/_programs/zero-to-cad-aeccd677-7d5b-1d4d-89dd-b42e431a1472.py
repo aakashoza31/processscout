@@ -1,0 +1,27 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+THICKNESS = 15.0
+POCKET_WIDTH = 10.0
+POCKET_DEPTH = 5.0
+SLOT_WIDTH = 12.0
+SLOT_HEIGHT = 8.0
+SLOT_DEPTH = 5.0
+SLOT_MARGIN = 5.0
+FILLET_RADIUS = 0.5
+CHAMFER_DISTANCE = 1.0
+BOSS_RADIUS = 5.0
+BOSS_HEIGHT = 4.0
+OUTER_RADIUS = OUTER_DIAMETER / 2
+INNER_RADIUS = (OUTER_DIAMETER - 2 * POCKET_WIDTH) / 2
+POCKET_OUTER_RADIUS = INNER_RADIUS + POCKET_WIDTH
+SLOT_CENTER_X = OUTER_RADIUS - SLOT_MARGIN - SLOT_WIDTH / 2
+SLOT_CENTER_Y = OUTER_RADIUS / 2
+base = s3d.cylinder("Base", OUTER_DIAMETER, THICKNESS)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=THICKNESS)
+s3d.join(base, boss)
+annular = s3d.at(s3d.tube("Annular pocket tool", POCKET_OUTER_RADIUS * 2, INNER_RADIUS * 2, POCKET_DEPTH), z=THICKNESS - POCKET_DEPTH)
+s3d.cut(base, annular)
+slot = s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_HEIGHT, SLOT_DEPTH), x=SLOT_CENTER_X, y=SLOT_CENTER_Y, z=THICKNESS - SLOT_DEPTH)
+other_slot = s3d.transform(s3d.copy(slot), mirror="y")
+s3d.cut(base, slot, other_slot)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")

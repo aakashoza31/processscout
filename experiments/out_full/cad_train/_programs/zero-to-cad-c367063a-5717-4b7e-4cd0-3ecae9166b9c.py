@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 5.0
+CHANNEL_WIDTH = 30.0
+CHANNEL_HEIGHT = 4.0
+WALL_THICKNESS = 2.0
+FIN_THICKNESS = 3.0
+FIN_HEIGHT = 12.0
+FIN_SPACING = 6.0
+NUM_FINS_PER_SIDE = 2
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_SPACING = 40.0
+CHAMFER_DIST = 0.5
+VERTICAL_FILLET_RADIUS = 0.3
+INTERSECT_OFFSET = -0.2
+
+base = s3d.box("Heat sink", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS)
+s3d.chamfer(base, CHAMFER_DIST)
+channel = s3d.box("Channel", CHANNEL_WIDTH, CHANNEL_HEIGHT, BASE_THICKNESS + 2 * CHAMFER_DIST)
+s3d.at(channel, z=-CHAMFER_DIST)
+s3d.cut(base, channel)
+fin_offset = CHANNEL_WIDTH / 2 + WALL_THICKNESS + FIN_SPACING
+fin_z = BASE_THICKNESS + INTERSECT_OFFSET
+fins = s3d.at(s3d.box("Fin", BASE_LENGTH, FIN_THICKNESS, FIN_HEIGHT), on=s3d.grid(1, NUM_FINS_PER_SIDE, 0, FIN_SPACING).move(y=fin_offset - FIN_SPACING / 2), z=fin_z)
+other_fins = s3d.at(s3d.box("Fin", BASE_LENGTH, FIN_THICKNESS, FIN_HEIGHT), on=s3d.grid(1, NUM_FINS_PER_SIDE, 0, FIN_SPACING).move(y=-fin_offset), z=fin_z)
+s3d.join(base, fins, other_fins)
+s3d.soften(base, VERTICAL_FILLET_RADIUS, angle=89)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))

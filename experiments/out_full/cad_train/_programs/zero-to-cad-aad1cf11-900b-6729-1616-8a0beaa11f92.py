@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 30.0
+INNER_DIAMETER = 10.0
+COLLAR_LENGTH = 20.0
+FLANGE_EXTRA = 5.0
+SET_SCREW_SLOT_WIDTH = 4.0
+SET_SCREW_SLOT_DEPTH = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_SPACING = 12.0
+THREAD_INSERT_DIAMETER = 8.0
+THREAD_INSERT_DEPTH = 12.0
+CHAMFER_SIZE = 0.6
+
+body_length = COLLAR_LENGTH + FLANGE_EXTRA
+collar = s3d.tube("Shaft collar", OUTER_DIAMETER, INNER_DIAMETER, body_length)
+collar = s3d.transform(collar, y=-body_length / 2, z=OUTER_DIAMETER / 2, rx=90)
+s3d.chamfer(collar, CHAMFER_SIZE, angle=30)

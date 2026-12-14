@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+FLANGE_WIDTH = 80.0
+FLANGE_HEIGHT = 60.0
+FLANGE_THICKNESS = 8.0
+SLOT_WIDTH = 30.0
+SLOT_LENGTH = 40.0
+SLOT_DEPTH = 5.0
+HOLE_DIAMETER = 5.0
+HOLE_ROWS = 2
+HOLE_COLS = 4
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 15.0
+CHAMFER_DISTANCE = 1.0
+RIB_HEIGHT = 20.0
+RIB_THICKNESS = 4.0
+RIB_OFFSET_Y = 25.0
+
+base = s3d.extrude("BasePlate", s3d.rect(FLANGE_WIDTH, FLANGE_HEIGHT, chamfer=CHAMFER_DISTANCE), FLANGE_THICKNESS)
+s3d.pocket(base, s3d.rect(SLOT_WIDTH, SLOT_LENGTH), depth=SLOT_DEPTH, on=base.face("top"))
+s3d.hole(base, HOLE_DIAMETER, depth=FLANGE_THICKNESS, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.pocket(base, s3d.rect(RIB_THICKNESS, RIB_HEIGHT), depth=RIB_HEIGHT, on=base.face("bottom").move(y=RIB_OFFSET_Y))
+s3d.pocket(base, s3d.rect(RIB_THICKNESS, RIB_HEIGHT), depth=RIB_HEIGHT, on=base.face("bottom").move(y=-RIB_OFFSET_Y))

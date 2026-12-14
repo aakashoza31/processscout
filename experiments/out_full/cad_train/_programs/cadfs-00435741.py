@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 50.8
+OUTER_THICKNESS = 25.4
+OVERALL_HEIGHT = 127.0
+WALL_THICKNESS = 3.175
+INNER_WIDTH = OUTER_WIDTH - 2 * WALL_THICKNESS
+INNER_THICKNESS = OUTER_THICKNESS - 2 * WALL_THICKNESS
+LARGE_HOLE_DIAMETER = 19.05
+SMALL_HOLE_DIAMETER = 5.1054
+ROW_SPACING = 25.4
+FIRST_ROW_HEIGHT = 12.7
+SIDE_ROW_COUNT = 5
+FRONT_ROW_COUNT = 4
+LARGE_HOLE_X = 6.31
+FRONT_COLUMN_X = -6.39
+FRONT_COLUMN_SPACING = 25.4
+SIDE_HOLE_Y = 1.72
+
+part = s3d.box("Part", OUTER_WIDTH, OUTER_THICKNESS, OVERALL_HEIGHT)
+s3d.cut(part, s3d.box("interior", INNER_WIDTH, INNER_THICKNESS, OVERALL_HEIGHT + 2 * WALL_THICKNESS))
+s3d.hole(part, LARGE_HOLE_DIAMETER, on=s3d.Frame((LARGE_HOLE_X, 0, 101.6), normal=(0, 1, 0)))
+s3d.hole(part, SMALL_HOLE_DIAMETER, on=[s3d.Frame((FRONT_COLUMN_X, 0, FIRST_ROW_HEIGHT), normal=(0, 1, 0)), s3d.Frame((FRONT_COLUMN_X, 0, 38.1), normal=(0, 1, 0)), s3d.Frame((FRONT_COLUMN_X, 0, 63.5), normal=(0, 1, 0)), s3d.Frame((FRONT_COLUMN_X, 0, 88.9), normal=(0, 1, 0)), s3d.Frame((FRONT_COLUMN_X + FRONT_COLUMN_SPACING, 0, FIRST_ROW_HEIGHT), normal=(0, 1, 0)), s3d.Frame((FRONT_COLUMN_X + FRONT_COLUMN_SPACING, 0, 38.1), normal=(0, 1, 0)), s3d.Frame((FRONT_COLUMN_X + FRONT_COLUMN_SPACING, 0, 63.5), normal=(0, 1, 0)), s3d.Frame((FRONT_COLUMN_X + FRONT_COLUMN_SPACING, 0, 88.9), normal=(0, 1, 0))])
+s3d.hole(part, SMALL_HOLE_DIAMETER, on=[s3d.Frame((0, SIDE_HOLE_Y, 12.7), normal=(1, 0, 0)), s3d.Frame((0, SIDE_HOLE_Y, 38.1), normal=(1, 0, 0)), s3d.Frame((0, SIDE_HOLE_Y, 63.5), normal=(1, 0, 0)), s3d.Frame((0, SIDE_HOLE_Y, 88.9), normal=(1, 0, 0)), s3d.Frame((0, SIDE_HOLE_Y, 114.3), normal=(1, 0, 0))])

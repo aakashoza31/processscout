@@ -1,0 +1,45 @@
+import sand3d as s3d
+
+WIDTH = 80.0
+DEPTH = 60.0
+THICKNESS = 12.0
+MOUNT_DIAMETER = 5.0
+MOUNT_MARGIN = 10.0
+STEP1_DIAMETER = 30.0
+STEP1_DEPTH = 8.0
+STEP2_DIAMETER = 24.0
+STEP2_DEPTH = 6.0
+STEP3_DIAMETER = 18.0
+STEP3_DEPTH = 8.0
+BORE_CHAMFER = 0.8
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 6.0
+RIB_LENGTH = 20.0
+RIB_OFFSET = 15.0
+
+plate = s3d.box("base_plate", WIDTH, DEPTH, THICKNESS)
+s3d.hole(plate, MOUNT_DIAMETER, on=s3d.grid(2, 2, WIDTH - 2 * MOUNT_MARGIN, DEPTH - 2 * MOUNT_MARGIN))
+
+bore_profile = [
+    (STEP1_DIAMETER / 2, 0),
+    (STEP1_DIAMETER / 2, STEP1_DEPTH - BORE_CHAMFER),
+    (STEP2_DIAMETER / 2, STEP1_DEPTH + BORE_CHAMFER),
+    (STEP2_DIAMETER / 2, STEP1_DEPTH + STEP2_DEPTH - BORE_CHAMFER),
+    (STEP3_DIAMETER / 2, STEP1_DEPTH + STEP2_DEPTH + BORE_CHAMFER),
+    (STEP3_DIAMETER / 2, STEP1_DEPTH + STEP2_DEPTH + STEP3_DEPTH),
+    (0, STEP1_DEPTH + STEP2_DEPTH + STEP3_DEPTH),
+]
+bore = s3d.at(s3d.revolve("stepped_bore", bore_profile), z=THICKNESS / 2)
+s3d.cut(plate, bore)
+
+def rib(x, y):
+    part = s3d.box("rib", RIB_LENGTH, RIB_THICKNESS, RIB_HEIGHT)
+    return s3d.at(part, x=x, y=y, z=THICKNESS - RIB_HEIGHT)
+
+ribs = [
+    rib(RIB_OFFSET + RIB_LENGTH / 2, RIB_OFFSET),
+    rib(-RIB_OFFSET + RIB_LENGTH / 2, RIB_OFFSET),
+    rib(-RIB_OFFSET + RIB_LENGTH / 2, -RIB_OFFSET),
+    rib(RIB_OFFSET + RIB_LENGTH / 2, -RIB_OFFSET),
+]
+s3d.join(plate, ribs)

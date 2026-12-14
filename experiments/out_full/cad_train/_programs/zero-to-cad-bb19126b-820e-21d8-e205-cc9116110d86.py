@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 40.0
+PLATE_THICKNESS = 8.0
+PERIPHERAL_RIB_HEIGHT = 5.0
+PERIPHERAL_RIB_WIDTH = 6.0
+INNER_RIB_HEIGHT = 3.0
+INNER_RIB_WIDTH = 4.0
+INNER_RIB_SPACING = 20.0
+HOLE_DIAMETER = 8.0
+CHAMFER_DISTANCE = 1.5
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 30.0
+SLOT_OFFSET_Y = 10.0
+
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER)
+s3d.chamfer(plate, CHAMFER_DISTANCE, edges="top")
+peripheral_rib = s3d.at(s3d.box("peripheral rib", PLATE_LENGTH, PERIPHERAL_RIB_WIDTH, PERIPHERAL_RIB_HEIGHT), y=-(PLATE_WIDTH / 2 + PERIPHERAL_RIB_WIDTH / 2))
+inner_rib = s3d.box("inner rib", PLATE_LENGTH, INNER_RIB_WIDTH, INNER_RIB_HEIGHT)
+inner_ribs = s3d.at(inner_rib, on=s3d.grid(2, 1, 0, INNER_RIB_SPACING + INNER_RIB_WIDTH), y=-PLATE_WIDTH / 2 + INNER_RIB_SPACING / 2 + (INNER_RIB_SPACING + INNER_RIB_WIDTH) / 2)
+slot_tool = s3d.at(s3d.box("slot tool", SLOT_LENGTH, SLOT_WIDTH, PLATE_THICKNESS + 2 * PLATE_THICKNESS * 0.01), y=SLOT_OFFSET_Y, z=-PLATE_THICKNESS * 0.01)
+s3d.cut(plate, slot_tool)
+s3d.join(plate, peripheral_rib, inner_ribs)

@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80.0
+ARM_WIDTH = 30.0
+ARM_THICKNESS = 8.0
+FLANGE_EXTENSION = 20.0
+FLANGE_THICKNESS = 6.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 20.0
+FILLET_RADIUS = 2.0
+CHAMFER_DIST = 1.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 15.0
+SLOT_WIDTH = 4.0
+SLOT_LENGTH = 30.0
+SLOT_OFFSET = 10.0
+CLEARANCE_EXTRA = 0.5
+
+arm = s3d.box("Parametric part", ARM_WIDTH, ARM_THICKNESS, ARM_LENGTH)
+flange = s3d.at(s3d.box("Flange", FLANGE_EXTENSION, FLANGE_THICKNESS, ARM_LENGTH), x=ARM_WIDTH / 2 + FLANGE_EXTENSION / 2)
+s3d.join(arm, flange)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=ARM_LENGTH)
+s3d.join(arm, boss)
+s3d.fillet(arm, FILLET_RADIUS, edges="top")
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT), on=s3d.grid(2, 1, RIB_SPACING), z=ARM_LENGTH)
+s3d.join(arm, ribs)
+slot = s3d.at(s3d.box("Slot cutter", SLOT_WIDTH, SLOT_LENGTH, ARM_THICKNESS + CLEARANCE_EXTRA), x=-(ARM_WIDTH / 2 - SLOT_OFFSET), z=ARM_LENGTH - (ARM_THICKNESS + CLEARANCE_EXTRA) / 2)
+s3d.cut(arm, slot)

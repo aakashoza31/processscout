@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 20.0
+OUTER_HEIGHT = 20.0
+LENGTH = 400.0
+TOP_BAR_WIDTH = 6.0
+TOP_BAR_DEPTH = 5.5
+SIDE_BAR_WIDTH = 5.5
+SIDE_BAR_DEPTH = 6.0
+HOLE_RADIUS = 7.5
+HOLE_DEPTH = 50.0
+HOLE_CENTER_X = -77.17
+HOLE_CENTER_Z = 200.0
+OUTER_X = -87.17
+OUTER_Y = -55.96
+
+center_x = OUTER_X + OUTER_WIDTH / 2
+center_y = OUTER_Y + OUTER_HEIGHT / 2
+
+frame = s3d.extrude("frame", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT), LENGTH)
+s3d.pocket(frame, s3d.rect(OUTER_WIDTH - 2 * SIDE_BAR_WIDTH, OUTER_HEIGHT - TOP_BAR_DEPTH - SIDE_BAR_DEPTH), depth=LENGTH)
+s3d.hole(frame, 2 * HOLE_RADIUS, depth=HOLE_DEPTH, on=s3d.Frame((HOLE_CENTER_X - center_x, 0, HOLE_CENTER_Z), normal=(0, 1, 0)))

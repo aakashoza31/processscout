@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+HALF_WIDTH = 160.66
+HALF_DEPTH = 142.89
+PLATE_WIDTH = 2 * HALF_WIDTH
+PLATE_DEPTH = 2 * HALF_DEPTH
+PLATE_THICKNESS = 25
+CHAMFER_WIDTH = 5
+
+plate = s3d.extrude("ChamferedPlate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH), PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_WIDTH, edges="all")

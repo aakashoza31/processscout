@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+X_LEFT = -53.0
+X_INNER_LEFT = -14.9
+X_INNER_RIGHT = 23.2
+X_RIGHT = 61.3
+Y_FRONT = -32.17
+Y_STEP = 5.93
+Y_BACK = 44.03
+EXTRUSION_DEPTH = 76.2
+EXTRUSION_OFFSET = 25.4
+CUT_DEPTH = 32.004
+CUT_OFFSET = 25.4
+
+body = s3d.extrude("SteppedBody", s3d.poly([(X_LEFT, Y_FRONT), (X_LEFT, Y_BACK), (X_INNER_LEFT, Y_BACK), (X_INNER_LEFT, Y_STEP), (X_INNER_RIGHT, Y_STEP), (X_INNER_RIGHT, Y_BACK), (X_RIGHT, Y_BACK), (X_RIGHT, Y_FRONT)]), EXTRUSION_DEPTH)
+cutter = s3d.at(s3d.box("PocketCutter", X_RIGHT - X_INNER_RIGHT, CUT_DEPTH, CUT_OFFSET + EXTRUSION_OFFSET), x=(X_INNER_RIGHT + X_RIGHT) / 2, y=Y_BACK - CUT_DEPTH / 2, z=EXTRUSION_DEPTH - CUT_OFFSET)
+s3d.cut(body, cutter)
+s3d.transform(body, x=-(X_LEFT + X_RIGHT) / 2, y=-(Y_FRONT + Y_BACK) / 2)

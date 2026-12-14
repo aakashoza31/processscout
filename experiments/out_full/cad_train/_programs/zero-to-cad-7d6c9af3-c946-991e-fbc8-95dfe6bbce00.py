@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80
+JAW_WIDTH = 30
+JAW_THICKNESS = 10
+CENTRAL_APERTURE_D = 40
+BEVEL_SIZE = 2
+HOLE_DIAMETER = 3.2
+HOLE_SPACING_X = 20
+HOLE_SPACING_Y = 10
+HOLE_ROWS = 2
+HOLE_COLS = 4
+RIB_THICKNESS = 2
+RIB_WIDTH = 5
+RIB_OFFSET = 5
+
+base = s3d.extrude("JawBase", s3d.rect(JAW_LENGTH, JAW_WIDTH, chamfer=BEVEL_SIZE), JAW_THICKNESS)
+s3d.hole(base, CENTRAL_APERTURE_D)
+rib_length = JAW_LENGTH - 2 * RIB_OFFSET
+rib = s3d.at(s3d.box("Rib", rib_length, RIB_WIDTH, RIB_THICKNESS), z=JAW_THICKNESS)
+s3d.join(base, rib)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))

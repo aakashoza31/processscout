@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 30
+HALF_LENGTH = 60
+WALL_THICKNESS = 4
+RIB_WIDTH = 4
+RIB_HEIGHT = 8
+RIB_SPACING = 12
+EDGE_CLEARANCE = 10
+FILLET_RADIUS = 2
+CHAMFER_DISTANCE = 1
+BOLT_STUB_DIAMETER = 6
+BOLT_STUB_LENGTH = 8
+BOLT_STUB_OFFSET = 20
+
+INNER_RADIUS = OUTER_RADIUS - WALL_THICKNESS
+
+shell = s3d.at(s3d.tube("full_coupling", OUTER_RADIUS * 2, INNER_RADIUS * 2, HALF_LENGTH), x=-HALF_LENGTH / 2, z=OUTER_RADIUS, ry=90)
+
+def rib(x, y):
+    return s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, OUTER_RADIUS * 2), x=x, y=y)
+
+for x in (-HALF_LENGTH / 2 + EDGE_CLEARANCE, -HALF_LENGTH / 2 + EDGE_CLEARANCE + RIB_SPACING, -HALF_LENGTH / 2 + EDGE_CLEARANCE + 2 * RIB_SPACING, -HALF_LENGTH / 2 + EDGE_CLEARANCE + 3 * RIB_SPACING):
+    rib_center = INNER_RADIUS - RIB_HEIGHT / 2
+    s3d.join(shell, rib(x, rib_center), rib(x, -rib_center))
+
+stub = s3d.at(s3d.cylinder("bolt_stub", BOLT_STUB_DIAMETER, BOLT_STUB_LENGTH), x=BOLT_STUB_OFFSET - HALF_LENGTH / 2, y=OUTER_RADIUS, z=OUTER_RADIUS, rx=90)
+other_stub = s3d.at(s3d.cylinder("bolt_stub", BOLT_STUB_DIAMETER, BOLT_STUB_LENGTH), x=BOLT_STUB_OFFSET - HALF_LENGTH / 2, y=-(OUTER_RADIUS - BOLT_STUB_LENGTH), z=OUTER_RADIUS, rx=90)
+s3d.join(shell, stub, other_stub)

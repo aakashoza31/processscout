@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+DISK_DIAMETER = 80.0
+DISK_THICKNESS = 8.0
+CHAMFER_DISTANCE = 2.0
+CENTRAL_HOLE_DIAMETER = 10.0
+RIB_THICKNESS = 2.0
+RIB_WIDTH = 6.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 60.0
+POCKET_RADIUS = 12.0
+POCKET_DEPTH = 3.0
+
+result = s3d.cone("disk", DISK_DIAMETER, DISK_THICKNESS, d2=DISK_DIAMETER - 2 * CHAMFER_DISTANCE)
+s3d.hole(result, CENTRAL_HOLE_DIAMETER)
+s3d.pocket(result, s3d.circle(2 * POCKET_RADIUS), depth=POCKET_DEPTH, on=result.face("top"))
+rib = s3d.tube("raised annular rib", DISK_DIAMETER, DISK_DIAMETER - 2 * RIB_WIDTH, RIB_THICKNESS)
+rib = s3d.at(rib, z=DISK_THICKNESS)
+s3d.join(result, rib)
+s3d.hole(result, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING))

@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+BODY_LENGTH = 80
+BODY_WIDTH = 40
+BODY_THICKNESS = 15
+CORNER_RADIUS = 5
+HOLE_DIAMETER = 10
+CHAMFER_DISTANCE = 2
+
+body = s3d.extrude("parametric_body", s3d.rect(BODY_LENGTH, BODY_WIDTH, r=CORNER_RADIUS), BODY_THICKNESS)
+s3d.hole(body, HOLE_DIAMETER, csk=(HOLE_DIAMETER + 2 * CHAMFER_DISTANCE, 90))
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="top")

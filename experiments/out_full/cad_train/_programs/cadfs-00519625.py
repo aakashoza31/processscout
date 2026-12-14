@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 81.5
+OUTER_HALF_HEIGHT = 86
+HOLE_HALF_WIDTH = 52
+HOLE_TOP = 57.5
+HOLE_BOTTOM = -22.5
+PLATE_THICKNESS = 1.5
+OFFSET_DISTANCE = 25
+
+plate = s3d.extrude("Plate", s3d.rect(2 * OUTER_HALF_WIDTH, 2 * OUTER_HALF_HEIGHT), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(2 * HOLE_HALF_WIDTH, HOLE_TOP - HOLE_BOTTOM), depth=PLATE_THICKNESS, on=plate.face("top").move(y=(HOLE_TOP + HOLE_BOTTOM) / 2))

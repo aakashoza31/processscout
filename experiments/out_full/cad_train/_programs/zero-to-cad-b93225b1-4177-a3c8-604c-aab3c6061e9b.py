@@ -1,0 +1,19 @@
+import sand3d as s3d
+import math
+
+PLATE_LENGTH = 70.0
+PLATE_WIDTH = 50.0
+PLATE_THICKNESS = 5.0
+BRACE_THICKNESS = 3.0
+BRACE_WIDTH = 10.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 5.0
+FILLET_RADIUS = 1.5
+BRACE_LENGTH = (PLATE_LENGTH**2 + PLATE_WIDTH**2)**0.5
+BRACE_ANGLE = 45.0
+
+base = s3d.extrude("base", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+s3d.pocket(base, s3d.slot(SLOT_LENGTH, SLOT_WIDTH), depth=PLATE_THICKNESS, on=s3d.grid(2, 1, PLATE_LENGTH / 2.0).move(y=0, z=PLATE_THICKNESS))
+brace = s3d.extrude("brace", s3d.rect(BRACE_LENGTH, BRACE_WIDTH, r=FILLET_RADIUS), BRACE_THICKNESS)
+brace = s3d.at(brace, z=PLATE_THICKNESS, rz=BRACE_ANGLE)
+s3d.join(base, brace)

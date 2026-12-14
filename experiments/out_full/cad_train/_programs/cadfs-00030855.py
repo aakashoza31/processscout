@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+PART_WIDTH = 177.8
+PART_HEIGHT = 127.0
+CORNER_RADIUS = 25.4
+THICKNESS = 12.7
+
+plate = s3d.extrude("RoundedPart", s3d.rect(PART_WIDTH, PART_HEIGHT, r=CORNER_RADIUS), THICKNESS)

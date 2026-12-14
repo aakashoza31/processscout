@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+DISK_RADIUS = 75.93
+DISK_THICKNESS = 12.7
+HOLE_CENTER_Y = 71.57
+HOLE_DIAMETER = 6.35
+
+disk = s3d.cylinder("Disk", DISK_RADIUS * 2, DISK_THICKNESS)
+s3d.hole(disk, HOLE_DIAMETER, on=(0, HOLE_CENTER_Y))

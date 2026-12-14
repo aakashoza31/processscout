@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80
+PLATE_WIDTH = 50
+PLATE_THICKNESS = 8
+FILLET_RADIUS = 1.5
+SLOT_LENGTH = 30
+SLOT_WIDTH = 8
+SLOT_OFFSET_X = PLATE_LENGTH / 4
+CUTTER_DEPTH = 2 * PLATE_THICKNESS
+
+plate = s3d.extrude("plate", s3d.poly([
+    (-PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, -PLATE_WIDTH / 2),
+    (PLATE_LENGTH / 2, PLATE_WIDTH / 2 - FILLET_RADIUS),
+    s3d.arc(center=(PLATE_LENGTH / 2 - FILLET_RADIUS, PLATE_WIDTH / 2 - FILLET_RADIUS), r=FILLET_RADIUS, start=0, end=90),
+    (-(PLATE_LENGTH / 2 - FILLET_RADIUS), PLATE_WIDTH / 2),
+    s3d.arc(center=(-(PLATE_LENGTH / 2 - FILLET_RADIUS), PLATE_WIDTH / 2 - FILLET_RADIUS), r=FILLET_RADIUS, start=90, end=180),
+]), PLATE_THICKNESS)
+cutters = s3d.at(s3d.extrude("slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), CUTTER_DEPTH), on=s3d.grid(2, 1, 2 * SLOT_OFFSET_X), z=-PLATE_THICKNESS / 2)
+s3d.cut(plate, cutters)

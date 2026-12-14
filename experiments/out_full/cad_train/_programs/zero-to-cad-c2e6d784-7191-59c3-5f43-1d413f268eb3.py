@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 6.0
+BOSS_RADIUS = 15.0
+BOSS_HEIGHT = 8.0
+POCKET_LENGTH = 50.0
+POCKET_WIDTH = 50.0
+POCKET_DEPTH = 4.0
+HOLE_DIAMETER = 3.2
+HOLE_SPACING = 30.0
+FILLET_EDGE = 2.0
+EDGE_FILLET_SMALL = 0.5
+RIB_HEIGHT = 4.0
+RIB_THICKNESS = 5.0
+RIB_OFFSET = 5.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=FILLET_EDGE), PLATE_THICKNESS)
+s3d.cut(plate, s3d.box("Pocket cutter", POCKET_LENGTH, POCKET_WIDTH, POCKET_DEPTH))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(3, 3, HOLE_SPACING, HOLE_SPACING))
+
+boss = s3d.cylinder("Boss", BOSS_RADIUS * 2, BOSS_HEIGHT - EDGE_FILLET_SMALL)
+s3d.fillet(boss, EDGE_FILLET_SMALL, edges="top")
+boss = s3d.at(boss, z=PLATE_THICKNESS)
+s3d.hole(boss, HOLE_DIAMETER)
+s3d.join(plate, boss)

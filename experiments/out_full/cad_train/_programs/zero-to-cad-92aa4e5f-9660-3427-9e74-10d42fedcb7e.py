@@ -1,0 +1,38 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80
+PANEL_HEIGHT = 60
+PANEL_THICKNESS = 4
+TAB_WIDTH = 10
+TAB_HEIGHT = 12
+TAB_RADIUS = 3
+BOSS_OUTER_RADIUS = 10
+BOSS_DEPTH = 2
+BOSS_INNER_RADIUS = 5
+BOSS_INNER_HEIGHT = 1
+HOLE_DIAMETER = 3.2
+HOLE_ROWS = 4
+HOLE_COLS = 5
+HOLE_SPACING_X = 12
+HOLE_SPACING_Y = 10
+SLOT_LENGTH = 20
+SLOT_WIDTH = 4
+SLOT_COUNT = 2
+SLOT_SPACING_Y = 25
+
+profile = s3d.poly([
+    (-PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -PANEL_HEIGHT / 2),
+    (PANEL_WIDTH / 2, -HOLE_SPACING_Y),
+    (PANEL_WIDTH / 2 + TAB_WIDTH, -HOLE_SPACING_Y),
+    s3d.arc(center=(PANEL_WIDTH / 2 + TAB_WIDTH + TAB_RADIUS, -HOLE_SPACING_Y + TAB_RADIUS), r=TAB_RADIUS, start=180, end=90),
+    (PANEL_WIDTH / 2, 0),
+    (PANEL_WIDTH / 2, PANEL_HEIGHT / 2),
+    (-PANEL_WIDTH / 2, PANEL_HEIGHT / 2),
+])
+panel = s3d.extrude("panel", profile, PANEL_THICKNESS)
+s3d.pocket(panel, s3d.circle(BOSS_OUTER_RADIUS * 2), depth=BOSS_DEPTH, on=panel.face("top"))
+boss = s3d.at(s3d.cylinder("inner boss", BOSS_INNER_RADIUS * 2, BOSS_INNER_HEIGHT), z=PANEL_THICKNESS - BOSS_DEPTH)
+s3d.join(panel, boss)
+s3d.hole(panel, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.pocket(panel, s3d.rect(SLOT_LENGTH, SLOT_WIDTH), depth=PANEL_THICKNESS / 2, on=s3d.grid(1, SLOT_COUNT, 0, SLOT_SPACING_Y))

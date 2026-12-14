@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 3.8989
+OUTER_WIDTH = 2.0 * OUTER_HALF_WIDTH
+BASE_DEPTH = 9.652
+BOSS_RADIUS = 2.4511
+BOSS_HEIGHT = 1.905
+INNER_HALF_WIDTH = 2.2987
+INNER_WIDTH = 2.0 * INNER_HALF_WIDTH
+CAVITY_DEPTH = 7.62
+
+body = s3d.box("Body", OUTER_WIDTH, OUTER_WIDTH, BASE_DEPTH)
+boss = s3d.at(s3d.cylinder("Boss", 2.0 * BOSS_RADIUS, BOSS_HEIGHT), z=BASE_DEPTH)
+s3d.join(body, boss)
+cavity = s3d.at(s3d.box("Cavity", INNER_WIDTH, INNER_WIDTH, CAVITY_DEPTH + 0.001), z=0)
+s3d.cut(body, cavity)

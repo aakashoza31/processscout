@@ -1,0 +1,13 @@
+import sand3d as s3d
+
+DISC_RADIUS = 127
+DISC_THICKNESS = 19.05
+STEM_RADIUS = 12.7
+STEM_LENGTH = 254
+BORE_RADIUS = 10.76
+BORE_DEPTH = 50.8
+SEGMENTS = 128
+
+disc = s3d.at(s3d.cylinder("disc", DISC_RADIUS * 2, DISC_THICKNESS), z=STEM_LENGTH)
+stem = s3d.cylinder("stem", STEM_RADIUS * 2, STEM_LENGTH)
+s3d.hole(stem, BORE_RADIUS * 2, depth=BORE_DEPTH)

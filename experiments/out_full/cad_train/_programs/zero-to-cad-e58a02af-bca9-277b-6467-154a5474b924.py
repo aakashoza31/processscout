@@ -1,0 +1,28 @@
+import sand3d as s3d
+PLATE_WIDTH = 80.0
+PLATE_LENGTH = 60.0
+PLATE_THICKNESS = 8.0
+CHAMFER_DIST = 2.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 20.0
+HOLE_PATTERN_COLS = 4
+HOLE_PATTERN_ROWS = 2
+BOSS_RADIUS = 12.0
+BOSS_HEIGHT = 5.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+POCKET_MARGIN = 15.0
+POCKET_DEPTH = 3.0
+POCKET_WIDTH = PLATE_WIDTH - 2 * POCKET_MARGIN
+POCKET_LENGTH = PLATE_LENGTH - 2 * POCKET_MARGIN
+FUSION_OVERLAP = CHAMFER_DIST / 1000.0
+plate = s3d.extrude("plate", s3d.rect(PLATE_WIDTH, PLATE_LENGTH, chamfer=CHAMFER_DIST), PLATE_THICKNESS)
+boss = s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_HEIGHT)
+s3d.join(plate, boss)
+rib_x = PLATE_WIDTH / 2 + RIB_WIDTH / 2 - FUSION_OVERLAP
+rib_y = PLATE_LENGTH / 2 + RIB_WIDTH / 2 - FUSION_OVERLAP
+ribs = [s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, PLATE_LENGTH, chamfer=CHAMFER_DIST), RIB_HEIGHT), x=-rib_x), s3d.at(s3d.extrude("rib", s3d.rect(RIB_WIDTH, PLATE_LENGTH, chamfer=CHAMFER_DIST), RIB_HEIGHT), x=rib_x), s3d.at(s3d.extrude("rib", s3d.rect(PLATE_WIDTH, RIB_WIDTH, chamfer=CHAMFER_DIST), RIB_HEIGHT), y=-rib_y), s3d.at(s3d.extrude("rib", s3d.rect(PLATE_WIDTH, RIB_WIDTH, chamfer=CHAMFER_DIST), RIB_HEIGHT), y=rib_y)]
+s3d.join(plate, ribs)
+s3d.pocket(plate, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=POCKET_DEPTH, on=plate.face("top"))
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_PATTERN_COLS, HOLE_PATTERN_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))

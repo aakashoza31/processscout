@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 38.1
+HOLE_RADIUS = 6.35
+HOLE_OFFSET_Y = 17.92
+THICKNESS = 31.75
+SEGMENT_COUNT = 128
+
+body = s3d.cylinder("Body", OUTER_RADIUS * 2, THICKNESS)
+s3d.hole(body, HOLE_RADIUS * 2, on=(0, HOLE_OFFSET_Y))

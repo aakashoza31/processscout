@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+CHANNEL_OUTER_RADIUS = 30.0
+CHANNEL_HEIGHT = 70.0
+WALL_THICKNESS = 2.0
+RIB_RADIUS = 5.0
+RIB_HEIGHT = 20.0
+CLEARANCE_HOLE_DIAMETER = 4.0
+HOLE_OFFSET_FROM_CENTER = CHANNEL_OUTER_RADIUS - WALL_THICKNESS - 8.0
+HOLE_SPACING = 15.0
+CHAMFER_DISTANCE = 0.5
+
+channel = s3d.cylinder("Channel", 2 * CHANNEL_OUTER_RADIUS, CHANNEL_HEIGHT)
+cavity = s3d.at(s3d.cylinder("Inner cavity", 2 * (CHANNEL_OUTER_RADIUS - WALL_THICKNESS), CHANNEL_HEIGHT - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(channel, cavity)
+rib = s3d.at(s3d.cylinder("Rib", 2 * RIB_RADIUS, RIB_HEIGHT), y=RIB_HEIGHT / 2)
+s3d.join(channel, rib)
+hole_frames = [s3d.Frame((HOLE_OFFSET_FROM_CENTER, 0, CHANNEL_HEIGHT / 2 - HOLE_SPACING), normal=(0, 1, 0)), s3d.Frame((HOLE_OFFSET_FROM_CENTER, 0, CHANNEL_HEIGHT / 2), normal=(0, 1, 0)), s3d.Frame((HOLE_OFFSET_FROM_CENTER, 0, CHANNEL_HEIGHT / 2 + HOLE_SPACING), normal=(0, 1, 0))]
+s3d.hole(channel, CLEARANCE_HOLE_DIAMETER, on=hole_frames)
+s3d.chamfer(channel, CHAMFER_DISTANCE, angle=30)

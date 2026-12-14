@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+COVER_LENGTH = 80.0
+COVER_WIDTH = 50.0
+COVER_HEIGHT = 20.0
+WALL_THICKNESS = 3.0
+LIP_OVERHANG = 2.0
+LIP_HEIGHT = 5.0
+VENT_PATTERN_PITCH = 6.0
+VENT_HOLE_DIAMETER = 2.0
+VENT_MARGIN = 5.0
+BOSS_RADIUS = 3.0
+BOSS_HEIGHT = 4.0
+BOSS_OFFSET = 20.0
+CHAMFER_DIST = 0.5
+
+cover = s3d.box("cover", COVER_LENGTH, COVER_WIDTH, COVER_HEIGHT)
+s3d.pocket(cover, s3d.rect(COVER_LENGTH - 2 * WALL_THICKNESS, COVER_WIDTH - 2 * WALL_THICKNESS), depth=COVER_HEIGHT - WALL_THICKNESS, on=cover.face("top"))
+lip = s3d.at(s3d.box("lip", COVER_LENGTH + 2 * LIP_OVERHANG, COVER_WIDTH + 2 * LIP_OVERHANG, LIP_HEIGHT), z=COVER_HEIGHT)
+s3d.join(cover, lip)
+boss = s3d.at(s3d.cylinder("boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=COVER_HEIGHT + LIP_HEIGHT)
+s3d.join(cover, s3d.at(boss, on=s3d.grid(2, 2, 2 * BOSS_OFFSET, 2 * BOSS_OFFSET)))
+cols = int((COVER_LENGTH - 2 * VENT_MARGIN) // VENT_PATTERN_PITCH)
+rows = int((COVER_HEIGHT - 2 * VENT_MARGIN) // VENT_PATTERN_PITCH)
+vents = s3d.grid(cols, rows, VENT_PATTERN_PITCH, VENT_PATTERN_PITCH).turn(rx=90).move(x=-2, z=VENT_MARGIN)
+s3d.hole(cover, VENT_HOLE_DIAMETER, depth=COVER_WIDTH + 2 * LIP_OVERHANG + 2 * WALL_THICKNESS, on=vents)
+s3d.chamfer(cover, CHAMFER_DIST, angle=30)

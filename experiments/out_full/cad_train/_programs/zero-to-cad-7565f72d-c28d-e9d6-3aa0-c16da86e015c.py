@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+CAP_OUTER_DIAMETER = 80.0
+CAP_THICKNESS = 8.0
+LIP_HEIGHT = 6.0
+LIP_OUTER_DIAMETER = 90.0
+CENTRAL_BOSS_DIAMETER = 30.0
+CENTRAL_BOSS_HEIGHT = 4.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 20.0
+HOLE_DIAMETER = 5.0
+HOLE_COUNT = 6
+HOLE_PITCH_RADIUS = 30.0
+CHAMFER_DISTANCE = 1.0
+
+base = s3d.cylinder("cap", CAP_OUTER_DIAMETER, CAP_THICKNESS)
+lip = s3d.at(s3d.cylinder("lip", LIP_OUTER_DIAMETER, LIP_HEIGHT), z=CAP_THICKNESS)
+s3d.join(base, lip)
+boss = s3d.at(s3d.cylinder("boss", CENTRAL_BOSS_DIAMETER, CENTRAL_BOSS_HEIGHT), z=CAP_THICKNESS)
+s3d.join(base, boss)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, CAP_OUTER_DIAMETER, RIB_HEIGHT), on=s3d.grid(2, 1, RIB_SPACING), z=0)
+s3d.join(base, ribs)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_PITCH_RADIUS))
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")

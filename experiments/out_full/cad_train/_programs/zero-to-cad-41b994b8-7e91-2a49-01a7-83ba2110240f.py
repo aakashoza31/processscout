@@ -1,0 +1,9 @@
+import sand3d as s3d
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 50.0
+BRACKET_THICKNESS = 8.0
+BOSS_INNER_DIAMETER = 12.0
+BOSS_HEIGHT = 10.0
+plate = s3d.extrude("Bracket", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH), BRACKET_THICKNESS)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_INNER_DIAMETER, BOSS_HEIGHT), z=BRACKET_THICKNESS)
+s3d.join(plate, boss)

@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 60.0
+BRACKET_WIDTH = 30.0
+BRACKET_THICKNESS = 8.0
+MOUNT_HOLE_DIA = 4.0
+MOUNT_HOLE_SPACING = 20.0
+MOUNT_HOLE_OFFSET = 5.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_LENGTH = 40.0
+BLIND_HOLE_DIA = 4.0
+BLIND_HOLE_DEPTH = 6.0
+CHAMFER_DIST = 0.5
+FILLET_RADIUS = 0.75
+
+base = s3d.extrude("Bracket", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH, chamfer=CHAMFER_DIST), BRACKET_THICKNESS)
+rib = s3d.extrude("rib", s3d.rect(RIB_LENGTH, RIB_WIDTH), RIB_HEIGHT)
+rib = s3d.at(rib, z=BRACKET_THICKNESS - RIB_HEIGHT / 2)
+rib = s3d.fillet(rib, FILLET_RADIUS, edges="top")
+s3d.join(base, rib)
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(y=-BRACKET_WIDTH / 2 + MOUNT_HOLE_OFFSET))
+s3d.hole(base, BLIND_HOLE_DIA, depth=BLIND_HOLE_DEPTH, on=s3d.Frame((0, 0, BRACKET_THICKNESS)))

@@ -1,0 +1,24 @@
+import sand3d as s3d
+OUTER_RADIUS = 75.0
+INNER_RADIUS = 62.5
+PLATE_THICKNESS = 3.0
+CENTER_THICKNESS = 10.0
+CENTER_BOSS_RADIUS = 4.0
+BOSS_HEIGHT = 2.0
+BOLT_CIRCLE_RADIUS = 9.5
+BOLT_HOLE_RADIUS = 1.5
+BOLT_HOLE_COUNT = 6
+RIM_SLOT_COUNT = 18
+RIM_SLOT_CENTER_RADIUS = 69.3
+RIM_SLOT_RADIAL_LENGTH = 12.0
+RIM_SLOT_TANGENTIAL_WIDTH = 10.0
+plate = s3d.extrude("plate", s3d.circle(OUTER_RADIUS * 2), PLATE_THICKNESS)
+center = s3d.at(s3d.cylinder("center", INNER_RADIUS * 2, CENTER_THICKNESS), z=PLATE_THICKNESS)
+s3d.join(plate, center)
+slot = s3d.extrude("rim slot", s3d.slot(RIM_SLOT_RADIAL_LENGTH, RIM_SLOT_TANGENTIAL_WIDTH), PLATE_THICKNESS + 2.0)
+slots = s3d.at(slot, on=s3d.ring(RIM_SLOT_COUNT, RIM_SLOT_CENTER_RADIUS), z=-1.0)
+s3d.cut(plate, slots)
+s3d.hole(plate, BOLT_HOLE_RADIUS * 2, on=s3d.ring(BOLT_HOLE_COUNT, BOLT_CIRCLE_RADIUS))
+boss = s3d.at(s3d.cylinder("central boss", CENTER_BOSS_RADIUS * 2, BOSS_HEIGHT), z=PLATE_THICKNESS + CENTER_THICKNESS)
+s3d.join(plate, boss)
+s3d.hole(plate, CENTER_BOSS_RADIUS * 2)

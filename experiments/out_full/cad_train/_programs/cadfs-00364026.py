@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+HALF_WIDTH = 12
+TOP_Y = 4
+BOTTOM_Y = -4
+NOTCH_HALF_WIDTH = 2
+NOTCH_TOP_Y = 2
+LENGTH = 160
+HOLE_X = 8
+HOLE_RADIUS = 2
+HOLE_FIRST_Z = 8
+HOLE_SPACING = 16
+HOLES_PER_SIDE = 10
+CUT_DEPTH = 25
+
+plate = s3d.extrude("ParametricPlate", s3d.poly([(-HALF_WIDTH, TOP_Y), (HALF_WIDTH, TOP_Y), (HALF_WIDTH, BOTTOM_Y), (NOTCH_HALF_WIDTH, BOTTOM_Y), (NOTCH_HALF_WIDTH, NOTCH_TOP_Y), (-NOTCH_HALF_WIDTH, NOTCH_TOP_Y), (-NOTCH_HALF_WIDTH, BOTTOM_Y), (-HALF_WIDTH, BOTTOM_Y)]), LENGTH)
+face_frame = s3d.Frame((0, 0, LENGTH / 2), normal=(0, 1, 0), up=(0, 0, 1))
+s3d.hole(plate, HOLE_RADIUS * 2, depth=CUT_DEPTH, on=s3d.grid(2, HOLES_PER_SIDE, 2 * HOLE_X, HOLE_SPACING, on=face_frame))

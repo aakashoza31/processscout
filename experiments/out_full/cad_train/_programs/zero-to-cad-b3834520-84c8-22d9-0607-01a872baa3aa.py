@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 70
+OUTER_HEIGHT = 50
+SKIRT_HEIGHT = 10
+INNER_DIAMETER = 30
+BOSS_DIAMETER = 15
+BOSS_HEIGHT = 8
+VENT_SLOT_WIDTH = 4
+VENT_SLOT_LENGTH = 40
+CHAMFER_SIZE = 1
+PIN_HOLE_DIAMETER = 5
+BRIDGE_WIDTH = 6
+BRIDGE_LENGTH = OUTER_HEIGHT
+
+base = s3d.extrude("Base", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT, chamfer=CHAMFER_SIZE), SKIRT_HEIGHT)
+s3d.hole(base, INNER_DIAMETER)
+boss = s3d.cylinder("Central boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.hole(boss, PIN_HOLE_DIAMETER)
+s3d.join(base, boss)
+bridge = s3d.box("Bridging feature", BRIDGE_WIDTH, BRIDGE_LENGTH, SKIRT_HEIGHT)
+s3d.join(base, bridge)

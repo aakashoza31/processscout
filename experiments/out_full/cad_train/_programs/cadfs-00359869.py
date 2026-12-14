@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+UPPER_HEIGHT = 12.7
+STEM_WIDTH = 12.7
+LEFT_EXTENSION = STEM_WIDTH / 2
+RIGHT_EXTENT = STEM_WIDTH + LEFT_EXTENSION
+LOWER_DEPTH = 34.44
+EXTRUSION_DEPTH = 31.75
+
+profile = [
+    (0.0, 0.0),
+    (-LEFT_EXTENSION, 0.0),
+    (-LEFT_EXTENSION, UPPER_HEIGHT),
+    (RIGHT_EXTENT, UPPER_HEIGHT),
+    (RIGHT_EXTENT, 0.0),
+    (STEM_WIDTH, 0.0),
+    (STEM_WIDTH, -LOWER_DEPTH),
+    (0.0, -LOWER_DEPTH),
+]
+part = s3d.extrude("ExtrudedProfile", s3d.poly(profile), EXTRUSION_DEPTH, both=True)
+s3d.at(part, x=0, y=(LOWER_DEPTH - UPPER_HEIGHT) / 2, z=EXTRUSION_DEPTH / 2)

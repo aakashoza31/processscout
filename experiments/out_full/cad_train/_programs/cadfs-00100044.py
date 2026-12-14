@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+BASE_OUTER_RADIUS = 14.2875
+BASE_INNER_RADIUS = 11.1125
+BASE_DEPTH = 12.7
+FLANGE_OUTER_RADIUS = 19.05
+FLANGE_BORE_RADIUS = 6.35
+FLANGE_DEPTH = 1.524
+BOLT_CIRCLE_OFFSET = 15.08
+BOLT_HOLE_RADIUS = 1.5875
+
+base = s3d.extrude("base", s3d.circle(2 * BASE_OUTER_RADIUS), BASE_DEPTH)
+s3d.hole(base, 2 * BASE_INNER_RADIUS)
+flange = s3d.at(s3d.extrude("flange", s3d.circle(2 * FLANGE_OUTER_RADIUS), FLANGE_DEPTH), z=BASE_DEPTH)
+s3d.join(base, flange)
+s3d.hole(base, 2 * FLANGE_BORE_RADIUS, depth=BASE_DEPTH + FLANGE_DEPTH)
+s3d.hole(base, 2 * BOLT_HOLE_RADIUS, depth=BASE_DEPTH + FLANGE_DEPTH, on=s3d.grid(1, 2, 0, 2 * BOLT_CIRCLE_OFFSET))

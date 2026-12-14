@@ -1,0 +1,24 @@
+import sand3d as s3d
+LENGTH = 80
+WIDTH = 50
+THICKNESS = 8
+RIB_WIDTH = 6
+RIB_LENGTH = 22
+CENTRAL_BLOCK_WIDTH = 24
+CENTRAL_BLOCK_HEIGHT = 16
+FILLET_RADIUS = 3
+HOLE_DIAMETER = 8
+HOLE_OFFSET_X = 20
+HOLE_OFFSET_Y = 0
+CUTTER_CLEARANCE = THICKNESS
+HOLE_RADIUS = HOLE_DIAMETER / 2
+HOLE_DEPTH = THICKNESS + CUTTER_CLEARANCE
+
+plate = s3d.at(s3d.box("Result", LENGTH, WIDTH, THICKNESS), z=THICKNESS / 2)
+ribs = s3d.at(s3d.box("ribs", RIB_WIDTH, RIB_LENGTH, THICKNESS), z=THICKNESS)
+ribs = s3d.at(ribs, y=RIB_LENGTH / 2)
+other_ribs = s3d.at(s3d.box("south rib", RIB_WIDTH, RIB_LENGTH, THICKNESS), y=-RIB_LENGTH / 2, z=THICKNESS)
+east_rib = s3d.at(s3d.box("east rib", RIB_LENGTH, RIB_WIDTH, THICKNESS), x=RIB_LENGTH / 2, z=THICKNESS)
+west_rib = s3d.at(s3d.box("west rib", RIB_LENGTH, RIB_WIDTH, THICKNESS), x=-RIB_LENGTH / 2, z=THICKNESS)
+s3d.join(plate, ribs, other_ribs, east_rib, west_rib)
+s3d.hole(plate, HOLE_DIAMETER, on=(HOLE_OFFSET_X, HOLE_OFFSET_Y))

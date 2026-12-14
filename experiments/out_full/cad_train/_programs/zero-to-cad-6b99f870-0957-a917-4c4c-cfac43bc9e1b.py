@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+FRAME_OUTER_DIA = 70.0
+FRAME_INNER_DIA = 55.0
+FRAME_HEIGHT = 8.0
+POCKET_LENGTH = 30.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 4.0
+HOLE_RADIUS = 2.5
+HOLE_PATTERN_RADIUS = 22.0
+NUM_HOLES = 5
+CHAMFER_SIZE = 0.8
+FILLET_EDGE = 1.2
+
+base = s3d.extrude("base", s3d.rect(BASE_LENGTH, BASE_WIDTH, r=FILLET_EDGE), BASE_THICKNESS)
+frame = s3d.extrude("frame", s3d.circle(FRAME_OUTER_DIA), FRAME_HEIGHT - CHAMFER_SIZE)
+frame = s3d.at(frame, z=BASE_THICKNESS)
+upper = s3d.extrude("frame top bevel", s3d.circle(FRAME_OUTER_DIA), CHAMFER_SIZE, taper=45)
+upper = s3d.at(upper, z=BASE_THICKNESS + FRAME_HEIGHT - CHAMFER_SIZE)
+s3d.join(frame, upper)
+s3d.hole(frame, FRAME_INNER_DIA, on=s3d.Frame((0, 0, BASE_THICKNESS + FRAME_HEIGHT)))
+s3d.hole(base, HOLE_RADIUS * 2, on=s3d.ring(NUM_HOLES, HOLE_PATTERN_RADIUS))

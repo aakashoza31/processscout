@@ -1,0 +1,20 @@
+import sand3d as s3d
+import math
+OUTER_DIAMETER = 70
+BORE_DIAMETER = 9
+INNER_FILLET_RADIUS = 3
+WIDTH = 20
+GROOVE_DEPTH = 2
+GROOVE_WIDTH = 5
+HOLE_DIAMETER = 3
+HOLE_COUNT = 8
+HOLE_CIRCLE_RADIUS = 30
+CHAMFER_SIZE = 1
+KEY_SLOT_WIDTH = 6
+KEY_SLOT_DEPTH = 4
+body = s3d.cylinder("Parametric_Wheel", OUTER_DIAMETER, WIDTH)
+s3d.hole(body, BORE_DIAMETER)
+s3d.fillet(body, INNER_FILLET_RADIUS, edges="top bottom")
+s3d.cut(body, s3d.at(s3d.box("belt_groove", GROOVE_DEPTH + 2, WIDTH - 2 * GROOVE_DEPTH, GROOVE_WIDTH), x=-OUTER_DIAMETER / 2 + GROOVE_DEPTH / 2, z=-GROOVE_WIDTH / 2))
+s3d.cut(body, s3d.at(s3d.box("key_slot", KEY_SLOT_DEPTH + 2, KEY_SLOT_DEPTH, KEY_SLOT_WIDTH), x=OUTER_DIAMETER / 2 - KEY_SLOT_DEPTH / 2, z=-KEY_SLOT_WIDTH / 2))
+s3d.hole(body, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_CIRCLE_RADIUS))

@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+FLANGE_WIDTH = 80
+FLANGE_HEIGHT = 80
+FLANGE_THICKNESS = 10
+CHAMFER_SIZE = 1
+CUTOUT_WIDTH = 30
+CUTOUT_HEIGHT = 15
+HOLE_DIAMETER = 10.5
+HOLE_OFFSET_X = FLANGE_WIDTH / 2 - 20
+HOLE_OFFSET_Y = FLANGE_HEIGHT / 2 - 20
+BOSS_DIAMETER = 12
+BOSS_HEIGHT = 5
+
+plate = s3d.extrude("Flange", s3d.rect(FLANGE_WIDTH, FLANGE_HEIGHT, chamfer=CHAMFER_SIZE), FLANGE_THICKNESS)
+cutout = s3d.extrude("Cutout", s3d.rect(CUTOUT_WIDTH, CUTOUT_HEIGHT), FLANGE_THICKNESS + 2 * FLANGE_THICKNESS)
+s3d.at(cutout, z=-FLANGE_THICKNESS)
+s3d.cut(plate, cutout)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_OFFSET_X, 2 * HOLE_OFFSET_Y))
+boss = s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.at(boss, z=-BOSS_HEIGHT)
+s3d.join(plate, boss)
+s3d.at(plate, z=BOSS_HEIGHT)

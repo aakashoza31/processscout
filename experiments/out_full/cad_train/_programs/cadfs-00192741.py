@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+GEAR_CORE_RADIUS = 9.0
+GEAR_OUTER_RADIUS = 11.5
+GEAR_TOOTH_COUNT = 15
+GEAR_THICKNESS = 3.0
+STEM_RADIUS = 1.25
+STEM_HEIGHT = 10.0
+BORE_RADIUS = 1.0
+BLADE_WIDTH = 2.0
+BLADE_THICKNESS = 1.0
+BLADE_LENGTH = 75.5
+
+g = s3d.extrude("Gear", s3d.polygon(GEAR_TOOTH_COUNT, GEAR_OUTER_RADIUS * 2), GEAR_THICKNESS)
+stem = s3d.at(s3d.cylinder("Stem", STEM_RADIUS * 2, STEM_HEIGHT), z=GEAR_THICKNESS)
+s3d.join(g, stem)
+blade = s3d.box("Blade", BLADE_THICKNESS, BLADE_LENGTH, BLADE_WIDTH / 2)
+blade = s3d.at(blade, y=1.25 + BLADE_LENGTH / 2, z=GEAR_THICKNESS + STEM_HEIGHT - BLADE_THICKNESS / 2 - BLADE_WIDTH / 4)
+s3d.join(g, blade)
+s3d.hole(g, BORE_RADIUS * 2)

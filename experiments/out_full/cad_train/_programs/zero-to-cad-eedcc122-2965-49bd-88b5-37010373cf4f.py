@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+THICKNESS = 5
+VERTICAL_HEIGHT = 60
+HORIZONTAL_LENGTH = 40
+BOSS_RADIUS = 8
+BOSS_HEIGHT = 10
+HOLE_DIAMETER = 4
+HOLE_SPACING = 20
+CHAMFER = 0.5
+
+plate = s3d.at(s3d.tube("Bracket", 2 * (VERTICAL_HEIGHT + HORIZONTAL_LENGTH), 2 * VERTICAL_HEIGHT, THICKNESS), z=THICKNESS / 2)
+boss = s3d.at(s3d.cylinder("Boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), x=VERTICAL_HEIGHT + HORIZONTAL_LENGTH / 2, y=-BOSS_HEIGHT / 2, z=0)
+combined = s3d.join(plate, boss)
+s3d.chamfer(combined, CHAMFER)

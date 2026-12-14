@@ -1,0 +1,43 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 45
+OUTER_DIAMETER = OUTER_RADIUS * 2
+COVER_THICKNESS = 8
+WALL_MARGIN = 4
+SLOT_WIDTH = 5
+SLOT_DEPTH = COVER_THICKNESS + 0.2
+SLOT_PITCH = 12
+NUM_SLOTS_X = 5
+NUM_SLOTS_Y = 5
+BOSS_DIAMETER = 20
+BOSS_HEIGHT = 4
+THREAD_MAJOR_DIAMETER = 10
+THREAD_MINOR_DIAMETER = 8
+THREAD_LENGTH = 6
+THREAD_PITCH = 2
+RIB_WIDTH = 4
+RIB_HEIGHT = 20
+RIB_THICKNESS = 2
+CHAMFER_SIZE = 0.5
+SLOT_CUTTER_DEPTH = COVER_THICKNESS + 0.02
+RIB_RADIUS = RIB_HEIGHT / 2
+BOSS_BASE_Z = COVER_THICKNESS * 2
+BOSS_TOP_Z = BOSS_BASE_Z + BOSS_HEIGHT
+HOLE_DEPTH = THREAD_LENGTH + BOSS_HEIGHT
+HOLE_BOTTOM_Z = BOSS_TOP_Z - HOLE_DEPTH
+CUTTER_EXTRA_DEPTH = CHAMFER_SIZE * 2
+
+part = s3d.extrude("Cover", s3d.polygon(8, OUTER_DIAMETER), COVER_THICKNESS)
+part = s3d.at(part, rz=22.5)
+slots = s3d.extrude("Slots", s3d.rect(SLOT_WIDTH, SLOT_DEPTH), SLOT_CUTTER_DEPTH)
+slots = s3d.at(slots, z=(COVER_THICKNESS-SLOT_CUTTER_DEPTH)/2)
+part = s3d.cut(part, s3d.at(slots, on=s3d.grid(NUM_SLOTS_X, NUM_SLOTS_Y, SLOT_PITCH, SLOT_PITCH)))
+ribs = s3d.extrude("Rib", s3d.rect(RIB_WIDTH, RIB_THICKNESS), COVER_THICKNESS)
+ribs = s3d.at(ribs, z=COVER_THICKNESS, on=s3d.ring(6, RIB_RADIUS))
+part = s3d.join(part, ribs)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=BOSS_BASE_Z)
+part = s3d.join(part, boss)
+part = s3d.hole(part, THREAD_MAJOR_DIAMETER, depth=HOLE_DEPTH, on=(0, 0, BOSS_TOP_Z))
+insert = s3d.cylinder("Insert", THREAD_MAJOR_DIAMETER, THREAD_LENGTH)
+part = s3d.join(part, insert)
+part = s3d.chamfer(part, CHAMFER_SIZE, angle=1)

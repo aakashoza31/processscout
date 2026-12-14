@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+BASE_LENGTH = 152.4
+BASE_RIGHT_HEIGHT = 12.7
+BASE_LEFT_HEIGHT = 12.09
+INNER_RIGHT_X = 127.0
+LEFT_WALL_X = 29.43
+LEFT_ARC_X = 35.78
+RIGHT_ARC_X = 120.65
+ARC_HEIGHT = 92.075
+EXTRUSION_DEPTH = 114.3
+
+profile = s3d.poly([
+    (0, 0),
+    (BASE_LENGTH, 0),
+    (BASE_LENGTH, BASE_RIGHT_HEIGHT),
+    (INNER_RIGHT_X, BASE_RIGHT_HEIGHT),
+    (INNER_RIGHT_X, ARC_HEIGHT),
+    s3d.arc(center=((LEFT_ARC_X + RIGHT_ARC_X) / 2, ARC_HEIGHT), r=(RIGHT_ARC_X - LEFT_ARC_X) / 2, start=0, end=-180),
+    (LEFT_ARC_X, ARC_HEIGHT),
+    (LEFT_WALL_X, ARC_HEIGHT),
+    (LEFT_WALL_X, BASE_LEFT_HEIGHT),
+    (0, BASE_LEFT_HEIGHT),
+])
+part = s3d.extrude("ParametricExtrusion", profile, EXTRUSION_DEPTH)
+s3d.at(part, x=-BASE_LENGTH / 2, y=-ARC_HEIGHT / 2)

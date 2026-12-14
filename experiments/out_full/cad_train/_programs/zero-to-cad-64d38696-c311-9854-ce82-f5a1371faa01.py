@@ -1,0 +1,20 @@
+import sand3d as s3d
+CONNECTOR_LENGTH = 80.0
+CONNECTOR_WIDTH = 50.0
+CONNECTOR_THICKNESS = 10.0
+FLANGE_EXTENSION = 10.0
+OPENING_LENGTH = 60.0
+OPENING_WIDTH = 30.0
+SPLIT_GAP = 1.0
+FILLET_RADIUS = 0.5
+HOLE_DIAMETER = 5.0
+HOLE_MARGIN = 15.0
+OUTER_X = CONNECTOR_LENGTH + 2 * FLANGE_EXTENSION
+OUTER_Y = CONNECTOR_WIDTH + 2 * FLANGE_EXTENSION
+base = s3d.box("SplitConnector", OUTER_X, OUTER_Y, CONNECTOR_THICKNESS)
+opening = s3d.box("OpeningCutter", OPENING_LENGTH, OPENING_WIDTH, 30.0)
+base = s3d.cut(base, opening)
+gap = s3d.box("GapCutter", SPLIT_GAP, OUTER_Y + 20.0, CONNECTOR_THICKNESS / 2)
+base = s3d.cut(base, s3d.at(gap, z=0))
+s3d.fillet(base, FILLET_RADIUS, edges="side")
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, 2 * HOLE_MARGIN, 2 * HOLE_MARGIN))

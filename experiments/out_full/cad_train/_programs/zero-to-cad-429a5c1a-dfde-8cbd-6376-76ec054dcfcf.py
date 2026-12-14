@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 30.0
+WALL_THICKNESS = 5.0
+SEAT_DIAMETER = 30.0
+SEAT_DEPTH = 10.0
+SLOT_WIDTH = 12.0
+SLOT_HEIGHT = 20.0
+SLOT_OFFSET_FROM_BOTTOM = 5.0
+CHAMFER_DISTANCE = 2.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 40.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = BLOCK_HEIGHT - WALL_THICKNESS
+
+body = s3d.at(s3d.box("body", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT), z=RIB_HEIGHT)
+s3d.chamfer(body, CHAMFER_DISTANCE)
+rib_x = s3d.box("rib_x", RIB_THICKNESS, BLOCK_LENGTH - 2 * WALL_THICKNESS, RIB_HEIGHT)
+rib_y = s3d.box("rib_y", BLOCK_WIDTH - 2 * WALL_THICKNESS, RIB_THICKNESS, RIB_HEIGHT)
+s3d.join(body, rib_x, rib_y)
+s3d.hole(body, SEAT_DIAMETER, depth=SEAT_DEPTH, on=body.face("top"))
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING).move(z=RIB_HEIGHT))
+slot_center_z = BLOCK_HEIGHT / 2 + (-BLOCK_HEIGHT / 2 + SLOT_OFFSET_FROM_BOTTOM + SLOT_HEIGHT / 2)
+slot_depth = BLOCK_LENGTH - 2 * WALL_THICKNESS + WALL_THICKNESS
+slot = s3d.box("slot_tool", SLOT_WIDTH, slot_depth, SLOT_HEIGHT)
+slot = s3d.at(slot, y=BLOCK_WIDTH / 2 - slot_depth / 2, z=RIB_HEIGHT + slot_center_z - SLOT_HEIGHT / 2)
+s3d.cut(body, slot)

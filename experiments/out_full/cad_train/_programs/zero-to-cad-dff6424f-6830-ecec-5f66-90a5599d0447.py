@@ -1,0 +1,23 @@
+import sand3d as s3d
+WIDTH = 60
+HEIGHT = 80
+BAR_THICKNESS = 15
+BRACE_WIDTH = 10
+THICKNESS = 10
+HOLE_DIAMETER = 5
+HOLE_DEPTH = THICKNESS - 2
+HOLE_SPACING_X = 20
+HOLE_SPACING_Y = 20
+EDGE_MARGIN = BAR_THICKNESS / 2 + 5
+CHAMFER_DIST = 1
+DIAGONAL_LENGTH = (WIDTH**2 + HEIGHT**2) ** 0.5 * 1.1
+AVAILABLE_X = WIDTH - 2 * EDGE_MARGIN
+AVAILABLE_Y = HEIGHT - 2 * EDGE_MARGIN
+COLS = int(AVAILABLE_X // HOLE_SPACING_X) + 1
+ROWS = int(AVAILABLE_Y // HOLE_SPACING_Y) + 1
+vertical = s3d.extrude("vertical", s3d.rect(BAR_THICKNESS, HEIGHT), THICKNESS)
+horizontal = s3d.extrude("horizontal", s3d.rect(WIDTH, BAR_THICKNESS), THICKNESS)
+brace = s3d.at(s3d.extrude("brace", s3d.rect(BRACE_WIDTH, DIAGONAL_LENGTH), THICKNESS), rz=45)
+s3d.join(vertical, horizontal, brace)
+s3d.chamfer(vertical, CHAMFER_DIST)
+s3d.hole(vertical, HOLE_DIAMETER, depth=HOLE_DEPTH, on=s3d.grid(COLS, ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=-AVAILABLE_X/2, y=-AVAILABLE_Y/2))

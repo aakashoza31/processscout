@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 25.4
+OUTER_HEIGHT = 25.4
+OUTER_RADIUS = 6.35
+INNER_WIDTH = 19.05
+INNER_HEIGHT = 19.05
+INNER_RADIUS = 3.175
+SECTION_CENTER_Y = 0.612
+EXTRUSION_LENGTH = 428.625
+
+outer = s3d.extrude("outer", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT, r=OUTER_RADIUS), EXTRUSION_LENGTH, both=True)
+inner = s3d.extrude("inner", s3d.rect(INNER_WIDTH, INNER_HEIGHT, r=INNER_RADIUS), EXTRUSION_LENGTH + 1, both=True)
+tube = s3d.cut(outer, inner)
+s3d.at(tube, y=SECTION_CENTER_Y, z=EXTRUSION_LENGTH / 2)

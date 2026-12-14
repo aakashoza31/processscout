@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+LEVER_LENGTH = 90.0
+LEVER_WIDTH = 20.0
+LEVER_THICKNESS = 8.0
+BASE_CHAMFER = 2.0
+PILOT_HOLE_DIAMETER = 2.0
+PILOT_HOLE_OFFSET = 5.0
+
+lever = s3d.box("Lever", LEVER_LENGTH, LEVER_WIDTH, LEVER_THICKNESS)
+s3d.chamfer(lever, BASE_CHAMFER, edges="side")
+s3d.hole(lever, PILOT_HOLE_DIAMETER, on=s3d.Frame((0, PILOT_HOLE_OFFSET - LEVER_WIDTH / 2, LEVER_THICKNESS / 2), normal=(1, 0, 0), up=(0, 0, 1)))

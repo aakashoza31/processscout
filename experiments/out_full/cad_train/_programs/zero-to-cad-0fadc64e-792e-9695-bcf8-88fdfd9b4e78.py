@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+OVERALL_WIDTH = 90.0
+OVERALL_HEIGHT = 70.0
+SHELL_THICKNESS = 5.0
+CORNER_FILLET_RADIUS = 8.0
+VENT_HOLE_DIAMETER = 4.0
+VENT_SPACING = 10.0
+VENT_MARGIN = 12.0
+VENT_ROWS = 4
+VENT_COLS = 6
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 8.0
+RIB_THICKNESS = 2.0
+RIB_SPACING = 15.0
+RIB_MARGIN_X = 14.0
+RIB_MARGIN_Y = 10.0
+
+plate = s3d.extrude("Ventilated plate", s3d.rect(OVERALL_WIDTH, OVERALL_HEIGHT, r=CORNER_FILLET_RADIUS), SHELL_THICKNESS)
+vent_x = -OVERALL_WIDTH / 2 + VENT_MARGIN + VENT_SPACING / 2 + (VENT_COLS - 1) * VENT_SPACING / 2
+vent_y = -OVERALL_HEIGHT / 2 + VENT_MARGIN + VENT_SPACING / 2 + (VENT_ROWS - 1) * VENT_SPACING / 2
+s3d.hole(plate, VENT_HOLE_DIAMETER, on=s3d.grid(VENT_COLS, VENT_ROWS, VENT_SPACING, VENT_SPACING).move(x=vent_x, y=vent_y))
+rib_cols = int((OVERALL_WIDTH - 2 * RIB_MARGIN_X) // RIB_SPACING)
+rib_rows = int((OVERALL_HEIGHT - 2 * RIB_MARGIN_Y) // RIB_SPACING)
+rib_x = -OVERALL_WIDTH / 2 + RIB_MARGIN_X + RIB_SPACING / 2 + (rib_cols - 1) * RIB_SPACING / 2
+rib_y = -OVERALL_HEIGHT / 2 + RIB_MARGIN_Y + RIB_SPACING / 2 + (rib_rows - 1) * RIB_SPACING / 2
+rib_frames = s3d.grid(rib_cols, rib_rows, RIB_SPACING, RIB_SPACING).move(x=rib_x, y=rib_y)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=rib_frames, z=-RIB_THICKNESS + SHELL_THICKNESS * 0.001)
+s3d.join(plate, ribs)

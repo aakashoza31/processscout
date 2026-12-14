@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 100.0
+PLATE_HEIGHT = 80.0
+PLATE_THICKNESS = 5.0
+HOLE_DIAMETER = 6.8
+HOLE_SPACING = 12.0
+NUM_HOLES = 6
+CORNER_FILLET_RADIUS = 4.0
+EDGE_MARGIN = 10.0
+CUTOUT_WIDTH = 20.0
+CUTOUT_HEIGHT = 30.0
+RIB_DEPTH = 5.0
+RIB_HEIGHT = 2.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, r=CORNER_FILLET_RADIUS), PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(NUM_HOLES, 1, HOLE_SPACING))
+cutout_x = -PLATE_WIDTH / 2 + EDGE_MARGIN + CUTOUT_WIDTH / 2
+s3d.cut(plate, s3d.at(s3d.box("cutout", CUTOUT_WIDTH, CUTOUT_HEIGHT, PLATE_THICKNESS + 2), x=cutout_x, z=-1))
+rib_width = PLATE_WIDTH - 2 * EDGE_MARGIN
+rib_y = PLATE_HEIGHT / 2 - EDGE_MARGIN
+rib = s3d.at(s3d.box("rib", rib_width, RIB_DEPTH, RIB_HEIGHT), y=rib_y, z=PLATE_THICKNESS)
+s3d.join(plate, rib)

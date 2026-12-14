@@ -1,0 +1,24 @@
+import sand3d as s3d
+import math
+MAJOR_AXIS = 80.0
+MINOR_AXIS = 40.0
+OVERALL_THICKNESS = 15.0
+WALL_THICKNESS = 2.0
+CHAMFER_SIZE = 0.5
+GRIP_DEPTH = 3.0
+GRIP_LENGTH = 20.0
+GRIP_WIDTH = 30.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_OFFSET_X = 25.0
+RIB_LENGTH = 15.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 2.0
+body = s3d.extrude("Oval body", s3d.ellipse(2 * MAJOR_AXIS, 2 * MINOR_AXIS), OVERALL_THICKNESS)
+cavity = s3d.at(s3d.extrude("Interior cavity", s3d.ellipse(2 * (MAJOR_AXIS - WALL_THICKNESS), 2 * (MINOR_AXIS - WALL_THICKNESS)), OVERALL_THICKNESS - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+s3d.cut(body, cavity)
+grip = s3d.at(s3d.box("Grip cutter", GRIP_LENGTH, GRIP_WIDTH, GRIP_DEPTH + WALL_THICKNESS), z=OVERALL_THICKNESS - GRIP_DEPTH - WALL_THICKNESS)
+s3d.cut(body, grip)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=(MOUNT_HOLE_OFFSET_X, 0))
+s3d.chamfer(body, CHAMFER_SIZE, angle=30)
+rib = s3d.at(s3d.box("Top rib", RIB_LENGTH, RIB_WIDTH, RIB_HEIGHT), y=MINOR_AXIS / 4, z=OVERALL_THICKNESS)
+s3d.join(body, rib)

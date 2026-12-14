@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80
+PLATE_WIDTH = 60
+BASE_THICKNESS = 5
+SHOULDER_WIDTH = 30
+SHOULDER_HEIGHT = 12
+BOLT_HOLE_CLEARANCE = 7
+COUNTERSINK_DIA = 10
+COUNTERSINK_DEPTH = 2
+CHAMFER = 1
+MOUNT_HOLE_DIA = 4
+MOUNT_EDGE_OFFSET = 5
+RIB_WIDTH = 10
+RIB_LENGTH = 40
+RIB_HEIGHT = 3
+RIB_OFFSET_X = 25
+
+base = s3d.at(s3d.box("Parametric Plate", PLATE_LENGTH, PLATE_WIDTH, BASE_THICKNESS), z=3)
+shoulder = s3d.at(s3d.box("shoulder", SHOULDER_WIDTH, PLATE_WIDTH, SHOULDER_HEIGHT - BASE_THICKNESS), x=-PLATE_LENGTH / 2 + SHOULDER_WIDTH / 2, z=8)
+ribs = s3d.at(s3d.box("ribs", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), on=s3d.grid(2, 1, 2 * RIB_OFFSET_X), z=0)
+s3d.join(base, shoulder, ribs)
+s3d.chamfer(base, CHAMFER, edges="side")
+
+bolt_x = (SHOULDER_WIDTH - PLATE_LENGTH) / 4
+s3d.hole(base, BOLT_HOLE_CLEARANCE, on=(bolt_x, 0))
+s3d.hole(base, BOLT_HOLE_CLEARANCE, on=(bolt_x, 0), csk=(COUNTERSINK_DIA, 90))
+s3d.hole(base, MOUNT_HOLE_DIA, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * MOUNT_EDGE_OFFSET, PLATE_WIDTH - 2 * MOUNT_EDGE_OFFSET))

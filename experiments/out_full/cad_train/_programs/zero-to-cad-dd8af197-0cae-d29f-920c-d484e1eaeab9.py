@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+PLATE_THICKNESS = 8.0
+COUNTERBORE_DIAMETER = 20.0
+COUNTERBORE_DEPTH = 6.0
+HOLE_RADIUS = 35.0
+HOLE_DIAMETER = 6.0
+TAP_CLEARANCE = 1.0
+CHAMFER_SIZE = 2.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 15.0
+BOSS_DIAMETER = 10.0
+BOSS_HEIGHT = 2.0
+
+plate = s3d.cylinder("washer", OUTER_DIAMETER, PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="all", angle=30)
+slot = s3d.at(s3d.box("slot", SLOT_LENGTH, SLOT_WIDTH, PLATE_THICKNESS + 2 * CHAMFER_SIZE), x=OUTER_DIAMETER / 2 - SLOT_LENGTH / 2, z=-CHAMFER_SIZE)
+s3d.cut(plate, slot)
+s3d.hole(plate, COUNTERBORE_DIAMETER, depth=COUNTERBORE_DEPTH)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.ring(4, HOLE_RADIUS))
+boss = s3d.at(s3d.cylinder("boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS)
+s3d.join(plate, boss)

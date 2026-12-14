@@ -1,0 +1,7 @@
+import sand3d as s3d
+HALF_LENGTH = 1879.6
+HALF_WIDTH = 1447.8
+THICKNESS = 6.35
+LENGTH = 2 * HALF_LENGTH
+WIDTH = 2 * HALF_WIDTH
+plate = s3d.box("RectangularExtrusion", LENGTH, WIDTH, THICKNESS)

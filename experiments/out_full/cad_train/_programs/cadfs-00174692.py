@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 111.78
+OUTER_HEIGHT = 100.77
+OUTER_DEPTH = 25.4
+POCKET_WIDTH = 59.65
+POCKET_HEIGHT = 69.62
+POCKET_DEPTH = 12.7
+POCKET_X = 4.63
+POCKET_Z = 45.78
+
+part = s3d.box("Part", OUTER_WIDTH, OUTER_DEPTH, OUTER_HEIGHT)
+rear = s3d.Frame((POCKET_X, OUTER_DEPTH / 2, POCKET_Z), normal=(0, -1, 0), up=(0, 0, 1))
+s3d.pocket(part, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=rear)

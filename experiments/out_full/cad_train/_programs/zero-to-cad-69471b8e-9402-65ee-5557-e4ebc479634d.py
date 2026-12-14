@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 70.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 8.0
+POCKET_LENGTH = 50.0
+POCKET_WIDTH = 25.0
+POCKET_DEPTH = 6.0
+HOLE_COUNT = 4
+HOLE_SPACING = 12.0
+HOLE_CLEARANCE_DIAMETER = 3.2
+TOP_FILLET_RADIUS = 1.5
+EDGE_CHAMFER = 1.0
+BOSS_RADIUS = 5.0
+BOSS_HEIGHT = 3.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 10.0
+
+base = s3d.extrude("Bracket base", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH, chamfer=EDGE_CHAMFER), BRACKET_THICKNESS)
+s3d.pocket(base, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=base.face("bottom"))
+s3d.hole(base, HOLE_CLEARANCE_DIAMETER, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING))
+rib = s3d.box("Rib", BRACKET_LENGTH, RIB_THICKNESS, RIB_HEIGHT)
+rib_a = s3d.at(s3d.copy(rib), y=-RIB_SPACING, z=BRACKET_THICKNESS)
+rib_b = s3d.at(s3d.copy(rib), z=BRACKET_THICKNESS)
+rib_c = s3d.at(rib, y=RIB_SPACING * 2, z=BRACKET_THICKNESS)
+s3d.join(base, rib_a, rib_b, rib_c)
+boss = s3d.at(s3d.cylinder("Boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=BRACKET_THICKNESS + RIB_HEIGHT)
+s3d.join(base, boss)

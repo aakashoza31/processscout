@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 70.0
+BLOCK_WIDTH = 50.0
+BLOCK_HEIGHT = 25.0
+WALL_THICKNESS = 5.0
+CAVITY_RADIUS = 12.0
+CAVITY_DEPTH = BLOCK_HEIGHT - WALL_THICKNESS
+FILLET_RADIUS = 2.0
+MOUNT_HOLE_DIA = 8.0
+COUNTERBORE_DIA = 14.0
+COUNTERBORE_DEPTH = 4.0
+MOUNT_OFFSET_X = -BLOCK_LENGTH / 4.0
+RIB_WIDTH = 6.0
+RIB_DEPTH = 4.0
+RIB_HEIGHT = 8.0
+RIB_SPACING = 20.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 4.0
+CUTTER_CLEARANCE = WALL_THICKNESS
+
+part = s3d.box("Part", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+s3d.fillet(part, FILLET_RADIUS, edges="side")
+s3d.hole(part, CAVITY_RADIUS * 2.0, depth=BLOCK_HEIGHT / 2.0, on=part.face("top"))
+s3d.hole(part, MOUNT_HOLE_DIA, on=(MOUNT_OFFSET_X, 0))
+s3d.hole(part, MOUNT_HOLE_DIA, cbore=(COUNTERBORE_DIA, COUNTERBORE_DEPTH), on=part.face("top").move(x=MOUNT_OFFSET_X))
+ribs = s3d.at(s3d.box("Side rib", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), on=s3d.grid(3, 1, RIB_SPACING).move(x=-RIB_SPACING / 4.0, y=BLOCK_WIDTH / 2.0 + RIB_DEPTH / 2.0 - 0.01, z=(BLOCK_HEIGHT - RIB_HEIGHT) / 2.0))
+ribs_other = s3d.at(s3d.box("Side rib opposite", RIB_WIDTH, RIB_DEPTH, RIB_HEIGHT), on=s3d.grid(3, 1, RIB_SPACING).move(x=-RIB_SPACING / 4.0, y=-BLOCK_WIDTH / 2.0 - RIB_DEPTH / 2.0 + 0.01, z=(BLOCK_HEIGHT - RIB_HEIGHT) / 2.0))
+s3d.join(part, ribs, ribs_other)
+slot_tool = s3d.at(s3d.box("Cable slot tool", SLOT_LENGTH, SLOT_WIDTH, WALL_THICKNESS + CUTTER_CLEARANCE), z=BLOCK_HEIGHT - (WALL_THICKNESS + CUTTER_CLEARANCE) / 2.0 - BLOCK_HEIGHT / 2.0)
+s3d.cut(part, slot_tool)

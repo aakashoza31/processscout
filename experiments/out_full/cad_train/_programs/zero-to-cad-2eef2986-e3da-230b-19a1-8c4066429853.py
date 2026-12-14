@@ -1,0 +1,25 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 80.0
+OUTER_HEIGHT = 50.0
+OUTER_DEPTH = 30.0
+WALL_THICKNESS = 2.0
+FRONT_CHAMFER = 1.5
+VENT_AREA_WIDTH = 40.0
+VENT_AREA_HEIGHT = 30.0
+VENT_HOLE_DIAMETER = 2.0
+VENT_COLS = 6
+VENT_ROWS = 4
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 15.0
+
+housing = s3d.extrude("housing", s3d.poly([(-OUTER_WIDTH / 2, -OUTER_HEIGHT / 2), (OUTER_WIDTH / 2, -OUTER_HEIGHT / 2), (OUTER_WIDTH / 2, OUTER_HEIGHT / 2 - FRONT_CHAMFER), (OUTER_WIDTH / 2 - FRONT_CHAMFER, OUTER_HEIGHT / 2), (-OUTER_WIDTH / 2 + FRONT_CHAMFER, OUTER_HEIGHT / 2), (-OUTER_WIDTH / 2, OUTER_HEIGHT / 2 - FRONT_CHAMFER)]), OUTER_DEPTH, both=True)
+housing = s3d.at(housing, z=OUTER_DEPTH / 2)
+cavity = s3d.at(s3d.box("cavity", OUTER_WIDTH - 2 * WALL_THICKNESS, OUTER_HEIGHT - 2 * WALL_THICKNESS, OUTER_DEPTH - 2 * WALL_THICKNESS), z=WALL_THICKNESS)
+housing = s3d.cut(housing, cavity)
+front = s3d.Frame((0, OUTER_HEIGHT / 2, OUTER_DEPTH / 2), normal=(0, 1, 0), up=(0, 0, 1))
+vent_frames = s3d.grid(VENT_COLS, VENT_ROWS, VENT_AREA_WIDTH / (VENT_COLS - 1), VENT_AREA_HEIGHT / (VENT_ROWS - 1), on=front)
+s3d.hole(housing, VENT_HOLE_DIAMETER, on=vent_frames, depth=WALL_THICKNESS)
+rib_offset = OUTER_WIDTH / 2 - WALL_THICKNESS - RIB_THICKNESS / 2
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, OUTER_DEPTH - 2 * WALL_THICKNESS, RIB_HEIGHT), on=s3d.grid(2, 1, 2 * rib_offset), z=OUTER_DEPTH / 2 + WALL_THICKNESS)
+s3d.join(housing, ribs)

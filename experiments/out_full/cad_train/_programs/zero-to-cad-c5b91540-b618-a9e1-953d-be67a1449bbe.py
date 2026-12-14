@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+OUTER_DIA = 50
+BODY_LEN = 30
+WALL_THK = 3
+FLANGE_DIA = 70
+FLANGE_THK = 5
+TAP_HOLE_DIA = 4.2
+CENTRAL_HOLE_DIA = 10
+CHAMFER_DIST = 0.8
+HOLE_PITCH_RADIUS = 20
+TOTAL_HEIGHT = BODY_LEN + FLANGE_THK
+BODY_RADIUS = OUTER_DIA / 2
+FLANGE_RADIUS = FLANGE_DIA / 2
+INNER_BODY_RADIUS = BODY_RADIUS - WALL_THK
+INNER_FLANGE_RADIUS = FLANGE_RADIUS - WALL_THK
+CAVITY_BOTTOM = WALL_THK
+CAVITY_SHOULDER = BODY_LEN - WALL_THK
+CAVITY_TOP = TOTAL_HEIGHT - WALL_THK
+
+part = s3d.cylinder("body", OUTER_DIA, BODY_LEN)
+flange = s3d.at(s3d.cylinder("flange", FLANGE_DIA, FLANGE_THK), z=BODY_LEN)
+s3d.join(part, flange)
+body_cavity = s3d.at(s3d.cylinder("body cavity", INNER_BODY_RADIUS * 2, CAVITY_SHOULDER - CAVITY_BOTTOM), z=CAVITY_BOTTOM)
+flange_cavity = s3d.at(s3d.cylinder("flange cavity", INNER_FLANGE_RADIUS * 2, CAVITY_TOP - CAVITY_SHOULDER), z=CAVITY_SHOULDER)
+s3d.cut(part, body_cavity, flange_cavity)
+s3d.chamfer(part, CHAMFER_DIST, angle=1)
+s3d.hole(part, CENTRAL_HOLE_DIA)
+s3d.hole(part, TAP_HOLE_DIA, on=s3d.ring(6, HOLE_PITCH_RADIUS))

@@ -1,0 +1,16 @@
+import sand3d as s3d
+import math
+
+BASE_RADIUS = 30
+CONE_ANGLE_DEG = 20
+GEAR_THICKNESS = 12
+TOOTH_DEPTH = 5
+PITCH_ANGLE_DEG = 20
+BORE_DIAMETER = 10
+FILLET_RADIUS = 1.5
+
+TOP_RADIUS = max(0, BASE_RADIUS - GEAR_THICKNESS * math.tan(math.radians(CONE_ANGLE_DEG)))
+
+gear = s3d.cone("Gear", 2 * GEAR_THICKNESS, TOP_RADIUS, d2=2 * BASE_RADIUS)
+s3d.hole(gear, BORE_DIAMETER)
+s3d.fillet(gear, FILLET_RADIUS)

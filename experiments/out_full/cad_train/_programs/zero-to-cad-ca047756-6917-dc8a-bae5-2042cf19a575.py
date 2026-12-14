@@ -1,0 +1,27 @@
+import sand3d as s3d
+HUB_OUTER_RADIUS = 30.0
+HUB_INNER_RADIUS = 10.0
+HUB_HEIGHT = 12.0
+SHOULDER_RADIUS = 22.0
+SHOULDER_HEIGHT = 4.0
+CENTRAL_BORE_RADIUS = 5.0
+MOUNT_HOLE_RADIUS = 3.0
+MOUNT_HOLE_OFFSET = HUB_OUTER_RADIUS - 8.0
+BOSS_RADIUS = 4.0
+BOSS_HEIGHT = 4.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = HUB_OUTER_RADIUS * 2.0
+FILLET_RADIUS = 0.5
+CHAMFER_DISTANCE = 0.8
+mounts = s3d.ring(4, MOUNT_HOLE_OFFSET)
+hub = s3d.cylinder("hub", HUB_OUTER_RADIUS * 2, HUB_HEIGHT)
+shoulder = s3d.at(s3d.cylinder("shoulder", SHOULDER_RADIUS * 2, SHOULDER_HEIGHT), z=HUB_HEIGHT)
+s3d.join(hub, shoulder)
+s3d.hole(hub, CENTRAL_BORE_RADIUS * 2, depth=HUB_HEIGHT + SHOULDER_HEIGHT)
+s3d.hole(hub, MOUNT_HOLE_RADIUS * 2, depth=HUB_HEIGHT + SHOULDER_HEIGHT + BOSS_HEIGHT, on=mounts)
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=HUB_HEIGHT + SHOULDER_HEIGHT)
+bosses = s3d.at(boss, on=mounts)
+s3d.join(hub, bosses)
+slot = s3d.at(s3d.box("slot", HUB_HEIGHT, SLOT_LENGTH, SLOT_WIDTH), x=HUB_OUTER_RADIUS - HUB_HEIGHT / 2, z=HUB_HEIGHT - SLOT_WIDTH / 2)
+s3d.cut(hub, slot)
+s3d.chamfer(hub, CHAMFER_DISTANCE / 2, angle=30)

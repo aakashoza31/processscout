@@ -1,0 +1,10 @@
+import sand3d as s3d
+OUTER_RADIUS = 53.975
+INNER_ARC_RADIUS = 44.45
+CENTRAL_HOLE_RADIUS = 30.96
+MOUNT_HOLE_RADIUS = 3.175
+MOUNT_OFFSET = 26.9875
+THICKNESS = 12.7
+plate = s3d.extrude("Plate", s3d.poly([s3d.arc(center=(0, 0), r=INNER_ARC_RADIUS, start=180, end=270), (0, -OUTER_RADIUS), s3d.arc(center=(0, 0), r=OUTER_RADIUS, start=-90, end=0), (OUTER_RADIUS, OUTER_RADIUS), (-OUTER_RADIUS, OUTER_RADIUS), (-OUTER_RADIUS, 0)]), THICKNESS)
+s3d.hole(plate, CENTRAL_HOLE_RADIUS * 2)
+s3d.hole(plate, MOUNT_HOLE_RADIUS * 2, on=s3d.grid(2, 2, MOUNT_OFFSET * 2, MOUNT_OFFSET * 2))

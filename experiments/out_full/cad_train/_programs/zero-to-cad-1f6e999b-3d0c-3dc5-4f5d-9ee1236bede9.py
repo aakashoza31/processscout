@@ -1,0 +1,28 @@
+import sand3d as s3d
+
+BASE_LENGTH = 80
+BASE_WIDTH = 40
+PLATE_THICKNESS = 8
+WEB_HEIGHT = 30
+WEB_LENGTH = 20
+WEB_THICKNESS = 12
+HOLE_DIAMETER = 6
+HOLE_SPACING = 20
+HOLE_OFFSET_X = -10
+FILLET_RADIUS = 3
+RIB_WIDTH = 6
+RIB_HEIGHT = 4
+RIB_LENGTH = BASE_LENGTH - 20
+SLOT_WIDTH = 8
+SLOT_LENGTH = WEB_THICKNESS - 2
+
+plate = s3d.at(s3d.box("Plate", BASE_LENGTH, BASE_WIDTH, PLATE_THICKNESS), z=-PLATE_THICKNESS / 2)
+web = s3d.at(s3d.box("Web", WEB_LENGTH, WEB_THICKNESS, WEB_HEIGHT), y=BASE_WIDTH / 2 + WEB_THICKNESS / 2, z=PLATE_THICKNESS / 2 - WEB_HEIGHT / 2)
+s3d.fillet(web, FILLET_RADIUS, edges="top")
+s3d.join(plate, web)
+rib = s3d.at(s3d.box("Rib", RIB_LENGTH, RIB_WIDTH, RIB_HEIGHT), z=-PLATE_THICKNESS / 2 - RIB_HEIGHT)
+s3d.join(plate, rib)
+s3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(3, 1, HOLE_SPACING).move(x=HOLE_OFFSET_X, y=0))
+slot_depth = WEB_THICKNESS + PLATE_THICKNESS + WEB_HEIGHT + RIB_HEIGHT
+slot = s3d.at(s3d.box("Slot cutter", SLOT_LENGTH, slot_depth, SLOT_WIDTH), y=BASE_WIDTH / 2 + WEB_THICKNESS - slot_depth / 2, z=PLATE_THICKNESS / 2 + WEB_HEIGHT / 2 - SLOT_WIDTH / 2)
+s3d.cut(plate, slot)

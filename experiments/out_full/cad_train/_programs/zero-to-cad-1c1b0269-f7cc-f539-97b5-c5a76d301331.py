@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 5.0
+L_CUTOUT_WIDTH = 30.0
+L_CUTOUT_DEPTH = 30.0
+EDGE_CHAMFER = 2.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_SPACING = 20.0
+EDGE_MARGIN = 5.0
+BOLT_HOLE_DIAMETER = 5.0
+BOLT_HOLE_SPACING_X = 20.0
+BOLT_HOLE_SPACING_Y = 20.0
+BOLT_HOLE_COLS = 3
+BOLT_HOLE_ROWS = 2
+
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.chamfer(plate, EDGE_CHAMFER, angle=30)
+cutout = s3d.box("cutout", L_CUTOUT_WIDTH, L_CUTOUT_DEPTH, PLATE_THICKNESS)
+s3d.cut(plate, s3d.at(cutout, x=35, y=25))
+cutout = s3d.box("cutout", L_CUTOUT_DEPTH, L_CUTOUT_WIDTH, PLATE_THICKNESS)
+s3d.cut(plate, s3d.at(cutout, x=50, y=10))
+rib_count = int((PLATE_LENGTH - 2 * EDGE_MARGIN) / RIB_SPACING) + 1
+rib = s3d.box("rib", RIB_THICKNESS, PLATE_WIDTH - 2 * EDGE_MARGIN, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.grid(rib_count, 1, RIB_SPACING).move(x=-5), z=PLATE_THICKNESS)
+s3d.join(plate, ribs)
+s3d.hole(plate, BOLT_HOLE_DIAMETER, depth=PLATE_THICKNESS + RIB_HEIGHT + 0.002, on=s3d.grid(BOLT_HOLE_COLS, BOLT_HOLE_ROWS, BOLT_HOLE_SPACING_X, BOLT_HOLE_SPACING_Y))

@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+HANDLE_LENGTH = 80.0
+HANDLE_WIDTH = 30.0
+HANDLE_THICKNESS = 12.0
+GROOVE_WIDTH = 6.0
+GROOVE_DEPTH = 3.0
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 12.0
+HOLE_COUNT = 5
+FILLET_RADIUS = 2.0
+CHAMFER_DIST = 1.0
+
+body = s3d.box("Handle", HANDLE_LENGTH, HANDLE_WIDTH, HANDLE_THICKNESS)
+s3d.hole(body, GROOVE_WIDTH)
+groove = s3d.at(s3d.extrude("Top groove cutter", s3d.rect(GROOVE_WIDTH, HANDLE_LENGTH), HANDLE_THICKNESS + 2 * HANDLE_WIDTH), z=HANDLE_THICKNESS - GROOVE_DEPTH - HANDLE_WIDTH / 2)
+s3d.cut(body, groove)
+s3d.hole(body, HOLE_DIAMETER, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING).move(z=HANDLE_THICKNESS / 2).turn(rx=90))
+s3d.chamfer(body, CHAMFER_DIST, angle=30)

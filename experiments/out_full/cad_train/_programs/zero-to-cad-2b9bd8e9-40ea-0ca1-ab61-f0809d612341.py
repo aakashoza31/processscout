@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+KNOB_WIDTH = 80
+KNOB_HEIGHT = 40
+KNOB_DEPTH = 12
+WALL_THICKNESS = 2
+POCKET_WIDTH = 30
+POCKET_HEIGHT = 20
+POCKET_DEPTH = 6
+HOLE_DIAMETER = 8
+FILLET_RADIUS = 2
+CHAMFER_DISTANCE = 0.5
+SLOT_WIDTH = 6
+SLOT_HEIGHT = 30
+SLOT_DEPTH = 8
+
+body = s3d.box("Knob", KNOB_WIDTH, KNOB_HEIGHT, KNOB_DEPTH)
+s3d.chamfer(body, CHAMFER_DISTANCE, edges="bottom")
+s3d.fillet(body, FILLET_RADIUS, edges="top")
+slot = s3d.at(s3d.box("Sliding slot", SLOT_WIDTH, SLOT_DEPTH + FILLET_RADIUS, SLOT_HEIGHT), x=-KNOB_WIDTH / 2 + WALL_THICKNESS + SLOT_WIDTH / 2, y=-KNOB_HEIGHT / 2 + SLOT_DEPTH / 2, z=(KNOB_DEPTH - SLOT_HEIGHT) / 2)
+s3d.cut(body, slot)
+pocket = s3d.at(s3d.box("Pocket", POCKET_WIDTH, POCKET_HEIGHT, POCKET_DEPTH + FILLET_RADIUS), z=KNOB_DEPTH - POCKET_DEPTH - FILLET_RADIUS)
+s3d.cut(body, pocket)
+s3d.hole(body, HOLE_DIAMETER, depth=POCKET_DEPTH + 0.1, on=body.face("top"))

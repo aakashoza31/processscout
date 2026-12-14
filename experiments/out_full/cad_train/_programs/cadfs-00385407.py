@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BODY_RADIUS = 19.05
+BODY_DEPTH = 25.4
+CENTRAL_BORE_RADIUS = 2.032
+CENTRAL_RING_RADIUS = 2.54
+CENTRAL_RING_DEPTH = 11.0
+BOLT_HOLE_RADIUS = 1.27
+BLIND_HOLE_RADIUS = 2.54
+BLIND_HOLE_DEPTH = 22.86
+BOLT_OFFSET = 13.5
+HOLE_COUNT = 4
+
+body = s3d.cylinder("Body", BODY_RADIUS * 2, BODY_DEPTH)
+ring = s3d.at(s3d.cylinder("Central ring", CENTRAL_RING_RADIUS * 2, CENTRAL_RING_DEPTH), z=BODY_DEPTH)
+s3d.join(body, ring)
+s3d.hole(body, CENTRAL_BORE_RADIUS * 2)
+s3d.hole(body, BOLT_HOLE_RADIUS * 2, on=s3d.ring(HOLE_COUNT, BOLT_OFFSET))
+s3d.hole(body, BLIND_HOLE_RADIUS * 2, depth=BLIND_HOLE_DEPTH, on=body.face("bottom").move(x=BOLT_OFFSET))

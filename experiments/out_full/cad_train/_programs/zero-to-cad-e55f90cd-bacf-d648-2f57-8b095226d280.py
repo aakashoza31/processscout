@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+GEAR_LENGTH = 80.0
+OUTER_DIA = 60.0
+INNER_DIA = 20.0
+CENTRAL_BORE_DIA = 10.0
+WALL_THICKNESS = 5.0
+THREAD_PITCH = 12.0
+THREAD_DEPTH = 4.0
+THREAD_WIDTH = THREAD_PITCH * 0.6
+DUAL_START_ANGLE = 180.0
+OIL_PORT_DIA = 8.0
+OIL_PORT_OFFSET = 12.0
+MOUNT_HOLE_DIA = 6.0
+MOUNT_HOLE_SPACING = 40.0
+CHAMFER_DIST = 1.0
+RIB_HEIGHT = 8.0
+RIB_WIDTH = 6.0
+RIB_SPACING = 20.0
+
+body = s3d.cylinder("gear_body", OUTER_DIA, GEAR_LENGTH)
+s3d.hole(body, CENTRAL_BORE_DIA)
+s3d.hole(body, MOUNT_HOLE_DIA, on=[(MOUNT_HOLE_SPACING / 2, 0), (-MOUNT_HOLE_SPACING / 2, 0)])
+oil_port_x = OUTER_DIA / 2 - OIL_PORT_OFFSET
+s3d.hole(body, OIL_PORT_DIA, on=(oil_port_x, 0))
+num_ribs = int((GEAR_LENGTH - 2 * WALL_THICKNESS) / RIB_SPACING)
+
+def rib(z):
+    return s3d.at(s3d.box("internal_rib", RIB_WIDTH, WALL_THICKNESS, RIB_HEIGHT), x=INNER_DIA / 2 + WALL_THICKNESS / 2, y=-WALL_THICKNESS / 2, z=z)
+
+s3d.join(body, [rib(WALL_THICKNESS + i * RIB_SPACING + RIB_SPACING / 2) for i in range(num_ribs)])

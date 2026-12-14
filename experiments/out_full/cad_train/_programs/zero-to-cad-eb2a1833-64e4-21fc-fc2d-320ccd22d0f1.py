@@ -1,0 +1,23 @@
+import sand3d as s3d
+import math
+
+SPHERE_RADIUS = 45.0
+CAP_HEIGHT = 20.0
+BASE_FILLET = 1.0
+COUNTERBORE_DIAMETER = 6.0
+COUNTERBORE_DEPTH = 4.0
+THROUGH_DIAMETER = 3.0
+VENT_DIAMETER = 2.0
+VENT_COUNT = 6
+VENT_RADIUS_FACTOR = 0.4
+CAP_BASE_Z = SPHERE_RADIUS - CAP_HEIGHT
+CAP_BASE_RADIUS = math.sqrt(SPHERE_RADIUS**2 - CAP_BASE_Z**2)
+VENT_RADIUS = CAP_BASE_RADIUS * VENT_RADIUS_FACTOR
+
+cap = s3d.sphere("spherical cap", SPHERE_RADIUS * 2)
+s3d.transform(cap, z=-SPHERE_RADIUS)
+s3d.split(cap, s3d.Frame((0, 0, CAP_BASE_Z)), keep="above")
+s3d.transform(cap, z=-CAP_BASE_Z)
+s3d.fillet(cap, BASE_FILLET, edges="cut")
+s3d.hole(cap, THROUGH_DIAMETER, depth=CAP_HEIGHT, cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))
+s3d.hole(cap, VENT_DIAMETER, on=s3d.ring(VENT_COUNT, VENT_RADIUS), depth=CAP_HEIGHT)

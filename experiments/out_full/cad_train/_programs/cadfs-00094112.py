@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BASE_RADIUS = 14.2875
+BASE_THICKNESS = 3.175
+RAISED_THICKNESS = 3.175
+HOLE_RADIUS = 8.001
+HEX_APOTHEM = 11.1125
+HEX_HALF_VERTEX_X = 6.42
+HEX_RADIUS = 2.0 * HEX_HALF_VERTEX_X
+HEX_VERTEX_COUNT = 6
+
+base = s3d.cylinder("Base", 2 * BASE_RADIUS, BASE_THICKNESS)
+raised = s3d.at(s3d.extrude("RaisedHex", s3d.polygon(HEX_VERTEX_COUNT, 2 * HEX_RADIUS), RAISED_THICKNESS), z=BASE_THICKNESS)
+s3d.join(base, raised)
+s3d.hole(base, 2 * HOLE_RADIUS)

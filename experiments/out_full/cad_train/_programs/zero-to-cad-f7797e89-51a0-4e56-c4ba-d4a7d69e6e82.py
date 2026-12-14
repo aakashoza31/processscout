@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+INNER_DIAMETER = 20.0
+PLATE_THICKNESS = 5.0
+RIB_WIDTH = 8.0
+RIB_HEIGHT = 4.0
+RIB_COUNT = 6
+THREAD_DIAMETER = 12.0
+THREAD_LENGTH = 4.0
+CHAMFER_SIZE = 1.0
+BOSS_RADIUS = INNER_DIAMETER / 4.0
+
+plate = s3d.cylinder("base_plate", OUTER_DIAMETER, PLATE_THICKNESS)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, RIB_HEIGHT), on=s3d.ring(RIB_COUNT, OUTER_DIAMETER / 2 - RIB_WIDTH / 2), z=PLATE_THICKNESS)
+s3d.join(plate, ribs)
+s3d.hole(plate, INNER_DIAMETER)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="top")

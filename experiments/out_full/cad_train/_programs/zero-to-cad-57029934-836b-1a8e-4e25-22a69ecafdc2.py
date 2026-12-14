@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+OUTER_LENGTH = 80.0
+OUTER_WIDTH = 50.0
+OUTER_HEIGHT = 30.0
+WALL_THICKNESS = 2.0
+SLOT_WIDTH = 30.0
+SLOT_HEIGHT = 20.0
+SLOT_DEPTH = OUTER_HEIGHT - 2 * WALL_THICKNESS
+LATCH_WIDTH = 25.0
+LATCH_HEIGHT = 15.0
+LATCH_THICKNESS = 5.0
+FILLET_RADIUS = 3.0
+CHAMFER_DISTANCE = 0.5
+MOUNT_HOLE_DIA = 3.0
+MOUNT_SPACING_X = 60.0
+MOUNT_SPACING_Y = 30.0
+
+body = s3d.at(s3d.extrude("Enclosure", s3d.rect(OUTER_LENGTH, OUTER_WIDTH, r=FILLET_RADIUS), OUTER_HEIGHT), y=-LATCH_THICKNESS / 2)
+inner = s3d.at(s3d.extrude("Interior", s3d.rect(OUTER_LENGTH - 2 * WALL_THICKNESS, OUTER_WIDTH - 2 * WALL_THICKNESS, r=FILLET_RADIUS), OUTER_HEIGHT - 2 * WALL_THICKNESS), y=-LATCH_THICKNESS / 2, z=WALL_THICKNESS)
+s3d.cut(body, inner)
+slot_cutter_depth = SLOT_DEPTH + WALL_THICKNESS
+slot = s3d.at(s3d.extrude("Rear slot", s3d.rect(SLOT_WIDTH, SLOT_HEIGHT), slot_cutter_depth), y=-OUTER_WIDTH / 2 + slot_cutter_depth - LATCH_THICKNESS / 2, z=OUTER_HEIGHT / 2, rx=90)
+s3d.cut(body, slot)
+latch = s3d.at(s3d.box("Latch", LATCH_WIDTH, LATCH_THICKNESS, LATCH_HEIGHT), y=OUTER_WIDTH / 2, z=0)
+s3d.join(body, latch)
+s3d.hole(body, MOUNT_HOLE_DIA, depth=OUTER_HEIGHT, on=s3d.grid(2, 2, MOUNT_SPACING_X, MOUNT_SPACING_Y).move(y=-LATCH_THICKNESS / 2))

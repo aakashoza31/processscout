@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+SHOULDER_DIAMETER = 60.0
+HOUSING_LENGTH = 60.0
+SHOULDER_LENGTH = 15.0
+FLANGE_THICKNESS = 5.0
+PILOT_HOLE_DIAMETER = 6.0
+KEY_DEPTH = 8.0
+KEY_WIDTH = 12.0
+KEY_SEAT_LENGTH = 20.0
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_SPACING = 30.0
+CHAMFER_DIST = 1.0
+FILLET_RADIUS = 0.5
+
+LOWER_HEIGHT = HOUSING_LENGTH - SHOULDER_LENGTH
+BOOLEAN_MARGIN = CHAMFER_DIST * 2.0
+body = s3d.cylinder("housing", OUTER_DIAMETER, LOWER_HEIGHT)
+shoulder = s3d.at(s3d.cylinder("shoulder", SHOULDER_DIAMETER, SHOULDER_LENGTH), z=LOWER_HEIGHT)
+s3d.join(body, shoulder)
+flange = s3d.at(s3d.cylinder("flange", OUTER_DIAMETER, FLANGE_THICKNESS), z=HOUSING_LENGTH)
+s3d.join(body, flange)
+s3d.hole(body, PILOT_HOLE_DIAMETER, depth=HOUSING_LENGTH + FLANGE_THICKNESS + BOOLEAN_MARGIN)
+key_tool = s3d.box("key seat cutter", KEY_DEPTH, KEY_WIDTH, KEY_SEAT_LENGTH)
+key_tool = s3d.at(key_tool, x=OUTER_DIAMETER / 2.0 - KEY_DEPTH / 2.0, z=HOUSING_LENGTH / 2.0 - KEY_SEAT_LENGTH / 2.0)
+s3d.cut(body, key_tool)
+s3d.hole(body, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 1, MOUNT_HOLE_SPACING, on=body.face("top")), depth=FLANGE_THICKNESS + CHAMFER_DIST)
+s3d.chamfer(body, CHAMFER_DIST, angle=45)
+s3d.fillet(body, FILLET_RADIUS, edges="top")

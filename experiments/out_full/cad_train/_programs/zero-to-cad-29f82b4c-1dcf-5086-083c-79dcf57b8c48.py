@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 60
+CAP_HEIGHT = 30
+WALL_THICKNESS = 4
+VENT_DIAMETER = 20
+CHAMFER = 0.5
+GROOVE_OFFSET = 5
+O_RING_GROOVE_WIDTH = 3
+O_RING_GROOVE_DEPTH = 2
+KNURL_HEIGHT = 4
+KNURL_TOOTH_HEIGHT = 2
+KNURL_TOOTH_RADIUS = 1.2
+KNURL_TEETH_COUNT = 24
+
+inner_diameter = OUTER_DIAMETER - 2 * WALL_THICKNESS
+body = s3d.tube("cap", OUTER_DIAMETER, inner_diameter, CAP_HEIGHT)
+s3d.chamfer(body, CHAMFER, edges="all", angle=30)
+tooth = s3d.cylinder("knurl tooth", 2 * KNURL_TOOTH_RADIUS, KNURL_TOOTH_HEIGHT)
+teeth = s3d.at(tooth, on=s3d.ring(KNURL_TEETH_COUNT, OUTER_DIAMETER / 2 + KNURL_TOOTH_HEIGHT / 2), z=CAP_HEIGHT - KNURL_HEIGHT + (KNURL_HEIGHT - KNURL_TOOTH_HEIGHT) / 2)
+s3d.join(body, teeth)

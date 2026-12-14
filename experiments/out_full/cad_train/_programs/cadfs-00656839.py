@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+OUTER_WIDTH = 1651
+OUTER_HEIGHT = 863.6
+LEG_THICKNESS = 38.1
+TOP_THICKNESS = 38.1
+EXTRUDE_DEPTH = 609.6
+EXTRUDE_OFFSET = 25.4
+
+profile = s3d.poly([
+    (-OUTER_WIDTH, 0),
+    (-OUTER_WIDTH, OUTER_HEIGHT),
+    (0, OUTER_HEIGHT),
+    (0, 0),
+    (-LEG_THICKNESS, 0),
+    (-LEG_THICKNESS, OUTER_HEIGHT - TOP_THICKNESS),
+    (-OUTER_WIDTH + LEG_THICKNESS, OUTER_HEIGHT - TOP_THICKNESS),
+    (-OUTER_WIDTH + LEG_THICKNESS, 0),
+])
+u_frame = s3d.extrude("U_profile_extrusion", profile, EXTRUDE_DEPTH)
+s3d.at(u_frame, z=EXTRUDE_OFFSET)

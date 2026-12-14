@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+RADIUS = 13.0
+PLATE_THICKNESS = 2.0
+STRAIGHT_LENGTH = 38.0
+HOLE_RADIUS = 4.0
+HOLE_COUNT = 3
+HOLE_SPACING = 18.5
+FIRST_HOLE_OFFSET = 0.5
+
+plate = s3d.extrude("CapsulePlate", s3d.slot(STRAIGHT_LENGTH + 2 * RADIUS, 2 * RADIUS), PLATE_THICKNESS)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(HOLE_COUNT, 1, HOLE_SPACING))

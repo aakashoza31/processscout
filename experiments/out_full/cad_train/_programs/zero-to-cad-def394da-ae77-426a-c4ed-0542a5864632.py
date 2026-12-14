@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+BODY_RADIUS = 30.0
+BODY_HEIGHT = 40.0
+KNURL_TOOTH_WIDTH = 5.0
+KNURL_TOOTH_DEPTH = 3.0
+KNURL_COUNT = 24
+BOSS_RADIUS = 12.0
+BOSS_HEIGHT = 15.0
+CENTRAL_HOLE_RADIUS = 4.0
+CHAMFER_DISTANCE = 0.5
+FILLET_RADIUS = 0.8
+
+body = s3d.cylinder("Part", BODY_RADIUS * 2, BODY_HEIGHT)
+teeth = s3d.at(s3d.box("knurl tooth", KNURL_TOOTH_WIDTH, BODY_HEIGHT, KNURL_TOOTH_DEPTH), on=s3d.ring(KNURL_COUNT, BODY_RADIUS + KNURL_TOOTH_DEPTH / 2))
+s3d.join(body, teeth)
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=BODY_HEIGHT)
+s3d.join(body, boss)
+s3d.hole(body, CENTRAL_HOLE_RADIUS * 2, depth=BODY_HEIGHT + BOSS_HEIGHT, on=(0, 0, BODY_HEIGHT + BOSS_HEIGHT))

@@ -1,0 +1,25 @@
+import sand3d as s3d
+import math
+
+BASE_RADIUS = 30
+TOP_RADIUS = 15
+GEAR_THICKNESS = 20
+TOOTH_DEPTH = 5
+TOOTH_WIDTH = 3
+NUMBER_OF_TEETH = 20
+HUB_RADIUS = 8
+BORE_DIAMETER = 5
+CHAMFER_DISTANCE = 0.5
+MOUNT_HOLE_DIAMETER = 2
+MOUNT_RADIUS_OFFSET = 5
+BOSS_RADIUS = 4
+BOSS_HEIGHT = 5
+POCKET_RADIUS = 10
+POCKET_DEPTH = 3
+
+base = s3d.extrude("gear", s3d.circle(BASE_RADIUS * 2), GEAR_THICKNESS, taper=math.degrees(math.atan((BASE_RADIUS - TOP_RADIUS) / GEAR_THICKNESS)))
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=GEAR_THICKNESS)
+s3d.join(base, boss)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)
+s3d.hole(base, BORE_DIAMETER)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, HUB_RADIUS + MOUNT_RADIUS_OFFSET))

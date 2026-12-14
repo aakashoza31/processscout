@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 60.0
+BASE_THICKNESS = 5.0
+FRAME_WIDTH = 6.0
+FRAME_HEIGHT = 20.0
+LEG1_LENGTH = 40.0
+LEG2_LENGTH = 30.0
+HOLE_DIAMETER = 4.0
+EDGE_CHAMFER = 0.5
+
+base = s3d.box("Part", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS)
+outline = [(0.0, 0.0), (LEG1_LENGTH, 0.0), (LEG1_LENGTH, FRAME_WIDTH), (FRAME_WIDTH, FRAME_WIDTH), (FRAME_WIDTH, LEG2_LENGTH), (0.0, LEG2_LENGTH)]
+frame = s3d.extrude("Frame", s3d.poly(outline), FRAME_HEIGHT, on=s3d.Frame((0, 0, BASE_THICKNESS)))
+s3d.join(base, frame)
+s3d.chamfer(base, EDGE_CHAMFER, edges="side", angle=1.0)
+s3d.hole(base, HOLE_DIAMETER, depth=BASE_THICKNESS + FRAME_HEIGHT, on=[(10.0, FRAME_WIDTH / 2), (30.0, FRAME_WIDTH / 2), (FRAME_WIDTH / 2, 10.0), (FRAME_WIDTH / 2, 20.0)])

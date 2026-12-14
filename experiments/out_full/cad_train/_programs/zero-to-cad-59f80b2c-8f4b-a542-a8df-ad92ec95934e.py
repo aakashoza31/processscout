@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+JAW_LENGTH = 80.0
+JAW_HEIGHT = 30.0
+JAW_THICKNESS = 6.0
+RIB_WIDTH = 4.0
+RIB_DEPTH = 2.0
+RIB_HEIGHT = 8.0
+RIB_SPACING = 12.0
+FILLET_RADIUS = 0.8
+HOLE_DIAMETER = 4.0
+HOLE_SPACING = 30.0
+CHAMFER_DISTANCE = 0.5
+
+jaw = s3d.at(s3d.box("Jaw", JAW_LENGTH, JAW_HEIGHT, JAW_THICKNESS), z=RIB_HEIGHT)
+rib = s3d.extrude("Rib", s3d.rect(RIB_WIDTH, RIB_DEPTH, r=FILLET_RADIUS), RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.grid(6, 1, RIB_SPACING))
+s3d.join(jaw, ribs)
+s3d.hole(jaw, HOLE_DIAMETER, on=[(-JAW_LENGTH / 2 + HOLE_SPACING / 2, JAW_HEIGHT / 2), (JAW_LENGTH / 2 - HOLE_SPACING / 2, JAW_HEIGHT / 2)])
+s3d.chamfer(jaw, CHAMFER_DISTANCE, edges="top")

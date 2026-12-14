@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 7.5
+INNER_RADIUS = 5.0
+WASHER_DEPTH = 6.0
+CROSS_HOLE_RADIUS = 1.0
+CROSS_HOLE_OFFSET = -2.5
+CROSS_HOLE_DEPTH = 25.0
+
+washer = s3d.tube("Washer", OUTER_RADIUS * 2, INNER_RADIUS * 2, WASHER_DEPTH)
+s3d.hole(washer, CROSS_HOLE_RADIUS * 2, on=s3d.Frame((0, CROSS_HOLE_OFFSET, WASHER_DEPTH / 2), normal=(1, 0, 0)), depth=CROSS_HOLE_DEPTH)

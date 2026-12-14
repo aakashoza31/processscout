@@ -1,0 +1,32 @@
+import sand3d as s3d
+import math
+
+PLATE_LENGTH = 100.0
+PLATE_WIDTH = 80.0
+PLATE_THICKNESS = 5.0
+RIDGE_WIDTH = 20.0
+RIDGE_HEIGHT = 2.0
+RIB_THICKNESS = 3.0
+RIB_WIDTH = 5.0
+RIB_LENGTH = 30.0
+HOLE_DIAMETER = 6.0
+CSK_DIAMETER = 10.0
+CSK_ANGLE = 82.0
+HOLE_SPACING = 60.0
+CHAMFER_SIZE = 0.5
+POCKET_WIDTH = 20.0
+POCKET_HEIGHT = 10.0
+POCKET_DEPTH = 2.0
+
+CSK_DEPTH = (CSK_DIAMETER / 2 - HOLE_DIAMETER / 2) / math.tan(math.radians(CSK_ANGLE / 2))
+CUTTER_EXTRA = 1.0
+base = s3d.at(s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS), z=3)
+ridge = s3d.at(s3d.box("Ridge", PLATE_LENGTH, RIDGE_WIDTH, RIDGE_HEIGHT), z=PLATE_THICKNESS + 3)
+s3d.join(base, ridge)
+left_rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_THICKNESS), x=-(PLATE_LENGTH / 2 - RIB_WIDTH / 2), z=0)
+s3d.join(base, left_rib)
+right_rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_THICKNESS), x=PLATE_LENGTH / 2 - RIB_WIDTH / 2, z=0)
+s3d.join(base, right_rib)
+s3d.pocket(base, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=s3d.Frame((0, -PLATE_WIDTH / 2, PLATE_THICKNESS / 2 + 3), normal=(0, -1, 0)))
+s3d.hole(base, HOLE_DIAMETER, depth=PLATE_THICKNESS + RIDGE_HEIGHT + CSK_DEPTH + CUTTER_EXTRA, csk=(CSK_DIAMETER, CSK_ANGLE), on=s3d.grid(1, 2, 0, HOLE_SPACING).move(z=PLATE_THICKNESS + RIDGE_HEIGHT + 3))
+s3d.chamfer(base, CHAMFER_SIZE, angle=30)

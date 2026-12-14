@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 50.0
+PLATE_THICKNESS = 8.0
+NOTCH_LENGTH = 30.0
+NOTCH_WIDTH = 10.0
+OUTER_FILLET_RADIUS = 1.5
+CHAMFER_DISTANCE = 0.8
+RIB_WIDTH = 10.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_OFFSET = 25.0
+HOLE_DIAMETER = 6.0
+COUNTERBORE_DIAMETER = 10.0
+COUNTERBORE_DEPTH = 4.0
+HOLE_SPACING = 30.0
+
+base = s3d.extrude("base", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), PLATE_THICKNESS)
+base = s3d.cut(base, s3d.at(s3d.extrude("notch", s3d.rect(NOTCH_LENGTH, NOTCH_WIDTH), PLATE_THICKNESS + RIB_HEIGHT + OUTER_FILLET_RADIUS), z=-RIB_HEIGHT / 2 - OUTER_FILLET_RADIUS / 2))
+base = s3d.fillet(base, OUTER_FILLET_RADIUS, edges="side")
+
+def rib(x):
+    part = s3d.extrude("rib", s3d.rect(RIB_WIDTH, RIB_THICKNESS), RIB_HEIGHT)
+    part = s3d.chamfer(part, CHAMFER_DISTANCE, edges="all")
+    return s3d.at(part, x=x, z=PLATE_THICKNESS)
+
+base = s3d.join(base, rib(-RIB_OFFSET), rib(RIB_OFFSET))
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(3, 1, HOLE_SPACING), cbore=(COUNTERBORE_DIAMETER, COUNTERBORE_DEPTH))

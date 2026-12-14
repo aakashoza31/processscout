@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 12.0
+CENTRAL_HOLE_DIAMETER = 20.0
+CENTRAL_HOLE_DEPTH = 8.0
+CORNER_PADDING = 12.0
+CORNER_HOLE_DIAMETER = 2.5
+CORNER_COUNTERBORE_DIAMETER = 5.0
+COUNTERBORE_DEPTH = 2.0
+CHAMFER_SIZE = 0.8
+DOVETAIL_TOP_WIDTH = 10.0
+DOVETAIL_BOTTOM_WIDTH = 18.0
+DOVETAIL_HEIGHT = 8.0
+DOVETAIL_CUT_DEPTH = 6.0
+
+plate = s3d.box("plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+plate = s3d.at(plate, z=2.0)
+s3d.chamfer(plate, CHAMFER_SIZE)
+s3d.hole(plate, CENTRAL_HOLE_DIAMETER, depth=CENTRAL_HOLE_DEPTH, on=(0, 0, PLATE_THICKNESS + 2.0))
+corner_x = (PLATE_LENGTH - CORNER_PADDING) / 2
+corner_y = (PLATE_WIDTH - CORNER_PADDING) / 2
+s3d.hole(plate, CORNER_HOLE_DIAMETER, cbore=(CORNER_HOLE_DIAMETER * 2, COUNTERBORE_DEPTH), on=s3d.grid(2, 2, 2 * corner_x, 2 * corner_y).move(z=2.0))
+slot_profile = s3d.poly([(-DOVETAIL_TOP_WIDTH / 2, 0), (DOVETAIL_TOP_WIDTH / 2, 0), (DOVETAIL_BOTTOM_WIDTH / 2, -DOVETAIL_HEIGHT), (-DOVETAIL_BOTTOM_WIDTH / 2, -DOVETAIL_HEIGHT)])
+recess = s3d.extrude("dovetail recess", slot_profile, DOVETAIL_CUT_DEPTH, on=s3d.Frame((0, PLATE_WIDTH / 2 + CHAMFER_SIZE, PLATE_THICKNESS + 2.0), normal=(0, -1, 0), up=(0, 0, 1)))
+s3d.cut(plate, recess)
+boss = s3d.box("boss", PLATE_LENGTH - 20.0, 6.0, 2.0)
+boss = s3d.at(boss, y=15.0)
+s3d.join(plate, boss)

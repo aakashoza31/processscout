@@ -1,0 +1,9 @@
+import sand3d as s3d
+
+HALF_WIDTH = 50.8
+HALF_DEPTH = 19.05
+BASE_HEIGHT = 50.8
+STEP_HEIGHT = 25.4
+RAISED_HEIGHT = BASE_HEIGHT + STEP_HEIGHT
+
+stepped = s3d.extrude("SteppedSolid", s3d.poly([(-HALF_WIDTH, 0), (HALF_WIDTH, 0), (HALF_WIDTH, RAISED_HEIGHT), (0, RAISED_HEIGHT), (0, BASE_HEIGHT), (-HALF_WIDTH, BASE_HEIGHT)]), 2 * HALF_DEPTH, on=s3d.Frame((0, -HALF_DEPTH, 0), normal=(0, -1, 0), up=(0, 0, 1)))

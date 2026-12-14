@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+HALF_WIDTH = 55.97
+HALF_HEIGHT = 39.71
+ARC_RADIUS = 25.4
+THICKNESS = 25.4
+EDGE_FILLET_RADIUS = 5.08
+
+ARC_CENTER_X = -HALF_WIDTH + ARC_RADIUS
+ARC_CENTER_Y = HALF_HEIGHT - ARC_RADIUS
+BOTTOM_Y = -HALF_HEIGHT
+profile = s3d.poly([
+    (-HALF_WIDTH, BOTTOM_Y),
+    (HALF_WIDTH, BOTTOM_Y),
+    (HALF_WIDTH, HALF_HEIGHT),
+    (ARC_CENTER_X, HALF_HEIGHT),
+    s3d.arc(center=(ARC_CENTER_X, ARC_CENTER_Y), r=ARC_RADIUS, start=90, end=180),
+])
+part = s3d.extrude("ExtrudedProfile", profile, THICKNESS)

@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+HALF_WIDTH = 95.25
+STRAIGHT_HEIGHT = 158.75
+ARCH_RISE = 95.25
+ARCH_RADIUS = HALF_WIDTH
+EXTRUSION_DEPTH = 527.05
+EXTRUSION_OFFSET = 25.4
+
+profile = s3d.poly([(-HALF_WIDTH, 0), (-HALF_WIDTH, STRAIGHT_HEIGHT), s3d.arc(center=(0, STRAIGHT_HEIGHT), r=ARCH_RADIUS, start=180, end=0), (HALF_WIDTH, STRAIGHT_HEIGHT), (HALF_WIDTH, 0)])
+arch = s3d.extrude("ArchPrism", profile, EXTRUSION_DEPTH)
+arch = s3d.at(arch, rx=90, y=EXTRUSION_DEPTH / 2)

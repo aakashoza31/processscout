@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+BASE_WIDTH = 80.0
+BASE_DEPTH = 30.0
+BASE_THICKNESS = 5.0
+CLIP_WIDTH = 25.0
+CLIP_HEIGHT = 20.0
+CLIP_THICKNESS = 4.0
+ROUND_OPEN_DIAMETER = 10.0
+CHAMFER_DISTANCE = 1.0
+
+base = s3d.box("base", BASE_WIDTH, BASE_DEPTH, BASE_THICKNESS)
+clip = s3d.at(s3d.extrude("clip", s3d.rect(CLIP_THICKNESS, CLIP_WIDTH), CLIP_HEIGHT), y=BASE_DEPTH / 2 - CLIP_WIDTH / 2, z=BASE_THICKNESS)
+s3d.join(base, clip)
+s3d.hole(base, ROUND_OPEN_DIAMETER, on=s3d.Frame((0, BASE_DEPTH / 2 - CLIP_WIDTH / 2, BASE_THICKNESS + CLIP_HEIGHT)), depth=CLIP_HEIGHT)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top")

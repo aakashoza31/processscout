@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PANEL_WIDTH = 80.0
+PANEL_HEIGHT = 50.0
+PANEL_THICKNESS = 5.0
+POCKET_WIDTH = 60.0
+POCKET_LENGTH = 30.0
+POCKET_DEPTH = 2.0
+M3_HOLE_DIAMETER = 3.2
+M3_HOLE_SPACING = 12.0
+M3_HOLE_COUNT = 6
+CONNECTOR_HOLE_DIAMETER = 5.0
+CONNECTOR_HOLE_OFFSET = 10.0
+SLOT_WIDTH = 10.0
+SLOT_LENGTH = 20.0
+SLOT_EDGE_DISTANCE = 8.0
+CHAMFER_SIZE = 0.8
+
+panel = s3d.box("panel", PANEL_WIDTH, PANEL_HEIGHT, PANEL_THICKNESS)
+s3d.pocket(panel, s3d.rect(POCKET_WIDTH, POCKET_LENGTH), depth=POCKET_DEPTH)
+s3d.hole(panel, M3_HOLE_DIAMETER, on=s3d.grid(M3_HOLE_COUNT, 1, M3_HOLE_SPACING))
+slot_x = PANEL_WIDTH / 2 - SLOT_EDGE_DISTANCE - SLOT_WIDTH / 2
+slots = s3d.at(s3d.box("connector_slot", SLOT_WIDTH, SLOT_LENGTH, PANEL_THICKNESS + 1), on=[s3d.Frame((-slot_x, 0, 0)), s3d.Frame((slot_x, 0, 0))])
+s3d.cut(panel, slots)
+connector_y = -PANEL_HEIGHT / 2 + CONNECTOR_HOLE_OFFSET + CONNECTOR_HOLE_DIAMETER / 2
+s3d.hole(panel, CONNECTOR_HOLE_DIAMETER, on=s3d.grid(2, 1, PANEL_WIDTH / 2).move(y=connector_y))
+s3d.chamfer(panel, CHAMFER_SIZE, angle=89.943, edges="side")

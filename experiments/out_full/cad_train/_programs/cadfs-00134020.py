@@ -1,0 +1,10 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 12.7
+OUTER_DIAMETER = 2.0 * OUTER_RADIUS
+EXTRUSION_DEPTH = 23.02
+HOLE_DIAMETER = 9.525
+HOLE_RADIUS = HOLE_DIAMETER / 2.0
+
+ring = s3d.extrude("AnnularExtrusion", s3d.circle(OUTER_DIAMETER), EXTRUSION_DEPTH)
+s3d.hole(ring, HOLE_DIAMETER)

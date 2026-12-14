@@ -1,0 +1,29 @@
+import sand3d as s3d
+OUTER_RADIUS = 40
+OUTER_THICKNESS = 8
+INNER_RADIUS = 20
+SHOULDER_RADIUS = 25
+SHOULDER_HEIGHT = 4
+FILLET_RADIUS = 2
+HOLE_DIAMETER = 4
+HOLE_CIRCLE_RADIUS = (SHOULDER_RADIUS + OUTER_RADIUS) / 2
+SLOT_LENGTH = 15
+SLOT_WIDTH = 6
+SLOT_CENTER_RADIUS = (SHOULDER_RADIUS + OUTER_RADIUS) / 2
+KEY_WIDTH = 3
+KEY_DEPTH = 2
+RIB_THICKNESS = 2
+RIB_HEIGHT = SHOULDER_HEIGHT
+CUTTER_EXTRA = 1
+base = s3d.tube("base ring", OUTER_RADIUS * 2, INNER_RADIUS * 2, OUTER_THICKNESS)
+s3d.fillet(base, FILLET_RADIUS, edges="top")
+shoulder = s3d.cylinder("shoulder", SHOULDER_RADIUS * 2, SHOULDER_HEIGHT)
+base = s3d.join(base, shoulder)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.ring(4, HOLE_CIRCLE_RADIUS), depth=OUTER_THICKNESS)
+slot = s3d.box("slot cutter", SLOT_LENGTH, SLOT_WIDTH, OUTER_THICKNESS + 2 * CUTTER_EXTRA)
+slots = s3d.at(slot, on=[s3d.Frame((SLOT_CENTER_RADIUS, 0, 0)), s3d.Frame((-SLOT_CENTER_RADIUS, 0, 0))], z=-CUTTER_EXTRA)
+s3d.cut(base, slots)
+key = s3d.at(s3d.box("key cutter", KEY_WIDTH, KEY_DEPTH, OUTER_THICKNESS + 2 * CUTTER_EXTRA), x=SHOULDER_RADIUS, z=-CUTTER_EXTRA)
+s3d.cut(base, key)
+rib = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_HEIGHT, OUTER_THICKNESS), x=INNER_RADIUS / 2)
+s3d.join(base, rib)

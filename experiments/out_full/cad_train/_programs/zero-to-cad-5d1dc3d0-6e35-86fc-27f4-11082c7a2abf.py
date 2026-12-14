@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 45.0
+INNER_RADIUS = 18.0
+THICKNESS = 10.0
+SLOT_WIDTH = 5.0
+SLOT_LENGTH = 20.0
+NUM_SLOTS = 6
+CHAMFER_SIZE = 1.0
+RIB_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_COUNT = 4
+
+base = s3d.revolve("Annulus", [(INNER_RADIUS + CHAMFER_SIZE, 0), (OUTER_RADIUS - CHAMFER_SIZE, 0), (OUTER_RADIUS, CHAMFER_SIZE), (OUTER_RADIUS, THICKNESS - CHAMFER_SIZE), (OUTER_RADIUS - CHAMFER_SIZE, THICKNESS), (INNER_RADIUS + CHAMFER_SIZE, THICKNESS), (INNER_RADIUS, THICKNESS - CHAMFER_SIZE), (INNER_RADIUS, CHAMFER_SIZE)])
+slot_frames = s3d.ring(NUM_SLOTS, INNER_RADIUS + SLOT_LENGTH / 2).turn()
+slots = s3d.extrude("Slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), THICKNESS + CHAMFER_SIZE)
+slots = s3d.at(slots, x=0, y=0, z=THICKNESS / 2 - (THICKNESS + CHAMFER_SIZE) / 2, on=slot_frames)
+s3d.cut(base, slots)
+rib_frames = s3d.ring(RIB_COUNT, INNER_RADIUS + (OUTER_RADIUS - INNER_RADIUS) / 2)
+ribs = s3d.extrude("Rib", s3d.rect(RIB_THICKNESS, RIB_HEIGHT), THICKNESS)
+ribs = s3d.at(ribs, x=0, y=0, z=THICKNESS, on=rib_frames)
+s3d.join(base, ribs)

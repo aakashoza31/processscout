@@ -1,0 +1,29 @@
+import sand3d as s3d
+
+OUTER_WALL_X = 9.906
+OUTER_WALL_LOWER_Y = 2.54
+INNER_WALL_X = 9.779
+LOWER_STEP_Y = 0.0
+ARC_CENTER_X = 11.684
+OUTER_ARC_RADIUS = 4.1275
+INNER_ARC_RADIUS = 2.54
+ARC_END_X = 15.8115
+ARC_Y = 4.1275
+INNER_ARC_END_X = 14.224
+INNER_LOWER_Y = 1.5875
+UPPER_Y = 7.62
+UPPER_INNER_X = 11.176
+
+profile = s3d.poly([
+    (OUTER_WALL_X, UPPER_Y),
+    (OUTER_WALL_X, OUTER_WALL_LOWER_Y),
+    (INNER_WALL_X, OUTER_WALL_LOWER_Y),
+    (INNER_WALL_X, LOWER_STEP_Y),
+    (ARC_CENTER_X, LOWER_STEP_Y),
+    s3d.arc(center=(ARC_CENTER_X, ARC_Y), r=OUTER_ARC_RADIUS, start=-90, end=0),
+    (INNER_ARC_END_X, ARC_Y),
+    s3d.arc(center=(ARC_CENTER_X, ARC_Y), r=INNER_ARC_RADIUS, start=0, end=-90),
+    (UPPER_INNER_X, INNER_LOWER_Y),
+    (UPPER_INNER_X, UPPER_Y),
+])
+part = s3d.revolve("RevolvedPart", profile)

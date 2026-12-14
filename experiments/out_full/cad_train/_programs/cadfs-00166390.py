@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+OVERALL_LENGTH = 9144
+OVERALL_WIDTH = 254
+EXTRUSION_DEPTH = 15.24
+
+plate = s3d.extrude("ExtrudedRectangle", s3d.rect(OVERALL_LENGTH, OVERALL_WIDTH), EXTRUSION_DEPTH)

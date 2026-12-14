@@ -1,0 +1,25 @@
+import sand3d as s3d
+PLATE_LENGTH = 80.0
+PLATE_WIDTH = 60.0
+PLATE_THICKNESS = 6.0
+CHAMFER_DIM = 0.2
+HOLE_DIA = 5.0
+HOLE_OFFSET_X = 15.0
+HOLE_OFFSET_Y = 12.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 2.0
+RIB_SPACING = 10.0
+BOSS_DIA = 12.0
+BOSS_HEIGHT = 4.0
+GROOVE_OFFSET = 5.0
+GROOVE_DEPTH = 3.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 4.0
+SLOT_SPACING = 15.0
+
+plate = s3d.box("Plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+s3d.hole(plate, HOLE_DIA, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_OFFSET_X, PLATE_WIDTH - 2 * HOLE_OFFSET_Y))
+s3d.pocket(plate, s3d.rect(PLATE_LENGTH - 2 * GROOVE_OFFSET, PLATE_WIDTH - 2 * GROOVE_OFFSET), depth=GROOVE_DEPTH, on=plate.face("top"))
+slots = s3d.extrude("Vent slots", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), PLATE_THICKNESS)
+s3d.cut(plate, s3d.at(slots, on=s3d.grid(1, 3, 0, SLOT_SPACING).move(y=-PLATE_WIDTH / 2 + GROOVE_OFFSET + SLOT_SPACING / 2)))
+s3d.chamfer(plate, CHAMFER_DIM, angle=30)

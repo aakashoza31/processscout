@@ -1,0 +1,30 @@
+import sand3d as s3d
+import math
+BRACKET_WIDTH = 80.0
+BRACKET_DEPTH = 50.0
+BRACKET_THICKNESS = 8.0
+DRAFT_ANGLE = 1.0
+CENTRAL_HOLE_DIAMETER = 12.0
+CENTRAL_HOLE_CLEARANCE = 14.0
+NOTCH_WIDTH = 20.0
+NOTCH_DEPTH = 15.0
+NOTCH_OFFSET = 10.0
+GROOVE_INSET = 5.0
+GROOVE_DEPTH = 2.0
+GROOVE_FILLET = 0.5
+EDGE_CHAMFER = 0.75
+RIB_HEIGHT = 6.0
+RIB_THICKNESS = 4.0
+RIB_SPACING = 20.0
+base = s3d.extrude("bracket", s3d.rect(BRACKET_WIDTH, BRACKET_DEPTH), BRACKET_THICKNESS, taper=DRAFT_ANGLE)
+s3d.hole(base, CENTRAL_HOLE_CLEARANCE)
+notch_tool = s3d.box("notch", NOTCH_WIDTH, NOTCH_DEPTH, BRACKET_THICKNESS + 2 * EDGE_CHAMFER)
+notches = s3d.at(notch_tool, on=s3d.grid(1, 2, 0, BRACKET_DEPTH - NOTCH_DEPTH), z=-EDGE_CHAMFER)
+s3d.cut(base, notches)
+s3d.chamfer(base, EDGE_CHAMFER, angle=45)
+groove = s3d.at(s3d.box("groove", BRACKET_WIDTH - 2 * GROOVE_INSET, BRACKET_DEPTH - 2 * GROOVE_INSET, GROOVE_DEPTH), z=BRACKET_THICKNESS - GROOVE_DEPTH)
+s3d.cut(base, groove)
+s3d.fillet(base, GROOVE_FILLET, edges="cut")
+rib_count = int((BRACKET_WIDTH - RIB_SPACING) // RIB_SPACING)
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, BRACKET_DEPTH, RIB_HEIGHT), on=s3d.grid(rib_count, 1, RIB_SPACING).move(x=-RIB_SPACING / 2), z=BRACKET_THICKNESS)
+s3d.join(base, ribs)

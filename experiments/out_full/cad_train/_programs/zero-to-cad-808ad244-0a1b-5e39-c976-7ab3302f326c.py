@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+
+LINEAR_WIDTH = 50.0
+BLOCK_HEIGHT = 30.0
+BLOCK_DEPTH = 20.0
+ARC_OUTER_DIAMETER = 80.0
+FRONT_DRAFT_ANGLE = 45.0
+CHAMFER_DISTANCE = 1.0
+HOLE_DIAMETER = 5.0
+
+ARC_RADIUS = ARC_OUTER_DIAMETER / 2
+HALF_CHORD = LINEAR_WIDTH / 2
+SAGITTA = ARC_RADIUS - math.sqrt(ARC_RADIUS**2 - HALF_CHORD**2)
+PROFILE_HEIGHT = 2 * SAGITTA
+ARC_HALF_ANGLE = math.degrees(math.asin(PROFILE_HEIGHT / 2 / ARC_RADIUS))
+body = s3d.extrude("CurvedBlock", s3d.poly([
+    (-LINEAR_WIDTH / 2, -PROFILE_HEIGHT / 2),
+    (LINEAR_WIDTH / 2, -PROFILE_HEIGHT / 2),
+    s3d.arc(center=(LINEAR_WIDTH / 2 - ARC_RADIUS, 0), r=ARC_RADIUS,
+           start=-ARC_HALF_ANGLE, end=ARC_HALF_ANGLE),
+    (-LINEAR_WIDTH / 2, PROFILE_HEIGHT / 2),
+]), BLOCK_DEPTH)
+s3d.chamfer(body, CHAMFER_DISTANCE)
+s3d.hole(body, HOLE_DIAMETER, on=[
+    s3d.Frame((x, PROFILE_HEIGHT / 2, BLOCK_DEPTH / 2), normal=(0, 1, 0))
+    for x in (-LINEAR_WIDTH / 3, 0, LINEAR_WIDTH / 3)
+])

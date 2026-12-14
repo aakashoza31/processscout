@@ -1,0 +1,27 @@
+import sand3d as s3d
+import math
+
+BODY_DIAMETER = 80.0
+BODY_HEIGHT = 40.0
+WALL_THICKNESS = 4.0
+RIB_HEIGHT = 6.0
+RIB_WIDTH = 8.0
+RIB_SPACING = 12.0
+SENSOR_POCKET_WIDTH = 30.0
+SENSOR_POCKET_HEIGHT = 20.0
+SENSOR_POCKET_DEPTH = 8.0
+CHAMFER_SIZE = 0.05
+
+INNER_DIAMETER = BODY_DIAMETER - 2 * WALL_THICKNESS
+RIB_COUNT = int(math.pi * BODY_DIAMETER / RIB_SPACING)
+RIB_RADIUS = BODY_DIAMETER / 2 - WALL_THICKNESS / 2
+RIB_BOTTOM = BODY_HEIGHT / 2 - RIB_HEIGHT / 2
+POCKET_CENTER_Z = BODY_HEIGHT / 2 - SENSOR_POCKET_HEIGHT / 2
+body = s3d.cylinder("Body", BODY_DIAMETER, BODY_HEIGHT)
+inner_cutter = s3d.at(s3d.cylinder("Interior cutter", INNER_DIAMETER, BODY_HEIGHT), z=WALL_THICKNESS)
+body = s3d.cut(body, inner_cutter)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, WALL_THICKNESS), on=s3d.ring(RIB_COUNT, RIB_RADIUS).move(z=RIB_BOTTOM))
+body = s3d.join(body, ribs)
+pocket_cutter = s3d.box("Sensor pocket cutter", SENSOR_POCKET_DEPTH + WALL_THICKNESS, SENSOR_POCKET_WIDTH, SENSOR_POCKET_HEIGHT)
+pocket_cutter = s3d.at(pocket_cutter, x=BODY_DIAMETER / 2 - SENSOR_POCKET_DEPTH / 2 + WALL_THICKNESS / 2, y=0, z=POCKET_CENTER_Z - SENSOR_POCKET_HEIGHT / 2)
+body = s3d.cut(body, pocket_cutter)

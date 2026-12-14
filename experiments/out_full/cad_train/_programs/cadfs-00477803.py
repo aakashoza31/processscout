@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+LENGTH = 105
+WIDTH = 32
+TAB_DEPTH = 4.8
+TAB_BOTTOM = 11
+TAB_HEIGHT = 10
+THICKNESS = 4.8
+
+part = s3d.extrude("Part", s3d.poly([(-TAB_DEPTH, TAB_BOTTOM), (0, TAB_BOTTOM), (0, 0), (LENGTH, 0), (LENGTH, WIDTH), (0, WIDTH), (0, TAB_BOTTOM + TAB_HEIGHT), (-TAB_DEPTH, TAB_BOTTOM + TAB_HEIGHT)]), THICKNESS)
+part = s3d.at(part, x=(LENGTH - TAB_DEPTH) / 2, y=WIDTH / 2)

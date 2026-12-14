@@ -1,0 +1,44 @@
+import sand3d as s3d
+
+STEP = 7.07
+UPPER_START_X = -53.48
+UPPER_INTERVALS = 12
+UPPER_LOW_Y = 0.0
+UPPER_HIGH_Y = STEP
+LOWER_PEAK_Y = STEP * 0.8
+LOWER_TROUGH_Y = -STEP * 0.2
+END_OFFSET = STEP * 0.1
+EXTRUSION_OFFSET = 25.0
+EXTRUSION_DEPTH = 250.0
+
+# Profile vertices follow the source's alternating upper and lower sawtooth rule;
+# x is measured in equal STEP intervals from the centred midpoint, and y is centred between its extremes.
+profile_points = [
+    (-6 * STEP, UPPER_LOW_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-5 * STEP, UPPER_HIGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-4 * STEP, UPPER_LOW_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-3 * STEP, UPPER_HIGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-2 * STEP, UPPER_LOW_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-1 * STEP, UPPER_HIGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (0 * STEP, UPPER_LOW_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (1 * STEP, UPPER_HIGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (2 * STEP, UPPER_LOW_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (3 * STEP, UPPER_HIGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (4 * STEP, UPPER_LOW_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (5 * STEP, UPPER_HIGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (6 * STEP, UPPER_LOW_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (6 * STEP - END_OFFSET, -END_OFFSET - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (5 * STEP, LOWER_PEAK_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (4 * STEP, LOWER_TROUGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (3 * STEP, LOWER_PEAK_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (2 * STEP, LOWER_TROUGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (1 * STEP, LOWER_PEAK_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (0 * STEP, LOWER_TROUGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-1 * STEP, LOWER_PEAK_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-2 * STEP, LOWER_TROUGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-3 * STEP, LOWER_PEAK_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-4 * STEP, LOWER_TROUGH_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-5 * STEP, LOWER_PEAK_Y - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+    (-6 * STEP + END_OFFSET, -END_OFFSET - (UPPER_HIGH_Y + LOWER_TROUGH_Y) / 2),
+]
+s3d.extrude("ParametricSawtoothSolid", s3d.poly(profile_points), EXTRUSION_DEPTH)

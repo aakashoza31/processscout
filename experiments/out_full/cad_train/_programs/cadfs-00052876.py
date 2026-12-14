@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+FLANGE_RADIUS = 34.29
+SHAFT_RADIUS = 28.575
+BORE_RADIUS = 4.191
+FLANGE_THICKNESS = 2.54
+SHAFT_LENGTH = 78.74
+
+flange = s3d.tube("flange", FLANGE_RADIUS * 2, BORE_RADIUS * 2, FLANGE_THICKNESS)
+shaft = s3d.at(s3d.tube("shaft", SHAFT_RADIUS * 2, BORE_RADIUS * 2, SHAFT_LENGTH - FLANGE_THICKNESS), z=FLANGE_THICKNESS)
+s3d.join(flange, shaft)

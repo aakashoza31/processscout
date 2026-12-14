@@ -1,0 +1,23 @@
+import sand3d as s3d
+
+OUTER_HALF_WIDTH = 37
+OUTER_HALF_HEIGHT = 14.5
+OUTER_CORNER_RADIUS = 1
+INNER_HALF_WIDTH = 27
+INNER_HALF_HEIGHT = 6
+INNER_CORNER_RADIUS = 0.5
+INNER_CENTER_Y = 0.5
+PLATE_THICKNESS = 1
+PLATE_OFFSET = 25
+HOLE_RADIUS = 3.1 / 2
+COUNTERSINK_DIAMETER = 5
+COUNTERSINK_ANGLE = 90
+HOLE_X = 34
+HOLE_Y = 11.5
+
+plate = s3d.extrude("Plate", s3d.rect(2 * OUTER_HALF_WIDTH, 2 * OUTER_HALF_HEIGHT, r=OUTER_CORNER_RADIUS), PLATE_THICKNESS)
+plate = s3d.at(plate, z=0)
+opening_tool = s3d.extrude("Opening", s3d.rect(2 * INNER_HALF_WIDTH, 2 * INNER_HALF_HEIGHT, r=INNER_CORNER_RADIUS), PLATE_THICKNESS + 2)
+opening_tool = s3d.at(opening_tool, x=0, y=INNER_CENTER_Y, z=-1)
+plate = s3d.cut(plate, opening_tool)
+s3d.hole(plate, 2 * HOLE_RADIUS, on=s3d.grid(2, 2, 2 * HOLE_X, 2 * HOLE_Y), csk=(COUNTERSINK_DIAMETER, COUNTERSINK_ANGLE))

@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 127.0
+PLATE_HEIGHT = 45.72
+CORNER_RADIUS = 9.525
+PLATE_THICKNESS = 3.175
+RIM_FILLET_RADIUS = 1.5875
+PLATE_OFFSET = 25.4
+
+plate = s3d.extrude("Rounded plate", s3d.rect(PLATE_WIDTH, PLATE_HEIGHT, r=CORNER_RADIUS), PLATE_THICKNESS)
+s3d.fillet(plate, RIM_FILLET_RADIUS, edges="top")

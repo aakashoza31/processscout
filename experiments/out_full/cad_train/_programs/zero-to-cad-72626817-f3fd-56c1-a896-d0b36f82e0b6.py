@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 60.0
+PLATE_THICKNESS = 6.0
+FILLET_RADIUS = 3.0
+CHAMFER_SIZE = 0.8
+POCKET_WIDTH = 50.0
+POCKET_DEPTH = 40.0
+POCKET_THICKNESS = 2.5
+HOLE_RADIUS = 4.0
+HOLE_DEPTH = 3.5
+HOLE_PITCH_X = 15.0
+HOLE_PITCH_Y = 15.0
+HOLE_COLUMNS = 4
+HOLE_ROWS = 2
+SLOT_WIDTH = 8.0
+SLOT_LENGTH = POCKET_DEPTH * 0.7
+SLOT_DEPTH = 2.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, r=FILLET_RADIUS), PLATE_THICKNESS)
+s3d.pocket(plate, s3d.rect(POCKET_WIDTH, POCKET_DEPTH), depth=POCKET_THICKNESS, on=plate.face("top"))
+s3d.hole(plate, HOLE_RADIUS * 2, depth=HOLE_DEPTH, on=s3d.grid(HOLE_COLUMNS, HOLE_ROWS, HOLE_PITCH_X, HOLE_PITCH_Y).move(z=PLATE_THICKNESS))
+slot_tool = s3d.extrude("SlotCutters", s3d.slot(SLOT_LENGTH, SLOT_WIDTH), SLOT_DEPTH + PLATE_THICKNESS)
+slots = s3d.at(slot_tool, on=s3d.grid(HOLE_COLUMNS - 1, 1, HOLE_PITCH_X).move(z=PLATE_THICKNESS - SLOT_DEPTH))
+s3d.cut(plate, slots)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="top", angle=30)

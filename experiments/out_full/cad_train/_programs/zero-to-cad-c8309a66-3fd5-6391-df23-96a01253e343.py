@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+RAIL_WIDTH = 40.0
+RAIL_HEIGHT = 20.0
+RAIL_LENGTH = 100.0
+HOLE_DIAMETER = 12.0
+CORNER_FILLET_RADIUS = 2.0
+SLOT_WIDTH = 6.0
+SLOT_LENGTH = 20.0
+SLOT_SPACING = 30.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_SPACING = 30.0
+RIB_HEIGHT = 10.0
+RIB_THICKNESS = 3.0
+CHAMFER_LENGTH = 1.0
+
+rail = s3d.extrude("rail", s3d.rect(RAIL_WIDTH, RAIL_HEIGHT, r=CORNER_FILLET_RADIUS), RAIL_LENGTH)
+s3d.hole(rail, HOLE_DIAMETER)
+s3d.hole(rail, MOUNT_HOLE_DIAMETER, on=[(-MOUNT_HOLE_SPACING / 2, 0), (MOUNT_HOLE_SPACING / 2, 0)])
+rib_x = RAIL_WIDTH / 2 + RIB_THICKNESS / 2 - CHAMFER_LENGTH
+ribs = s3d.at(s3d.box("rib", RIB_THICKNESS, RIB_HEIGHT, RAIL_LENGTH), x=rib_x, z=RAIL_LENGTH / 2)
+rib_image = s3d.transform(s3d.copy(ribs), mirror="x")
+s3d.join(rail, ribs, rib_image)
+s3d.chamfer(rail, CHAMFER_LENGTH, angle=45)

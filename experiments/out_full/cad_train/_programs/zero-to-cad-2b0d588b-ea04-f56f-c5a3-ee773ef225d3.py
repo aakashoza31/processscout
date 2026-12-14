@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 50.0
+BLOCK_THICKNESS = 10.0
+CHAMFER_DISTANCE = 1.0
+BEARING_DIAMETER = 30.0
+BEARING_DEPTH = 6.0
+POCKET_LENGTH = 40.0
+POCKET_WIDTH = 30.0
+POCKET_DEPTH = 5.0
+HOLE_DIAMETER = 5.0
+HOLE_SPACING_X = 20.0
+HOLE_SPACING_Y = 20.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 4.0
+RIB_SPACING = 15.0
+
+body = s3d.at(s3d.extrude("Body", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, chamfer=CHAMFER_DISTANCE), BLOCK_THICKNESS), z=RIB_HEIGHT)
+s3d.hole(body, BEARING_DIAMETER, depth=BEARING_DEPTH, on=body.face("top"))
+s3d.pocket(body, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=body.face("top"))
+s3d.hole(body, HOLE_DIAMETER, on=s3d.grid(2, 2, HOLE_SPACING_X, HOLE_SPACING_Y))
+ribs = s3d.at(s3d.extrude("Rib", s3d.rect(RIB_THICKNESS, BLOCK_WIDTH - 2 * CHAMFER_DISTANCE), RIB_HEIGHT), on=s3d.grid(5, 1, RIB_SPACING).move(x=-RIB_SPACING / 6))
+s3d.join(body, ribs)

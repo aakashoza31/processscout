@@ -1,0 +1,30 @@
+import sand3d as s3d
+import math
+LEFT_CENTER_X = 0.0
+RIGHT_CENTER_X = 3276.6
+LEFT_RADIUS = 762.0
+RIGHT_RADIUS = 508.0
+PLATE_HALF_THICKNESS = 127.0
+PLATE_THICKNESS = 2.0 * PLATE_HALF_THICKNESS
+BRIDGE_START_X = 659.91
+BRIDGE_END_X = 2897.96
+BRIDGE_HALF_WIDTH = 254.0
+SLOT_START_X = 876.3
+SLOT_END_X = 2654.3
+SLOT_HALF_WIDTH = 127.0
+LEFT_HOLE_RADIUS = 508.0
+RIGHT_HOLE_RADIUS = 317.5
+LEFT_HOLE_ANGLE = math.degrees(math.atan2(443.29, 248.11))
+RIGHT_HOLE_ANGLE = 90.0
+EXTRUDE_OFFSET = 25.4
+EXTRUDE_DEPTH = 254.0
+X_ORIGIN = 1511.3
+plate = s3d.at(s3d.cylinder('wrench', 2 * LEFT_RADIUS, PLATE_THICKNESS), x=LEFT_CENTER_X - X_ORIGIN)
+bridge = s3d.at(s3d.box('bridge', BRIDGE_END_X - BRIDGE_START_X, 2 * BRIDGE_HALF_WIDTH, PLATE_THICKNESS), x=(BRIDGE_START_X + BRIDGE_END_X) / 2 - X_ORIGIN)
+right_lobe = s3d.at(s3d.cylinder('right_lobe', 2 * RIGHT_RADIUS, PLATE_THICKNESS), x=RIGHT_CENTER_X - X_ORIGIN)
+s3d.join(plate, bridge, right_lobe)
+slot = s3d.at(s3d.extrude('slot', s3d.slot(SLOT_END_X - SLOT_START_X + 2 * SLOT_HALF_WIDTH, 2 * SLOT_HALF_WIDTH), PLATE_THICKNESS), x=(SLOT_START_X + SLOT_END_X) / 2 - X_ORIGIN)
+s3d.cut(plate, slot)
+left_hex = s3d.at(s3d.extrude('left_hex', s3d.polygon(6, 2 * LEFT_HOLE_RADIUS), PLATE_THICKNESS), x=LEFT_CENTER_X - X_ORIGIN, rz=LEFT_HOLE_ANGLE)
+right_hex = s3d.at(s3d.extrude('right_hex', s3d.polygon(6, 2 * RIGHT_HOLE_RADIUS), PLATE_THICKNESS), x=RIGHT_CENTER_X - X_ORIGIN, rz=RIGHT_HOLE_ANGLE)
+s3d.cut(plate, left_hex, right_hex)

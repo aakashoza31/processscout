@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 40
+FLANGE_THICKNESS = 6
+ROLLED_FILLET = 1.5
+TAB_WIDTH = 12
+TAB_HEIGHT = 8
+BOSS_RADIUS = 8
+BOSS_HEIGHT = 12
+HOLE_DIAMETER = 4
+HOLE_PATTERN_RADIUS = 25
+HOLE_COUNT = 6
+CHAMFER_SIZE = 0.5
+
+part = s3d.cylinder("flange", OUTER_RADIUS * 2, FLANGE_THICKNESS)
+boss = s3d.at(s3d.cylinder("boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=FLANGE_THICKNESS)
+s3d.join(part, boss)
+s3d.hole(part, HOLE_DIAMETER, on=s3d.ring(HOLE_COUNT, HOLE_PATTERN_RADIUS))
+s3d.chamfer(part, CHAMFER_SIZE, edges="top", angle=30)

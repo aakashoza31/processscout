@@ -1,0 +1,17 @@
+import sand3d as s3d
+
+TROUGH_LENGTH = 80.0
+TROUGH_WIDTH = 40.0
+TROUGH_HEIGHT = 30.0
+WALL_THICKNESS = 3.0
+BOTTOM_RADIUS = 4.0
+BEARING_SEAT_DIAMETER = 20.0
+BEARING_SEAT_DEPTH = 5.0
+VENT_HOLE_DIAMETER = 8.0
+VENT_HOLE_VERTICAL_OFFSET = 15.0
+CHAMFER_DISTANCE = 1.0
+
+trough = s3d.extrude("Trough", s3d.poly([(0, 0), (0, TROUGH_HEIGHT), (TROUGH_WIDTH, TROUGH_HEIGHT), (TROUGH_WIDTH, BOTTOM_RADIUS), s3d.tangent_arc((TROUGH_WIDTH - BOTTOM_RADIUS, 0)), (0, 0)]), TROUGH_LENGTH, on=s3d.Frame((-TROUGH_LENGTH / 2, 0, 0), normal=(1, 0, 0), up=(0, 0, 1)))
+s3d.hole(trough, BEARING_SEAT_DIAMETER, depth=BEARING_SEAT_DEPTH + WALL_THICKNESS, on=s3d.Frame((0, TROUGH_WIDTH / 2, 0)))
+s3d.hole(trough, VENT_HOLE_DIAMETER, on=s3d.Frame((0, 0, VENT_HOLE_VERTICAL_OFFSET), normal=(0, 1, 0), up=(1, 0, 0)))
+s3d.chamfer(trough, CHAMFER_DISTANCE, edges="side", angle=20)

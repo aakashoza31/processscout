@@ -1,0 +1,19 @@
+import sand3d as s3d
+LENGTH = 57.15
+WIDTH = 31.75
+THICKNESS = 25.4
+SMALL_CENTER_X = 7.74
+SMALL_CENTER_Y = 23.99
+SMALL_RADIUS = 7.83
+LARGE_CENTER_X = 50.39
+LARGE_CENTER_Y = 25.51
+LARGE_RADIUS = 13.19
+SIDE_CUT_CENTER_X = 49.83
+SIDE_CUT_CENTER_Z = 25.54
+SIDE_CUT_RADIUS = 13.87
+body = s3d.extrude("Part", s3d.rect(LENGTH, WIDTH), THICKNESS)
+s3d.hole(body, SMALL_RADIUS * 2, on=(SMALL_CENTER_X - LENGTH / 2, SMALL_CENTER_Y - WIDTH / 2))
+s3d.hole(body, LARGE_RADIUS * 2, on=(LARGE_CENTER_X - LENGTH / 2, LARGE_CENTER_Y - WIDTH / 2))
+side = s3d.cylinder("side cutter", SIDE_CUT_RADIUS * 2, WIDTH)
+side = s3d.at(side, x=SIDE_CUT_CENTER_X - LENGTH / 2, y=0, z=SIDE_CUT_CENTER_Z, rx=90)
+s3d.cut(body, side)

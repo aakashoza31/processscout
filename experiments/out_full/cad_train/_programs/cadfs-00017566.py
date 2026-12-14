@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+LOWER_RADIUS = 4
+LOWER_DEPTH = 20
+UPPER_RADIUS = 6
+UPPER_DEPTH = 8
+
+stepped_cylinder = s3d.revolve("SteppedCylinder", [(0, 0), (LOWER_RADIUS, 0), (LOWER_RADIUS, LOWER_DEPTH), (UPPER_RADIUS, LOWER_DEPTH + UPPER_DEPTH), (0, LOWER_DEPTH + UPPER_DEPTH)])

@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 90.0
+PLATE_WIDTH = 70.0
+PLATE_THICKNESS = 5.0
+RIB_HEIGHT = 8.0
+RIB_THICKNESS = 3.0
+FILLET_RADIUS = 0.6
+HOLE_DIAMETER = 4.0
+HOLE_OFFSET = 10.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 6.0
+POCKET_LENGTH = 30.0
+POCKET_WIDTH = 20.0
+POCKET_DEPTH = 3.0
+RIB_OVERLAP = 0.5
+
+base = s3d.box("Base", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)
+rib = s3d.extrude("Rib", s3d.rect(PLATE_LENGTH + 2 * RIB_THICKNESS, PLATE_WIDTH + 2 * RIB_THICKNESS), RIB_HEIGHT + RIB_OVERLAP, on=s3d.Frame((0, 0, PLATE_THICKNESS - RIB_OVERLAP)))
+rib_inner = s3d.extrude("Rib opening", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), RIB_HEIGHT, on=s3d.Frame((0, 0, PLATE_THICKNESS - RIB_OVERLAP)))
+s3d.cut(rib, rib_inner)
+s3d.fillet(rib, FILLET_RADIUS, edges="side")
+s3d.join(base, rib)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS + RIB_HEIGHT)
+s3d.join(base, boss)
+s3d.hole(base, HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * HOLE_OFFSET, PLATE_WIDTH - 2 * HOLE_OFFSET))
+s3d.pocket(base, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=s3d.Frame((0, 0, PLATE_THICKNESS)))

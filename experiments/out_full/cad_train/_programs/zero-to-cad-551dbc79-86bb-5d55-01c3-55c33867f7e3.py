@@ -1,0 +1,22 @@
+import sand3d as s3d
+KNOB_BODY_RADIUS = 30.0
+KNOB_BODY_HEIGHT = 20.0
+COLLAR_OUTER_RADIUS = 45.0
+COLLAR_INNER_RADIUS = 35.0
+COLLAR_HEIGHT = 15.0
+SPLIT_GAP_WIDTH = 4.0
+CENTRAL_BORE_RADIUS = 8.0
+MOUNT_HOLE_RADIUS = 3.0
+MOUNT_HOLE_OFFSET = 12.0
+CHAMFER_SIZE = 1.5
+BOSS_RADIUS = 37.0
+BOSS_HEIGHT = 17.0
+base = s3d.cylinder("KnobAssembly", 2.0 * KNOB_BODY_RADIUS, KNOB_BODY_HEIGHT)
+s3d.hole(base, 2.0 * MOUNT_HOLE_RADIUS, depth=KNOB_BODY_HEIGHT, on=s3d.grid(2, 1, 2.0 * MOUNT_HOLE_OFFSET))
+collar = s3d.at(s3d.tube("Collar", 2.0 * COLLAR_OUTER_RADIUS, 2.0 * COLLAR_INNER_RADIUS, COLLAR_HEIGHT), z=KNOB_BODY_HEIGHT)
+split_tool = s3d.at(s3d.box("Split cutter", SPLIT_GAP_WIDTH, COLLAR_HEIGHT + 2.0, 2.0 * COLLAR_OUTER_RADIUS), y=KNOB_BODY_HEIGHT + COLLAR_HEIGHT / 2.0, z=KNOB_BODY_HEIGHT + COLLAR_HEIGHT / 2.0 - COLLAR_OUTER_RADIUS)
+collar = s3d.cut(collar, split_tool)
+boss = s3d.at(s3d.cylinder("Boss", 2.0 * BOSS_RADIUS, BOSS_HEIGHT), z=KNOB_BODY_HEIGHT)
+result = s3d.join(base, collar, boss)
+s3d.hole(result, 2.0 * CENTRAL_BORE_RADIUS, depth=KNOB_BODY_HEIGHT + COLLAR_HEIGHT + 2.0)
+s3d.chamfer(result, CHAMFER_SIZE, edges="top")

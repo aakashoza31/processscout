@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+BASE_WIDTH = 130.0
+BASE_THICKNESS = 10.0
+BASE_DEPTH = 20.0
+PIN_DIAMETER = 4.3
+PIN_HEIGHT = 5.0
+PIN_SPACING = 109.73
+
+part = s3d.box("Part", BASE_WIDTH, BASE_THICKNESS, BASE_DEPTH)
+s3d.join(part, s3d.at(s3d.cylinder("Pin", PIN_DIAMETER, PIN_HEIGHT), x=-PIN_SPACING / 2, z=BASE_DEPTH), s3d.at(s3d.cylinder("Pin", PIN_DIAMETER, PIN_HEIGHT), x=PIN_SPACING / 2, z=BASE_DEPTH))

@@ -1,0 +1,43 @@
+import sand3d as s3d
+
+BASE_OUTER_RADIUS = 20
+WALL_THICKNESS = 1.5
+BASE_INNER_RADIUS = BASE_OUTER_RADIUS - WALL_THICKNESS
+BASE_HEIGHT = 15
+CHAMFER_SIZE = 0.5
+FILLET_RADIUS = 1.0
+GROOVE_WIDTH = 6
+GROOVE_DEPTH = 2
+SET_SCREW_DIAMETER = 2
+SET_SCREW_HEAD_DIAMETER = 4
+SET_SCREW_HEAD_HEIGHT = 1.5
+RIB_WIDTH = 3
+RIB_LENGTH = 12
+RIB_HEIGHT = 2
+SEGMENT_COUNT = 64
+INTERIOR_DEPTH = BASE_HEIGHT - WALL_THICKNESS
+CUTTER_CLEARANCE = WALL_THICKNESS
+GROOVE_HEIGHT = BASE_HEIGHT - 2 * CHAMFER_SIZE
+GROOVE_CENTER_HEIGHT = BASE_HEIGHT / 2
+RIB_CENTER_OFFSET = RIB_LENGTH / 2
+BOSS_RADIUS = BASE_INNER_RADIUS / 2
+BOSS_HEIGHT = 3
+HOLE_DEPTH = GROOVE_DEPTH + CUTTER_CLEARANCE
+
+body = s3d.cylinder("knob", 2 * BASE_OUTER_RADIUS, BASE_HEIGHT)
+s3d.soften(body, FILLET_RADIUS)
+cavity = s3d.cylinder("interior", 2 * BASE_INNER_RADIUS, INTERIOR_DEPTH)
+s3d.cut(body, cavity)
+boss = s3d.at(s3d.cylinder("central_boss", 2 * BOSS_RADIUS, BOSS_HEIGHT), z=BASE_HEIGHT)
+s3d.join(body, boss)
+ribs = s3d.at(s3d.box("grip_rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), x=-RIB_CENTER_OFFSET, z=BASE_HEIGHT + BOSS_HEIGHT)
+rib_image = s3d.at(s3d.copy(ribs), x=RIB_CENTER_OFFSET)
+s3d.join(body, ribs, rib_image)
+groove = s3d.at(s3d.box("side_groove", GROOVE_DEPTH + CUTTER_CLEARANCE, GROOVE_WIDTH, GROOVE_HEIGHT), x=BASE_OUTER_RADIUS - GROOVE_DEPTH, z=CHAMFER_SIZE)
+s3d.cut(body, groove)
+hole_frame = s3d.Frame((BASE_OUTER_RADIUS - HOLE_DEPTH, 0, GROOVE_CENTER_HEIGHT), normal=(1, 0, 0))
+screw_hole = s3d.at(s3d.cylinder("screw_hole", SET_SCREW_DIAMETER, HOLE_DEPTH), on=hole_frame)
+s3d.cut(body, screw_hole)
+head_frame = s3d.Frame((BASE_OUTER_RADIUS - SET_SCREW_HEAD_HEIGHT, 0, GROOVE_CENTER_HEIGHT), normal=(1, 0, 0))
+head_recess = s3d.at(s3d.cylinder("head_recess", SET_SCREW_HEAD_DIAMETER, SET_SCREW_HEAD_HEIGHT), on=head_frame)
+s3d.cut(body, head_recess)

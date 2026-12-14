@@ -1,0 +1,17 @@
+import sand3d as s3d
+OUTER_DIAMETER = 70.0
+INNER_DIAMETER = 30.0
+THICKNESS = 10.0
+SPLIT_WIDTH = 5.0
+MOUNT_HOLE_DIAMETER = 5.0
+MOUNT_HOLE_COUNT = 5
+MOUNT_HOLE_RADIUS = 30.0
+CHAMFER_DIST = 1.0
+ETCH_DEPTH = 0.5
+ETCH_SPACING = 8.0
+part = s3d.extrude("Part", s3d.circle(OUTER_DIAMETER), THICKNESS)
+s3d.hole(part, INNER_DIAMETER)
+slot = s3d.box("Blind split", SPLIT_WIDTH, OUTER_DIAMETER + THICKNESS, THICKNESS)
+s3d.cut(part, slot)
+s3d.hole(part, MOUNT_HOLE_DIAMETER, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))
+s3d.pocket(part, s3d.circle(INNER_DIAMETER + 2 * ETCH_SPACING), depth=ETCH_DEPTH, on=part.face("top"))

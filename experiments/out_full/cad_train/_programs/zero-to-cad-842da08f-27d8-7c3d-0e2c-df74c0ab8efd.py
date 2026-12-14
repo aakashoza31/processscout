@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80
+PLATE_DEPTH = 60
+PLATE_THICKNESS = 5
+RIM_MARGIN = 5
+RIB_HEIGHT = 2
+RIB_WIDTH = 3
+
+RIB_LENGTH = PLATE_DEPTH - 2 * RIM_MARGIN
+
+plate = s3d.box("BasePlate", PLATE_WIDTH, PLATE_DEPTH, PLATE_THICKNESS)
+rib = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_LENGTH, RIB_HEIGHT), z=-RIB_HEIGHT)
+s3d.join(plate, rib)

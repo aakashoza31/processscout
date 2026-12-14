@@ -1,0 +1,11 @@
+import sand3d as s3d
+import math
+
+HALF_WIDTH = 38.1
+PLATE_DEPTH = 6.35
+DRAFT_ANGLE = 15
+DRAFT_OFFSET = PLATE_DEPTH * math.tan(math.radians(DRAFT_ANGLE))
+START_HALF_WIDTH = HALF_WIDTH
+END_HALF_WIDTH = START_HALF_WIDTH - DRAFT_OFFSET
+
+part = s3d.extrude("DraftedPlate", s3d.rect(START_HALF_WIDTH * 2, START_HALF_WIDTH * 2), PLATE_DEPTH, taper=DRAFT_ANGLE)

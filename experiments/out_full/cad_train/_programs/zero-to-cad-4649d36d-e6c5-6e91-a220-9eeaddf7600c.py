@@ -1,0 +1,26 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 80.0
+PLATE_DEPTH = 80.0
+PLATE_THICKNESS = 4.0
+BOSS_DIAMETER = 30.0
+BOSS_HEIGHT = 10.0
+HOLE_OFFSET = 20.0
+HOLE_DIAMETER = 4.2
+COUNTERSINK_DIAMETER = 7.0
+COUNTERSINK_DEPTH = 2.0
+EDGE_CHAMFER = 1.0
+RIB_WIDTH = 6.0
+RIB_THICKNESS = 2.0
+RIB_HEIGHT = 3.0
+RIB_SPACING = 20.0
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, chamfer=EDGE_CHAMFER), PLATE_THICKNESS)
+s3d.at(plate, z=RIB_HEIGHT)
+boss = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), z=PLATE_THICKNESS + RIB_HEIGHT)
+s3d.fillet(boss, 0.5, edges="top")
+rib_y = s3d.at(s3d.box("RibY", RIB_WIDTH, RIB_SPACING, RIB_HEIGHT), y=-RIB_SPACING / 2, z=RIB_HEIGHT / 2)
+rib_left = s3d.at(s3d.box("RibXLeft", RIB_WIDTH, RIB_SPACING, RIB_HEIGHT), x=-RIB_SPACING / 2, z=RIB_HEIGHT - RIB_THICKNESS / 2)
+rib_right = s3d.at(s3d.box("RibXRight", RIB_WIDTH, RIB_SPACING, RIB_HEIGHT), x=RIB_SPACING / 2, z=RIB_HEIGHT - RIB_THICKNESS / 2)
+s3d.join(plate, boss, rib_y, rib_left, rib_right)
+s3d.hole(plate, HOLE_DIAMETER, csk=(COUNTERSINK_DIAMETER, COUNTERSINK_DEPTH), on=s3d.grid(2, 2, HOLE_OFFSET * 2, HOLE_OFFSET * 2).move(z=PLATE_THICKNESS + BOSS_HEIGHT + RIB_HEIGHT))

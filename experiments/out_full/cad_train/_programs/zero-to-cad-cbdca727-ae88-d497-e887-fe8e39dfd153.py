@@ -1,0 +1,22 @@
+import sand3d as s3d
+
+BASE_LENGTH = 100.0
+BASE_WIDTH = 60.0
+BASE_THICKNESS = 6.0
+RIB_HEIGHT = 8.0
+RIB_WIDTH = 4.0
+RIB_SPACING = 10.0
+RIB_COUNT = 3
+FIN_HEIGHT = 20.0
+FIN_THICKNESS = 4.0
+FIN_SPACING = 12.0
+FIN_COUNT = 6
+HOLE_DIAMETER = 8.0
+CHAMFER_DIST = 0.8
+
+base = s3d.at(s3d.box("base", BASE_LENGTH, BASE_WIDTH, BASE_THICKNESS), z=RIB_HEIGHT)
+ribs = s3d.at(s3d.box("rib", RIB_WIDTH, RIB_HEIGHT, BASE_THICKNESS + RIB_HEIGHT), on=s3d.grid(1, RIB_COUNT, 0, RIB_WIDTH + RIB_SPACING).move(y=-4), z=0)
+fins = s3d.at(s3d.box("fin", FIN_THICKNESS, BASE_WIDTH, FIN_HEIGHT), on=s3d.grid(FIN_COUNT, 1, FIN_THICKNESS + FIN_SPACING).move(x=4), z=BASE_THICKNESS + RIB_HEIGHT)
+s3d.join(base, ribs, fins)
+s3d.hole(base, HOLE_DIAMETER, depth=BASE_THICKNESS + FIN_HEIGHT + RIB_HEIGHT)
+s3d.chamfer(base, CHAMFER_DIST, edges="top")

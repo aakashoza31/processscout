@@ -1,0 +1,28 @@
+import sand3d as s3d
+import math
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 40.0
+BRACKET_THICKNESS = 5.0
+RIB_WIDTH = 30.0
+RIB_HEIGHT = 8.0
+RIB_CURVE_EXTRA = 4.0
+RIB_DEPTH = 3.0
+SLOT_LENGTH = 20.0
+SLOT_WIDTH = 6.0
+SLOT_OFFSET_FROM_END = 10.0
+MOUNT_HOLE_DIA = 4.0
+HOLE_SPACING = 20.0
+WALL_MARGIN = 5.0
+CHAMFER_SIZE = 0.8
+ARC_CENTER_Y = ((RIB_HEIGHT + RIB_CURVE_EXTRA) ** 2 - RIB_HEIGHT ** 2 - (RIB_WIDTH / 2) ** 2) / (2 * RIB_CURVE_EXTRA)
+ARC_RADIUS = math.sqrt((RIB_WIDTH / 2) ** 2 + (RIB_HEIGHT - ARC_CENTER_Y) ** 2)
+ARC_START = math.degrees(math.atan2(RIB_HEIGHT - ARC_CENTER_Y, RIB_WIDTH / 2))
+ARC_END = 180 - ARC_START
+base = s3d.box("base", BRACKET_LENGTH, BRACKET_WIDTH, BRACKET_THICKNESS)
+s3d.hole(base, MOUNT_HOLE_DIA, on=[(BRACKET_LENGTH / 2 - WALL_MARGIN, -HOLE_SPACING / 2), (BRACKET_LENGTH / 2 - WALL_MARGIN, HOLE_SPACING / 2)])
+slot = s3d.at(s3d.extrude("slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH), BRACKET_THICKNESS * 3), x=-BRACKET_LENGTH / 2 + SLOT_OFFSET_FROM_END + SLOT_LENGTH / 2, z=-BRACKET_THICKNESS)
+s3d.cut(base, slot)
+rib_profile = s3d.poly([(-RIB_WIDTH / 2, 0), (RIB_WIDTH / 2, 0), (RIB_WIDTH / 2, RIB_HEIGHT), s3d.arc(center=(0, ARC_CENTER_Y), r=ARC_RADIUS, start=ARC_START, end=ARC_END)])
+rib = s3d.extrude("rib", rib_profile, RIB_DEPTH, on=s3d.Frame((0, 0, BRACKET_THICKNESS)))
+s3d.join(base, rib)
+s3d.chamfer(base, CHAMFER_SIZE, edges="side", angle=89)

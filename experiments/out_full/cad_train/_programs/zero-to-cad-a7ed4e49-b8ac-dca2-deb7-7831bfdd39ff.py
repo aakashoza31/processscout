@@ -1,0 +1,20 @@
+import sand3d as s3d
+PLATE_WIDTH = 80
+PLATE_DEPTH = 60
+PLATE_THICKNESS = 5
+EDGE_RADIUS = 4
+CHAMFER_SIZE = 0.5
+HOLE_DIAMETER = 8
+HOLE_PITCH_X = 15
+HOLE_PITCH_Y = 15
+HOLE_ROWS = 5
+HOLE_COLS = 6
+SLOT_LENGTH = 40
+SLOT_WIDTH = 8
+
+plate = s3d.extrude("Plate", s3d.rect(PLATE_WIDTH, PLATE_DEPTH, r=EDGE_RADIUS), PLATE_THICKNESS)
+even = s3d.grid(HOLE_COLS, 3, HOLE_PITCH_X, 2 * HOLE_PITCH_Y)
+odd = s3d.grid(HOLE_COLS - 1, 2, HOLE_PITCH_X, 2 * HOLE_PITCH_Y).move(x=HOLE_PITCH_X / 2)
+s3d.hole(plate, HOLE_DIAMETER, on=even + odd)
+s3d.pocket(plate, s3d.slot(SLOT_LENGTH, SLOT_WIDTH), depth=PLATE_THICKNESS)
+s3d.chamfer(plate, CHAMFER_SIZE, edges="hole")

@@ -1,0 +1,11 @@
+import sand3d as s3d
+BLOCK_LENGTH = 80
+BLOCK_WIDTH = 60
+BLOCK_THICKNESS = 12
+PAD_RADIUS = 15
+PAD_HEIGHT = 4
+PAD_OVERLAP = 1
+
+base = s3d.box("Base", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_THICKNESS)
+pad = s3d.at(s3d.cylinder("Pad", 2 * PAD_RADIUS, PAD_HEIGHT + PAD_OVERLAP), z=BLOCK_THICKNESS - PAD_OVERLAP)
+s3d.join(base, pad)

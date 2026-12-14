@@ -1,0 +1,12 @@
+import sand3d as s3d
+
+OUTER_RADIUS = 144.0
+INNER_RADIUS = 102.5
+BOLT_CIRCLE_RADIUS = 129.0
+HOLE_RADIUS = 8.0
+THICKNESS = 1.4
+HOLE_COUNT = 12
+
+part = s3d.extrude("Part", s3d.circle(2 * OUTER_RADIUS), THICKNESS)
+s3d.hole(part, 2 * INNER_RADIUS)
+s3d.hole(part, 2 * HOLE_RADIUS, on=s3d.ring(HOLE_COUNT, BOLT_CIRCLE_RADIUS))

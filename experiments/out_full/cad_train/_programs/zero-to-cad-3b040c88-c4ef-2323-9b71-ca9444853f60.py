@@ -1,0 +1,23 @@
+import sand3d as s3d
+OUTER_DIAMETER = 80.0
+PLATE_THICKNESS = 8.0
+CENTRAL_HOLE_DIAMETER = 20.0
+POCKET_RADIUS = 30.0
+POCKET_DEPTH = 3.0
+GROOVE_CENTER_RADIUS = 35.0
+GROOVE_WIDTH = 4.0
+GROOVE_DEPTH = 2.0
+CHAMFER_DISTANCE = 1.0
+RIB_COUNT = 4
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+RIB_LENGTH = 20.0
+base = s3d.cylinder("Base", OUTER_DIAMETER, PLATE_THICKNESS)
+s3d.hole(base, CENTRAL_HOLE_DIAMETER)
+s3d.pocket(base, s3d.circle(POCKET_RADIUS * 2), depth=POCKET_DEPTH, on=base.face("top"))
+groove = s3d.at(s3d.tube("Groove", GROOVE_CENTER_RADIUS * 2 + GROOVE_WIDTH, GROOVE_CENTER_RADIUS * 2 - GROOVE_WIDTH, GROOVE_DEPTH), z=PLATE_THICKNESS-GROOVE_DEPTH)
+s3d.cut(base, groove)
+s3d.chamfer(base, CHAMFER_DISTANCE, angle=30)
+rib = s3d.box("Rib", RIB_LENGTH, RIB_WIDTH, RIB_HEIGHT)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, OUTER_DIAMETER / 2 - RIB_LENGTH / 2), z=2)
+s3d.join(base, ribs)

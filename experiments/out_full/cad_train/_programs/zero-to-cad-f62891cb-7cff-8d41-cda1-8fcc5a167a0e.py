@@ -1,0 +1,14 @@
+import sand3d as s3d
+
+COVER_RADIUS_OUTER = 30.0
+WALL_THICKNESS = 5.0
+COVER_HEIGHT = 40.0
+BLOCK_WIDTH = 5
+BLOCK_DEPTH = 5
+BLOCK_HEIGHT = 5
+
+cover = s3d.extrude("Cover", s3d.circle(COVER_RADIUS_OUTER * 2), COVER_HEIGHT)
+s3d.hole(cover, (COVER_RADIUS_OUTER - WALL_THICKNESS) * 2)
+block = s3d.box("Block", BLOCK_WIDTH, BLOCK_DEPTH, BLOCK_HEIGHT)
+block = s3d.at(block, x=COVER_RADIUS_OUTER - BLOCK_WIDTH / 2, z=COVER_HEIGHT - BLOCK_HEIGHT / 2)
+s3d.join(cover, block)

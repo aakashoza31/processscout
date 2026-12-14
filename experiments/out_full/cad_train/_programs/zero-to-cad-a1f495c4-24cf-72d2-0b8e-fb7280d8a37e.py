@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+CLIP_LENGTH = 70.0
+CLIP_WIDTH = 20.0
+THICKNESS = 5.0
+TAB_WIDTH = 8.0
+TAB_HEIGHT = 6.0
+TAB_LENGTH = 6.0
+HOLE_POSITION = 35.0
+HOLE_DIAMETER = 4.0
+CHAMFER = 0.5
+
+clip = s3d.extrude("Clip", s3d.poly([
+    (-CLIP_LENGTH / 2, -CLIP_WIDTH / 2),
+    (CLIP_LENGTH / 2, -CLIP_WIDTH / 2),
+    (CLIP_LENGTH / 2, CLIP_WIDTH / 2),
+    (CLIP_LENGTH / 2 - TAB_WIDTH, CLIP_WIDTH / 2),
+    (CLIP_LENGTH / 2 - TAB_WIDTH, CLIP_WIDTH / 2 + TAB_HEIGHT),
+    (CLIP_LENGTH / 2 - TAB_WIDTH - TAB_LENGTH, CLIP_WIDTH / 2 + TAB_HEIGHT),
+    (CLIP_LENGTH / 2 - TAB_WIDTH - TAB_LENGTH, CLIP_WIDTH / 2),
+    (-CLIP_LENGTH / 2, CLIP_WIDTH / 2),
+]), THICKNESS)
+s3d.chamfer(clip, CHAMFER, edges="bottom")
+s3d.hole(clip, HOLE_DIAMETER, on=(0, 0))

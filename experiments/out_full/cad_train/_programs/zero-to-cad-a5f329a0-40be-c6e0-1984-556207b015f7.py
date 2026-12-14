@@ -1,0 +1,27 @@
+import sand3d as s3d
+
+NUM_TEETH = 30
+MODULE = 2.0
+PITCH_DIA = MODULE * NUM_TEETH
+PITCH_RADIUS = PITCH_DIA / 2.0
+GEAR_THICKNESS = 12.0
+ADDENDUM = MODULE
+DEDENDUM = 1.25 * MODULE
+OUTER_RADIUS = PITCH_RADIUS + ADDENDUM
+ROOT_RADIUS = PITCH_RADIUS - DEDENDUM
+CENTRAL_BORE_DIA = 10.0
+FLANGE_OUTER_RADIUS = 50.0
+FLANGE_THICKNESS = 5.0
+CHAMFER_DIST = 0.5
+TOOTH_WIDTH = (3.14 * MODULE) * 0.9
+TOOTH_HEIGHT = ADDENDUM
+
+gear = s3d.cylinder("Gear", PITCH_DIA, GEAR_THICKNESS)
+tooth = s3d.box("Tooth", TOOTH_WIDTH, GEAR_THICKNESS, TOOTH_HEIGHT)
+teeth = s3d.at(tooth, on=s3d.ring(NUM_TEETH, PITCH_RADIUS + TOOTH_HEIGHT / 2.0))
+s3d.join(gear, teeth)
+s3d.hole(gear, CENTRAL_BORE_DIA)
+flange = s3d.cylinder("Flange", FLANGE_OUTER_RADIUS * 2.0, FLANGE_THICKNESS)
+flange = s3d.at(flange, z=GEAR_THICKNESS)
+s3d.chamfer(flange, CHAMFER_DIST, edges="top", angle=45.0)
+s3d.join(gear, flange)

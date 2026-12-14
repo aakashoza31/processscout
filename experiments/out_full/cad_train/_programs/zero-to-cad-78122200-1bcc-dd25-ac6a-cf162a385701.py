@@ -1,0 +1,30 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 60.0
+BLOCK_HEIGHT = 20.0
+CUTOUT_LENGTH = 40.0
+CUTOUT_WIDTH = 30.0
+CUTOUT_DEPTH = 15.0
+RIB_THICKNESS = 3.0
+RIB_HEIGHT = 5.0
+RIB_SPACING = 20.0
+BOSS_DIAMETER = 12.0
+BOSS_HEIGHT = 5.0
+BOSS_OFFSET = 10.0
+HOLE_DIAMETER = 4.2
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 20.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+CHAMFER_SIZE = 1.0
+
+plate = s3d.box("Base", BLOCK_LENGTH, BLOCK_WIDTH, BLOCK_HEIGHT)
+s3d.pocket(plate, s3d.rect(CUTOUT_LENGTH, CUTOUT_WIDTH), depth=CUTOUT_DEPTH, on=plate.face("top"))
+rib = s3d.at(s3d.box("Rib", BLOCK_LENGTH - 2 * RIB_SPACING, RIB_THICKNESS, RIB_HEIGHT), z=0)
+s3d.join(plate, rib)
+boss_frames = s3d.grid(2, 2, BLOCK_LENGTH - 2 * BOSS_OFFSET, BLOCK_WIDTH - 2 * BOSS_OFFSET)
+bosses = s3d.at(s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT), on=boss_frames)
+s3d.join(plate, bosses)
+s3d.hole(plate, HOLE_DIAMETER, depth=BLOCK_HEIGHT + RIB_HEIGHT + BOSS_HEIGHT + 2 * CHAMFER_SIZE, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))
+s3d.chamfer(plate, CHAMFER_SIZE, edges="top bottom side", angle=30)

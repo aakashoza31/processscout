@@ -1,0 +1,21 @@
+import sand3d as s3d
+
+CAP_DIAMETER = 60.0
+CAP_HEIGHT = 30.0
+WALL_THICKNESS = 4.0
+SLOT_WIDTH = 6.0
+FILLET_RADIUS = 1.0
+RIB_WIDTH = 4.0
+RIB_HEIGHT = 15.0
+MOUNTING_HOLE_DIAMETER = 5.0
+MOUNTING_HOLE_OFFSET = 15.0
+
+cap = s3d.at(s3d.tube("Cap", CAP_DIAMETER, CAP_DIAMETER - 2 * WALL_THICKNESS, CAP_HEIGHT), z=RIB_HEIGHT / 2)
+slot = s3d.at(s3d.box("Slot cutter", WALL_THICKNESS + 0.5, SLOT_WIDTH, CAP_HEIGHT), x=CAP_DIAMETER / 2 - WALL_THICKNESS / 2, z=RIB_HEIGHT / 2 - CAP_HEIGHT / 2)
+s3d.cut(cap, slot)
+hole_frames = [s3d.Frame((CAP_DIAMETER / 2 - WALL_THICKNESS / 2, MOUNTING_HOLE_OFFSET, RIB_HEIGHT / 2)), s3d.Frame((-(CAP_DIAMETER / 2 - WALL_THICKNESS / 2), MOUNTING_HOLE_OFFSET, RIB_HEIGHT / 2))]
+s3d.hole(cap, MOUNTING_HOLE_DIAMETER, on=hole_frames)
+rib = s3d.box("Rib", WALL_THICKNESS, RIB_WIDTH, RIB_HEIGHT)
+ribs = s3d.at(rib, on=[s3d.Frame((0, CAP_DIAMETER / 2 - WALL_THICKNESS / 2, 0)), s3d.Frame((0, -(CAP_DIAMETER / 2 - WALL_THICKNESS / 2), 0))])
+s3d.join(cap, ribs)
+s3d.chamfer(cap, FILLET_RADIUS, edges="top")

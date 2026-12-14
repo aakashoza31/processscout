@@ -1,0 +1,31 @@
+import sand3d as s3d
+
+ENCLOSURE_LENGTH = 80.0
+ENCLOSURE_WIDTH = 50.0
+ENCLOSURE_HEIGHT = 20.0
+WALL_THICKNESS = 2.0
+BOSS_LENGTH = 30.0
+BOSS_WIDTH = 20.0
+BOSS_HEIGHT = 10.0
+MOUNT_HOLE_DIA = 3.0
+HOLE_SPACING_Y = 30.0
+HOLE_SPACING_Z = 10.0
+CHAMFER_DISTANCE = 0.8
+RIB_EXTERIOR_THICKNESS = 3.0
+RIB_EXTERIOR_HEIGHT = 12.0
+SLOT_LENGTH = 20.0
+SLOT_WIDTH = 5.0
+SLOT_DEPTH = 4.0
+
+base = s3d.box("enclosure", ENCLOSURE_LENGTH, ENCLOSURE_WIDTH, ENCLOSURE_HEIGHT)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="bottom", angle=45)
+s3d.hole(base, MOUNT_HOLE_DIA, depth=ENCLOSURE_LENGTH + WALL_THICKNESS, on=[s3d.Frame((-ENCLOSURE_LENGTH / 2, y, z), normal=(1, 0, 0), up=(0, 0, 1)) for y in (-HOLE_SPACING_Y / 2, HOLE_SPACING_Y / 2) for z in (ENCLOSURE_HEIGHT / 2 - HOLE_SPACING_Z / 2, ENCLOSURE_HEIGHT / 2 + HOLE_SPACING_Z / 2)])
+boss = s3d.at(s3d.box("boss", BOSS_LENGTH, BOSS_WIDTH, BOSS_HEIGHT), z=ENCLOSURE_HEIGHT)
+s3d.join(base, boss)
+s3d.chamfer(base, CHAMFER_DISTANCE, edges="top", angle=45)
+slot = s3d.at(s3d.box("slot cutter", SLOT_LENGTH, SLOT_DEPTH + WALL_THICKNESS, SLOT_WIDTH), y=ENCLOSURE_WIDTH / 2 - SLOT_DEPTH / 2 - 1.375, z=ENCLOSURE_HEIGHT / 2)
+s3d.cut(base, slot)
+rib_depth = WALL_THICKNESS + WALL_THICKNESS / 2
+rib = s3d.at(s3d.box("rib", RIB_EXTERIOR_THICKNESS, rib_depth, RIB_EXTERIOR_HEIGHT), y=ENCLOSURE_WIDTH / 2 + rib_depth / 2 - WALL_THICKNESS / 2 - 1.375, z=ENCLOSURE_HEIGHT / 2)
+s3d.join(base, rib)
+s3d.transform(base, y=0)

@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+FLANGE_LENGTH = 100.0
+FLANGE_WIDTH = 80.0
+FLANGE_THICKNESS = 8.0
+SLOT_WIDTH = 12.0
+SLOT_LENGTH = 70.0
+SLOT_ANGLE = 30.0
+FILLET_RADIUS = 3.0
+HOLE_DIAMETER = 5.0
+HOLE_DEPTH = 5.0
+HOLE_SPACING_X = 30.0
+HOLE_SPACING_Y = 30.0
+HOLE_ROWS = 2
+HOLE_COLS = 3
+HOLE_MARGIN_X = 15.0
+HOLE_MARGIN_Y = 15.0
+BOSS_DIAMETER = 20.0
+BOSS_HEIGHT = 12.0
+BOSS_FILLET = 2.0
+CHAMFER_DISTANCE = 1.5
+
+flange = s3d.box("Flange", FLANGE_LENGTH, FLANGE_WIDTH, FLANGE_THICKNESS)
+boss = s3d.cylinder("Boss", BOSS_DIAMETER, BOSS_HEIGHT)
+s3d.join(flange, boss)
+slot_cut_depth = FLANGE_THICKNESS / 2 + 0.1
+slot_bottom = FLANGE_THICKNESS + FLANGE_THICKNESS / 2 - slot_cut_depth
+slot = s3d.at(s3d.box("Slot", SLOT_LENGTH, SLOT_WIDTH, slot_cut_depth), y=FLANGE_WIDTH / 2 - SLOT_WIDTH / 2, z=slot_bottom, rz=SLOT_ANGLE)
+s3d.cut(flange, slot)
+holes = s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y).move(x=-FLANGE_LENGTH / 2 + HOLE_MARGIN_X, y=-FLANGE_WIDTH / 2 + HOLE_MARGIN_Y)
+s3d.hole(flange, HOLE_DIAMETER, depth=HOLE_DEPTH, on=holes)
+s3d.chamfer(flange, CHAMFER_DISTANCE, edges="all")

@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+BASE_WIDTH = 4245.0
+BASE_HEIGHT = 1880.0
+BASE_DEPTH = 22.0
+RIB_WIDTH = 45.0
+RIB_SPACING = 600.0
+RIB_COUNT = 8
+RIB_DEPTH = 95.0
+RAIL_WIDTH = 45.0
+RAIL_DEPTH = 45.0
+
+part = s3d.box("Part", BASE_WIDTH, BASE_HEIGHT, BASE_DEPTH)
+ribs = s3d.at(s3d.box("Ribs", RIB_WIDTH, BASE_HEIGHT, RIB_DEPTH), on=s3d.grid(RIB_COUNT, 1, RIB_SPACING).move(x=RIB_WIDTH / 2), z=BASE_DEPTH)
+rails = s3d.at(s3d.box("Rails", BASE_WIDTH, RAIL_WIDTH, RAIL_DEPTH), on=[s3d.Frame((0, -BASE_HEIGHT / 2 + RAIL_WIDTH / 2, BASE_DEPTH + RIB_DEPTH)), s3d.Frame((0, BASE_HEIGHT / 2 - RAIL_WIDTH / 2, BASE_DEPTH + RIB_DEPTH))])
+s3d.join(part, ribs, rails)

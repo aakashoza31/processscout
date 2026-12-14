@@ -1,0 +1,20 @@
+import sand3d as s3d
+
+TOTAL_HEIGHT = 80.0
+BASE_RADIUS = 40.0
+TOP_RADIUS = 20.0
+POCKET_DEPTH = 5.0
+POCKET_WIDTH = 30.0
+SHELL_THICKNESS = 2.0
+CHAMFER_DISTANCE = 1.0
+BOLT_HOLE_DIA = 4.0
+BOLT_HOLE_COUNT = 6
+BOLT_HOLE_CIRCLE_RADIUS = TOP_RADIUS - SHELL_THICKNESS - 2.0
+
+outer = s3d.cone("ConicalSpacer", 2 * BASE_RADIUS, TOTAL_HEIGHT, d2=2 * TOP_RADIUS)
+s3d.chamfer(outer, CHAMFER_DISTANCE, edges="top bottom", angle=30)
+inner = s3d.at(s3d.cone("InternalCavity", 2 * (BASE_RADIUS - SHELL_THICKNESS), TOTAL_HEIGHT - 2 * SHELL_THICKNESS, d2=2 * (TOP_RADIUS - SHELL_THICKNESS)), z=SHELL_THICKNESS)
+s3d.cut(outer, inner)
+pocket = s3d.at(s3d.box("SquarePocketCutter", POCKET_WIDTH, POCKET_WIDTH, POCKET_DEPTH + SHELL_THICKNESS), z=TOTAL_HEIGHT - POCKET_DEPTH)
+s3d.cut(outer, pocket)
+s3d.hole(outer, BOLT_HOLE_DIA, on=s3d.ring(BOLT_HOLE_COUNT, BOLT_HOLE_CIRCLE_RADIUS))

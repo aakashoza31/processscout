@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BASE_WIDTH = 25.4
+BASE_HEIGHT = 36.48
+PRISM_DEPTH = 38.1
+CUT_WIDTH = BASE_WIDTH / 2
+CUT_TIP_X = 11.47
+CUT_TIP_Y = 16.47
+CUT_DEPTH = 31.75
+CUT_SECOND_DEPTH = 6.35
+
+body = s3d.extrude("Body", s3d.poly([(-BASE_WIDTH / 2, -BASE_HEIGHT / 2), (BASE_WIDTH / 2, -BASE_HEIGHT / 2), (BASE_WIDTH / 2, BASE_HEIGHT / 2)]), PRISM_DEPTH)
+cutter = s3d.extrude("Cutter", s3d.poly([(-BASE_WIDTH / 2, -BASE_HEIGHT / 2), (CUT_WIDTH - BASE_WIDTH / 2, -BASE_HEIGHT / 2), (CUT_TIP_X - BASE_WIDTH / 2, CUT_TIP_Y - BASE_HEIGHT / 2)]), CUT_DEPTH + CUT_SECOND_DEPTH)
+s3d.at(cutter, z=PRISM_DEPTH - CUT_DEPTH)
+s3d.cut(body, cutter)

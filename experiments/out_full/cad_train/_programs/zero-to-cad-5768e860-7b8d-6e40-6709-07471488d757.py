@@ -1,0 +1,27 @@
+import sand3d as s3d
+BRACKET_WIDTH = 80.0
+BRACKET_HEIGHT = 60.0
+BRACKET_THICKNESS = 8.0
+TAB_WIDTH = 12.0
+TAB_HEIGHT = 20.0
+TAB_OVERLAP = 1.0
+POCKET_DIAMETER = 16.0
+POCKET_DEPTH = 3.0
+HOLE_DIAMETER = 30.0
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 20.0
+RIB_SPACING = 12.0
+RIB_COUNT = 4
+FILLET_RADIUS = 1.2
+CHAMFER_DISTANCE = 0.8
+CUTTER_DEPTH = BRACKET_THICKNESS + 2.0 * POCKET_DEPTH
+
+plate = s3d.at(s3d.box("BasePlate", BRACKET_WIDTH, BRACKET_HEIGHT, BRACKET_THICKNESS), x=-5.5, y=6.5, z=6)
+tab_x = BRACKET_WIDTH / 2.0 + TAB_WIDTH / 2.0 - TAB_OVERLAP - 5.5
+tab = s3d.at(s3d.box("Tab", TAB_WIDTH, TAB_HEIGHT, BRACKET_THICKNESS), x=tab_x, y=6.5, z=6)
+s3d.join(plate, tab)
+ribs = s3d.at(s3d.box("Rib", RIB_WIDTH, RIB_HEIGHT, RIB_WIDTH), on=s3d.grid(RIB_COUNT, 1, RIB_SPACING).move(x=-5.5, y=-26.5), z=0)
+s3d.join(plate, ribs)
+s3d.hole(plate, HOLE_DIAMETER, on=(-5.5, 6.5))
+s3d.chamfer(plate, CHAMFER_DISTANCE, angle=30)
+s3d.soften(plate, FILLET_RADIUS, angle=80)

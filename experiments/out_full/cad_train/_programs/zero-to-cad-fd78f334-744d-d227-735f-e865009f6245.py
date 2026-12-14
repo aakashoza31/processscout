@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+BRACKET_LENGTH = 80.0
+BRACKET_WIDTH = 50.0
+BRACKET_THICKNESS = 12.0
+WALL_THICKNESS = 3.0
+HOLE_DIAMETER = 6.0
+HOLE_SPACING = 60.0
+CHAMFER_SIZE = 1.0
+
+outer = s3d.extrude("Bracket", s3d.rect(BRACKET_LENGTH, BRACKET_WIDTH, chamfer=CHAMFER_SIZE), BRACKET_THICKNESS)
+inner = s3d.extrude("Cavity", s3d.rect(BRACKET_LENGTH - 2 * WALL_THICKNESS, BRACKET_WIDTH - 2 * WALL_THICKNESS, chamfer=CHAMFER_SIZE), BRACKET_THICKNESS - 2 * WALL_THICKNESS)
+inner = s3d.at(inner, z=WALL_THICKNESS)
+s3d.cut(outer, inner)
+s3d.hole(outer, HOLE_DIAMETER, on=s3d.grid(2, 1, HOLE_SPACING))

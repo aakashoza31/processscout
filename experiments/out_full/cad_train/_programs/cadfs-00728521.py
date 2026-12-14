@@ -1,0 +1,8 @@
+import sand3d as s3d
+
+PLATE_LENGTH = 23.0
+PLATE_WIDTH = 14.5
+PLATE_THICKNESS = 1.0
+PLATE_OFFSET = 25.0
+
+plate = s3d.box("Engraved plate", PLATE_LENGTH, PLATE_WIDTH, PLATE_THICKNESS)

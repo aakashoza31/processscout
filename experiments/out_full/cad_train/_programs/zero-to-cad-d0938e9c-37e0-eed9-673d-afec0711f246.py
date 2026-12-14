@@ -1,0 +1,18 @@
+import sand3d as s3d
+HUB_STEP1_HEIGHT = 10.0
+HUB_STEP1_RADIUS = 12.0
+HUB_STEP2_HEIGHT = 8.0
+HUB_STEP2_RADIUS = 18.0
+ARM_LENGTH = 40.0
+ARM_WIDTH = 12.0
+ARM_THICKNESS = 6.0
+HOLE_DIAMETER = 5.0
+HOLE_OFFSET = HUB_STEP2_RADIUS - 4.0
+CHAMFER_DISTANCE = 0.8
+hub = s3d.cylinder("hub", HUB_STEP1_RADIUS * 2, HUB_STEP1_HEIGHT)
+upper = s3d.at(s3d.cylinder("upper", HUB_STEP2_RADIUS * 2, HUB_STEP2_HEIGHT), z=HUB_STEP1_HEIGHT)
+s3d.join(hub, upper)
+arm = s3d.at(s3d.box("arm", ARM_LENGTH, ARM_WIDTH, ARM_THICKNESS), x=HUB_STEP2_RADIUS, z=0)
+s3d.join(hub, arm)
+s3d.hole(hub, HOLE_DIAMETER, depth=HUB_STEP2_RADIUS * 2 + ARM_LENGTH, on=s3d.Frame((0, 0, HOLE_OFFSET), (1, 0, 0)))
+s3d.chamfer(hub, CHAMFER_DISTANCE, edges="side")

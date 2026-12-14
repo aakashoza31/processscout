@@ -1,0 +1,7 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 65.0
+PLATE_HEIGHT = 45.0
+PLATE_THICKNESS = 5.0
+
+plate = s3d.box("Plate", PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICKNESS)

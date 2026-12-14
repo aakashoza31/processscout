@@ -1,0 +1,16 @@
+import sand3d as s3d
+
+PLATE_WIDTH = 139.7
+PLATE_BACK_Y = -57.15
+PLATE_FRONT_Y = 63.5
+PLATE_THICKNESS = 6.35
+NOTCH_HALF_WIDTH = 6.477
+NOTCH_END_Y = 22.606
+LETTER_HEIGHT = 2.54
+LETTER_SIZE = 20.0
+
+plate = s3d.extrude("Plate", s3d.poly([(-PLATE_WIDTH / 2, PLATE_FRONT_Y), (-NOTCH_HALF_WIDTH, PLATE_FRONT_Y), (-NOTCH_HALF_WIDTH, NOTCH_END_Y), (NOTCH_HALF_WIDTH, NOTCH_END_Y), (NOTCH_HALF_WIDTH, PLATE_FRONT_Y), (PLATE_WIDTH / 2, PLATE_FRONT_Y), (PLATE_WIDTH / 2, PLATE_BACK_Y), (-PLATE_WIDTH / 2, PLATE_BACK_Y)]), PLATE_THICKNESS)
+plate = s3d.at(plate, z=-PLATE_THICKNESS / 2)
+lettering = s3d.extrude("Audrey", s3d.text("Audrey", LETTER_SIZE), LETTER_HEIGHT)
+lettering = s3d.at(lettering, y=-28.75, z=PLATE_THICKNESS / 2)
+s3d.join(plate, lettering)

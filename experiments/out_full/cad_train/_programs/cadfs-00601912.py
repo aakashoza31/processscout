@@ -1,0 +1,18 @@
+import sand3d as s3d
+
+BASE_WIDTH = 300.0
+BASE_DEPTH = 200.0
+BASE_THICKNESS = 25.4
+BASE_CORNER_RADIUS = 25.4
+BASE_EDGE_RADIUS = 10.16
+WALL_WIDTH = 100.0
+WALL_THICKNESS = 25.4
+WALL_HEIGHT = 381.0
+WALL_EDGE_RADIUS = 5.08
+WALL_Y = 77.14
+
+base = s3d.extrude("base", s3d.rect(BASE_WIDTH, BASE_DEPTH, r=BASE_CORNER_RADIUS), BASE_THICKNESS)
+s3d.fillet(base, BASE_EDGE_RADIUS, edges="top bottom")
+wall = s3d.at(s3d.box("wall", WALL_WIDTH, WALL_THICKNESS, WALL_HEIGHT), y=WALL_Y, z=BASE_THICKNESS)
+s3d.fillet(wall, WALL_EDGE_RADIUS)
+s3d.join(base, wall)

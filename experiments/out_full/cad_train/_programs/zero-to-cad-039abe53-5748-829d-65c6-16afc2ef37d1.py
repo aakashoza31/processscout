@@ -1,0 +1,11 @@
+import sand3d as s3d
+
+BASE_DIAMETER = 70.0
+BASE_THICKNESS = 8.0
+LEG_HEIGHT = 30.0
+LEG_WIDTH = 50.0
+LEG_THICKNESS = 6.0
+
+base = s3d.cylinder("Base", BASE_DIAMETER, BASE_THICKNESS)
+leg = s3d.at(s3d.box("Leg", LEG_WIDTH, LEG_THICKNESS, LEG_HEIGHT), y=BASE_DIAMETER / 2 - LEG_THICKNESS / 2)
+s3d.join(base, leg)

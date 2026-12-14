@@ -1,0 +1,24 @@
+import sand3d as s3d
+
+ARM_LENGTH = 80
+R_ROOT = 15
+R_MID = 12
+R_END = 8
+TAPER_LENGTH = 20
+THREAD_DIAMETER = 5
+CB_DIA = 8
+CB_DEPTH = 4
+THREAD_LENGTH = 15
+FILLET = 1
+POCKET_WIDTH = 10
+POCKET_DEPTH = 6
+POCKET_HEIGHT = 8
+
+MID_HEIGHT = ARM_LENGTH - TAPER_LENGTH
+POCKET_Z = ARM_LENGTH / 2
+POCKET_SURFACE_RADIUS = R_ROOT + (R_MID - R_ROOT) * POCKET_Z / MID_HEIGHT
+
+profile = [(0, 0), (R_ROOT, 0), (R_MID, MID_HEIGHT), (R_END, ARM_LENGTH), (0, ARM_LENGTH)]
+arm = s3d.revolve("Arm", profile)
+s3d.hole(arm, THREAD_DIAMETER, depth=THREAD_LENGTH, cbore=(CB_DIA, CB_DEPTH), on=s3d.Frame((0, 0, 0), normal=(0, 0, -1)))
+s3d.pocket(arm, s3d.rect(POCKET_WIDTH, POCKET_HEIGHT), depth=POCKET_DEPTH, on=s3d.Frame((0, POCKET_SURFACE_RADIUS, POCKET_Z), normal=(0, 1, 0)))

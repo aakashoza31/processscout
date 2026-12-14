@@ -1,0 +1,32 @@
+import sand3d as s3d
+
+BLOCK_LENGTH = 80.0
+BLOCK_WIDTH = 60.0
+BLOCK_HEIGHT = 20.0
+CHAMFER_DISTANCE = 2.0
+SLOT_LENGTH = 30.0
+SLOT_WIDTH = 5.0
+SLOT_DEPTH = 10.0
+SLOT_ROWS = 2
+SLOT_COLS = 4
+SLOT_ROW_SPACING = 15.0
+SLOT_COL_SPACING = 12.0
+BOSS_RADIUS = 8.0
+BOSS_HEIGHT = 10.0
+BOSS_HOLE_DIAMETER = 4.0
+RIB_HEIGHT = 4.0
+RIB_THICKNESS = 4.0
+RIB_SPACING = 15.0
+
+base = s3d.extrude("Block", s3d.rect(BLOCK_LENGTH, BLOCK_WIDTH, chamfer=CHAMFER_DISTANCE), BLOCK_HEIGHT)
+slots = s3d.extrude("Slot cutter", s3d.rect(SLOT_LENGTH, SLOT_WIDTH, chamfer=CHAMFER_DISTANCE), SLOT_DEPTH + CHAMFER_DISTANCE)
+slots = s3d.at(slots, z=BLOCK_HEIGHT - SLOT_DEPTH)
+s3d.cut(base, s3d.at(slots, on=s3d.grid(SLOT_COLS, SLOT_ROWS, SLOT_COL_SPACING, SLOT_ROW_SPACING)))
+boss = s3d.at(s3d.cylinder("Boss", BOSS_RADIUS * 2, BOSS_HEIGHT), z=BLOCK_HEIGHT)
+s3d.join(base, boss)
+s3d.hole(base, BOSS_HOLE_DIAMETER, depth=BLOCK_HEIGHT + BOSS_HEIGHT + RIB_HEIGHT)
+rib_cols = int((BLOCK_WIDTH - 2 * RIB_SPACING) // RIB_SPACING)
+rib_rows = int((BLOCK_LENGTH - 2 * RIB_SPACING) // RIB_SPACING)
+ribs = s3d.at(s3d.box("Rib", RIB_THICKNESS, RIB_THICKNESS, RIB_HEIGHT), z=-RIB_HEIGHT)
+ribs = s3d.at(ribs, on=s3d.grid(rib_cols, rib_rows, RIB_SPACING, RIB_SPACING))
+s3d.join(base, ribs)

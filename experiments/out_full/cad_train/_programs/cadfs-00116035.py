@@ -1,0 +1,15 @@
+import sand3d as s3d
+
+X_LEFT = -23.49
+X_RIGHT = 25.84
+Y_BOTTOM = -40.96
+Y_TOP = 46.24
+DEPTH = 76.2
+WALL_THICKNESS = 12.7
+
+WIDTH = X_RIGHT - X_LEFT
+HEIGHT = Y_TOP - Y_BOTTOM
+INNER_WIDTH = WIDTH - 2 * WALL_THICKNESS
+INNER_HEIGHT = HEIGHT - 2 * WALL_THICKNESS
+BODY = s3d.extrude("Shelled rectangular body", s3d.rect(WIDTH, HEIGHT), DEPTH)
+s3d.pocket(BODY, s3d.rect(INNER_WIDTH, INNER_HEIGHT), depth=DEPTH - WALL_THICKNESS, on=BODY.face("top"))

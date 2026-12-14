@@ -1,0 +1,21 @@
+import sand3d as s3d
+import math
+
+OUTER_DIAMETER = 60.0
+INNER_DIAMETER = 40.0
+HEIGHT = 15.0
+KNURL_PITCH = 4.0
+KNURL_WIDTH = 1.5
+KNURL_HEIGHT = 1.0
+KNURL_DEPTH = 0.8
+THREAD_HOLE_DIAMETER = 5.0
+CBORE_DIAMETER = 9.0
+CBORE_DEPTH = 2.0
+CHAMFER = 0.5
+FILLET = 0.8
+
+base = s3d.tube("base", OUTER_DIAMETER, INNER_DIAMETER, HEIGHT)
+count = int(360 / KNURL_PITCH)
+knurls = s3d.at(s3d.box("knurl", KNURL_WIDTH, KNURL_DEPTH, KNURL_HEIGHT), on=s3d.ring(count, OUTER_DIAMETER / 2 + KNURL_DEPTH / 2), z=(HEIGHT - KNURL_HEIGHT) / 2)
+s3d.join(base, knurls)
+s3d.chamfer(base, CHAMFER, angle=30)

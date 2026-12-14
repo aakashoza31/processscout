@@ -1,0 +1,19 @@
+import sand3d as s3d
+
+OUTER_DIAMETER = 80.0
+RING_THICKNESS = 12.0
+PILOT_HOLE_DIAMETER = 6.0
+RIB_COUNT = 16
+RIB_WIDTH = 6.0
+RIB_HEIGHT = 4.0
+CHAMFER_SIZE = 0.8
+MOUNT_HOLE_DIAMETER = 4.0
+MOUNT_HOLE_OFFSET = 20.0
+
+base = s3d.at(s3d.cylinder("Result", OUTER_DIAMETER, RING_THICKNESS), z=RING_THICKNESS / 2)
+s3d.hole(base, PILOT_HOLE_DIAMETER)
+s3d.chamfer(base, CHAMFER_SIZE)
+s3d.hole(base, MOUNT_HOLE_DIAMETER, on=s3d.ring(4, MOUNT_HOLE_OFFSET).move(z=RING_THICKNESS / 2))
+rib = s3d.box("rib", RIB_HEIGHT, RIB_WIDTH, RING_THICKNESS)
+ribs = s3d.at(rib, on=s3d.ring(RIB_COUNT, OUTER_DIAMETER / 2 - RIB_HEIGHT / 2))
+s3d.join(base, ribs)
