@@ -13,7 +13,7 @@ from collections import Counter
 
 import numpy as np
 
-from . import rules
+from . import materials, rules
 from .measure import measure
 from .runner import build, call_parameters, source_line
 from .trace import Tracer
@@ -81,14 +81,32 @@ def scout_build(b, thresholds=None, material_override=None):
         m = measure(part)
         m.update(program_features(part, tracer, b, m))
         mat = material_override or part.material
-        fam = rules.family_of(mat)
-        assess = [rules.assess(m, p, fam, th[p]) for p in rules.PROCESSES]
+        grade = materials.resolve(mat)
+        fam = grade.family if grade else None
+        g = grade if (grade and grade.key) else None
+        assess = [rules.assess(m, p, fam, th[p], g) for p in rules.PROCESSES]
         for a in assess:
             for v in a.violations:
                 v.trace = trace_violation(v, part, tracer, b)
         ranked = rules.rank(assess)
+        by_material = None
+        if grade is None:
+            # no material declared: the same geometry judged for a few common grades
+            by_material = {}
+            for rep in materials.representative():
+                ra = [rules.assess(m, p, rep.family, th[p], rep) for p in rules.PROCESSES]
+                rr = rules.rank(ra)
+                feas = [a.process for a in rr if a.feasible]
+                edit = [a.process for a in rr if not a.feasible and a.feasible_after_edits]
+                by_material[rep.key] = dict(label=rep.label, route=rules.route(ra, rep.family, m),
+                                            top=feas[0] if feas else (edit[0] if edit else None),
+                                            feasible=feas, after_edits=edit,
+                                            mass_kg=round(m["volume"] * 1e-9 * rep.density, 4))
         parts.append(dict(
             name=part.name, material=mat, family=fam, inferred_material=mat is None,
+            grade=grade.key if grade else None, grade_label=grade.label if grade else None,
+            mass_kg=round(m["volume"] * 1e-9 * grade.density, 4) if (grade and grade.density) else None,
+            by_material=by_material,
             geometry=geometry_key(m), route=rules.route(assess, fam, m),
             measures={k: v for k, v in m.items() if not k.startswith("_")},
             ranking=[dict(process=a.process, feasible=a.feasible, after_edits=a.feasible_after_edits,

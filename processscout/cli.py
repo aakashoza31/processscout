@@ -34,11 +34,17 @@ def report_text(r: dict, top: int = 3) -> str:
         return "\n".join(out)
     out.append(f"  {r['n_parts']} part(s), {r['n_unique']} unique, {r['seconds']} s")
     for p in r["parts"]:
-        mat = p["material"] or "not declared (all material families allowed)"
+        mat = p.get("grade_label") or p["material"] or "not declared (all material families allowed)"
         out.append("")
         out.append(f"Part {p['name']}   material: {mat}")
         b = p["measures"]["bbox"]
-        out.append(f"  size {b[0]:.1f} x {b[1]:.1f} x {b[2]:.1f} mm   verdict: {ROUTE.get(p['route'], p['route'])}")
+        mass = f"   mass {p['mass_kg'] * 1000:.0f} g" if p.get("mass_kg") else ""
+        out.append(f"  size {b[0]:.1f} x {b[1]:.1f} x {b[2]:.1f} mm{mass}   verdict: {ROUTE.get(p['route'], p['route'])}")
+        if p.get("by_material"):
+            out.append("  If made in:")
+            for k, x in p["by_material"].items():
+                out.append(f"    {x['label']:<22} {_label(x['top']) if x['top'] else 'no route':<18} "
+                           f"{ROUTE.get(x['route'], x['route']).split(' (')[0]}  ({x['mass_kg'] * 1000:.0f} g)")
         out.append("  Processes:")
         for i, x in enumerate(p["ranking"][:top], 1):
             state = "feasible" if x["feasible"] else ("after edits" if x["after_edits"] else "not feasible")
@@ -100,6 +106,13 @@ def cmd_census(a):
     return 0
 
 
+def cmd_materials(a):
+    from . import materials
+    for k, m in materials.library().items():
+        print(f"{k:<18} {m.label:<32} {m.family:<10} {m.density:>6.0f} kg/m3   {', '.join(_label(p) for p in sorted(m.processes))}")
+    return 0
+
+
 def cmd_rules(a):
     if a.out:
         shutil.copy(config.DEFAULT, a.out)
@@ -116,7 +129,7 @@ def main(argv=None):
     c = sub.add_parser("check", help="check one program")
     c.add_argument("program")
     c.add_argument("entry", nargs="?", default=None, help="function to call (omit for module-level programs)")
-    c.add_argument("--material", help="material preset for every part, e.g. aluminium, steel, plastic")
+    c.add_argument("--material", help="material for every part: a grade (see `processscout materials`), a Sand3D preset or a family")
     c.add_argument("--config", help="YAML rule file overriding the defaults")
     c.add_argument("--json", help="write the full report as JSON")
     c.add_argument("--top", type=int, default=3, help="processes to show per part")
@@ -129,6 +142,8 @@ def main(argv=None):
     s.add_argument("--limit", type=int, default=0)
     s.add_argument("--config")
     s.set_defaults(fn=cmd_census)
+    mt = sub.add_parser("materials", help="list the material grades")
+    mt.set_defaults(fn=cmd_materials)
     r = sub.add_parser("rules", help="print or copy the default rule file")
     r.add_argument("--out")
     r.set_defaults(fn=cmd_rules)

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "processscout"
-version = "0.1.1"
+version = "0.2.0"
 description = "Manufacturability screening for CAD written as code (Sand3D): ranks processes and traces each problem to the line of code behind it."
 readme = "README.md"
 license = {text = "MIT"}

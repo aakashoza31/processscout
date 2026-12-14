@@ -1,0 +1,120 @@
+# Material library. Densities are handbook values (kg/m^3). Processes lists the processes in
+# ProcessScout that commonly use the grade; a grade only unlocks a process when its family also
+# passes that process's rules. `representative: true` grades make up the per-material table shown
+# for parts that declare no material. Edit or extend freely; unknown keys are ignored.
+version: 1
+materials:
+  aluminium_6061:
+    label: Aluminium 6061-T6
+    family: nonferrous
+    density: 2700
+    processes: [cnc_milling, turning, sheet_metal, laser_cutting, wire_edm, lpbf]
+    representative: true
+  aluminium_a380:
+    label: Aluminium A380 (die-cast alloy)
+    family: nonferrous
+    density: 2710
+    processes: [die_casting, cnc_milling]
+  aluminium_a356:
+    label: Aluminium A356 (sand-cast alloy)
+    family: nonferrous
+    density: 2680
+    processes: [sand_casting, cnc_milling]
+  zinc_zamak3:
+    label: Zinc Zamak 3
+    family: nonferrous
+    density: 6600
+    processes: [die_casting, cnc_milling]
+  brass_c360:
+    label: Brass C360 (free machining)
+    family: nonferrous
+    density: 8500
+    processes: [cnc_milling, turning, wire_edm, sand_casting]
+  copper_c110:
+    label: Copper C110
+    family: nonferrous
+    density: 8900
+    processes: [cnc_milling, turning, sheet_metal, laser_cutting, wire_edm]
+  steel_1018:
+    label: Mild steel 1018
+    family: ferrous
+    density: 7870
+    processes: [cnc_milling, turning, sheet_metal, laser_cutting, wire_edm, sand_casting]
+    representative: true
+  stainless_304:
+    label: Stainless steel 304
+    family: ferrous
+    density: 8000
+    processes: [cnc_milling, turning, sheet_metal, laser_cutting, wire_edm, sand_casting]
+    representative: true
+  stainless_316l:
+    label: Stainless steel 316L
+    family: ferrous
+    density: 7990
+    processes: [cnc_milling, turning, sheet_metal, laser_cutting, wire_edm, sand_casting, lpbf]
+  tool_steel_h13:
+    label: Tool steel H13
+    family: ferrous
+    density: 7800
+    processes: [cnc_milling, turning, wire_edm, lpbf]
+  cast_iron_gray:
+    label: Gray cast iron
+    family: ferrous
+    density: 7200
+    processes: [sand_casting, cnc_milling, turning]
+  titanium_ti6al4v:
+    label: Titanium Ti-6Al-4V
+    family: nonferrous
+    density: 4430
+    processes: [cnc_milling, turning, sheet_metal, wire_edm, lpbf]
+  abs:
+    label: ABS
+    family: polymer
+    density: 1050
+    processes: [injection_molding, cnc_milling, turning, fdm]
+    representative: true
+  polycarbonate:
+    label: Polycarbonate (PC)
+    family: polymer
+    density: 1200
+    processes: [injection_molding, cnc_milling, turning, laser_cutting, fdm]
+  nylon_pa12:
+    label: Nylon PA12
+    family: polymer
+    density: 1010
+    processes: [injection_molding, cnc_milling, turning, fdm]
+  polypropylene:
+    label: Polypropylene (PP)
+    family: polymer
+    density: 905
+    processes: [injection_molding, cnc_milling]
+  acetal_pom:
+    label: Acetal (POM, Delrin)
+    family: polymer
+    density: 1410
+    processes: [injection_molding, cnc_milling, turning]
+  acrylic_pmma:
+    label: Acrylic (PMMA)
+    family: polymer
+    density: 1180
+    processes: [laser_cutting, cnc_milling, injection_molding]
+  pla:
+    label: PLA
+    family: polymer
+    density: 1240
+    processes: [fdm]
+  sla_resin:
+    label: Photopolymer resin (SLA)
+    family: polymer
+    density: 1150
+    processes: [sla]
+  plywood_birch:
+    label: Birch plywood
+    family: wood
+    density: 680
+    processes: [laser_cutting, cnc_milling]
+  hardwood_oak:
+    label: Oak
+    family: wood
+    density: 750
+    processes: [cnc_milling, turning]

@@ -146,7 +146,7 @@ def _locks(frac, area, th):
     return frac > th or area > 25.0
 
 
-def assess(m, process, family, th=None):
+def assess(m, process, family, th=None, grade=None):
     th = th or THRESHOLDS[process]
     V = []
     fam_ok = family is None or family in FAMILIES[process]
@@ -275,6 +275,8 @@ def assess(m, process, family, th=None):
         if size > th["envelope"]:
             add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a cutting bed")
         fit = 0.9 if m["prism"] and (m["prism_t"] or 99) <= tl else 0.0
+    if grade is not None and not grade.allows(process):
+        applicable, reason = False, f"{grade.label} is not normally processed by {LABEL[process]}"
     if not fam_ok:
         applicable, reason = False, f"material family {family} not processed by {LABEL[process]}"
     return Assessment(process, applicable, float(fit), V, reason)
