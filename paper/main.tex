@@ -127,23 +127,26 @@ Table~\ref{tab:modules} the modules.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=4mm and 4.5mm, font=\footnotesize,
-  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt, fill=#1},
-  box/.default=gray!6, >=Stealth]
-\node[box=blue!6] (prog) {Sand3D program\\or STEP / mesh};
-\node[box, right=of prog] (run) {Build with\\call recorder};
-\node[box, right=of run] (meas) {Measure\\part};
-\node[box, right=of meas] (rules) {11 process\\rule packs};
-\node[box, right=of rules] (rank) {Verdict \&\\ranking};
-\node[box=gray!3, below=6mm of run] (tags) {Face tags,\\call log};
-\node[box=gray!3, below=6mm of meas] (mat) {Materials,\\standards};
-\node[box=orange!10, below=6mm of rules] (trace) {Map to candidate\\lines, params / faces};
-\node[box=gray!3, below=6mm of rank] (cost) {Capability,\\cost};
-\node[box=green!8, right=of rank] (rep) {Text, JSON,\\HTML report};
-\draw[->] (prog) -- (run); \draw[->] (run) -- (meas); \draw[->] (meas) -- (rules);
-\draw[->] (rules) -- (rank); \draw[->] (rules) -- (trace); \draw[->] (run) -- (tags);
-\draw[->] (tags) -- (trace); \draw[->] (mat) -- (rules); \draw[->] (rank) -- (cost);
-\draw[->] (rank) -- (rep); \draw[->] (trace) -| (rep); \draw[->] (cost) -| (rep);
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, minimum width=19mm, inner sep=3pt, fill=#1},
+  box/.default=gray!6]
+\node[box=blue!6]   (prog)  at (0,0)    {Sand3D program\\or STEP / mesh};
+\node[box]          (run)   at (2.65,0) {Build with\\call recorder};
+\node[box]          (meas)  at (5.1,0)  {Measure\\part};
+\node[box]          (rules) at (7.55,0) {11 process\\rule packs};
+\node[box]          (rank)  at (10.0,0) {Verdict \&\\ranking};
+\node[box=gray!3]   (mat)   at (7.55,1.45) {Materials,\\standards};
+\node[box=gray!3]   (tags)  at (2.65,-1.6) {Face tags,\\call log};
+\node[box=orange!10](trace) at (7.55,-1.6) {Map to candidate\\lines, params\\or CAD faces};
+\node[box=gray!3]   (cost)  at (10.0,-1.6) {Capability,\\cost};
+\node[box=green!8, minimum height=26mm] (rep) at (12.55,-0.8) {Text,\\JSON,\\HTML\\report};
+\draw[->] (prog) -- (run);  \draw[->] (run) -- (meas); \draw[->] (meas) -- (rules);
+\draw[->] (rules) -- (rank); \draw[->] (mat) -- (rules);
+\draw[->] (run) -- (tags);  \draw[->] (tags) -- (trace); \draw[->] (rules) -- (trace);
+\draw[->] (rank) -- (cost);
+\draw[->] (rank.east) -- (rep.west |- rank.east);
+\draw[->] (cost.east) -- (rep.west |- cost.east);
+\draw[->] (trace.south) -- ++(0,-0.35) -| ([xshift=-3mm]rep.south);
 \end{tikzpicture}
 \caption{ProcessScout. A program is built once with every Sand3D call recorded (STEP and mesh files
 are read directly); each part is measured and checked against eleven rule packs; violations carry

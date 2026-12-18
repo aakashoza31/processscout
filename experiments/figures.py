@@ -91,8 +91,8 @@ def fig_diagnostics():
         info.append(dict(case=entry, rule=rule, line=top.get("line"), verb=top.get("verb"), code=code,
                          share=top.get("share"), message=v.message))
     fig.subplots_adjust(left=0, right=1, top=0.92, bottom=0, wspace=0)
-    fig.savefig(os.path.join(OUT, "diagnostics.pdf"), dpi=300)
-    fig.savefig(os.path.join(OUT, "diagnostics.png"), dpi=200)
+    fig.savefig(os.path.join(OUT, "diagnostics.pdf"), dpi=300, bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(os.path.join(OUT, "diagnostics.png"), dpi=200, bbox_inches="tight", pad_inches=0.02)
     json.dump(info, open(os.path.join(OUT, "diagnostics.json"), "w"), indent=1)
     print(json.dumps(info, indent=1))
 
