@@ -1,0 +1,720 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "laser_gusset",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "gusset",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "laser_cutting": {
+     "tol_typical": 0.116,
+     "tol_best": 0.066,
+     "ra": [
+      3.2,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sheet_metal": {
+     "tol_typical": 0.29,
+     "tol_best": 0.14,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "wire_edm": {
+     "tol_typical": 0.0116,
+     "tol_best": 0.0046,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "laser_cutting": {
+     "fixed": 30.0,
+     "per_part": 2.79,
+     "unit": 3.09,
+     "material": 0.35,
+     "qty": 100,
+     "notes": [
+      "278 mm cut, 3 pierce(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 12.9,
+     "unit": 14.4,
+     "material": 0.58,
+     "qty": 100,
+     "notes": [
+      "9.9 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sheet_metal": {
+     "fixed": 75.0,
+     "per_part": 6.36,
+     "unit": 7.11,
+     "material": 0.22,
+     "qty": 100,
+     "notes": [
+      "1 bend(s)",
+      "215 mm cut, 3 pierce(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 238.71,
+     "unit": 238.71,
+     "material": 4.94,
+     "qty": 100,
+     "notes": [
+      "1.7 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 19.36,
+     "unit": 20.06,
+     "material": 0.58,
+     "qty": 100,
+     "notes": [
+      "16.1 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1546.88,
+     "per_part": 22.97,
+     "unit": 38.44,
+     "material": 0.25,
+     "qty": 100,
+     "notes": [
+      "pattern for 23 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
+   "geometry": "d7c080050b",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "laser_cutting",
+     "cnc_milling",
+     "sheet_metal",
+     "lpbf",
+     "wire_edm"
+    ],
+    "processes_after_edits": [
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "gusset",
+    "n_tris": 216,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     80.0,
+     60.0,
+     4.0
+    ],
+    "area": 5798.5563491343255,
+    "volume": 9376.380360483785,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 4.0,
+    "t_med": 4.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.0033333333333333335,
+    "turn_LD": 0.7378504626823968,
+    "turn_D": 80.08246629033717,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 4.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
+    "prism": true,
+    "prism_t": 4.0,
+    "sheet_ratio": 0.8085098941811264,
+    "freeform": 0.0,
+    "removal": 0.5116468562248029,
+    "lathe": 0.0,
+    "verb_share": {
+     "extrude": 0.974,
+     "hole": 0.026
+    }
+   },
+   "ranking": [
+    {
+     "process": "laser_cutting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.9
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.791
+    },
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "wire_edm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.791,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 0% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 24.646313588898895,
+       "limit": 4.0,
+       "message": "11% of the surface sits on sections thicker than 4.0 mm (up to 24.6 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.777,
+         "verb": "extrude",
+         "line": 28,
+         "func": "laser_gusset",
+         "code": "g = s3d.extrude(\"gusset\", s3d.poly([(0, 0), (w, 0), (0, h)]), t)",
+         "params": {
+          "w": 80,
+          "h": 60,
+          "t": 4
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.114,
+         "verb": "hole",
+         "line": 30,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((40, 8, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          40,
+          8,
+          40,
+          8
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.109,
+         "verb": "hole",
+         "line": 29,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((12, 12, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          12,
+          12,
+          12,
+          12
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1914901058188737,
+       "limit": 0.05,
+       "message": "19% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.865,
+         "verb": "extrude",
+         "line": 28,
+         "func": "laser_gusset",
+         "code": "g = s3d.extrude(\"gusset\", s3d.poly([(0, 0), (w, 0), (0, h)]), t)",
+         "params": {
+          "w": 80,
+          "h": 60,
+          "t": 4
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.068,
+         "verb": "hole",
+         "line": 29,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((12, 12, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          12,
+          12,
+          12,
+          12
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.068,
+         "verb": "hole",
+         "line": 30,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((40, 8, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          40,
+          8,
+          40,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 24.646313588898895,
+       "limit": 6.0,
+       "message": "11% of the surface sits on sections thicker than 6.0 mm (up to 24.6 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.777,
+         "verb": "extrude",
+         "line": 28,
+         "func": "laser_gusset",
+         "code": "g = s3d.extrude(\"gusset\", s3d.poly([(0, 0), (w, 0), (0, h)]), t)",
+         "params": {
+          "w": 80,
+          "h": 60,
+          "t": 4
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.114,
+         "verb": "hole",
+         "line": 29,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((12, 12, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          12,
+          12,
+          12,
+          12
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.109,
+         "verb": "hole",
+         "line": 30,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((40, 8, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          40,
+          8,
+          40,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1914901058188737,
+       "limit": 0.05,
+       "message": "19% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.865,
+         "verb": "extrude",
+         "line": 28,
+         "func": "laser_gusset",
+         "code": "g = s3d.extrude(\"gusset\", s3d.poly([(0, 0), (w, 0), (0, h)]), t)",
+         "params": {
+          "w": 80,
+          "h": 60,
+          "t": 4
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.068,
+         "verb": "hole",
+         "line": 29,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((12, 12, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          12,
+          12,
+          12,
+          12
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.068,
+         "verb": "hole",
+         "line": 30,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((40, 8, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          40,
+          8,
+          40,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.4827403372990022,
+       "limit": 3.0,
+       "message": "wall 1.48 mm below 3.0 mm over about 22 mm\u00b2 (0.4% of the surface)",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 28,
+         "func": "laser_gusset",
+         "code": "g = s3d.extrude(\"gusset\", s3d.poly([(0, 0), (w, 0), (0, h)]), t)",
+         "params": {
+          "w": 80,
+          "h": 60,
+          "t": 4
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1914901058188737,
+       "limit": 0.1,
+       "message": "19% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.865,
+         "verb": "extrude",
+         "line": 28,
+         "func": "laser_gusset",
+         "code": "g = s3d.extrude(\"gusset\", s3d.poly([(0, 0), (w, 0), (0, h)]), t)",
+         "params": {
+          "w": 80,
+          "h": 60,
+          "t": 4
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.068,
+         "verb": "hole",
+         "line": 29,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((12, 12, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          12,
+          12,
+          12,
+          12
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.068,
+         "verb": "hole",
+         "line": 30,
+         "func": "laser_gusset",
+         "code": "s3d.hole(g, hole_d, on=s3d.Frame((40, 8, t)))",
+         "params": {
+          "hole_d": 6,
+          "t": 4,
+          "w": 80,
+          "h": 60
+         },
+         "literals": [
+          40,
+          8,
+          40,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.9,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.27
+  }
+ ],
+ "calls": 4,
+ "seconds": 0.37
+}

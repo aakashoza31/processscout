@@ -1,0 +1,474 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "nested_helper_thin_wall",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "cup",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "injection_molding": {
+     "tol_typical": 0.1713,
+     "tol_best": 0.1213,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.0571,
+     "tol_best": 0.0171,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.4426,
+     "tol_best": 0.2926,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.2213,
+     "tol_best": 0.1213,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "injection_molding": {
+     "fixed": 5909.9,
+     "per_part": 0.16,
+     "unit": 59.26,
+     "material": 0.02,
+     "qty": 100,
+     "notes": [
+      "tool for 36 cm\u00b2 projected area, 10 s cycle"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 17.89,
+     "unit": 19.39,
+     "material": 0.36,
+     "qty": 100,
+     "notes": [
+      "14.0 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 7.59,
+     "unit": 7.59,
+     "material": 0.14,
+     "qty": 100,
+     "notes": [
+      "0.3 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 35.79,
+     "unit": 35.79,
+     "material": 0.79,
+     "qty": 100,
+     "notes": [
+      "1.2 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    }
+   },
+   "geometry": "756388d00d",
+   "route": "after_edits",
+   "verdict": {
+    "route": "after_edits",
+    "makeable_now_any": false,
+    "makeable_now_conventional": false,
+    "processes_now": [],
+    "processes_after_edits": [
+     "injection_molding",
+     "cnc_milling",
+     "fdm",
+     "sla"
+    ]
+   },
+   "measures": {
+    "name": "cup",
+    "n_tris": 220,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     71.30929565429688,
+     51.309295654296875,
+     25.0
+    ],
+    "area": 18542.89484329159,
+    "volume": 4606.067038983868,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 0.4999985076206768,
+    "t_med": 0.5,
+    "t_cv": 1.8896144141944403e-06,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "-Z",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.25333333333333335,
+    "turn_LD": 0.29736150938597394,
+    "turn_D": 84.07275054401916,
+    "units_suspect": false,
+    "straight_frac": 0.9317935088053924,
+    "straight_t": 71.30929565429688,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9936025799445746,
+    "freeform": 0.0,
+    "removal": 0.949644368562413,
+    "lathe": 0.0,
+    "verb_share": {
+     "extrude": 0.511,
+     "shell": 0.489
+    }
+   },
+   "ranking": [
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.44
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.3
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.44,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999839615786723,
+       "limit": 1.5,
+       "message": "wall 0.50 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 63,
+         "func": "_thin_shell",
+         "code": "s3d.shell(e, t, open=\"top\")  # DEFECT: min_wall for=nested_helper_thin_wall",
+         "params": {
+          "t": null,
+          "name": null,
+          "h": null,
+          "w": null,
+          "d": null
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 25% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999839615786723,
+       "limit": 1.5,
+       "message": "wall 0.50 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 63,
+         "func": "_thin_shell",
+         "code": "s3d.shell(e, t, open=\"top\")  # DEFECT: min_wall for=nested_helper_thin_wall",
+         "params": {
+          "t": null,
+          "name": null,
+          "h": null,
+          "w": null,
+          "d": null
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999839615786723,
+       "limit": 0.8,
+       "message": "wall 0.50 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 63,
+         "func": "_thin_shell",
+         "code": "s3d.shell(e, t, open=\"top\")  # DEFECT: min_wall for=nested_helper_thin_wall",
+         "params": {
+          "t": null,
+          "name": null,
+          "h": null,
+          "w": null,
+          "d": null
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999839615786723,
+       "limit": 1.0,
+       "message": "wall 0.50 mm below 1.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 63,
+         "func": "_thin_shell",
+         "code": "s3d.shell(e, t, open=\"top\")  # DEFECT: min_wall for=nested_helper_thin_wall",
+         "params": {
+          "t": null,
+          "name": null,
+          "h": null,
+          "w": null,
+          "d": null
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999839615786723,
+       "limit": 3.0,
+       "message": "wall 0.50 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 63,
+         "func": "_thin_shell",
+         "code": "s3d.shell(e, t, open=\"top\")  # DEFECT: min_wall for=nested_helper_thin_wall",
+         "params": {
+          "t": null,
+          "name": null,
+          "h": null,
+          "w": null,
+          "d": null
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999839615786723,
+       "limit": 0.8,
+       "message": "wall 0.50 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 63,
+         "func": "_thin_shell",
+         "code": "s3d.shell(e, t, open=\"top\")  # DEFECT: min_wall for=nested_helper_thin_wall",
+         "params": {
+          "t": null,
+          "name": null,
+          "h": null,
+          "w": null,
+          "d": null
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999839615786723,
+       "limit": 0.6,
+       "message": "wall 0.50 mm below 0.6 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 63,
+         "func": "_thin_shell",
+         "code": "s3d.shell(e, t, open=\"top\")  # DEFECT: min_wall for=nested_helper_thin_wall",
+         "params": {
+          "t": null,
+          "name": null,
+          "h": null,
+          "w": null,
+          "d": null
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.18
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.33
+}

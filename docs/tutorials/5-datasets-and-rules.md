@@ -1,6 +1,6 @@
 # 5. Whole datasets and your own rules
 
-*Depends on the dataset: about 6,000 Sand3D programs an hour on two cores.*
+*Depends on the dataset: several thousand Sand3D programs an hour on two cores.*
 
 ## A census
 

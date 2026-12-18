@@ -1,0 +1,523 @@
+{
+ "program": "/home/claude/ps_clone/validation/suite.py",
+ "entry": "bushing",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "bushing",
+   "material": "brass",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "brass",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "turning": {
+     "tol_typical": 0.029,
+     "tol_best": 0.009,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "sheet_metal": {
+     "tol_typical": 0.27,
+     "tol_best": 0.12,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.054,
+     "tol_best": 0.014,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.14,
+     "tol_best": 0.09,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.14,
+     "tol_best": 0.09,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 9.95,
+     "unit": 10.4,
+     "material": 4.78,
+     "qty": 100,
+     "notes": [
+      "5.2 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Brass C360 (free machining)"
+    },
+    "sheet_metal": {
+     "fixed": 30.0,
+     "per_part": 6.74,
+     "unit": 7.04,
+     "material": 1.36,
+     "qty": 100,
+     "notes": [
+      "0 bend(s)",
+      "218 mm cut, 2 pierce(s)"
+     ],
+     "priced_as": "Brass C360 (free machining)"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 13.98,
+     "unit": 15.48,
+     "material": 3.95,
+     "qty": 100,
+     "notes": [
+      "8.0 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Brass C360 (free machining)"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 703.23,
+     "unit": 703.23,
+     "material": 23.36,
+     "qty": 100,
+     "notes": [
+      "6.2 h of machine time"
+     ],
+     "priced_as": "Titanium Ti-6Al-4V"
+    },
+    "die_casting": {
+     "fixed": 15564.25,
+     "per_part": 2.38,
+     "unit": 158.02,
+     "material": 0.11,
+     "qty": 100,
+     "notes": [
+      "tool for 9 cm\u00b2 projected area, 31 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "sand_casting": {
+     "fixed": 1518.81,
+     "per_part": 24.33,
+     "unit": 39.52,
+     "material": 1.53,
+     "qty": 100,
+     "notes": [
+      "pattern for 9 cm\u00b2 projected area"
+     ],
+     "priced_as": "Brass C360 (free machining)"
+    }
+   },
+   "geometry": "a5ffb1ce50",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "turning",
+     "sheet_metal",
+     "cnc_milling",
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "die_casting",
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "bushing",
+    "n_tris": 908,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     39.97563171386719,
+     39.95128059387207,
+     25.0
+    ],
+    "area": 5928.411209829811,
+    "volume": 11986.513208650891,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 4.0,
+    "t_med": 5.00427158077294,
+    "t_cv": 0.00850294938533736,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 1.0,
+    "turn_LD": 0.6245231389483458,
+    "turn_D": 40.03054241048344,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 25.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.8080601195736222,
+    "freeform": 0.0,
+    "removal": 0.6997888490366119,
+    "lathe": 0.0,
+    "verb_share": {
+     "tube": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "turning",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.34
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.34,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 25.0,
+       "limit": 4.0,
+       "message": "85% of the surface sits on sections thicker than 4.0 mm (up to 25.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.895,
+         "verb": "tube",
+         "line": 24,
+         "func": "bushing",
+         "code": "b = s3d.tube(\"bushing\", d, d_in, h)",
+         "params": {
+          "d": 30,
+          "d_in": 20,
+          "h": 25
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.105,
+         "verb": "tube",
+         "line": 25,
+         "func": "bushing",
+         "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
+         "params": {
+          "flange_d": 40,
+          "d_in": 20,
+          "flange_t": 4
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6827435400863765,
+       "limit": 0.05,
+       "message": "68% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.876,
+         "verb": "tube",
+         "line": 24,
+         "func": "bushing",
+         "code": "b = s3d.tube(\"bushing\", d, d_in, h)",
+         "params": {
+          "d": 30,
+          "d_in": 20,
+          "h": 25
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.124,
+         "verb": "tube",
+         "line": 25,
+         "func": "bushing",
+         "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
+         "params": {
+          "flange_d": 40,
+          "d_in": 20,
+          "flange_t": 4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 25.0,
+       "limit": 6.0,
+       "message": "21% of the surface sits on sections thicker than 6.0 mm (up to 25.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.579,
+         "verb": "tube",
+         "line": 24,
+         "func": "bushing",
+         "code": "b = s3d.tube(\"bushing\", d, d_in, h)",
+         "params": {
+          "d": 30,
+          "d_in": 20,
+          "h": 25
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.421,
+         "verb": "tube",
+         "line": 25,
+         "func": "bushing",
+         "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
+         "params": {
+          "flange_d": 40,
+          "d_in": 20,
+          "flange_t": 4
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6827435400863765,
+       "limit": 0.05,
+       "message": "68% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.876,
+         "verb": "tube",
+         "line": 24,
+         "func": "bushing",
+         "code": "b = s3d.tube(\"bushing\", d, d_in, h)",
+         "params": {
+          "d": 30,
+          "d_in": 20,
+          "h": 25
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.124,
+         "verb": "tube",
+         "line": 25,
+         "func": "bushing",
+         "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
+         "params": {
+          "flange_d": 40,
+          "d_in": 20,
+          "flange_t": 4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6827435400863765,
+       "limit": 0.1,
+       "message": "68% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.876,
+         "verb": "tube",
+         "line": 24,
+         "func": "bushing",
+         "code": "b = s3d.tube(\"bushing\", d, d_in, h)",
+         "params": {
+          "d": 30,
+          "d_in": 20,
+          "h": 25
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.124,
+         "verb": "tube",
+         "line": 25,
+         "func": "bushing",
+         "code": "f = s3d.tube(\"flange\", flange_d, d_in, flange_t)",
+         "params": {
+          "flange_d": 40,
+          "d_in": 20,
+          "flange_t": 4
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.18
+  }
+ ],
+ "calls": 4,
+ "seconds": 0.44
+}

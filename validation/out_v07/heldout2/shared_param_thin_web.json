@@ -1,0 +1,726 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "shared_param_thin_web",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "block",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "injection_molding": {
+     "tol_typical": 0.16,
+     "tol_best": 0.11,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.056,
+     "tol_best": 0.016,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.42,
+     "tol_best": 0.27,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.21,
+     "tol_best": 0.11,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "laser_cutting": {
+     "tol_typical": 0.112,
+     "tol_best": 0.062,
+     "ra": [
+      3.2,
+      12.5
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "injection_molding": {
+     "fixed": 5600.0,
+     "per_part": 0.62,
+     "unit": 56.62,
+     "material": 0.03,
+     "qty": 100,
+     "notes": [
+      "tool for 24 cm\u00b2 projected area, 42 s cycle"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 10.84,
+     "unit": 12.34,
+     "material": 0.2,
+     "qty": 100,
+     "notes": [
+      "8.5 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 10.95,
+     "unit": 10.95,
+     "material": 0.32,
+     "qty": 100,
+     "notes": [
+      "0.7 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 31.82,
+     "unit": 31.82,
+     "material": 1.82,
+     "qty": 100,
+     "notes": [
+      "1.0 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "laser_cutting": {
+     "fixed": 30.0,
+     "per_part": 4.65,
+     "unit": 4.95,
+     "material": 0.55,
+     "qty": 100,
+     "notes": [
+      "152 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "ABS"
+    }
+   },
+   "geometry": "e3b8ea1ebf",
+   "route": "after_edits",
+   "verdict": {
+    "route": "after_edits",
+    "makeable_now_any": false,
+    "makeable_now_conventional": false,
+    "processes_now": [],
+    "processes_after_edits": [
+     "injection_molding",
+     "cnc_milling",
+     "fdm",
+     "sla"
+    ]
+   },
+   "measures": {
+    "name": "block",
+    "n_tris": 28,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     60.0,
+     40.0,
+     20.0
+    ],
+    "area": 9472.0,
+    "volume": 10560.0,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 0.5,
+    "t_med": 4.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Y"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+X",
+    "axisym": 0.3233333333333333,
+    "turn_LD": 0.27835509012390547,
+    "turn_D": 71.85067099400736,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 60.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
+    "prism": true,
+    "prism_t": 60.0,
+    "sheet_ratio": 0.5574324324324325,
+    "freeform": 0.0,
+    "removal": 0.78,
+    "lathe": 0.0,
+    "verb_share": {
+     "box": 0.55,
+     "pocket": 0.45
+    }
+   },
+   "ranking": [
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.576
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.576,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 1.5,
+       "message": "wall 0.50 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 32% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 1.5,
+       "message": "wall 0.50 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 0.8,
+       "message": "wall 0.50 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 40.0,
+       "limit": 4.0,
+       "message": "5% of the surface sits on sections thicker than 4.0 mm (up to 40.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.978,
+         "verb": "box",
+         "line": 87,
+         "func": "shared_param_thin_web",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.022,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49324324324324326,
+       "limit": 0.05,
+       "message": "49% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.589,
+         "verb": "box",
+         "line": 87,
+         "func": "shared_param_thin_web",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.411,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 1.0,
+       "message": "wall 0.50 mm below 1.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 40.0,
+       "limit": 6.0,
+       "message": "5% of the surface sits on sections thicker than 6.0 mm (up to 40.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 87,
+         "func": "shared_param_thin_web",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49324324324324326,
+       "limit": 0.05,
+       "message": "49% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.589,
+         "verb": "box",
+         "line": 87,
+         "func": "shared_param_thin_web",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.411,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 3.0,
+       "message": "wall 0.50 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49324324324324326,
+       "limit": 0.1,
+       "message": "49% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.589,
+         "verb": "box",
+         "line": 87,
+         "func": "shared_param_thin_web",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.411,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 60.0,
+       "limit": 20,
+       "message": "60.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 0.8,
+       "message": "wall 0.50 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 0.6,
+       "message": "wall 0.50 mm below 0.6 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 88,
+         "func": "shared_param_thin_web",
+         "code": "s3d.pocket(b, s3d.rect(w + 2, slot), h - 4, on=b.face(\"top\"))  # DEFECT: min_wall",
+         "params": {
+          "slot": 39,
+          "w": 60,
+          "h": 20,
+          "d": 40
+         },
+         "literals": [
+          2,
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.09
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.15
+}

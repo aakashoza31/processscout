@@ -1,0 +1,80 @@
+{
+ "programs": 23363,
+ "failed": 8,
+ "parts": 23655,
+ "routes": {
+  "conventional_as_is": 19727,
+  "after_edits": 1305,
+  "am_now": 2135,
+  "check_units": 386,
+  "no_route": 102
+ },
+ "top_process": {
+  "cnc_milling": 7634,
+  "sheet_metal": 5697,
+  "turning": 3684,
+  "laser_cutting": 2864,
+  "fdm": 1993,
+  "injection_molding": 519,
+  "lpbf": 332,
+  "sand_casting": 327,
+  "sla": 226,
+  "wire_edm": 173,
+  "none": 150,
+  "die_casting": 56
+ },
+ "blocking_on_top_process": [
+  {
+   "process": "injection_molding",
+   "rule": "draft",
+   "parts": 286
+  },
+  {
+   "process": "cnc_milling",
+   "rule": "watertight",
+   "parts": 277
+  },
+  {
+   "process": "sand_casting",
+   "rule": "draft",
+   "parts": 239
+  },
+  {
+   "process": "injection_molding",
+   "rule": "max_wall",
+   "parts": 225
+  },
+  {
+   "process": "injection_molding",
+   "rule": "watertight",
+   "parts": 212
+  },
+  {
+   "process": "cnc_milling",
+   "rule": "min_wall",
+   "parts": 207
+  },
+  {
+   "process": "injection_molding",
+   "rule": "min_wall",
+   "parts": 187
+  },
+  {
+   "process": "injection_molding",
+   "rule": "undercut",
+   "parts": 168
+  },
+  {
+   "process": "sheet_metal",
+   "rule": "watertight",
+   "parts": 119
+  },
+  {
+   "process": "turning",
+   "rule": "watertight",
+   "parts": 110
+  }
+ ],
+ "violations": 182259,
+ "traced": 160421
+}

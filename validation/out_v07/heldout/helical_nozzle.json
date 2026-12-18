@@ -1,0 +1,771 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout.py",
+ "entry": "helical_nozzle",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "hnozzle",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "lpbf": {
+     "tol_typical": 0.14,
+     "tol_best": 0.09,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.054,
+     "tol_best": 0.014,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 0.92,
+     "tol_best": 0.52,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 918.74,
+     "unit": 918.74,
+     "material": 13.01,
+     "qty": 100,
+     "notes": [
+      "8.5 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 13.13,
+     "unit": 14.63,
+     "material": 0.74,
+     "qty": 100,
+     "notes": [
+      "9.9 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1525.77,
+     "per_part": 23.73,
+     "unit": 38.99,
+     "material": 0.65,
+     "qty": 100,
+     "notes": [
+      "pattern for 13 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
+   "geometry": "3854c0582a",
+   "route": "am_now",
+   "verdict": {
+    "route": "am_now",
+    "makeable_now_any": true,
+    "makeable_now_conventional": false,
+    "processes_now": [
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "cnc_milling",
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "hnozzle",
+    "n_tris": 5720,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     40.0,
+     29.975669860839844,
+     29.951359748840332
+    ],
+    "area": 8099.638974650853,
+    "volume": 24670.47865465644,
+    "voids": 1,
+    "bodies": 1,
+    "t_min": 3.7869842665879934,
+    "t_med": 10.98300851387696,
+    "t_cv": 0.3650749813355115,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.24978149171773179,
+    "undercut_area": 2023.1399054633696,
+    "inaccessible": 0.2497814917177319,
+    "inaccessible_area": 2023.1399054633696,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.061366338725651864,
+    "build_dir": "+Z",
+    "axisym": 0.74,
+    "turn_LD": 1.3317629461629688,
+    "turn_D": 30.0353753761108,
+    "units_suspect": false,
+    "straight_frac": 0.7502185082822681,
+    "straight_t": 40.0,
+    "wire_through": true,
+    "wire_blocked_area": 2023.1399054633696,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.5546520080362944,
+    "freeform": 0.0,
+    "removal": 0.31303890224083686,
+    "lathe": 0.0,
+    "verb_share": {
+     "cut": 0.25,
+     "cylinder": 0.626,
+     "hole": 0.124
+    }
+   },
+   "ranking": [
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.2497814917177319,
+       "limit": 0.02,
+       "message": "2023 mm\u00b2 (25.0%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "an enclosed void no tool can reach",
+       "trace": []
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 74% axisymmetric",
+     "fit": 0.4,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 40.0,
+       "limit": 4.0,
+       "message": "94% of the surface sits on sections thicker than 4.0 mm (up to 40.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.478,
+         "verb": "hole",
+         "line": 124,
+         "func": "helical_nozzle",
+         "code": "s3d.hole(b, 8)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": [
+          8
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.427,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.095,
+         "verb": "cylinder",
+         "line": 123,
+         "func": "helical_nozzle",
+         "code": "b = s3d.cylinder(\"hnozzle\", d, h)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.589799952805055,
+       "limit": 0.05,
+       "message": "59% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.788,
+         "verb": "cylinder",
+         "line": 123,
+         "func": "helical_nozzle",
+         "code": "b = s3d.cylinder(\"hnozzle\", d, h)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.21,
+         "verb": "hole",
+         "line": 124,
+         "func": "helical_nozzle",
+         "code": "s3d.hole(b, 8)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": [
+          8
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.002,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.24978149171773179,
+       "limit": 0.01,
+       "message": "2023 mm\u00b2 (25.0%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 40.0,
+       "limit": 6.0,
+       "message": "66% of the surface sits on sections thicker than 6.0 mm (up to 40.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.676,
+         "verb": "hole",
+         "line": 124,
+         "func": "helical_nozzle",
+         "code": "s3d.hole(b, 8)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": [
+          8
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.189,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.135,
+         "verb": "cylinder",
+         "line": 123,
+         "func": "helical_nozzle",
+         "code": "b = s3d.cylinder(\"hnozzle\", d, h)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.589799952805055,
+       "limit": 0.05,
+       "message": "59% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.788,
+         "verb": "cylinder",
+         "line": 123,
+         "func": "helical_nozzle",
+         "code": "b = s3d.cylinder(\"hnozzle\", d, h)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.21,
+         "verb": "hole",
+         "line": 124,
+         "func": "helical_nozzle",
+         "code": "s3d.hole(b, 8)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": [
+          8
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.002,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.24978149171773179,
+       "limit": 0.01,
+       "message": "2023 mm\u00b2 (25.0%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5918122061652482,
+       "limit": 0.1,
+       "message": "59% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.786,
+         "verb": "cylinder",
+         "line": 123,
+         "func": "helical_nozzle",
+         "code": "b = s3d.cylinder(\"hnozzle\", d, h)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.209,
+         "verb": "hole",
+         "line": 124,
+         "func": "helical_nozzle",
+         "code": "s3d.hole(b, 8)",
+         "params": {
+          "d": 30,
+          "h": 40
+         },
+         "literals": [
+          8
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.005,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.24978149171773179,
+       "limit": 0.05,
+       "message": "2023 mm\u00b2 (25.0%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 2023.1399054633696,
+       "limit": 25.0,
+       "message": "2023 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 126,
+         "func": "helical_nozzle",
+         "code": "s3d.cut(b, s3d.at(coil, z=5))",
+         "params": {
+          "d": 30,
+          "h": 40,
+          "ch": 3
+         },
+         "literals": [
+          5,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "an enclosed void no wire can reach",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "trapped_volume",
+       "severity": "soft",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "enclosed void traps resin/powder: add drain holes",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": true,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "trapped_volume",
+       "severity": "soft",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "enclosed void traps resin/powder: add drain holes",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.64
+  }
+ ],
+ "calls": 6,
+ "seconds": 0.88
+}

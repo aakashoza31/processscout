@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ProcessScout: manufacturability screening for programmatic CAD</title>
-<meta name="description" content="Open-source manufacturability screening for CAD written as code: verdicts, processes, tolerance, cost, and every problem traced to the line of code that caused it.">
+<meta name="description" content="Open-source manufacturability screening for CAD written as code: which processes pass design-guide rules, what blocks the others, and candidate code lines and parameters for each problem.">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
 <header class="hero">
   <h1>Process<b>Scout</b></h1>
   <p class="tag">Can this part be made, and how? Manufacturability screening for CAD written as code,
-  with every problem traced to the line that caused it.</p>
+  with each problem mapped to the lines of code to look at first.</p>
   <div class="buttons">
     <a class="btn primary" href="tutorials/1-first-check.html">Check your first part</a>
     <a class="btn" href="#install">Install</a>
@@ -29,9 +29,9 @@
   <figure class="shot">
     <img src="img/html_report.png" alt="ProcessScout HTML report: a flywheel with its thin web painted red">
     <figcaption>The HTML report for a sand-cast flywheel with a 2&nbsp;mm web. Clicking the problem paints
-    the web; it is traced to the <code>revolve</code> call on line 189 and its parameter <code>web_t</code>.</figcaption>
+    the web; it is mapped to the <code>revolve</code> call that makes it.</figcaption>
   </figure>
-  <p class="status">Research code, version 0.6.0. A first screen, not a sign-off: an independent
+  <p class="status">Research code, version 0.7.0. A first screen, not a sign-off: an independent
   expert check is still open. <a href="#validation">What is checked</a></p>
 </header>
 
@@ -39,7 +39,7 @@
   <div><b>11</b><span>processes</span></div>
   <div><b>22</b><span>material grades</span></div>
   <div><b>27,664</b><span>Sand3D programs run</span></div>
-  <div><b>79</b><span>tests</span></div>
+  <div><b>86</b><span>tests</span></div>
   <div><b>0</b><span>AI models inside</span></div>
   <div><b>3.13</b><span>Python (tested)</span></div>
 </section>
@@ -47,7 +47,7 @@
 <section class="chain">
   <span>Sand3D program, STEP or mesh</span><i>→</i><span>build with a record of every call</span><i>→</i>
   <span>measure</span><i>→</i><span>11 process rule packs</span><i>→</i><span>verdict, processes, cost</span><i>→</i>
-  <span>problems traced to code</span>
+  <span>problems mapped to candidate lines</span>
 </section>
 
 <section id="checks" class="two">
@@ -70,40 +70,48 @@
   <div>
     <h3>Each part gets a verdict</h3>
     <table class="verdicts">
-      <tr><td><span class="pill ok">Makeable as-is</span></td><td>a conventional process can make it now</td></tr>
-      <tr><td><span class="pill warn">After design edits</span></td><td>one can, once its fixable problems are removed</td></tr>
+      <tr><td><span class="pill ok">Makeable as-is</span></td><td>a conventional process passes every implemented rule now</td></tr>
+      <tr><td><span class="pill warn">Printable now</span></td><td>3D printing passes now; conventional processes need design edits</td></tr>
+      <tr><td><span class="pill warn">After design edits</span></td><td>a process passes once its fixable problems are removed</td></tr>
       <tr><td><span class="pill warn">3D printing only</span></td><td>only an additive process fits</td></tr>
       <tr><td><span class="pill warn">Check units</span></td><td>the size looks like inches read as mm</td></tr>
       <tr><td><span class="pill bad">No route</span></td><td>nothing in the eleven packs fits</td></tr>
     </table>
+    <p class="cap">"Makeable" means no blocking problem was found under the implemented rules
+    (design-guide rules of thumb, <a href="https://github.com/aakashoza31/processscout/blob/master/docs/RULE_SOURCES.md">sources</a>). It is a
+    screen, not a production sign-off.</p>
   </div>
 </section>
 
 <section id="tracing" class="band">
-  <h2>Problems traced to the code</h2>
+  <h2>Problems mapped to the code</h2>
   <p>DfM tools report faces. For a program, what a designer, or a model, can change is a line.
   ProcessScout records every Sand3D call while the part is built, reads the provenance tags Sand3D
-  writes on each face, and maps every flagged face back to the call, the line and the parameters.</p>
+  writes on each face, and maps the flagged faces back to candidate calls, ranked by flagged area,
+  with the parameters each reads. On 22 planted defects the planted line is ranked first
+  for 18; the planted parameter is listed for 15 of 18 but
+  first for only 8, so treat the parameter list as where to look, not as blame.</p>
   <pre><code>[CNC milling] hard: sharp inside corners in a milled pocket: a round cutter cannot make them
     -> line 13 (pocket, 100% of flagged area): s3d.pocket(b, s3d.at(s3d.rect(30, 20, r=pocket_r), x=10), ...
        parameters: pocket_r=0.0, pocket_depth=20, w=80, d=60, h=30</code></pre>
-  <img src="img/diagnostics.png" alt="Four parts with traced problem faces in red">
-  <p class="cap">Traced findings, flagged faces in red: a side window in a molded enclosure; a hidden slot
+  <img src="img/diagnostics.png" alt="Four parts with flagged problem faces in red">
+  <p class="cap">Mapped findings, flagged faces in red: a side window in a molded enclosure; a hidden slot
   under a pocket; the glass-seat groove in Sand3D's washing-machine door ring; die-cast fins tapered to a
   knife edge. For STEP files, problems point to CAD face numbers instead.</p>
 </section>
 
 <section id="datasets">
   <h2>Run on whole datasets</h2>
-  <p>We ran ProcessScout on the Sand3D CAD dataset (24,495 programs) and on Sand3D AutoMate (3,169
-  programs, 7,188 parts), about 32,000 parts in all; 10 programs fail to build inside Sand3D itself. For
-  comparison, 300 random meshes from the ABC dataset.</p>
+  <p>ProcessScout 0.7.0 over the Sand3D CAD dataset (24,495 programs) and Sand3D
+  AutoMate (3,169 programs), 31,985 parts in all; 10 programs fail to build
+  inside Sand3D itself. For comparison, 300 random meshes from the ABC dataset. No materials are
+  declared, so these are optimistic screening outcomes under default rules, not accuracy.</p>
   <img src="img/datasets.png" alt="Verdict and best process for Sand3D CAD, AutoMate and ABC">
   <div class="mini">
-    <div><b>86%</b><span>of Sand3D CAD parts makeable as-is</span></div>
-    <div><b>87%</b><span>of their problems traced to a line of code</span></div>
-    <div><b>1,730</b><span>parts with pocket corners a cutter cannot make</span></div>
-    <div><b>50%</b><span>of ABC meshes makeable as-is: real CAD is harder</span></div>
+    <div><b>84%</b><span>of Sand3D CAD parts pass every rule for a conventional process</span></div>
+    <div><b>88%</b><span>of their violations mapped to a line of code</span></div>
+    <div><b>1,805</b><span>parts with pocket corners a cutter cannot make or reach easily</span></div>
+    <div><b>50%</b><span>of ABC meshes pass for a conventional process</span></div>
   </div>
 </section>
 
@@ -113,7 +121,7 @@
     <a class="card" href="tutorials/1-first-check.html"><span class="t">1 min</span><b>Check your first part</b><p>Read a verdict, find the line behind each problem, fix two numbers.</p></a>
     <a class="card" href="tutorials/2-html-report.html"><span class="t">1 min</span><b>The HTML report</b><p>One file with a 3D view; click a problem to see its faces.</p></a>
     <a class="card" href="tutorials/3-materials-cost.html"><span class="t">2 min</span><b>Materials, tolerance and cost</b><p>Grades, a tolerance that rules molding out, and cost by volume.</p></a>
-    <a class="card" href="tutorials/4-step-and-meshes.html"><span class="t">1 min</span><b>STEP and mesh files</b><p>Problems traced to CAD faces; units and multi-body meshes.</p></a>
+    <a class="card" href="tutorials/4-step-and-meshes.html"><span class="t">1 min</span><b>STEP and mesh files</b><p>Problems mapped to CAD faces; units and multi-body meshes.</p></a>
     <a class="card" href="tutorials/5-datasets-and-rules.html"><span class="t">varies</span><b>Whole datasets and your own rules</b><p>A crash-safe census, and limits from your shop in YAML.</p></a>
     <a class="card" href="examples/bracket_report.html"><span class="t">live</span><b>Example report</b><p>Open the HTML report for the tutorial bracket.</p></a>
   </div>
@@ -125,7 +133,7 @@
 cd processscout
 pip install ".[fast,data]"        # + Sand3D, Embree ray casting, parquet datasets
 pip install ".[step]"             # optional: STEP files (OpenCascade)
-pytest -q                         # 79 tests
+pytest -q                         # 86 tests
 
 processscout check examples/bracket.py mounting_block
 processscout check examples/bracket.py mounting_block --html report.html
@@ -141,23 +149,25 @@ print(part["route"], [x["process"] for x in part["ranking"][:3]])</code></pre>
 
 <section id="validation">
   <h2>What is checked</h2>
-  <p>Every result is marked: <b>blind</b> (rules frozen in a git commit before the cases were scored),
-  <b>calibrated</b> (rules developed on these cases), <b>partial</b>, or <b>not validated</b>.</p>
+  <p>All numbers are from one version (0.7.0). All validation parts, labels and planted defects
+  were written by the AI assistant that wrote the code; no manufacturing engineer has checked them yet.
+  <b>Calibrated</b>: rules developed on these cases. <b>Seen</b>: frozen for an earlier version.
+  <b>Blind to code</b>: written after the freeze.</p>
   <table class="val">
     <tr><th>Check</th><th>Result</th><th>Status</th></tr>
     <tr><td>Process ranking, 22 development parts</td><td>first-ranked process acceptable 22/22</td><td>calibrated</td></tr>
-    <tr><td>Process ranking, 14 held-out parts</td><td>12/14 at the freeze, 13/14 after one fix; the miss is an author labelling error</td><td>partial</td></tr>
-    <tr><td>Planted defects, held-out</td><td>5/5 found, responsible line ranked first 5/5</td><td>blind</td></tr>
-    <tr><td>Planted defects, development</td><td>8/8 found, line first 7/8</td><td>calibrated</td></tr>
-    <tr><td>One-parameter repair</td><td>traced parameter first: 7.5 rebuilds on average, against 14.5 blind</td><td>calibrated</td></tr>
+    <tr><td>Process ranking, 14 held-out parts</td><td>14/14 (12/14 when first frozen)</td><td>seen</td></tr>
+    <tr><td>Process ranking, 4 held-out-2 parts</td><td>4/4</td><td>blind to code</td></tr>
+    <tr><td>Planted defects (22)</td><td>21 found; planted line first 18; planted parameter first 8 of 18</td><td>mixed</td></tr>
+    <tr><td>One-parameter violation removal</td><td>possible for 6 of 22 defects with the part's size held</td><td>mixed</td></tr>
     <tr><td>Same answer every run</td><td>identical under three hash seeds</td><td>pass</td></tr>
-    <tr><td>Sand3D CAD and AutoMate</td><td>27,654 of 27,664 programs built and checked</td><td>coverage only</td></tr>
-    <tr><td>Agreement with a manufacturing engineer</td><td>50-part blind sheet and frozen key ready; not done</td><td><b>open</b></td></tr>
+    <tr><td>Sand3D CAD and AutoMate</td><td>27,664 programs run</td><td>coverage only</td></tr>
+    <tr><td>Agreement with a manufacturing engineer</td><td>protocol preregistered; not done</td><td><b>open</b></td></tr>
     <tr><td>Tolerance, finish, cost</td><td>handbook ranges and placeholder rates</td><td>not validated</td></tr>
   </table>
   <div class="two">
     <div><h3>Can be used for</h3><ul>
-      <li>A first screen of many CAD programs or files: which process fits, what blocks the others, which line or face to change.</li>
+      <li>A first screen of many CAD programs or files: which processes pass the rules, what blocks the others, which line or face to look at first.</li>
       <li>Comparing datasets or generators by how makeable their parts are.</li>
       <li>Feedback a code-writing model can act on.</li></ul></div>
     <div><h3>Cannot (yet) be used for</h3><ul>
@@ -172,17 +182,17 @@ print(part["route"], [x["process"] for x in part["ranking"][:3]])</code></pre>
   <h2>Cite</h2>
 <pre><code>@misc{oza2026processscout,
   author = {Oza, Aakash Shailesh},
-  title  = {{ProcessScout}: Manufacturability Screening for Programmatic {CAD}, with Findings Traced to Code},
+  title  = {{ProcessScout}: Manufacturability Screening for Programmatic {CAD}},
   year   = {2026},
-  note   = {Software version 0.6.0},
+  note   = {Software version 0.7.0},
   url    = {https://github.com/aakashoza31/processscout}
 }</code></pre>
 </section>
 
 <footer>
-  ProcessScout 0.6.0 · MIT licence · Department of Mechanical Engineering, Carnegie Mellon University ·
+  ProcessScout 0.7.0 · MIT licence · Department of Mechanical Engineering, Carnegie Mellon University ·
   Built on <a href="https://github.com/Sandflow-ai/sand3d">Sand3D</a> (Apache-2.0; datasets CC BY 4.0) ·
-  Written with the help of an AI coding assistant (Claude); the software itself uses no AI model ·
+  Code, tests and validation cases written by an AI assistant (Claude); the software itself uses no AI model ·
   <a href="https://github.com/aakashoza31/processscout">GitHub</a>
 </footer>
 </body>

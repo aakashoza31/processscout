@@ -49,7 +49,7 @@ def report_text(r: dict, top: int = 3) -> str:
             now = ", ".join(_label(x) for x in vd["processes_now"]) or "none"
             later = ", ".join(_label(x) for x in vd["processes_after_edits"]) or "none"
             out.append(f"  makeable now by: {now}   after edits: {later}")
-            out.append("  (no blocking problem found under the implemented rules; not a production sign-off)")
+            out.append("  (makeable = no blocking problem found under the implemented rules; not a production sign-off)")
         if p.get("by_material"):
             out.append("  If made in:")
             for k, x in p["by_material"].items():

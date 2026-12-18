@@ -1,0 +1,732 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "sealed_turned_float",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "float",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "lpbf": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "turning": {
+     "tol_typical": 0.033,
+     "tol_best": 0.013,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "sheet_metal": {
+     "tol_typical": 0.29,
+     "tol_best": 0.14,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.04,
+     "tol_best": 0.64,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1199.88,
+     "unit": 1199.88,
+     "material": 7.91,
+     "qty": 100,
+     "notes": [
+      "11.3 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 12.36,
+     "unit": 12.81,
+     "material": 2.61,
+     "qty": 100,
+     "notes": [
+      "9.7 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sheet_metal": {
+     "fixed": 30.0,
+     "per_part": 6.21,
+     "unit": 6.51,
+     "material": 0.87,
+     "qty": 100,
+     "notes": [
+      "0 bend(s)",
+      "422 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "die_casting": {
+     "fixed": 24426.86,
+     "per_part": 2.62,
+     "unit": 246.88,
+     "material": 0.3,
+     "qty": 100,
+     "notes": [
+      "tool for 57 cm\u00b2 projected area, side action, 33 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "sand_casting": {
+     "fixed": 1614.23,
+     "per_part": 23.21,
+     "unit": 39.36,
+     "material": 0.45,
+     "qty": 100,
+     "notes": [
+      "pattern for 57 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 25.68,
+     "unit": 27.18,
+     "material": 3.31,
+     "qty": 100,
+     "notes": [
+      "17.9 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    }
+   },
+   "geometry": "74c9483a89",
+   "route": "am_now",
+   "verdict": {
+    "route": "am_now",
+    "makeable_now_any": true,
+    "makeable_now_conventional": false,
+    "processes_now": [
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "turning",
+     "sheet_metal",
+     "die_casting",
+     "sand_casting",
+     "cnc_milling"
+    ]
+   },
+   "measures": {
+    "name": "float",
+    "n_tris": 352,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     80.0,
+     39.97563171386719,
+     39.95128059387207
+    ],
+    "area": 22252.859059366354,
+    "volume": 33294.327665987985,
+    "voids": 1,
+    "bodies": 1,
+    "t_min": 2.9999996630693104,
+    "t_med": 3.0,
+    "t_cv": 9.027768499372258e-08,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.43602537066733743,
+    "undercut_area": 9702.811119768232,
+    "inaccessible": 0.4360253706673375,
+    "inaccessible_area": 9702.811119768232,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.04063267965835564,
+    "build_dir": "-Z",
+    "axisym": 1.0,
+    "turn_LD": 1.9985949763038418,
+    "turn_D": 40.02812022871701,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 80.0,
+    "wire_through": false,
+    "wire_blocked_area": 1808.386587464632,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9974546814311249,
+    "freeform": 0.0,
+    "removal": 0.7394121142871063,
+    "lathe": 0.0,
+    "verb_share": {
+     "cylinder": 0.564,
+     "shell": 0.436
+    }
+   },
+   "ranking": [
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "turning",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "sheet_metal",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.308
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.308,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.4360253706673375,
+       "limit": 0.02,
+       "message": "9703 mm\u00b2 (43.6%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 132,
+         "func": "sealed_turned_float",
+         "code": "s3d.shell(c, wall)  # DEFECT: enclosed_void",
+         "params": {
+          "wall": 3,
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "an enclosed void no tool can reach",
+       "trace": []
+      }
+     ]
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 3.0252194714325684,
+       "limit": 4.0,
+       "message": "4% of the surface sits on sections thicker than 4.0 mm (up to 3.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 131,
+         "func": "sealed_turned_float",
+         "code": "c = s3d.cylinder(\"float\", d, l)",
+         "params": {
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1938403672540019,
+       "limit": 0.05,
+       "message": "19% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.581,
+         "verb": "cylinder",
+         "line": 131,
+         "func": "sealed_turned_float",
+         "code": "c = s3d.cylinder(\"float\", d, l)",
+         "params": {
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.419,
+         "verb": "shell",
+         "line": 132,
+         "func": "sealed_turned_float",
+         "code": "s3d.shell(c, wall)  # DEFECT: enclosed_void",
+         "params": {
+          "wall": 3,
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.43602537066733743,
+       "limit": 0.01,
+       "message": "9703 mm\u00b2 (43.6%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 132,
+         "func": "sealed_turned_float",
+         "code": "s3d.shell(c, wall)  # DEFECT: enclosed_void",
+         "params": {
+          "wall": 3,
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 3.0252194714325684,
+       "limit": 6.0,
+       "message": "4% of the surface sits on sections thicker than 6.0 mm (up to 3.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "cylinder",
+         "line": 131,
+         "func": "sealed_turned_float",
+         "code": "c = s3d.cylinder(\"float\", d, l)",
+         "params": {
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1938403672540019,
+       "limit": 0.05,
+       "message": "19% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.581,
+         "verb": "cylinder",
+         "line": 131,
+         "func": "sealed_turned_float",
+         "code": "c = s3d.cylinder(\"float\", d, l)",
+         "params": {
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.419,
+         "verb": "shell",
+         "line": 132,
+         "func": "sealed_turned_float",
+         "code": "s3d.shell(c, wall)  # DEFECT: enclosed_void",
+         "params": {
+          "wall": 3,
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.43602537066733743,
+       "limit": 0.01,
+       "message": "9703 mm\u00b2 (43.6%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 132,
+         "func": "sealed_turned_float",
+         "code": "s3d.shell(c, wall)  # DEFECT: enclosed_void",
+         "params": {
+          "wall": 3,
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 2.9999993418772215,
+       "limit": 3.0,
+       "message": "wall 3.00 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 132,
+         "func": "sealed_turned_float",
+         "code": "s3d.shell(c, wall)  # DEFECT: enclosed_void",
+         "params": {
+          "wall": 3,
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1938403672540019,
+       "limit": 0.1,
+       "message": "19% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.581,
+         "verb": "cylinder",
+         "line": 131,
+         "func": "sealed_turned_float",
+         "code": "c = s3d.cylinder(\"float\", d, l)",
+         "params": {
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.419,
+         "verb": "shell",
+         "line": 132,
+         "func": "sealed_turned_float",
+         "code": "s3d.shell(c, wall)  # DEFECT: enclosed_void",
+         "params": {
+          "wall": 3,
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.43602537066733743,
+       "limit": 0.05,
+       "message": "9703 mm\u00b2 (43.6%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 132,
+         "func": "sealed_turned_float",
+         "code": "s3d.shell(c, wall)  # DEFECT: enclosed_void",
+         "params": {
+          "wall": 3,
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "a sealed internal cavity this process cannot form",
+       "trace": []
+      }
+     ]
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1808.386587464632,
+       "limit": 25.0,
+       "message": "1808 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 132,
+         "func": "sealed_turned_float",
+         "code": "s3d.shell(c, wall)  # DEFECT: enclosed_void",
+         "params": {
+          "wall": 3,
+          "d": 40,
+          "l": 80
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "enclosed_void",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "an enclosed void no wire can reach",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "trapped_volume",
+       "severity": "soft",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "enclosed void traps resin/powder: add drain holes",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": true,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "trapped_volume",
+       "severity": "soft",
+       "fixable": true,
+       "value": 1,
+       "limit": 0,
+       "message": "enclosed void traps resin/powder: add drain holes",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.3
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.49
+}

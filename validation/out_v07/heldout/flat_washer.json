@@ -1,0 +1,447 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout.py",
+ "entry": "flat_washer",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "washer",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "laser_cutting": {
+     "tol_typical": 0.108,
+     "tol_best": 0.058,
+     "ra": [
+      3.2,
+      12.5
+     ]
+    },
+    "sheet_metal": {
+     "tol_typical": 0.27,
+     "tol_best": 0.12,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.054,
+     "tol_best": 0.014,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "turning": {
+     "tol_typical": 0.029,
+     "tol_best": 0.009,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.14,
+     "tol_best": 0.09,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "laser_cutting": {
+     "fixed": 30.0,
+     "per_part": 2.28,
+     "unit": 2.58,
+     "material": 0.06,
+     "qty": 100,
+     "notes": [
+      "179 mm cut, 2 pierce(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sheet_metal": {
+     "fixed": 30.0,
+     "per_part": 5.24,
+     "unit": 5.54,
+     "material": 0.05,
+     "qty": 100,
+     "notes": [
+      "0 bend(s)",
+      "139 mm cut, 2 pierce(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 6.6,
+     "unit": 8.1,
+     "material": 0.15,
+     "qty": 100,
+     "notes": [
+      "5.2 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 8.63,
+     "unit": 9.08,
+     "material": 0.98,
+     "qty": 100,
+     "notes": [
+      "7.6 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 121.63,
+     "unit": 121.63,
+     "material": 1.08,
+     "qty": 100,
+     "notes": [
+      "0.6 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 10.15,
+     "unit": 10.85,
+     "material": 0.15,
+     "qty": 100,
+     "notes": [
+      "8.6 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1520.55,
+     "per_part": 22.6,
+     "unit": 37.81,
+     "material": 0.05,
+     "qty": 100,
+     "notes": [
+      "pattern for 10 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
+   "geometry": "82c694b0d6",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "laser_cutting",
+     "sheet_metal",
+     "cnc_milling",
+     "turning",
+     "lpbf",
+     "wire_edm"
+    ],
+    "processes_after_edits": [
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "washer",
+    "n_tris": 296,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     39.97563171386719,
+     39.95128059387207,
+     2.0
+    ],
+    "area": 2412.4276306345228,
+    "volume": 2054.6989751958613,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 2.0,
+    "t_med": 2.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "-X",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 1.0,
+    "turn_LD": 0.0499501466222034,
+    "turn_D": 40.03992250767443,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 2.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
+    "prism": true,
+    "prism_t": 2.0,
+    "sheet_ratio": 0.8517142438197945,
+    "freeform": 0.0,
+    "removal": 0.35673167262096694,
+    "lathe": 0.0,
+    "verb_share": {
+     "tube": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "laser_cutting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.9
+    },
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "turning",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "wire_edm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1482857561802053,
+       "limit": 0.05,
+       "message": "15% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "tube",
+         "line": 28,
+         "func": "flat_washer",
+         "code": "w = s3d.tube(\"washer\", d, d_in, t)",
+         "params": {
+          "d": 40,
+          "d_in": 17,
+          "t": 2
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1482857561802053,
+       "limit": 0.05,
+       "message": "15% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "tube",
+         "line": 28,
+         "func": "flat_washer",
+         "code": "w = s3d.tube(\"washer\", d, d_in, t)",
+         "params": {
+          "d": 40,
+          "d_in": 17,
+          "t": 2
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.9999999999999998,
+       "limit": 3.0,
+       "message": "wall 2.00 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "tube",
+         "line": 28,
+         "func": "flat_washer",
+         "code": "w = s3d.tube(\"washer\", d, d_in, t)",
+         "params": {
+          "d": 40,
+          "d_in": 17,
+          "t": 2
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.1482857561802053,
+       "limit": 0.1,
+       "message": "15% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "tube",
+         "line": 28,
+         "func": "flat_washer",
+         "code": "w = s3d.tube(\"washer\", d, d_in, t)",
+         "params": {
+          "d": 40,
+          "d_in": 17,
+          "t": 2
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.9,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.14
+  }
+ ],
+ "calls": 2,
+ "seconds": 0.18
+}

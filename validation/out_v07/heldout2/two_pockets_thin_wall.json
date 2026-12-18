@@ -1,0 +1,849 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "two_pockets_thin_wall",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "block",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "lpbf": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.04,
+     "tol_best": 0.64,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 881.31,
+     "unit": 881.31,
+     "material": 9.78,
+     "qty": 100,
+     "notes": [
+      "8.1 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 15.11,
+     "unit": 16.61,
+     "material": 1.77,
+     "qty": 100,
+     "notes": [
+      "10.7 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1564.0,
+     "per_part": 23.38,
+     "unit": 39.02,
+     "material": 0.55,
+     "qty": 100,
+     "notes": [
+      "pattern for 32 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 16920.0,
+     "per_part": 2.7,
+     "unit": 171.9,
+     "material": 0.37,
+     "qty": 100,
+     "notes": [
+      "tool for 32 cm\u00b2 projected area, 33 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    }
+   },
+   "geometry": "c61a1adef0",
+   "route": "am_now",
+   "verdict": {
+    "route": "am_now",
+    "makeable_now_any": true,
+    "makeable_now_conventional": false,
+    "processes_now": [
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "cnc_milling",
+     "sand_casting",
+     "die_casting"
+    ]
+   },
+   "measures": {
+    "name": "block",
+    "n_tris": 236,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     80.0,
+     40.0,
+     20.0
+    ],
+    "area": 14051.09849604011,
+    "volume": 41153.14170355723,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 4.0,
+    "t_med": 8.0,
+    "t_cv": 0.7413,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.21666666666666667,
+    "turn_LD": 0.22437767214427748,
+    "turn_D": 89.1354287120858,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 20.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.7322050606070949,
+    "freeform": 0.0,
+    "removal": 0.35698216088191825,
+    "lathe": 0.0,
+    "verb_share": {
+     "box": 0.662,
+     "pocket": 0.338
+    }
+   },
+   "ranking": [
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.42
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6000003814697266,
+       "limit": 0.8,
+       "message": "wall 0.60 mm below 0.8 mm over about 612 mm\u00b2 (4.4% of the surface)",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 22% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6000003814697266,
+       "limit": 0.8,
+       "message": "wall 0.60 mm below 0.8 mm over about 612 mm\u00b2 (4.4% of the surface)",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6000003814697266,
+       "limit": 0.8,
+       "message": "wall 0.60 mm below 0.8 mm over about 612 mm\u00b2 (4.4% of the surface)",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 80.0,
+       "limit": 4.0,
+       "message": "80% of the surface sits on sections thicker than 4.0 mm (up to 80.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.45,
+         "verb": "box",
+         "line": 95,
+         "func": "two_pockets_thin_wall",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.284,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.266,
+         "verb": "pocket",
+         "line": 96,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=-(pocket + gap) / 2))",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "wall_uniformity",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.7413,
+       "limit": 0.5,
+       "message": "wall varies (CV 0.74)",
+       "trace": []
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5445195973963421,
+       "limit": 0.05,
+       "message": "54% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.627,
+         "verb": "box",
+         "line": 95,
+         "func": "two_pockets_thin_wall",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.186,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.186,
+         "verb": "pocket",
+         "line": 96,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=-(pocket + gap) / 2))",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6000003814697266,
+       "limit": 1.0,
+       "message": "wall 0.60 mm below 1.0 mm over about 612 mm\u00b2 (4.4% of the surface)",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 80.0,
+       "limit": 6.0,
+       "message": "76% of the surface sits on sections thicker than 6.0 mm (up to 80.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.473,
+         "verb": "box",
+         "line": 95,
+         "func": "two_pockets_thin_wall",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.268,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.259,
+         "verb": "pocket",
+         "line": 96,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=-(pocket + gap) / 2))",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5445195973963421,
+       "limit": 0.05,
+       "message": "54% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.627,
+         "verb": "box",
+         "line": 95,
+         "func": "two_pockets_thin_wall",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.186,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.186,
+         "verb": "pocket",
+         "line": 96,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=-(pocket + gap) / 2))",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6000003814697266,
+       "limit": 3.0,
+       "message": "wall 0.60 mm below 3.0 mm over about 653 mm\u00b2 (4.6% of the surface)",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5445195973963421,
+       "limit": 0.1,
+       "message": "54% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.627,
+         "verb": "box",
+         "line": 95,
+         "func": "two_pockets_thin_wall",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 40,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.186,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.186,
+         "verb": "pocket",
+         "line": 96,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=-(pocket + gap) / 2))",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6000003814697266,
+       "limit": 0.8,
+       "message": "wall 0.60 mm below 0.8 mm over about 612 mm\u00b2 (4.4% of the surface)",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "pocket",
+         "line": 97,
+         "func": "two_pockets_thin_wall",
+         "code": "s3d.pocket(b, s3d.rect(pocket, d - 8, r=3), 12, on=b.face(\"top\").move(x=(pocket + gap) / 2))  # DEFECT: min_wall",
+         "params": {
+          "pocket": 30,
+          "d": 40,
+          "gap": 0.6,
+          "w": 80,
+          "h": 20
+         },
+         "literals": [
+          8,
+          3,
+          12,
+          2,
+          8,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.19
+  }
+ ],
+ "calls": 4,
+ "seconds": 0.27
+}

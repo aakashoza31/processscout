@@ -1,0 +1,546 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "deep_small_hole",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "block",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "wire_edm": {
+     "tol_typical": 0.0114,
+     "tol_best": 0.0044,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.17,
+     "tol_best": 0.12,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.057,
+     "tol_best": 0.017,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.01,
+     "tol_best": 0.61,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 144.56,
+     "unit": 145.26,
+     "material": 2.12,
+     "qty": 100,
+     "notes": [
+      "122.1 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 2035.74,
+     "unit": 2035.74,
+     "material": 58.9,
+     "qty": 100,
+     "notes": [
+      "19.2 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 18.18,
+     "unit": 19.68,
+     "material": 2.12,
+     "qty": 100,
+     "notes": [
+      "12.8 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1532.0,
+     "per_part": 28.07,
+     "unit": 43.39,
+     "material": 2.93,
+     "qty": 100,
+     "notes": [
+      "pattern for 16 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
+   "geometry": "b3690576ad",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "wire_edm",
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "cnc_milling",
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "block",
+    "n_tris": 110,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     70.0,
+     40.0,
+     40.0
+    ],
+    "area": 14909.052150438943,
+    "volume": 111684.56428781373,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 19.443133256519346,
+    "t_med": 40.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.22666666666666666,
+    "turn_LD": 1.237992792130206,
+    "turn_D": 56.54314019030067,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 70.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.3745528661408753,
+    "freeform": 0.0,
+    "removal": 0.002816390287377457,
+    "lathe": 0.0,
+    "verb_share": {
+     "hole": 0.034,
+     "box": 0.966
+    }
+   },
+   "ranking": [
+    {
+     "process": "wire_edm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "hole_depth",
+       "severity": "hard",
+       "fixable": true,
+       "value": 26.0,
+       "limit": 5,
+       "message": "blind hole \u00d82.5 x 65 mm deep (L/D 26.0) is not a drilling job",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "hole",
+         "line": 105,
+         "func": "deep_small_hole",
+         "code": "s3d.hole(b, hole, on=s3d.Frame((0, 0, h)), depth=depth)  # DEFECT: hole_depth",
+         "params": {
+          "hole": 2.5,
+          "h": 70,
+          "depth": 65,
+          "w": 40,
+          "d": 40
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 23% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 70.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 70.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.915,
+         "verb": "box",
+         "line": 104,
+         "func": "deep_small_hole",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 40,
+          "h": 70
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.085,
+         "verb": "hole",
+         "line": 105,
+         "func": "deep_small_hole",
+         "code": "s3d.hole(b, hole, on=s3d.Frame((0, 0, h)), depth=depth)  # DEFECT: hole_depth",
+         "params": {
+          "hole": 2.5,
+          "h": 70,
+          "depth": 65,
+          "w": 40,
+          "d": 40
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.7853652956800619,
+       "limit": 0.05,
+       "message": "79% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.957,
+         "verb": "box",
+         "line": 104,
+         "func": "deep_small_hole",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 40,
+          "h": 70
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.043,
+         "verb": "hole",
+         "line": 105,
+         "func": "deep_small_hole",
+         "code": "s3d.hole(b, hole, on=s3d.Frame((0, 0, h)), depth=depth)  # DEFECT: hole_depth",
+         "params": {
+          "hole": 2.5,
+          "h": 70,
+          "depth": 65,
+          "w": 40,
+          "d": 40
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 70.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 70.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.915,
+         "verb": "box",
+         "line": 104,
+         "func": "deep_small_hole",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 40,
+          "h": 70
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.085,
+         "verb": "hole",
+         "line": 105,
+         "func": "deep_small_hole",
+         "code": "s3d.hole(b, hole, on=s3d.Frame((0, 0, h)), depth=depth)  # DEFECT: hole_depth",
+         "params": {
+          "hole": 2.5,
+          "h": 70,
+          "depth": 65,
+          "w": 40,
+          "d": 40
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.7853652956800619,
+       "limit": 0.05,
+       "message": "79% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.957,
+         "verb": "box",
+         "line": 104,
+         "func": "deep_small_hole",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 40,
+          "h": 70
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.043,
+         "verb": "hole",
+         "line": 105,
+         "func": "deep_small_hole",
+         "code": "s3d.hole(b, hole, on=s3d.Frame((0, 0, h)), depth=depth)  # DEFECT: hole_depth",
+         "params": {
+          "hole": 2.5,
+          "h": 70,
+          "depth": 65,
+          "w": 40,
+          "d": 40
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.7853652956800619,
+       "limit": 0.1,
+       "message": "79% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.957,
+         "verb": "box",
+         "line": 104,
+         "func": "deep_small_hole",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 40,
+          "h": 70
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.043,
+         "verb": "hole",
+         "line": 105,
+         "func": "deep_small_hole",
+         "code": "s3d.hole(b, hole, on=s3d.Frame((0, 0, h)), depth=depth)  # DEFECT: hole_depth",
+         "params": {
+          "hole": 2.5,
+          "h": 70,
+          "depth": 65,
+          "w": 40,
+          "d": 40
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.16
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.23
+}

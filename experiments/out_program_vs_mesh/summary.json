@@ -1,0 +1,50 @@
+{
+ "programs": 500,
+ "errors": 2,
+ "parts": 501,
+ "same_verdict": 484,
+ "same_top_process": 482,
+ "same_geometric_findings": 501,
+ "parts_with_detail_findings_program": 79,
+ "parts_with_detail_findings_mesh": 0,
+ "program_violations_traced_to_a_line": "3614/4135",
+ "verdict_changes": [
+  [
+   [
+    "am_now",
+    "conventional_as_is"
+   ],
+   16
+  ],
+  [
+   [
+    "after_edits",
+    "conventional_as_is"
+   ],
+   1
+  ]
+ ],
+ "top_changes": [
+  [
+   [
+    "fdm",
+    "cnc_milling"
+   ],
+   17
+  ],
+  [
+   [
+    "fdm",
+    "injection_molding"
+   ],
+   1
+  ],
+  [
+   [
+    "cnc_milling",
+    "wire_edm"
+   ],
+   1
+  ]
+ ]
+}

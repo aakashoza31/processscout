@@ -1,0 +1,822 @@
+{
+ "program": "/home/claude/ps_clone/validation/suite.py",
+ "entry": "diecast_housing_thick_defect",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "housing",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.062,
+     "tol_best": 0.022,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.16,
+     "tol_best": 0.76,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 225.0,
+     "per_part": 49.14,
+     "unit": 51.39,
+     "material": 9.48,
+     "qty": 100,
+     "notes": [
+      "31.7 min/part, 3 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1707.05,
+     "per_part": 27.36,
+     "unit": 44.43,
+     "material": 3.04,
+     "qty": 100,
+     "notes": [
+      "pattern for 104 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 27211.36,
+     "per_part": 4.74,
+     "unit": 276.85,
+     "material": 2.03,
+     "qty": 100,
+     "notes": [
+      "tool for 104 cm\u00b2 projected area, side action, 48 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 3181.3,
+     "unit": 3181.3,
+     "material": 53.87,
+     "qty": 100,
+     "notes": [
+      "30.7 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    }
+   },
+   "geometry": "e7a00d810c",
+   "route": "after_edits",
+   "verdict": {
+    "route": "after_edits",
+    "makeable_now_any": false,
+    "makeable_now_conventional": false,
+    "processes_now": [],
+    "processes_after_edits": [
+     "cnc_milling",
+     "sand_casting",
+     "die_casting",
+     "lpbf"
+    ]
+   },
+   "measures": {
+    "name": "housing",
+    "n_tris": 397,
+    "watertight": false,
+    "winding": false,
+    "bbox": [
+     120.0,
+     80.0,
+     40.0
+    ],
+    "area": 45281.22484815988,
+    "volume": 226743.06926707327,
+    "voids": 0,
+    "bodies": 28,
+    "t_min": 11.98856458931104,
+    "t_med": 12.000000862821668,
+    "t_cv": 1.0660160945792195e-07,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.05458585492884805,
+    "undercut_area": 2471.7143705622047,
+    "inaccessible": 0.054585854928848154,
+    "inaccessible_area": 2471.7143705622047,
+    "setups": [
+     "+X",
+     "-Z",
+     "+Z"
+    ],
+    "support_frac": 0.021488256927872824,
+    "build_dir": "-Z",
+    "axisym": 0.22,
+    "turn_LD": 0.2910536050471954,
+    "turn_D": 137.43172840451112,
+    "units_suspect": false,
+    "straight_frac": 0.9442173768083555,
+    "straight_t": 120.0,
+    "wire_through": false,
+    "wire_blocked_area": 1063.244258128738,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.8345734673482912,
+    "freeform": 0.0,
+    "removal": 0.40952325711699666,
+    "lathe": 0.0,
+    "verb_share": {
+     "shell": 0.368,
+     "extrude": 0.632
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.57
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.409
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.26931946514005867,
+       "limit": 0.8,
+       "message": "wall 0.27 mm below 0.8 mm over about 388 mm\u00b2 (0.9% of the surface)",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.054585854928848154,
+       "limit": 0.02,
+       "message": "2472 mm\u00b2 (5.5%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 22% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.26931946514005867,
+       "limit": 0.8,
+       "message": "wall 0.27 mm below 0.8 mm over about 388 mm\u00b2 (0.9% of the surface)",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.66,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.26931946514005867,
+       "limit": 0.8,
+       "message": "wall 0.27 mm below 0.8 mm over about 388 mm\u00b2 (0.9% of the surface)",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 78.38982226346171,
+       "limit": 4.0,
+       "message": "98% of the surface sits on sections thicker than 4.0 mm (up to 78.4 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.735,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        },
+        {
+         "call": 0,
+         "share": 0.265,
+         "verb": "extrude",
+         "line": 277,
+         "func": "diecast_housing_thick_defect",
+         "code": "hsg = s3d.extrude(\"housing\", s3d.rect(w, d, r=8), h, taper=draft)",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "h": 40,
+          "draft": 1.5
+         },
+         "literals": [
+          8,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.05458585492884805,
+       "limit": 0.01,
+       "message": "2472 mm\u00b2 (5.5%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.57,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.26931946514005867,
+       "limit": 1.0,
+       "message": "wall 0.27 mm below 1.0 mm over about 439 mm\u00b2 (1.0% of the surface)",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 78.38982226346171,
+       "limit": 6.0,
+       "message": "98% of the surface sits on sections thicker than 6.0 mm (up to 78.4 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.735,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        },
+        {
+         "call": 0,
+         "share": 0.265,
+         "verb": "extrude",
+         "line": 277,
+         "func": "diecast_housing_thick_defect",
+         "code": "hsg = s3d.extrude(\"housing\", s3d.rect(w, d, r=8), h, taper=draft)",
+         "params": {
+          "w": 120,
+          "d": 80,
+          "h": 40,
+          "draft": 1.5
+         },
+         "literals": [
+          8,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.05458585492884805,
+       "limit": 0.01,
+       "message": "2472 mm\u00b2 (5.5%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.26931946514005867,
+       "limit": 3.0,
+       "message": "wall 0.27 mm below 3.0 mm over about 1034 mm\u00b2 (2.3% of the surface)",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.05458585492884805,
+       "limit": 0.05,
+       "message": "2472 mm\u00b2 (5.5%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1063.244258128738,
+       "limit": 25.0,
+       "message": "1063 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.409,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.26931946514005867,
+       "limit": 0.8,
+       "message": "wall 0.27 mm below 0.8 mm over about 388 mm\u00b2 (0.9% of the surface)",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.409,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.26931946514005867,
+       "limit": 0.6,
+       "message": "wall 0.27 mm below 0.6 mm over about 233 mm\u00b2 (0.5% of the surface)",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.409,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.26931946514005867,
+       "limit": 0.4,
+       "message": "wall 0.27 mm below 0.4 mm over about 155 mm\u00b2 (0.3% of the surface)",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 278,
+         "func": "diecast_housing_thick_defect",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")  # DEFECT: max_wall",
+         "params": {
+          "wall": 12.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "seconds": 0.33
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.53
+}

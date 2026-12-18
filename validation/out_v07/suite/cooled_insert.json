@@ -1,0 +1,636 @@
+{
+ "program": "/home/claude/ps_clone/validation/suite.py",
+ "entry": "cooled_insert",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "insert",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "lpbf": {
+     "tol_typical": 0.15,
+     "tol_best": 0.1,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.055,
+     "tol_best": 0.015,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "wire_edm": {
+     "tol_typical": 0.011,
+     "tol_best": 0.004,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 0.95,
+     "tol_best": 0.55,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1895.71,
+     "unit": 1895.71,
+     "material": 51.88,
+     "qty": 100,
+     "notes": [
+      "17.8 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 17.44,
+     "unit": 18.94,
+     "material": 1.9,
+     "qty": 100,
+     "notes": [
+      "12.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 112.9,
+     "unit": 113.6,
+     "material": 1.9,
+     "qty": 100,
+     "notes": [
+      "95.1 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1545.93,
+     "per_part": 27.4,
+     "unit": 42.86,
+     "material": 2.58,
+     "qty": 100,
+     "notes": [
+      "pattern for 23 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
+   "geometry": "62670be5d1",
+   "route": "am_now",
+   "verdict": {
+    "route": "am_now",
+    "makeable_now_any": true,
+    "makeable_now_conventional": false,
+    "processes_now": [
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "cnc_milling",
+     "wire_edm",
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "insert",
+    "n_tris": 2318,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     50.0,
+     50.0,
+     40.0
+    ],
+    "area": 14242.437461046795,
+    "volume": 98382.69182452133,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 9.59458288331321,
+    "t_med": 40.0,
+    "t_cv": 0.37065,
+    "pull_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "undercut": 0.08476941344248641,
+    "undercut_area": 1207.3230695642321,
+    "inaccessible": 0.08476941344248645,
+    "inaccessible_area": 1207.3230695642321,
+    "setups": [
+     "+X",
+     "-X"
+    ],
+    "support_frac": 0.009630172043492974,
+    "build_dir": "-Z",
+    "axisym": 0.31666666666666665,
+    "turn_LD": 0.5659395621166657,
+    "turn_D": 70.67892523787584,
+    "units_suspect": false,
+    "straight_frac": 0.9085076720335503,
+    "straight_t": 50.0,
+    "wire_through": true,
+    "wire_blocked_area": 1207.3230695642321,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.34538572520890104,
+    "freeform": 0.0,
+    "removal": 0.01617308175478671,
+    "lathe": 0.0,
+    "verb_share": {
+     "cut": 0.091,
+     "box": 0.909
+    }
+   },
+   "ranking": [
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.47
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "wire_edm",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.08476941344248645,
+       "limit": 0.02,
+       "message": "1207 mm\u00b2 (8.5%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 32% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 50.0,
+       "limit": 4.0,
+       "message": "99% of the surface sits on sections thicker than 4.0 mm (up to 50.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.789,
+         "verb": "box",
+         "line": 210,
+         "func": "cooled_insert",
+         "code": "b = s3d.box(\"insert\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.211,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.632483249890566,
+       "limit": 0.05,
+       "message": "63% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.999,
+         "verb": "box",
+         "line": 210,
+         "func": "cooled_insert",
+         "code": "b = s3d.box(\"insert\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.001,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.08476941344248641,
+       "limit": 0.01,
+       "message": "1207 mm\u00b2 (8.5%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 50.0,
+       "limit": 6.0,
+       "message": "98% of the surface sits on sections thicker than 6.0 mm (up to 50.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.797,
+         "verb": "box",
+         "line": 210,
+         "func": "cooled_insert",
+         "code": "b = s3d.box(\"insert\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.203,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.632483249890566,
+       "limit": 0.05,
+       "message": "63% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.999,
+         "verb": "box",
+         "line": 210,
+         "func": "cooled_insert",
+         "code": "b = s3d.box(\"insert\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.001,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.08476941344248641,
+       "limit": 0.01,
+       "message": "1207 mm\u00b2 (8.5%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.5141161462851522,
+       "limit": 3.0,
+       "message": "wall 1.51 mm below 3.0 mm over about 95 mm\u00b2 (0.7% of the surface)",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6331846424901261,
+       "limit": 0.1,
+       "message": "63% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.998,
+         "verb": "box",
+         "line": 210,
+         "func": "cooled_insert",
+         "code": "b = s3d.box(\"insert\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 2,
+         "share": 0.002,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.08476941344248641,
+       "limit": 0.05,
+       "message": "1207 mm\u00b2 (8.5%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1207.3230695642321,
+       "limit": 25.0,
+       "message": "1207 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 212,
+         "func": "cooled_insert",
+         "code": "s3d.cut(b, s3d.sweep(\"cooling\", s3d.circle(ch), path))",
+         "params": {
+          "ch": 5,
+          "w": 50,
+          "d": 50,
+          "h": 40
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.47,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.47,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.47,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.6
+  }
+ ],
+ "calls": 4,
+ "seconds": 0.73
+}

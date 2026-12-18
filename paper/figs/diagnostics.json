@@ -33,6 +33,6 @@
   "verb": "extrude",
   "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft),  # DEFECT: min_wall",
   "share": 1.0,
-  "message": "wall 0.07 mm below 1.0 mm"
+  "message": "wall 0.01 mm below 1.0 mm"
  }
 ]

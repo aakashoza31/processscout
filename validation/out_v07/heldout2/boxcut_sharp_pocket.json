@@ -1,0 +1,494 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "boxcut_sharp_pocket",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "block",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.04,
+     "tol_best": 0.64,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 19.57,
+     "unit": 21.07,
+     "material": 3.73,
+     "qty": 100,
+     "notes": [
+      "12.7 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 2042.08,
+     "unit": 2042.08,
+     "material": 32.08,
+     "qty": 100,
+     "notes": [
+      "19.5 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1596.0,
+     "per_part": 25.39,
+     "unit": 41.35,
+     "material": 1.81,
+     "qty": 100,
+     "notes": [
+      "pattern for 48 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 17880.0,
+     "per_part": 3.73,
+     "unit": 182.53,
+     "material": 1.21,
+     "qty": 100,
+     "notes": [
+      "tool for 48 cm\u00b2 projected area, 41 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    }
+   },
+   "geometry": "ff4733ff28",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "cnc_milling",
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "sand_casting",
+     "die_casting"
+    ]
+   },
+   "measures": {
+    "name": "block",
+    "n_tris": 28,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     80.0,
+     60.0,
+     30.0
+    ],
+    "area": 19500.0,
+    "volume": 135000.0,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 15.0,
+    "t_med": 30.0,
+    "t_cv": 0.4942,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.33666666666666667,
+    "turn_LD": 0.3045376055094359,
+    "turn_D": 98.5100015803154,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 80.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.46153846153846156,
+    "freeform": 0.0,
+    "removal": 0.0625,
+    "lathe": 0.0,
+    "verb_share": {
+     "box": 0.892,
+     "cut": 0.108
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.42
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 34% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 80.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 80.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.784,
+         "verb": "box",
+         "line": 112,
+         "func": "boxcut_sharp_pocket",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.216,
+         "verb": "cut",
+         "line": 114,
+         "func": "boxcut_sharp_pocket",
+         "code": "s3d.cut(b, tool)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30,
+          "pw": 30,
+          "pd": 20,
+          "depth": 15
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5076923076923077,
+       "limit": 0.05,
+       "message": "51% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.848,
+         "verb": "box",
+         "line": 112,
+         "func": "boxcut_sharp_pocket",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.152,
+         "verb": "cut",
+         "line": 114,
+         "func": "boxcut_sharp_pocket",
+         "code": "s3d.cut(b, tool)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30,
+          "pw": 30,
+          "pd": 20,
+          "depth": 15
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 80.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 80.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.784,
+         "verb": "box",
+         "line": 112,
+         "func": "boxcut_sharp_pocket",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.216,
+         "verb": "cut",
+         "line": 114,
+         "func": "boxcut_sharp_pocket",
+         "code": "s3d.cut(b, tool)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30,
+          "pw": 30,
+          "pd": 20,
+          "depth": 15
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5076923076923077,
+       "limit": 0.05,
+       "message": "51% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.848,
+         "verb": "box",
+         "line": 112,
+         "func": "boxcut_sharp_pocket",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.152,
+         "verb": "cut",
+         "line": 114,
+         "func": "boxcut_sharp_pocket",
+         "code": "s3d.cut(b, tool)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30,
+          "pw": 30,
+          "pd": 20,
+          "depth": 15
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5076923076923077,
+       "limit": 0.1,
+       "message": "51% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.848,
+         "verb": "box",
+         "line": 112,
+         "func": "boxcut_sharp_pocket",
+         "code": "b = s3d.box(\"block\", w, d, h)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.152,
+         "verb": "cut",
+         "line": 114,
+         "func": "boxcut_sharp_pocket",
+         "code": "s3d.cut(b, tool)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "h": 30,
+          "pw": 30,
+          "pd": 20,
+          "depth": 15
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.06
+  }
+ ],
+ "calls": 5,
+ "seconds": 0.11
+}

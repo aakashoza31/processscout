@@ -1,0 +1,312 @@
+{
+ "program": "/home/claude/ps_clone/validation/suite.py",
+ "entry": "molded_lid",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "lid",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "injection_molding": {
+     "tol_typical": 0.16,
+     "tol_best": 0.11,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.056,
+     "tol_best": 0.016,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.42,
+     "tol_best": 0.27,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.21,
+     "tol_best": 0.11,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "injection_molding": {
+     "fixed": 5892.04,
+     "per_part": 0.26,
+     "unit": 59.18,
+     "material": 0.03,
+     "qty": 100,
+     "notes": [
+      "tool for 36 cm\u00b2 projected area, 16 s cycle"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 11.95,
+     "unit": 13.45,
+     "material": 0.19,
+     "qty": 100,
+     "notes": [
+      "9.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 10.83,
+     "unit": 10.83,
+     "material": 0.31,
+     "qty": 100,
+     "notes": [
+      "0.7 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 23.79,
+     "unit": 23.79,
+     "material": 1.79,
+     "qty": 100,
+     "notes": [
+      "0.6 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    }
+   },
+   "geometry": "b79c2d06fb",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "injection_molding",
+     "cnc_milling",
+     "fdm",
+     "sla"
+    ],
+    "processes_after_edits": []
+   },
+   "measures": {
+    "name": "lid",
+    "n_tris": 252,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     60.0,
+     60.0,
+     12.0
+    ],
+    "area": 11920.69722044657,
+    "volume": 10356.732675830866,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.7999989195509962,
+    "t_med": 1.8000001907348633,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "-Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "-Z",
+    "axisym": 0.48,
+    "turn_LD": 0.1505573113233756,
+    "turn_D": 79.70386754732698,
+    "units_suspect": false,
+    "straight_frac": 0.9410592799834121,
+    "straight_t": 60.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9653361140495176,
+    "freeform": 0.0,
+    "removal": 0.7602608176891004,
+    "lathe": 0.0,
+    "verb_share": {
+     "shell": 0.445,
+     "extrude": 0.555
+    }
+   },
+   "ranking": [
+    {
+     "process": "injection_molding",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.592
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.592,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 48% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.7999988464158567,
+       "limit": 3.0,
+       "message": "wall 1.80 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 173,
+         "func": "molded_lid",
+         "code": "s3d.shell(lid, wall, open=\"bottom\")",
+         "params": {
+          "wall": 1.8,
+          "h": 12,
+          "w": 60,
+          "d": 60,
+          "draft": 2.0
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.16
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.29
+}

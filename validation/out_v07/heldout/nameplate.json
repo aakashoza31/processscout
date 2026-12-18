@@ -1,0 +1,641 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout.py",
+ "entry": "nameplate",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "nameplate",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "laser_cutting": {
+     "tol_typical": 0.132,
+     "tol_best": 0.082,
+     "ra": [
+      3.2,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.066,
+     "tol_best": 0.026,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.62,
+     "tol_best": 0.47,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.31,
+     "tol_best": 0.21,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "injection_molding": {
+     "tol_typical": 0.26,
+     "tol_best": 0.21,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "laser_cutting": {
+     "fixed": 30.0,
+     "per_part": 3.19,
+     "unit": 3.49,
+     "material": 0.11,
+     "qty": 100,
+     "notes": [
+      "760 mm cut, 6 pierce(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 14.24,
+     "unit": 15.74,
+     "material": 0.19,
+     "qty": 100,
+     "notes": [
+      "11.2 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 21.93,
+     "unit": 21.93,
+     "material": 0.9,
+     "qty": 100,
+     "notes": [
+      "2.0 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 30.21,
+     "unit": 30.21,
+     "material": 5.18,
+     "qty": 100,
+     "notes": [
+      "0.8 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "injection_molding": {
+     "fixed": 6878.38,
+     "per_part": 0.68,
+     "unit": 69.47,
+     "material": 0.1,
+     "qty": 100,
+     "notes": [
+      "tool for 75 cm\u00b2 projected area, 42 s cycle"
+     ],
+     "priced_as": "ABS"
+    }
+   },
+   "geometry": "2e7c790429",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "laser_cutting",
+     "cnc_milling",
+     "fdm",
+     "sla"
+    ],
+    "processes_after_edits": [
+     "injection_molding"
+    ]
+   },
+   "measures": {
+    "name": "nameplate",
+    "n_tris": 758,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     160.0,
+     50.0,
+     4.0
+    ],
+    "area": 18068.075291261437,
+    "volume": 30054.09291403604,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 4.0,
+    "t_med": 4.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 7.072826315941014e-09,
+    "undercut_area": 0.0001277923583984375,
+    "inaccessible": 7.072826324616699e-09,
+    "inaccessible_area": 0.0001277923583984375,
+    "setups": [
+     "-X",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.21333333333333335,
+    "turn_LD": 0.02421758313532772,
+    "turn_D": 165.16924821308643,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 4.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
+    "prism": true,
+    "prism_t": 4.0,
+    "sheet_ratio": 0.8316904935793465,
+    "freeform": 0.0,
+    "removal": 0.06080959643637385,
+    "lathe": 0.0,
+    "verb_share": {
+     "hole": 0.006,
+     "extrude": 0.923,
+     "pocket": 0.072
+    }
+   },
+   "ranking": [
+    {
+     "process": "laser_cutting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.9
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 21% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 39.605021319241594,
+       "limit": 4.0,
+       "message": "10% of the surface sits on sections thicker than 4.0 mm (up to 39.6 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.503,
+         "verb": "pocket",
+         "line": 36,
+         "func": "nameplate",
+         "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
+         "params": {
+          "t": 4,
+          "w": 160,
+          "d": 50
+         },
+         "literals": [
+          30,
+          30
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.405,
+         "verb": "extrude",
+         "line": 35,
+         "func": "nameplate",
+         "code": "p = s3d.extrude(\"nameplate\", s3d.rect(w, d, r=5), t)",
+         "params": {
+          "w": 160,
+          "d": 50,
+          "t": 4
+         },
+         "literals": [
+          5,
+          5
+         ]
+        },
+        {
+         "call": 3,
+         "share": 0.092,
+         "verb": "hole",
+         "line": 37,
+         "func": "nameplate",
+         "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
+         "params": {
+          "w": 160,
+          "t": 4,
+          "d": 50
+         },
+         "literals": [
+          4,
+          2,
+          1,
+          0,
+          14,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.16830950642065357,
+       "limit": 0.05,
+       "message": "17% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.541,
+         "verb": "extrude",
+         "line": 35,
+         "func": "nameplate",
+         "code": "p = s3d.extrude(\"nameplate\", s3d.rect(w, d, r=5), t)",
+         "params": {
+          "w": 160,
+          "d": 50,
+          "t": 4
+         },
+         "literals": [
+          5,
+          5
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.426,
+         "verb": "pocket",
+         "line": 36,
+         "func": "nameplate",
+         "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
+         "params": {
+          "t": 4,
+          "w": 160,
+          "d": 50
+         },
+         "literals": [
+          30,
+          30
+         ]
+        },
+        {
+         "call": 3,
+         "share": 0.033,
+         "verb": "hole",
+         "line": 37,
+         "func": "nameplate",
+         "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
+         "params": {
+          "w": 160,
+          "t": 4,
+          "d": 50
+         },
+         "literals": [
+          4,
+          2,
+          1,
+          0,
+          14,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 39.605021319241594,
+       "limit": 6.0,
+       "message": "9% of the surface sits on sections thicker than 6.0 mm (up to 39.6 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.503,
+         "verb": "pocket",
+         "line": 36,
+         "func": "nameplate",
+         "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
+         "params": {
+          "t": 4,
+          "w": 160,
+          "d": 50
+         },
+         "literals": [
+          30,
+          30
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.414,
+         "verb": "extrude",
+         "line": 35,
+         "func": "nameplate",
+         "code": "p = s3d.extrude(\"nameplate\", s3d.rect(w, d, r=5), t)",
+         "params": {
+          "w": 160,
+          "d": 50,
+          "t": 4
+         },
+         "literals": [
+          5,
+          5
+         ]
+        },
+        {
+         "call": 3,
+         "share": 0.083,
+         "verb": "hole",
+         "line": 37,
+         "func": "nameplate",
+         "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
+         "params": {
+          "w": 160,
+          "t": 4,
+          "d": 50
+         },
+         "literals": [
+          4,
+          2,
+          1,
+          0,
+          14,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.16830950642065357,
+       "limit": 0.05,
+       "message": "17% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.541,
+         "verb": "extrude",
+         "line": 35,
+         "func": "nameplate",
+         "code": "p = s3d.extrude(\"nameplate\", s3d.rect(w, d, r=5), t)",
+         "params": {
+          "w": 160,
+          "d": 50,
+          "t": 4
+         },
+         "literals": [
+          5,
+          5
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.426,
+         "verb": "pocket",
+         "line": 36,
+         "func": "nameplate",
+         "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
+         "params": {
+          "t": 4,
+          "w": 160,
+          "d": 50
+         },
+         "literals": [
+          30,
+          30
+         ]
+        },
+        {
+         "call": 3,
+         "share": 0.033,
+         "verb": "hole",
+         "line": 37,
+         "func": "nameplate",
+         "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
+         "params": {
+          "w": 160,
+          "t": 4,
+          "d": 50
+         },
+         "literals": [
+          4,
+          2,
+          1,
+          0,
+          14,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.16830950642065357,
+       "limit": 0.1,
+       "message": "17% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.541,
+         "verb": "extrude",
+         "line": 35,
+         "func": "nameplate",
+         "code": "p = s3d.extrude(\"nameplate\", s3d.rect(w, d, r=5), t)",
+         "params": {
+          "w": 160,
+          "d": 50,
+          "t": 4
+         },
+         "literals": [
+          5,
+          5
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.426,
+         "verb": "pocket",
+         "line": 36,
+         "func": "nameplate",
+         "code": "s3d.pocket(p, s3d.text(\"CMU\", 30))",
+         "params": {
+          "t": 4,
+          "w": 160,
+          "d": 50
+         },
+         "literals": [
+          30,
+          30
+         ]
+        },
+        {
+         "call": 3,
+         "share": 0.033,
+         "verb": "hole",
+         "line": 37,
+         "func": "nameplate",
+         "code": "s3d.hole(p, 4, on=s3d.grid(2, 1, w - 14, 0))",
+         "params": {
+          "w": 160,
+          "t": 4,
+          "d": 50
+         },
+         "literals": [
+          4,
+          2,
+          1,
+          0,
+          14,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.9,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.38
+  }
+ ],
+ "calls": 5,
+ "seconds": 0.88
+}

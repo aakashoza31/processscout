@@ -5,8 +5,8 @@ __pycache__/
 build/
 dist/
 _programs/
-experiments/out_full/*/
-!experiments/out_full/results/
+experiments/archive_pre_v07/out_full/*/
+!experiments/archive_pre_v07/out_full/results/
 experiments/out_full/*.log
 experiments/out_full/*.flag
 paper/*.aux
@@ -15,3 +15,8 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.blg
+sand3d
+experiments/out_v07/*/
+!experiments/out_v07/results/
+experiments/out_v07/*.log
+experiments/out_v07/*.flag

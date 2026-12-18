@@ -1,0 +1,751 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout.py",
+ "entry": "clevis_hidden_groove_defect",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "clevis",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "lpbf": {
+     "tol_typical": 0.15,
+     "tol_best": 0.1,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.055,
+     "tol_best": 0.015,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 0.95,
+     "tol_best": 0.55,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1136.89,
+     "unit": 1136.89,
+     "material": 23.89,
+     "qty": 100,
+     "notes": [
+      "10.5 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 16.66,
+     "unit": 18.16,
+     "material": 1.18,
+     "qty": 100,
+     "notes": [
+      "12.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1536.89,
+     "per_part": 24.76,
+     "unit": 40.13,
+     "material": 1.19,
+     "qty": 100,
+     "notes": [
+      "pattern for 18 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
+   "geometry": "78097a142c",
+   "route": "am_now",
+   "verdict": {
+    "route": "am_now",
+    "makeable_now_any": true,
+    "makeable_now_conventional": false,
+    "processes_now": [
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "cnc_milling",
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "clevis",
+    "n_tris": 428,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     50.0,
+     40.0,
+     30.0
+    ],
+    "area": 10985.620095375016,
+    "volume": 45300.513917970005,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 10.370308405704591,
+    "t_med": 30.0,
+    "t_cv": 0.8053673167585287,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.08522076363567199,
+    "undercut_area": 936.2029335392426,
+    "inaccessible": 0.015357252621032602,
+    "inaccessible_area": 168.70894300336542,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.018749628072614023,
+    "build_dir": "+Z",
+    "axisym": 0.13333333333333333,
+    "turn_LD": 0.4687780134831595,
+    "turn_D": 63.99617545432884,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 40.0,
+    "wire_through": false,
+    "wire_blocked_area": 107.59684528336038,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.27490794647718114,
+    "freeform": 0.0,
+    "removal": 0.2449914347004999,
+    "lathe": 0.0,
+    "verb_share": {
+     "hole": 0.07,
+     "box": 0.727,
+     "cut": 0.015,
+     "pocket": 0.188
+    }
+   },
+   "ranking": [
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.47
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.015357252621032602,
+       "limit": 0.02,
+       "message": "169 mm\u00b2 (1.5%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 5,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 178,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.cut(c, groove)  # DEFECT: tool_access",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50,
+          "pin": 10
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 13% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 50.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 50.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.478,
+         "verb": "box",
+         "line": 174,
+         "func": "clevis_hidden_groove_defect",
+         "code": "c = s3d.box(\"clevis\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.37,
+         "verb": "pocket",
+         "line": 175,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.pocket(c, s3d.rect(gap, d + 2), 30, on=c.face(\"top\"))",
+         "params": {
+          "gap": 14,
+          "d": 30,
+          "w": 40,
+          "h": 50
+         },
+         "literals": [
+          2,
+          30,
+          2
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.142,
+         "verb": "hole",
+         "line": 176,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.hole(c, pin, on=c.face(\"+X\").move(y=h - 15))",
+         "params": {
+          "pin": 10,
+          "h": 50,
+          "w": 40,
+          "d": 30
+         },
+         "literals": [
+          15,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "wall_uniformity",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.8053673167585287,
+       "limit": 0.5,
+       "message": "wall varies (CV 0.81)",
+       "trace": []
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6369248113781851,
+       "limit": 0.05,
+       "message": "64% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.69,
+         "verb": "box",
+         "line": 174,
+         "func": "clevis_hidden_groove_defect",
+         "code": "c = s3d.box(\"clevis\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.295,
+         "verb": "pocket",
+         "line": 175,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.pocket(c, s3d.rect(gap, d + 2), 30, on=c.face(\"top\"))",
+         "params": {
+          "gap": 14,
+          "d": 30,
+          "w": 40,
+          "h": 50
+         },
+         "literals": [
+          2,
+          30,
+          2
+         ]
+        },
+        {
+         "call": 5,
+         "share": 0.015,
+         "verb": "cut",
+         "line": 178,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.cut(c, groove)  # DEFECT: tool_access",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50,
+          "pin": 10
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.08522076363567199,
+       "limit": 0.01,
+       "message": "936 mm\u00b2 (8.5%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.82,
+         "verb": "hole",
+         "line": 176,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.hole(c, pin, on=c.face(\"+X\").move(y=h - 15))",
+         "params": {
+          "pin": 10,
+          "h": 50,
+          "w": 40,
+          "d": 30
+         },
+         "literals": [
+          15,
+          15
+         ]
+        },
+        {
+         "call": 5,
+         "share": 0.18,
+         "verb": "cut",
+         "line": 178,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.cut(c, groove)  # DEFECT: tool_access",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50,
+          "pin": 10
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 50.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 50.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.479,
+         "verb": "box",
+         "line": 174,
+         "func": "clevis_hidden_groove_defect",
+         "code": "c = s3d.box(\"clevis\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.37,
+         "verb": "pocket",
+         "line": 175,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.pocket(c, s3d.rect(gap, d + 2), 30, on=c.face(\"top\"))",
+         "params": {
+          "gap": 14,
+          "d": 30,
+          "w": 40,
+          "h": 50
+         },
+         "literals": [
+          2,
+          30,
+          2
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.142,
+         "verb": "hole",
+         "line": 176,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.hole(c, pin, on=c.face(\"+X\").move(y=h - 15))",
+         "params": {
+          "pin": 10,
+          "h": 50,
+          "w": 40,
+          "d": 30
+         },
+         "literals": [
+          15,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6369248113781851,
+       "limit": 0.05,
+       "message": "64% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.69,
+         "verb": "box",
+         "line": 174,
+         "func": "clevis_hidden_groove_defect",
+         "code": "c = s3d.box(\"clevis\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.295,
+         "verb": "pocket",
+         "line": 175,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.pocket(c, s3d.rect(gap, d + 2), 30, on=c.face(\"top\"))",
+         "params": {
+          "gap": 14,
+          "d": 30,
+          "w": 40,
+          "h": 50
+         },
+         "literals": [
+          2,
+          30,
+          2
+         ]
+        },
+        {
+         "call": 5,
+         "share": 0.015,
+         "verb": "cut",
+         "line": 178,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.cut(c, groove)  # DEFECT: tool_access",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50,
+          "pin": 10
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.08522076363567199,
+       "limit": 0.01,
+       "message": "936 mm\u00b2 (8.5%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.82,
+         "verb": "hole",
+         "line": 176,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.hole(c, pin, on=c.face(\"+X\").move(y=h - 15))",
+         "params": {
+          "pin": 10,
+          "h": 50,
+          "w": 40,
+          "d": 30
+         },
+         "literals": [
+          15,
+          15
+         ]
+        },
+        {
+         "call": 5,
+         "share": 0.18,
+         "verb": "cut",
+         "line": 178,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.cut(c, groove)  # DEFECT: tool_access",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50,
+          "pin": 10
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.6369248113781851,
+       "limit": 0.1,
+       "message": "64% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.69,
+         "verb": "box",
+         "line": 174,
+         "func": "clevis_hidden_groove_defect",
+         "code": "c = s3d.box(\"clevis\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.295,
+         "verb": "pocket",
+         "line": 175,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.pocket(c, s3d.rect(gap, d + 2), 30, on=c.face(\"top\"))",
+         "params": {
+          "gap": 14,
+          "d": 30,
+          "w": 40,
+          "h": 50
+         },
+         "literals": [
+          2,
+          30,
+          2
+         ]
+        },
+        {
+         "call": 5,
+         "share": 0.015,
+         "verb": "cut",
+         "line": 178,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.cut(c, groove)  # DEFECT: tool_access",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50,
+          "pin": 10
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.08522076363567199,
+       "limit": 0.05,
+       "message": "936 mm\u00b2 (8.5%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.82,
+         "verb": "hole",
+         "line": 176,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.hole(c, pin, on=c.face(\"+X\").move(y=h - 15))",
+         "params": {
+          "pin": 10,
+          "h": 50,
+          "w": 40,
+          "d": 30
+         },
+         "literals": [
+          15,
+          15
+         ]
+        },
+        {
+         "call": 5,
+         "share": 0.18,
+         "verb": "cut",
+         "line": 178,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.cut(c, groove)  # DEFECT: tool_access",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50,
+          "pin": 10
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 107.59684528336038,
+       "limit": 25.0,
+       "message": "108 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 5,
+         "share": 1.0,
+         "verb": "cut",
+         "line": 178,
+         "func": "clevis_hidden_groove_defect",
+         "code": "s3d.cut(c, groove)  # DEFECT: tool_access",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 50,
+          "pin": 10
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.47,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.47,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.47,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.29
+  }
+ ],
+ "calls": 7,
+ "seconds": 0.41
+}

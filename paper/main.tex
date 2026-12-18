@@ -16,11 +16,11 @@
 \captionsetup{font=small,labelfont=bf}
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black}
 \newcommand{\cmd}[1]{\texttt{#1}}
+\input{numbers}   % every number below is \V{...}, written by experiments/paper_numbers.py
 
-\title{\textbf{ProcessScout: Manufacturability Screening for Programmatic CAD,\\with Findings Traced to Code}}
-\author{Aakash Shailesh Oza\\Department of Mechanical Engineering, Carnegie Mellon University\\
-\textit{[Co-authors to be confirmed]}}
-\date{Preprint draft, December 2026 \quad (ProcessScout v0.6.0)}
+\title{\textbf{ProcessScout: Manufacturability Screening for Programmatic CAD,\\with Findings Mapped to Candidate Code Lines}}
+\author{\textit{[Authors to be added]}}
+\date{Preprint draft, December 2026}
 
 \begin{document}
 \maketitle
@@ -28,24 +28,23 @@
 \begin{abstract}
 Language models now write 3D objects as code, and datasets such as Sand3D hold about 100{,}000
 objects as short Python programs, but whether these objects can be \emph{made} is rarely checked.
-We present \textbf{ProcessScout}, an open-source Python package that screens such parts for
-manufacturability. It builds a Sand3D program (or reads a STEP or mesh file), measures each part,
-checks it against rule packs for eleven processes, and reports a verdict, the processes that fit,
-the tolerance and surface finish each can hold, a first-order cost with the volume at which tooled
-processes win, and every problem it finds. For programs, each problem is traced to the line of code
-and the parameters that caused it; for STEP files, to the CAD faces. The package runs locally, with
-no AI model or network service; it was itself written with the help of an AI coding assistant, which
-we declare. We report validation in the style of a preregistered study, with each result marked
-calibrated, blind or not validated. On 36 hand-written parts the first-ranked process is acceptable
-for 22/22 development parts and 13/14 held-out parts (12/14 at the rule freeze); all 13 planted
-defects are found and the responsible line is ranked first for 12. Trying the traced parameter first
-reaches a one-parameter fix in 7.5 rebuilds on average against 14.5 for a blind order. We ran the
-whole Sand3D CAD dataset (24{,}495 programs) and Sand3D AutoMate (3{,}169 programs), about 32{,}000
-parts in all: 86\% of CAD parts are makeable as-is by a conventional process and 87\% of their problems
-are traced to a code line; on 300 random ABC meshes only 50\% are makeable as-is, with far more
-undercuts and unreachable faces. The
-central claim we cannot yet make is agreement with a manufacturing engineer: that blind check is
-prepared and frozen but not done, and we list it as the main open item.
+We present \textbf{ProcessScout}, an open-source Python package that screens such parts against
+design-guide rules for eleven manufacturing processes and maps each rule violation to
+\emph{candidate} source statements and parameters of the program that built the part. It builds a
+Sand3D program (or reads a STEP or mesh file), measures each part, and reports which processes can
+make it as drawn, which could after design edits, what blocks the others, and where in the code to
+look. It runs locally and contains no AI model. All results below come from one frozen version
+(v0.7.0). On \V{all.defects} planted defects in three suites, \V{all.detected} are found and the
+planted line is ranked first for \V{all.line1}; the planted parameter is listed for
+\V{all.plisted} of \V{all.pdefects} but ranked first for only \V{all.pfirst}, so the tool localizes
+statements far better than parameters. Sand3D's own face tags carry most of this signal: tags alone
+rank the line first for \V{abl.tags_only} of \V{abl.n}, against \V{abl.hybrid} for our hybrid of
+tags and a call record. Changing one parameter, with the part's size held, removes the planted
+violation for only \V{rep.all.fixable} of \V{rep.all.n} defects. Over the whole Sand3D CAD dataset
+(\V{cad.parts} parts) \V{cad.nowconv}\% of parts pass every implemented rule for some conventional
+process; this is a screening outcome under default rules, not a production sign-off. All validation
+parts, labels and planted defects were written by the AI assistant that also wrote the code; an
+independent check by a manufacturing engineer is preregistered but not done, and is the main open item.
 \end{abstract}
 
 \section{Introduction}
@@ -57,64 +56,72 @@ as a sequence of modelling operations rather than a mesh. Sand3D \citep{sand3d} 
 furthest for general objects: a Python library in which every part is built by calls such as
 \cmd{extrude}, \cmd{shell} and \cmd{hole}, released with about 100{,}000 programs.
 
-These corpora are judged by how their objects look. A generated bracket can match its reference and
-still be impossible to mould, too thin to cast, or contain a pocket no cutter can reach. Design for
-manufacturing (DfM) has a long history \citep{gupta1997survey,boothroyd2010dfma}, but its tools work
-on boundary representations and report problems as faces. For a program that is the wrong address:
-what a designer, or a model, can change is a line of code. If each face of the built part is known
-to come from a specific call, ``this wall is 0.5\,mm thick'' becomes ``\cmd{shell(e, wall)} on line
-12, with \cmd{wall=0.5}''. DfM then works like a linter.
+These corpora are mostly judged by how their objects look. A generated bracket can match its
+reference and still be impossible to mould, too thin to cast, or contain a pocket no cutter can
+reach. Design for manufacturing (DfM) has a long history \citep{gupta1997survey,boothroyd2010dfma},
+and commercial tools check CAD models against process rules \citep{dfmxpress}, but they report
+problems as faces of a solid. For a program, what a designer or a model can change is a statement
+or a number. If each face of the built part is known to come from a specific call, ``this wall is
+0.5\,mm thick'' can be addressed as ``\cmd{shell(e, wall)} on line 12, which reads \cmd{wall}''.
 
-This paper describes ProcessScout as \emph{software}: a complete, standalone tool that a person can
-install and run on their own parts, following the structure of OpenWAAM \citep{openwaam}. It is
-meant as a first screen, not a sign-off. We are explicit about what has and has not been validated
-(Section~\ref{sec:val}) and about what the tool can and cannot be used for
-(Section~\ref{sec:use}).
+ProcessScout does this. Its rule checks are deliberately simple and use published design-guide
+limits; the part we study most is the \emph{mapping} from a violation to candidate statements and
+parameters, which we measure separately for lines and for parameters. We describe ProcessScout as
+software, following OpenWAAM \citep{openwaam}, and we are explicit about what has not been
+validated (Section~\ref{sec:val}) and what the tool should not be used for (Section~\ref{sec:use}).
 
 \paragraph{Contributions.}
 \begin{enumerate}
 \setlength\itemsep{0pt}
-\item \textbf{ProcessScout}, a pip-installable package with a command-line tool, that gives each part
-  a manufacturing verdict and ranks eleven processes, with materials, tolerance and finish,
-  exact-detail checks (drill sizes, hole depth, threads, pocket corners) and a first-order cost model
+\item \textbf{ProcessScout}, a pip-installable package and command-line tool that screens Sand3D
+  programs, STEP files and meshes against rule packs for eleven processes, with materials, exact-detail
+  checks from the program's own numbers, capability ranges and a placeholder cost model
   (Sections~\ref{sec:overview}--\ref{sec:method}).
-\item \textbf{Tracing} of every finding to the responsible program line and parameters, using
-  Sand3D's face provenance tags and a record of each call, or to CAD faces for STEP input
+\item A \textbf{mapping} from each rule violation to candidate program lines and parameters, from
+  Sand3D's face provenance tags and a record of every call, or to B-rep faces for STEP input
   (Section~\ref{sec:trace}).
-\item A \textbf{validation table} in which every result is labelled blind, calibrated, partial or
-  not validated, with a preregistered blind expert check prepared but still open (Section~\ref{sec:val}).
-\item \textbf{Studies} on three datasets (Sand3D CAD and AutoMate, about 32{,}000 parts, and ABC) and on one-parameter repair, with all
-  outputs and scripts released (Section~\ref{sec:studies}).
+\item A \textbf{validation} that reports line and parameter localization separately, an ablation of the
+  mapping, a second held-out suite written after the rule freeze, a program-versus-mesh comparison, a
+  size-guarded one-parameter repair study and a dataset screen, all on one frozen version, with each
+  result labelled by how blind it is and a preregistered expert check still open (Sections~\ref{sec:val}--\ref{sec:studies}).
 \end{enumerate}
 
 \section{Related Work}
 
 \paragraph{Manufacturability analysis.} Gupta et al.\ \citep{gupta1997survey} survey rule-based and
 plan-based manufacturability analysis; Boothroyd and Dewhurst \citep{boothroyd2010dfma} established
-DfM and DfA as design-stage practice. Classical systems recognise features (holes, pockets,
-undercuts) in a B-rep, then check process rules. ProcessScout's geometric checks are deliberately
-simple measurements of the same kind (wall thickness, draft, undercut, tool access, overhang); its
-departures are that it reads the program's own numbers for exact details, and that it addresses
-findings to the program rather than to the geometry.
+DfM and DfA as design-stage practice. Classical and commercial systems, such as SOLIDWORKS DFMXpress
+\citep{dfmxpress}, recognise features in a B-rep and check process rules, reporting the faces that
+fail. ProcessScout's geometric checks are simple measurements of the same kind (wall thickness, draft,
+undercut, tool access, overhang). It differs in reading the program's own numbers for exact details
+and in addressing findings to the program.
 
 \paragraph{Programmatic CAD and code generation.} DeepCAD \citep{wu2021deepcad} and the Fusion 360
 Gallery \citep{willis2021fusion} represent models as sketch-and-extrude sequences; ABC
 \citep{koch2019abc} provides a million B-rep models. Recent work generates CAD code from text
 \citep{badagabettu2024query2cad}, refines it with visual feedback \citep{alrashedy2024cadcodeverify},
-or recovers it from point clouds \citep{rukhovich2024cadrecode}. These systems judge success by
-geometric or visual agreement. We are not aware of prior work that attaches manufacturing feedback
-to the lines of a CAD program.
+or recovers it from point clouds \citep{rukhovich2024cadrecode}.
+
+\paragraph{Manufacturability in generative CAD.} Several recent preprints bring manufacturing into
+CAD generation: MUSE benchmarks text-to-CAD generation for manufacturability, function and assembly
+\citep{muse2026}; a multi-agent system redesigns CAD for manufacturability while preserving intent
+\citep{welbeck2026dfmredesign}; AgentsCAD combines LLM agents with geometric feature recognition for
+FDM design for manufacturing \citep{george2026agentscad}; and CADSmith validates generated CAD
+programmatically inside a multi-agent loop \citep{barkley2026cadsmith}. ProcessScout is
+complementary: it is a deterministic, model-free checker that such systems could call, and its
+distinctive output is the mapping of each violation to candidate statements and parameters of the
+program. We do not compare against these systems here.
 
 \paragraph{Open engineering software built with AI assistance.} OpenWAAM \citep{openwaam} is an
-open-source framework for wire-arc additive manufacturing whose code was written with an AI coding
-assistant, while the released tool runs without one, and which reports each validation result with
-an explicit outcome label and preregistration. We follow the same model and reporting style.
+open-source framework for wire-arc additive manufacturing written with an AI coding assistant, while
+the released tool runs without one, and reports each validation result with an explicit outcome label
+and preregistration. We follow the same model and reporting style.
 
 \section{Software Overview}
 \label{sec:overview}
 
-ProcessScout is a Python package (about 2{,}600 lines, plus 580 lines of tests) with five data files
-in YAML that hold every limit, material, standard size, capability and rate, so that a shop can
+ProcessScout is a Python package (about 2{,}700 lines, plus \V{tests} automated tests) with five data
+files in YAML that hold every limit, material, standard size, capability and rate, so that a shop can
 replace them without touching code. Figure~\ref{fig:pipeline} shows the pipeline and
 Table~\ref{tab:modules} the modules.
 
@@ -127,10 +134,10 @@ Table~\ref{tab:modules} the modules.
 \node[box, right=of prog] (run) {Build with\\call recorder};
 \node[box, right=of run] (meas) {Measure\\part};
 \node[box, right=of meas] (rules) {11 process\\rule packs};
-\node[box, right=of rules] (rank) {Rank \&\\verdict};
+\node[box, right=of rules] (rank) {Verdict \&\\ranking};
 \node[box=gray!3, below=6mm of run] (tags) {Face tags,\\call log};
 \node[box=gray!3, below=6mm of meas] (mat) {Materials,\\standards};
-\node[box=orange!10, below=6mm of rules] (trace) {Trace to line,\\params / faces};
+\node[box=orange!10, below=6mm of rules] (trace) {Map to candidate\\lines, params / faces};
 \node[box=gray!3, below=6mm of rank] (cost) {Capability,\\cost};
 \node[box=green!8, right=of rank] (rep) {Text, JSON,\\HTML report};
 \draw[->] (prog) -- (run); \draw[->] (run) -- (meas); \draw[->] (meas) -- (rules);
@@ -139,8 +146,8 @@ Table~\ref{tab:modules} the modules.
 \draw[->] (rank) -- (rep); \draw[->] (trace) -| (rep); \draw[->] (cost) -| (rep);
 \end{tikzpicture}
 \caption{ProcessScout. A program is built once with every Sand3D call recorded (STEP and mesh files
-are read directly); each part is measured and checked against eleven rule packs; findings carry the
-faces that caused them, which are mapped back to calls and parameters, or to CAD faces.}
+are read directly); each part is measured and checked against eleven rule packs; violations carry
+the faces that caused them, which are mapped to candidate calls and parameters, or to CAD faces.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -153,33 +160,32 @@ Module & Role (and what it passes on)\\
 \cmd{runner} & Builds a Sand3D program in a fresh scene with a recorder on every call; returns parts (mesh, per-face call and tags) and the call log with numeric arguments.\\
 \cmd{geometry\_input} & Reads STEP (OpenCascade \citep{occt}; B-rep face index and surface type per triangle) and STL/OBJ/PLY/GLB meshes; simplifies meshes above 250k triangles.\\
 \cmd{measure} & Wall thickness, draft and undercut, tool access, overhang, voids, axisymmetry, prism and sheet tests (Section~\ref{sec:measure}).\\
-\cmd{rules} & Applicability gates and rules per process; verdict (route) and ranking.\\
+\cmd{rules} & Applicability gates and rules per process; verdict and ranking.\\
 \cmd{materials}, \cmd{features} & 22 material grades; exact-detail checks from the program's numbers.\\
-\cmd{capability}, \cmd{cost} & Tolerance and roughness per process; one-time and per-part cost; crossover volume.\\
-\cmd{trace} & Maps flagged faces to calls, lines and parameters (programs) or B-rep faces (STEP).\\
-\cmd{cli}, \cmd{html\_report}, \cmd{census} & \cmd{check}, \cmd{census}, \cmd{materials}, \cmd{rules} commands; the HTML report; dataset runs, one isolated subprocess per file.\\
+\cmd{capability}, \cmd{cost} & Tolerance and roughness ranges per process; placeholder one-time and per-part cost.\\
+\cmd{trace} & Maps flagged faces to candidate calls, lines and parameters (programs) or B-rep faces (STEP).\\
+\cmd{cli}, \cmd{html\_report}, \cmd{census} & \cmd{check}, \cmd{census}, \cmd{materials}, \cmd{rules} commands; the HTML report; dataset runs in isolated subprocesses.\\
 \bottomrule
 \end{tabularx}
-\caption{Modules of ProcessScout v0.6.0.}
+\caption{Modules of ProcessScout v0.7.0.}
 \label{tab:modules}
 \end{table}
 
 \paragraph{Use.} \cmd{processscout check part.py} prints, for each part, its size and mass, the
-verdict, the best processes with tolerance, finish and cost, and each problem with its line of code
-and parameters. Options set the material (\cmd{--material}), required tolerance and roughness
-(\cmd{--tolerance}, \cmd{--roughness}), batch size (\cmd{--qty}), units of a mesh (\cmd{--units}),
-and outputs (\cmd{--json}, \cmd{--html}). \cmd{processscout census} runs a folder or a Sand3D
-parquet file, each program in its own subprocess so that a crash or hang is recorded rather than
-fatal. \cmd{processscout rules --out shop.yaml} writes the default limits for editing, and
-\cmd{--config shop.yaml} applies them. The HTML report (Figure~\ref{fig:html}) is one
-self-contained file with a 3D view in which clicking a problem paints the faces it covers.
+processes that can make it now and after edits, the best processes with tolerance, finish and cost,
+and each violation with its candidate lines and parameters. Options set the material
+(\cmd{--material}), required tolerance and roughness, batch size (\cmd{--qty}), units of a mesh
+(\cmd{--units}), and outputs (\cmd{--json}, \cmd{--html}). \cmd{processscout census} runs a folder or
+a Sand3D parquet file, in worker subprocesses so that a crash or hang is recorded rather than fatal.
+\cmd{processscout rules --out shop.yaml} writes the default limits for editing, and
+\cmd{--config shop.yaml} applies them. The HTML report (Figure~\ref{fig:html}) is one self-contained
+file with a 3D view in which clicking a finding paints the faces it covers.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/html_report.png}
 \caption{HTML report for a held-out sand-cast flywheel with a planted 2\,mm web. The web is painted
-for the selected problem, which is traced to the \cmd{revolve} call on line 189 and its parameter
-\cmd{web\_t}.}
+for the selected finding, which is mapped to the \cmd{revolve} call that makes it.}
 \label{fig:html}
 \end{figure}
 
@@ -200,9 +206,11 @@ face's attribution on. Independently, Sand3D writes provenance tags on every fac
 Measurements use trimesh \citep{trimesh} with Embree ray casting \citep{wald2014embree}, in mm.
 \begin{itemize}
 \setlength\itemsep{0pt}
-\item \textbf{Wall thickness}: an inward ray from each of 800 area-weighted samples (one-ray shape
+\item \textbf{Wall thickness}: an inward ray from each of 2{,}000 area-weighted samples (one-ray shape
   diameter \citep{shapira2008sdf}), dropping grazing hits and samples within $\min(1\,\text{mm},
-  0.02\,s)$ of a sharp edge; we report the 5th percentile $t_{\min}$, the median and a robust spread.
+  0.02\,s)$ of a sharp edge. A minimum-wall rule fails if the 5th percentile is below the limit
+  \emph{or} if at least 3 samples covering at least 4\,mm$^2$ are below it, so that a small thin fin
+  is not hidden by a thick body.
 \item \textbf{Draft and undercut} for a two-part tool opening along each principal axis; the axis
   with the least undercut area is kept.
 \item \textbf{Tool access} along the six axis directions (line of sight; tool size ignored) and the
@@ -212,234 +220,309 @@ Measurements use trimesh \citep{trimesh} with Embree ray casting \citep{wald2014
   prism} and \textbf{sheet} tests, and a flag for sizes that look like inches read as mm.
 \end{itemize}
 Meshes above 250{,}000 triangles are simplified by quadric decimation \citep{garland1997qem} before
-measuring, and the report says so; the axisymmetry test uses a 50{,}000-triangle copy. No Sand3D part
-we have seen exceeds 12{,}000 triangles, so these limits only affect external meshes.
+measuring, and the report says so.
 
-\subsection{Rule packs, verdicts and ranking}
+\subsection{Rule packs and their sources}
 The eleven processes are CNC milling, turning, wire EDM, injection molding, die casting, sand
 casting, sheet metal, laser cutting, FDM, SLA and LPBF. Each has an applicability gate (material
-family; turning needs axisymmetry, laser cutting a prism, wire EDM a straight through-profile, sheet
-metal a sheet) and rules with design-guide limits (Appendix~\ref{app:th}). A violation is \emph{hard}
-(the process cannot make the part as it is) or \emph{soft} (extra cost or risk), and \emph{fixable}
-when an edit can remove it. The verdict of a part is \emph{makeable as-is} if a conventional process
-is feasible; \emph{after edits} if one becomes feasible once its fixable violations are removed;
-\emph{3D printing only}; \emph{check units}; or \emph{no route}. Processes are ranked by feasibility,
-then by a fit prior that encodes when a process is the natural choice rather than merely possible.
+family; turning needs axisymmetry or lathe features, laser cutting a prism, wire EDM a straight
+through-profile, sheet metal a sheet) and rules with limits (Appendix~\ref{app:th}). A violation is
+\emph{hard} (the process cannot make the part as drawn) or \emph{soft} (extra cost or risk), and
+\emph{fixable} when a design edit can remove it. A sealed internal cavity is hard for turning,
+molding, casting and sheet metal. \cmd{docs/RULE\_SOURCES.md} gives the source of every default:
+most come from public design guides \citep{hubscnc,protolabsim,dfmxpress}; the rest (seven rows of
+that table, and the hard cut-offs of some others) are our own judgement and are marked so. They are rules of thumb for screening, not a supplier's capability, and
+all can be overridden in YAML.
+
+\subsection{Verdicts}
+\label{sec:verdict}
+For each part ProcessScout reports the processes that pass every implemented rule as drawn
+(\emph{makeable now}), and those that would pass once their fixable violations are removed
+(\emph{after edits}), with two flags: makeable now by any process, and by a conventional
+(non-additive) process. The one-line verdict is: \emph{conventional as-is}; \emph{printable now,
+conventional after edits}; \emph{after edits}; \emph{3D printing only}; \emph{check units}; or
+\emph{no route}. ``Makeable'' always means \emph{no blocking problem was found under the implemented
+rules}; it is not a production sign-off. Processes are ranked by feasibility, then by a fit prior that
+encodes when a process is the natural choice rather than merely possible.
 
 \subsection{Materials, exact details, capability and cost}
-\textbf{Materials.} 22 grades with density, indicative price and the processes that use them; a
-grade, a Sand3D preset or a family can be given. A part with no material is judged with every family
-allowed (the most permissive limit), and the report adds the verdict for four common grades
-(aluminium 6061, mild steel, stainless 304, ABS).
-\textbf{Exact details} are read from the program's own numbers, not from the mesh: hole diameters
-against stock drill sizes, blind-hole depth against diameter (peck, deep-hole and maximum ratios),
-threads against ISO metric sizes, inside pocket corners against the cutter radius and depth they
-imply, and blind pockets for wire EDM.
-\textbf{Capability}: typical and best tolerance (growing with size) and roughness per process; a
-requirement the process cannot meet is flagged.
-\textbf{Cost}: a one-time cost (tooling, pattern, setups) plus a per-part cost (material and machine
-time) from simple models per process, and the volume at which a tooled process becomes cheaper. All
-rates are placeholders for ranking and crossovers, not quotes.
+\textbf{Materials.} 22 grades with density, indicative price and the processes that use them. A part
+with no material is judged with every family allowed (the most permissive limit), and the report adds
+the full verdict for four common grades. \textbf{Exact details} are read from the program's numbers,
+not from the mesh: hole diameters against stock drill sizes, blind-hole depth against diameter,
+threads against ISO metric sizes, inside pocket corners against the cutter they imply, and blind
+pockets for wire EDM. \textbf{Capability}: handbook tolerance and roughness ranges per process.
+\textbf{Cost}: a placeholder one-time plus per-part cost per process and the volume at which a tooled
+process becomes cheaper; these are for ranking only, not quotes, and are not validated.
 
-\subsection{Tracing findings to code or faces}
+\subsection{Mapping violations to candidate lines and parameters}
 \label{sec:trace}
-Every geometric rule returns the triangles it flagged. Each triangle is attributed to a call by its
-tags first (an edge edit; a named tool's faces to the boolean that used it; a cut's faces to the
-cutting edits; a maker's cap), with the geometric record breaking ties. For thickness, a wall is
-attributed to the \emph{later} of the two calls that made its sides. Calls are ranked by their share
-of flagged area, and for the top calls ProcessScout lists the parameters each reads, directly (first,
-in source order) or through one local variable. For STEP input, triangles carry their B-rep face
-index, so findings point to face numbers with surface type and, for cylinders, radius. Plain meshes
-have neither, and get verdicts without locations. Figure~\ref{fig:diag} shows four traced findings.
+Every geometric rule returns the triangles it flagged (for thickness, the pairs of faces each short
+ray joins). Each triangle is attributed to a call by its tags first (an edge edit; a named tool's
+faces to the boolean that used it; a cut's faces to the cutting edits; a maker's cap), with the call
+record breaking ties; for a wall, the \emph{later} of the two calls that made its sides is chosen.
+Calls are ranked by their share of the flagged surface area. For each ranked call ProcessScout lists
+the parameters it reads, directly (in source order) or through one local variable. An exact-detail
+finding is mapped to the call whose numbers it checked. We call the output \emph{candidates}: the
+ranking says where to look first, and the parameter list is not ordered by blame. For STEP input,
+findings point to B-rep face numbers with surface type; plain meshes get verdicts without locations.
+Figure~\ref{fig:diag} shows four mapped findings.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/diagnostics.pdf}
-\caption{Traced findings (flagged faces in red). Left to right: a side window in a molded enclosure
-(traced to the \cmd{pocket} call); a hidden slot under a pocket (\cmd{cut}); the glass seat groove
-in the door ring of Sand3D's washing-machine example (\cmd{seat}); die-cast fins tapered to a knife
-edge (\cmd{extrude} with \cmd{taper}).}
+\caption{Mapped findings (flagged faces in red). Left to right: a side window in a molded enclosure
+(mapped to the \cmd{pocket} call); a hidden slot under a pocket (\cmd{cut}); the glass seat groove
+in the door ring of Sand3D's washing-machine example; die-cast fins tapered to a knife edge
+(\cmd{extrude} with \cmd{taper}).}
 \label{fig:diag}
 \end{figure}
 
 \section{Verification}
 \label{sec:verif}
 Verification checks that the code computes what it is meant to; it says nothing about whether the
-rules are right. The 79 automated tests include: thickness, volume and draft of primitives with known
-answers (plates, shells, tapered blocks, cylinders); STEP and STL files generated with known size,
-volume and wall (0.40\,mm measured for a 0.40\,mm wall); each exact-detail check on parts built to
-pass and fail it; capability levels, cost falling with quantity and the crossover volume; configuration loading and rejection of unknown
-keys; the census on folders and parquet files; and \textbf{determinism}: results and the order of
-traced parameters must be identical under three Python hash seeds. That test exists because two
-hash-order bugs were found during this work: one changed the top process of 42 of 1{,}142 census
-parts, the other the order of traced parameters in the repair study. Both were fixed before the
-results below.
+rules are right. The \V{tests} automated tests include: thickness, volume and draft of primitives
+with known answers; a thin fin on a thick block, caught by the local thin-region check; a sealed
+cavity blocking turning and molding; STEP and STL files with known size, volume and wall; each
+exact-detail check on parts built to pass and fail it; capability levels and cost falling with
+quantity; configuration loading; the census on folders and on parquet files (including one with an
+empty entry column, a bug found in v0.6.0); and \textbf{determinism}: results and the order of mapped
+parameters must be identical under three Python hash seeds.
 
 \section{Validation}
 \label{sec:val}
 
-Table~\ref{tab:val} lists every validation result. \emph{Calibrated} means the rules were developed
-on those cases; \emph{blind} means the rules were frozen (a git commit) before the cases were scored.
-The development (22) and held-out (14) parts were written by the author for a stated process, with
-the processes an engineer would also accept; 13 \emph{defect} programs repeat a design with one
-planted defect on a marked line.
+\paragraph{Setup and who wrote what.} Three suites of Sand3D programs were written for this work, each
+part for a stated process, with the processes judged acceptable alongside it. \emph{Development} (22
+parts, 8 planted defects) was used to build the rules. \emph{Held-out} (14 parts, 5 defects) was
+frozen before v0.6.0 was scored, but has been seen while preparing v0.7.0, so its v0.7.0 numbers are
+not blind. \emph{Held-out 2} (4 parts, 9 defects) was written after the v0.7.0 rule freeze (git commit
+\cmd{5a422a33}), with its labels committed before the first run; it targets the mapping with harder
+cases (a shell made inside a helper function, fins made in a loop, two features sharing a parameter,
+a pocket made by a boolean cut, a sealed cavity, a two-part program). Each defect repeats a design with
+one planted problem on a marked line. \textbf{All parts, labels and defects were written by the AI
+assistant that wrote ProcessScout}; held-out 2 is blind to the code, not to its author. Results are in
+Tables~\ref{tab:val} and~\ref{tab:loc}.
 
 \begin{table}[t]
 \centering\small
-\begin{tabularx}{\linewidth}{@{}p{3.1cm}p{3.3cm}Xl@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}Xl@{}}
 \toprule
-Check & Cases & Result & Status\\
+Check & Cases & Result (v0.7.0) & Status\\
 \midrule
-Ranking, development & 22 parts & first-ranked process acceptable 22/22 & calibrated\\
-Ranking, held-out & 14 parts after the freeze & 12/14 at the freeze; 13/14 after one later fix (threaded stud); the miss is an author labelling error & partial\\
-Defects, development & 8 planted defects & found 8/8; responsible line first 7/8 & calibrated\\
-Defects, held-out & 5 planted defects & found 5/5; responsible line first 5/5 & blind\\
+Ranking, development & \V{dev.parts} parts & first-ranked process acceptable \V{dev.top1}/\V{dev.parts} & calibrated\\
+Ranking, held-out & \V{ho.parts} parts & \V{ho.top1}/\V{ho.parts} (12/14 when first frozen, v0.6.0) & seen\\
+Ranking, held-out 2 & \V{hot.parts} parts & \V{hot.top1}/\V{hot.parts} & blind to code\\
+Defects found & \V{dev.defects} / \V{ho.defects} / \V{hot.defects} planted & \V{dev.detected} / \V{ho.detected} / \V{hot.detected} & cal.\ / seen / blind\\
+Line and parameter mapping & same & Table~\ref{tab:loc} & cal.\ / seen / blind\\
+Program vs.\ mesh & \V{pvm.programs} random Sand3D programs & same verdict for \V{pvm.sameverdict} of \V{pvm.parts} parts (Section~\ref{sec:pvm}) & comparison\\
 Determinism & 3 hash seeds & identical results and parameter order & pass\\
-Dataset coverage & 27{,}664 Sand3D programs (CAD, AutoMate) & 27{,}654 built and checked; 87\% of CAD problems traced to a line & coverage only\\
-Mesh coverage & 300 ABC meshes & 300/300 checked on a 4\,GB laptop & coverage only\\
-Expert agreement & 50 random Sand3D parts & sheet and frozen key ready; not done & \textbf{open}\\
-Tolerance, finish & handbook ranges & not compared with shop data & not validated\\
-Cost & placeholder rates & not compared with quotes & not validated\\
+Dataset screen & \V{sand.programs} Sand3D programs, 300 ABC meshes & runs at scale (Section~\ref{sec:data}) & coverage only\\
+Expert agreement & 50 random Sand3D parts & preregistered (v2), not done & \textbf{open}\\
+Tolerance, finish, cost & handbook / placeholder & not compared with shop data or quotes & not validated\\
 \bottomrule
 \end{tabularx}
-\caption{Validation. Only the held-out defects are fully blind. Coverage rows say the tool runs at
-scale, not that its verdicts are right.}
+\caption{Validation on one frozen version. ``Calibrated'': the rules were developed on these cases.
+``Seen'': frozen for an earlier version, but seen before this one. ``Blind to code'': written after the
+freeze; labels by the same AI author. Coverage rows show the tool runs at scale, not that it is right.}
 \label{tab:val}
 \end{table}
 
-\paragraph{Ranking.} Of the held-out misses at the freeze, the \emph{threaded stud} is a helix, so it
-failed the axisymmetry test; a later fix treats \cmd{thread} and \cmd{knurl} as lathe features read
-from the program, and we report it as post hoc. The \emph{ribbed housing} ranks FDM first because
-molding has a hard undercut; on inspection the ribs were drafted the wrong way for the core, so the
-verdict is right and the label is our error. Without the features read from the program, held-out
-ranking drops to 12/14 (the threaded stud again), and development stays 22/22.
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & & planted line & planted line & planted parameter\\
+Suite & defects & found & first & in top 3 & listed / first\\
+\midrule
+Development & \V{dev.defects} & \V{dev.detected} & \V{dev.line1} & \V{dev.line3} & \V{dev.plisted} / \V{dev.pfirst} of \V{dev.pdefects}\\
+Held-out & \V{ho.defects} & \V{ho.detected} & \V{ho.line1} & \V{ho.line3} & \V{ho.plisted} / \V{ho.pfirst} of \V{ho.pdefects}\\
+Held-out 2 & \V{hot.defects} & \V{hot.detected} & \V{hot.line1} & \V{hot.line3} & \V{hot.plisted} / \V{hot.pfirst} of \V{hot.pdefects}\\
+\midrule
+All & \V{all.defects} & \V{all.detected} & \V{all.line1} & \V{all.line3} & \V{all.plisted} / \V{all.pfirst} of \V{all.pdefects}\\
+\bottomrule
+\end{tabular}
+\caption{Localization of planted defects. Lines are ranked by flagged area; the parameter columns count
+only defects planted through a parameter of the entry function. A miss in detection is also a miss
+in localization.}
+\label{tab:loc}
+\end{table}
 
-\paragraph{Tracing.} The responsible line is ranked first for 12 of 13 defects. Sand3D's tags carry
-most of the signal: tags alone give 12/13, the geometric record alone 9/13. The three extra misses
-are fins or ribs built as separate solids and fused with \cmd{join}, which the geometric record
-attributes to the \cmd{join}. The one miss of the full method is a hidden slot attributed to the
-\cmd{cut} that applies the tool, on the line after the tool is defined.
+\paragraph{Ranking.} The threaded stud of the held-out suite is a helix, which fails the axisymmetry
+test; since v0.6.0, \cmd{thread} and \cmd{knurl} calls are read from the program as lathe features,
+a fix made after the held-out suite was seen. The ribbed housing's ribs taper to about 0.47\,mm, so
+in v0.7.0 no process passes as drawn and injection molding is ranked first among the after-edits
+processes, which matches its label; we count it as a match but note that the part is reported as not
+makeable now. Without the features read from the program, the held-out score drops by one (the
+threaded stud), as does a geometry-only ranking.
 
-\paragraph{The open item: an independent check.} All labels above are the author's. The held-out
-split guards against tuning, not against the author's own view of what is makeable. We have prepared
-a blind check: 50 random single-part programs from the Sand3D-CAD validation split, rendered with
-sizes but without ProcessScout's output, with a sheet for a manufacturing engineer to name the
-process, and ProcessScout's answers frozen beforehand (key file SHA-256 starting
-\cmd{0f9a270bd352de47}, plan in \cmd{PREREGISTRATION.md}). It has not been done. One copy of the sheet
-was filled by a general-purpose AI model; we keep it as an AI rater and do not count it as
-validation. Until the expert check is done, ProcessScout's verdicts should be read as a first screen.
+\paragraph{Lines versus parameters.} The planted line is found well, the planted parameter poorly.
+Parameters of a call are listed in source order, not ranked by blame, so the planted one is often
+listed but rarely first (\V{all.pfirst} of \V{all.pdefects}); when the parameter is passed into a
+helper function, as in held-out 2, it is not listed at all. The main line misses are: a hidden slot
+attributed to the \cmd{cut} on the line after the tool is defined (development); a side hole in a
+molded part whose undercut faces are attributed to the \cmd{shell} on the line before the \cmd{cut}
+(held-out 2); and a sealed cavity, which is detected but has no outer faces to map. A pocket made by a
+boolean cut with a box tool, rather than by \cmd{pocket}, has no corner check and is missed, a known gap.
+
+\paragraph{Ablation of the mapping.} Over the \V{abl.n} defects, ranking calls by Sand3D's tags alone
+puts the planted line first for \V{abl.tags_only}, the call record alone for \V{abl.geometry_only},
+and our hybrid for \V{abl.hybrid}. The hybrid's one loss to tags alone is the molded side hole above.
+Most of the signal therefore comes from Sand3D's provenance tags; the call record mainly supplies the
+parameters and the calls whose numbers the exact-detail checks read. Excluding samples near sharp edges
+from the thickness measure changes little: clean parts with a min-wall finding on their intended process
+number \V{edge.with} of \V{edge.n} with the exclusion and \V{edge.without} without it.
+
+\paragraph{The open item: an independent check.} The held-out suites guard against tuning, not
+against the author's own view of what is makeable, and here the author is an AI model. A first
+protocol (50 random single-part programs from the Sand3D-CAD validation split, images with sizes, a
+frozen key for v0.1.1) was prepared but not run; one sheet was filled by a general-purpose AI model,
+which we do not count as validation. After an external review we preregistered a second protocol for
+v0.7.0 (\cmd{PREREGISTRATION\_v2.md}; key SHA-256 starting \cmd{\V{key.sha}}): an interactive 3D view,
+a stated material and quantity, separate questions for ``makeable by any process'' and ``by a
+conventional process'', and the false-feasible rate as the main metric. It has not been run. Until it
+is, ProcessScout's verdicts should be read as a first screen.
 
 \section{Studies}
 \label{sec:studies}
 
-\subsection{One-parameter repair}
-Can a defect be removed by changing one number, and does tracing help find it? For each defect we
-rebuilt the program with each numeric parameter scaled by $\{0.25, 0.5, 0.75, 1.25, 1.5, 2, 3, 4\}$,
-counting a fix when the planted problem disappears \emph{and} the intended process becomes feasible.
-We compare trying the traced parameters first with the expected cost over all orderings.
+\subsection{Program versus mesh}
+\label{sec:pvm}
+What does the program add over the geometry? We drew \V{pvm.programs} random programs from the
+Sand3D-CAD validation split and checked each part twice with the same material: from the program, and
+from the exported STL alone. \V{pvm.errors} programs failed to build. The geometric findings agreed for
+\V{pvm.samegeo} of \V{pvm.parts} parts, as they should, since both read the same triangles. The
+program added exact-detail findings for \V{pvm.detailprog} parts (none on meshes), lathe features, and
+a mapping to a code line for \V{pvm.traced} violations. The verdict differed for
+\V{pvm.diffverdict} parts and the top process for \V{pvm.difftop}. For \V{pvm.diffcorner} of the
+\V{pvm.diffverdict}, the reason is a sharp inside pocket corner that only the program reveals (the
+corner check reads the pocket's numbers), which blocks milling; \V{pvm.amnowtoasis} of these move from
+``conventional as-is'' on the mesh to ``printable now, conventional after edits'' from the program.
 
-Eight of 13 defects can be fixed by one parameter. On those, the traced order needs 7.5 rebuilds on
-average against 14.5 for a blind order (1.9$\times$ fewer; Figure~\ref{fig:repair}). The gain is
-largest when the traced call reads the culpable parameter directly (a die-cast housing's \cmd{wall}:
-1 rebuild against 17). It reverses in two cases: the flywheel, whose trace lists the web thickness
-third, and the clevis, whose trace lists two parameters that cannot fix it before the two that can. Five defects
-resist any single parameter: two are missing drafts (the call has no \cmd{taper} argument to scale),
-one is a side window whose existence is the problem, and in two another hard violation blocks the
-process. These need an edit to the code, not to a number.
+\subsection{One-parameter violation removal}
+For each planted defect we changed one numeric parameter of the entry function by a factor in
+the set \{\V{rep.factors}\} and rebuilt. A change counts only if the planted rule is gone, the intended
+process has no hard violation, and the part keeps its size: each bounding-box dimension within
+$\pm\V{rep.box}\%$ and the volume between half and double (so a ``fix'' that shrinks the whole part is
+rejected, while thickening a thin shell is allowed). This is \emph{rule-violation removal}, not
+engineering repair: function and strength are not checked, and the guard limits are our judgement.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figs/repair.pdf}
-\caption{Rebuilds to the first fix, for the 8 defects that some single parameter can fix.}
-\label{fig:repair}
-\end{figure}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & removable by & by the & rebuilds, mapped & planted parameter\\
+Suite & defects & one parameter & planted one & first / blind & first in mapping\\
+\midrule
+Development & \V{rep.dev.n} & \V{rep.dev.fixable} & \V{rep.dev.ontarget} & \V{rep.dev.traced} / \V{rep.dev.blind} & \V{rep.dev.pfirst} of \V{rep.dev.eligible}\\
+Held-out & \V{rep.ho.n} & \V{rep.ho.fixable} & \V{rep.ho.ontarget} & \V{rep.ho.traced} / \V{rep.ho.blind} & \V{rep.ho.pfirst} of \V{rep.ho.eligible}\\
+Held-out 2 & \V{rep.hot.n} & \V{rep.hot.fixable} & \V{rep.hot.ontarget} & \V{rep.hot.traced} / \V{rep.hot.blind} & \V{rep.hot.pfirst} of \V{rep.hot.eligible}\\
+\bottomrule
+\end{tabular}
+\caption{One-parameter violation removal with a size guard. ``Blind'' is the expected number of
+rebuilds over all orders of the parameters; ``mapped first'' tries the mapped parameters first.
+Means are over the removable defects only.}
+\label{tab:repair}
+\end{table}
 
-\subsection{Three datasets: Sand3D CAD, Sand3D AutoMate and ABC}
-We ran the census on the whole Sand3D CAD dataset (24{,}495 programs: the 1{,}132-program validation
-split and the 23{,}363-program training split, from the zero-to-cad and cadfs sources), on Sand3D
-AutoMate (2{,}297 single-part and 872 assembly programs, 7{,}188 parts), and on 300 meshes drawn at
-random with a fixed seed from 11{,}481 ABC \citep{koch2019abc} meshes. Running 25 programs per worker
-process, two cores checked about 6{,}300 Sand3D programs an hour (4.5 hours for the training split and
-AutoMate). Ten programs fail to build, all inside Sand3D itself. All 300 ABC meshes were checked on a
-4-core, 4\,GB laptop; 15 were simplified first. The validation split was run with v0.3.0 and the rest
-with v0.5.3--0.5.4; no change between these versions alters a Sand3D verdict, and the two CAD splits
-agree (makeable as-is 87.0\% and 85.7\%).
+Table~\ref{tab:repair} gives the result. Only \V{rep.all.fixable} of \V{rep.all.n} defects can be
+removed by one parameter within the size guard (an undetected defect counts as not removable). The
+others need a change to the code rather than a number (a missing draft, where the call has no
+\cmd{taper} argument to scale; a window or cavity whose existence is the problem), or every one-number
+change leaves another hard violation or breaks the size guard. Where a removal exists, trying the
+mapped parameters first takes \V{rep.all.traced} rebuilds on average against \V{rep.all.blind} for a
+blind order, but this rests on very few cases and is worse than blind for the shell made in a helper
+function, whose wall parameter is not mapped. An earlier version of this study, without a size guard, reported more ``fixes''; some
+of them shrank or filled in the whole part, which is why the guard was added.
+
+\subsection{Dataset screen: Sand3D CAD, Sand3D AutoMate and ABC}
+\label{sec:data}
+We ran v0.7.0 over the whole Sand3D CAD dataset (\V{cad.programs} programs, validation and training
+splits), over Sand3D AutoMate (\V{am.programs} single-part and assembly programs), and over 300 meshes
+drawn at random with a fixed seed from 11{,}481 ABC \citep{koch2019abc} meshes. No material is
+declared in these sets, so every material family is allowed, which makes the screen optimistic; ABC
+units are not stated and are read as mm. A Sand3D program took \V{cad.secs}\,s on average, with two worker
+processes on two cores; one ABC mesh (189{,}000 triangles) ran out of memory with two workers and
+was re-run alone. \V{sand.failed} Sand3D programs failed to build, all inside Sand3D.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/datasets.pdf}
-\caption{Verdict and best process for the whole Sand3D CAD dataset, Sand3D AutoMate, and a random ABC
-sample, with the same rules. No materials are declared, so every material family is allowed.}
+\caption{Screening outcomes under the default rules (v0.7.0) for Sand3D CAD, Sand3D AutoMate and a
+random ABC sample. No materials are declared, so every material family is allowed.}
 \label{fig:datasets}
 \end{figure}
 
-Figure~\ref{fig:datasets} compares them. Sand3D CAD parts are mostly makeable as-is (86\%), by
-milling (33\%), sheet metal (24\%), turning (16\%) or laser cutting (12\%). AutoMate parts are
-similar (83\% as-is) but more often turned (22\%) or laser cut (23\%): pins, shafts and plates of
-assembly fixtures. ABC parts are harder: 50\% as-is and 44\% after edits; 72\% have a mold-locking
-undercut (Sand3D CAD 25\%) and 63\% have faces no cutter reaches along an axis (Sand3D CAD 14\%), so
-FDM is the best process for 27\% (Sand3D CAD 9\%). We read this as the expected direction (ABC holds
-real, often complex mechanical CAD) rather than as accuracy. Problems are traced to a code line for
-87\% of CAD and 75\% of AutoMate violations; AutoMate assemblies build parts through more layers of
-helper functions, which the one-step parameter lookup does not follow. Across Sand3D CAD, the
-exact-detail checks found 1{,}805 parts with inside pocket corners a cutter cannot make (or only with a
-long-reach tool), 879 with a hole diameter that is not a stock drill size, and 1{,}188 with a deep
-blind hole.
-Three caveats apply: neither set declares materials, which makes both optimistic; ABC units are not
-stated (we read them as mm, and 4\% are flagged as possible inches); and exact-detail checks need a
-program, so they do not run on ABC.
+Figure~\ref{fig:datasets} and \cmd{experiments/out\_v07/report.md} give the outcomes. For Sand3D CAD,
+\V{cad.nowconv}\% of parts pass every implemented rule for some conventional process as drawn and
+\V{cad.nowany}\% for some process including 3D printing; the most common best processes are milling
+(\V{cad.top.cnc_milling}\%), sheet metal (\V{cad.top.sheet_metal}\%), laser cutting
+(\V{cad.top.laser_cutting}\%) and turning (\V{cad.top.turning}\%). AutoMate parts are similar
+(\V{am.nowconv}\% conventional now). The ABC sample is harder: \V{abc.nowconv}\% conventional now;
+\V{abc.undercut}\% have a mold-locking undercut (Sand3D CAD \V{cad.undercut}\%) and \V{abc.unreachable}\%
+have faces no cutter reaches along an axis (Sand3D CAD \V{cad.unreachable}\%). We read this as the
+expected direction, since ABC holds real and often complex mechanical CAD, not as accuracy.
+\V{cad.traced}\% of Sand3D CAD violations are mapped to a code line (AutoMate \V{am.traced}\%;
+its assemblies build parts through more helper functions). Across Sand3D CAD, the exact-detail checks
+flag \V{cad.det.corner} parts with an inside pocket corner a cutter cannot make or reach easily,
+\V{cad.det.drill} with a non-stock drill size and \V{cad.det.deephole} with a deep blind hole (each
+counted once per part, on any process). These are screening outcomes under default rules; none has
+been checked by a person.
 
 \section{What ProcessScout Can and Cannot Be Used For}
 \label{sec:use}
-\textbf{Can:} a first screen of many CAD programs or files (which process fits, what blocks the
-others, which line or face to change); comparing datasets or generators by how makeable their parts
-are; ranking processes and seeing roughly where tooled processes become cheaper with volume; and
-feedback that a code-writing model can act on.
+\textbf{Can:} a first screen of many CAD programs or files (which processes pass the implemented rules,
+what blocks the others, which statement or face to look at first); comparing datasets or generators
+under the same rules; and feedback that a code-writing model can act on, with the caveat that the
+parameter to change is often not the first one listed.
 
 \textbf{Cannot (yet):} signing off a part for production, quoting, or replacing a manufacturing
-engineer's review; tolerance stack-ups, GD\&T, or simulation of any process; repairing parts; trusting
-its verdicts as expert-level before the open check is done.
+engineer's review; tolerance stack-ups, GD\&T, or simulation of any process; repairing parts; or being
+trusted as expert-level before the open check is done.
 
 \section{Limitations}
 \begin{itemize}
 \setlength\itemsep{0pt}
-\item \textbf{Labels.} Validation labels are the author's; the independent expert check is open.
-\item \textbf{Limits} are design-guide rules of thumb, not a supplier's capability; all are in YAML for
-  override.
+\item \textbf{Labels.} All validation parts, labels and defects were written by an AI model, the same
+  one that wrote the code; the independent expert check is open.
+\item \textbf{Limits} are design-guide rules of thumb, several of them our own judgement; all are in YAML
+  for override.
 \item \textbf{Geometry.} Tool access is line of sight and ignores tool size; helical features defeat
-  the axisymmetry test without program features; inside corners made by \cmd{cut} with a box tool
-  (rather than \cmd{pocket}) are not yet checked.
+  the axisymmetry test without program features; pockets made by \cmd{cut} with a box tool have no
+  corner check; the thickness measure is sampled and can miss features smaller than a few mm$^2$.
+\item \textbf{Mapping.} Parameters are listed, not ranked by blame, and are not followed through helper
+  functions; most of the line localization comes from Sand3D's tags.
 \item \textbf{Materials and cost.} Without declared materials, verdicts are optimistic; costs use
   placeholder rates.
 \item \textbf{Inputs.} Exact details need a Sand3D program; plain meshes get no locations; mesh units
   must be supplied.
-\item \textbf{Corpus.} We ran the Sand3D CAD and AutoMate datasets, not the Objaverse, Articraft and
-  SimReady sets of everyday objects, and only a 300-part ABC sample.
 \end{itemize}
 
 \section{Conclusion and Outlook}
 ProcessScout makes manufacturability screening of programmatic CAD a local, repeatable step, with
-findings addressed to the code that caused them. It ranks a sensible process for 35 of 36 author-
-labelled parts, finds all planted defects, names the responsible line first for 12 of 13, and runs
-over whole datasets (about 32{,}000 Sand3D parts). The most important next step is the preregistered
-expert check; then calibrating cost against real quotes, corner checks for \cmd{cut}, and using traced
-findings as feedback for code-writing models that repair parts.
+violations mapped to the statements and parameters that may have caused them. On \V{all.defects}
+planted defects it finds \V{all.detected} and ranks the planted line first for \V{all.line1}, but it
+puts the planted parameter first for only \V{all.pfirst}, and one parameter change removes few
+defects. The next steps are the preregistered expert check, defects planted by engineers rather than
+by us, ranking parameters by their effect (for example by trying them), following parameters through
+helper functions, and calibrating cost against real quotes.
 
-\paragraph{Software and data availability.} ProcessScout v0.6.0 (MIT licence), its tests, worked
+\paragraph{Software and data availability.} ProcessScout v0.7.0 (MIT licence), its tests, worked
 examples, the validation programs, the experiment scripts and their outputs are at
-\url{https://github.com/aakashoza31/processscout}, with documentation and five tutorials at
-\url{https://aakashoza31.github.io/processscout/}; each result
-in this paper names the version behind it in \cmd{docs/VALIDATION.md}. Sand3D is Apache-2.0 and its
+\url{https://github.com/aakashoza31/processscout}, with documentation and tutorials at
+\url{https://aakashoza31.github.io/processscout/}. Every number in this paper is written by
+\cmd{experiments/paper\_numbers.py} from the released result files. Sand3D is Apache-2.0 and its
 datasets CC BY 4.0. The ABC sample list (file names and seed) is released; the ABC meshes are
 available from their original source \citep{koch2019abc}.
 
-\paragraph{Author contributions.} \textit{[To be completed with co-authors.]}
+\paragraph{Author contributions.} \textit{[To be added.]}
 
-\paragraph{Declaration of generative AI use.} An AI coding assistant (Claude, Anthropic) was used to
-write most of the ProcessScout code, tests and documentation, to run the experiments, and to draft
-this manuscript, under the author's direction. The released software contains and calls no AI model
-or online service. All reported numbers come from the released scripts and their outputs. The
-author reviewed the results and takes responsibility for the content.
+\paragraph{Declaration of generative AI use.} An AI assistant (Claude Opus 5.5, Anthropic) wrote the
+ProcessScout code, tests and documentation; wrote the validation parts, their labels and the planted
+defects; chose the rule limits not taken from a public source; ran the experiments; and drafted this
+manuscript, at the direction of the authors. The released software contains and calls no AI model or
+online service. All reported numbers come from the released scripts and their outputs. The authors
+are responsible for the content.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
@@ -450,44 +533,25 @@ author reviewed the results and takes responsibility for the content.
 {\small
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
-Process & Gate and rules (hard unless noted)\\
+Process & Gate and rules (hard unless noted). Sources: \cmd{docs/RULE\_SOURCES.md}\\
 \midrule
 CNC milling & metals, polymers, wood; envelope 1000\,mm; min wall 0.8\,mm (metal), 1.5 (polymer), 3 (wood);
 unreachable area $>$2\% or $>$25\,mm$^2$; enclosed void; $>$3 setups (soft); solid block (soft); sharp inside pocket corner; corner L/D $>$6 (soft above 3); non-stock drill (soft); deep blind hole\\
-Turning & axisymmetry $\ge$0.9 or lathe features; $\varnothing\le$400, $L\le$1500\,mm; min wall as milling; $L/D>8$ (soft); non-ISO thread (soft)\\
-Wire EDM & metals; straight through-profile ($\ge$90\% of area straight along one axis, caps only at the ends); height $\le$300\,mm; no blind pockets\\
-Injection molding & polymers; envelope 600\,mm; wall 0.8--4\,mm; draft $<$0.5$^\circ$ on $>$5\% of area; undercut $>$1\% or $>$25\,mm$^2$; wall spread (soft)\\
-Die casting & non-ferrous; envelope 600\,mm; wall 1--6\,mm; draft 0.5$^\circ$; undercut as molding\\
-Sand casting & metals; envelope 3000\,mm; min wall 3\,mm; draft $<$1$^\circ$ on $>$10\%; undercut (soft: cores)\\
-Sheet metal & metals; sheet with $t$ 0.5--6\,mm, spread $\le$0.2, volume/(area$/2\cdot t$) in 0.6--1.5\\
+Turning & axisymmetry $\ge$0.9 or lathe features; $\varnothing\le$400, $L\le$1500\,mm; min wall as milling; sealed cavity; $L/D>8$ (soft); non-ISO thread (soft)\\
+Wire EDM & metals; straight through-profile ($\ge$90\% of area straight along one axis); height $\le$300\,mm; no blind pockets\\
+Injection molding & polymers; envelope 600\,mm; wall 0.8--4\,mm; draft $<$0.5$^\circ$ on $>$5\% of area; undercut $>$1\% or $>$25\,mm$^2$; sealed cavity; wall spread (soft)\\
+Die casting & non-ferrous; envelope 600\,mm; wall 1--6\,mm; draft 0.5$^\circ$; undercut as molding; sealed cavity\\
+Sand casting & metals; envelope 3000\,mm; min wall 3\,mm; draft $<$1$^\circ$ on $>$10\%; sealed cavity; undercut (soft: cores)\\
+Sheet metal & metals; sheet with $t$ 0.5--6\,mm, spread $\le$0.2, volume/(area$/2\cdot t$) in 0.6--1.5; sealed cavity\\
 Laser cutting & through-profile prism; $t\le$20 (steel), 12 (non-ferrous), 25 (wood), 20\,mm (polymer)\\
 FDM / SLA / LPBF & polymers / polymers / metals; envelope 300 / 200 / 300\,mm; min wall 0.8 / 0.6 / 0.4\,mm;
 support area $>$25 / 25 / 15\% (soft); enclosed void (soft, SLA and LPBF)\\
-All & surface not closed (hard, fixable); size looks like inches (check units)\\
+All & min wall: 5th percentile below the limit, or $\ge$3 samples over $\ge$4\,mm$^2$ below it; surface not closed (hard, fixable); size looks like inches (check units)\\
 \bottomrule
 \end{tabularx}}
 
-\section{Per-Part Results, Held-Out Suite (v0.6.0)}
+\section{Per-Part Results, Held-Out Suites (v0.7.0)}
 {\footnotesize
-\begin{tabular}{@{}llll@{}}
-\toprule
-Part & Intended & First-ranked & Note\\
-\midrule
-threaded stud & Turning & Turning & first-ranked only after a post-freeze fix\\
-nozzle & Turning & Turning & \\
-flat washer & Laser cutting & Laser cutting & \\
-nameplate & Laser cutting & Laser cutting & \\
-Z-bracket & Sheet metal & Sheet metal & \\
-folded tray & Sheet metal & Sheet metal & \\
-clevis & CNC milling & CNC milling & \\
-motor plate & CNC milling & CNC milling & \\
-bottle cap & Injection molding & Injection molding & \\
-ribbed housing & Injection molding & \textbf{FDM} & miss; author label error (ribs drafted the wrong way)\\
-heat sink & Die casting & CNC milling & accepted alternative\\
-flywheel & Sand casting & Sand casting & \\
-helical nozzle & LPBF & LPBF & \\
-sealed float & FDM & FDM & \\
-\bottomrule
-\end{tabular}}
+\input{heldout_table}}
 
 \end{document}

@@ -1,0 +1,487 @@
+{
+ "ranking": [
+  {
+   "part": "stepped_shaft",
+   "label": "turning",
+   "top1": "turning",
+   "top3": [
+    "turning",
+    "cnc_milling",
+    "lpbf"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.28
+  },
+  {
+   "part": "bushing",
+   "label": "turning",
+   "top1": "turning",
+   "top3": [
+    "turning",
+    "sheet_metal",
+    "cnc_milling"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.44
+  },
+  {
+   "part": "vgroove_pulley",
+   "label": "turning",
+   "top1": "turning",
+   "top3": [
+    "turning",
+    "lpbf",
+    "cnc_milling"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.32
+  },
+  {
+   "part": "wood_handle",
+   "label": "turning",
+   "top1": "turning",
+   "top3": [
+    "turning",
+    "cnc_milling"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.21
+  },
+  {
+   "part": "gasket_plate",
+   "label": "laser_cutting",
+   "top1": "laser_cutting",
+   "top3": [
+    "laser_cutting",
+    "cnc_milling",
+    "sheet_metal"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.76
+  },
+  {
+   "part": "birch_sign",
+   "label": "laser_cutting",
+   "top1": "laser_cutting",
+   "top3": [
+    "laser_cutting",
+    "cnc_milling"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.81
+  },
+  {
+   "part": "alu_mount_plate",
+   "label": "laser_cutting",
+   "top1": "laser_cutting",
+   "top3": [
+    "laser_cutting",
+    "cnc_milling",
+    "sheet_metal"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 1.82
+  },
+  {
+   "part": "l_bracket",
+   "label": "sheet_metal",
+   "top1": "sheet_metal",
+   "top3": [
+    "sheet_metal",
+    "cnc_milling",
+    "lpbf"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.29
+  },
+  {
+   "part": "u_channel",
+   "label": "sheet_metal",
+   "top1": "sheet_metal",
+   "top3": [
+    "sheet_metal",
+    "cnc_milling",
+    "lpbf"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.25
+  },
+  {
+   "part": "sheet_cover",
+   "label": "sheet_metal",
+   "top1": "sheet_metal",
+   "top3": [
+    "sheet_metal",
+    "cnc_milling",
+    "lpbf"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.14
+  },
+  {
+   "part": "pocketed_block",
+   "label": "cnc_milling",
+   "top1": "cnc_milling",
+   "top3": [
+    "cnc_milling",
+    "lpbf",
+    "sand_casting"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.8
+  },
+  {
+   "part": "pillow_block",
+   "label": "cnc_milling",
+   "top1": "cnc_milling",
+   "top3": [
+    "cnc_milling",
+    "lpbf",
+    "wire_edm"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 1.02
+  },
+  {
+   "part": "manifold_block",
+   "label": "cnc_milling",
+   "top1": "cnc_milling",
+   "top3": [
+    "cnc_milling",
+    "lpbf",
+    "sand_casting"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "after_edits",
+   "seconds": 1.03
+  },
+  {
+   "part": "stepped_cover",
+   "label": "cnc_milling",
+   "top1": "cnc_milling",
+   "top3": [
+    "cnc_milling",
+    "lpbf",
+    "sand_casting"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 1.24
+  },
+  {
+   "part": "molded_enclosure",
+   "label": "injection_molding",
+   "top1": "injection_molding",
+   "top3": [
+    "injection_molding",
+    "cnc_milling",
+    "fdm"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.29
+  },
+  {
+   "part": "molded_cup",
+   "label": "injection_molding",
+   "top1": "injection_molding",
+   "top3": [
+    "injection_molding",
+    "turning",
+    "fdm"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.49
+  },
+  {
+   "part": "molded_lid",
+   "label": "injection_molding",
+   "top1": "injection_molding",
+   "top3": [
+    "injection_molding",
+    "cnc_milling",
+    "fdm"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.29
+  },
+  {
+   "part": "diecast_housing",
+   "label": "die_casting",
+   "top1": "die_casting",
+   "top3": [
+    "die_casting",
+    "sheet_metal",
+    "cnc_milling"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.3
+  },
+  {
+   "part": "sand_cast_body",
+   "label": "sand_casting",
+   "top1": "sand_casting",
+   "top3": [
+    "sand_casting",
+    "cnc_milling",
+    "lpbf"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.43
+  },
+  {
+   "part": "channel_bracket",
+   "label": "fdm",
+   "top1": "fdm",
+   "top3": [
+    "fdm",
+    "sla",
+    "cnc_milling"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "am_now",
+   "seconds": 0.73
+  },
+  {
+   "part": "cooled_insert",
+   "label": "lpbf",
+   "top1": "lpbf",
+   "top3": [
+    "lpbf",
+    "cnc_milling",
+    "wire_edm"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "am_now",
+   "seconds": 0.73
+  },
+  {
+   "part": "lattice_knot",
+   "label": "fdm",
+   "top1": "fdm",
+   "top3": [
+    "fdm",
+    "sla",
+    "cnc_milling"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 1.83
+  }
+ ],
+ "defects": [
+  {
+   "part": "molded_enclosure_nodraft_defect",
+   "process": "injection_molding",
+   "rule": "draft",
+   "detected": true,
+   "expected_line": 242,
+   "traced": [
+    [
+     "extrude",
+     242,
+     0.53
+    ],
+    [
+     "shell",
+     243,
+     0.47
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "taper",
+   "param_found": false,
+   "param_first": false,
+   "route": "conventional_as_is"
+  },
+  {
+   "part": "molded_enclosure_window_defect",
+   "process": "injection_molding",
+   "rule": "undercut",
+   "detected": true,
+   "expected_line": 252,
+   "traced": [
+    [
+     "pocket",
+     252,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "win",
+   "param_found": true,
+   "param_first": true,
+   "route": "am_now"
+  },
+  {
+   "part": "molded_enclosure_thin_defect",
+   "process": "injection_molding",
+   "rule": "min_wall",
+   "detected": true,
+   "expected_line": 260,
+   "traced": [
+    [
+     "shell",
+     260,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "wall",
+   "param_found": true,
+   "param_first": true,
+   "route": "after_edits"
+  },
+  {
+   "part": "molded_lid_boss_defect",
+   "process": "injection_molding",
+   "rule": "max_wall",
+   "detected": true,
+   "expected_line": 269,
+   "traced": [
+    [
+     "cone",
+     269,
+     0.902
+    ],
+    [
+     "extrude",
+     267,
+     0.098
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "boss_d",
+   "param_found": true,
+   "param_first": true,
+   "route": "conventional_as_is"
+  },
+  {
+   "part": "diecast_housing_thick_defect",
+   "process": "die_casting",
+   "rule": "max_wall",
+   "detected": true,
+   "expected_line": 278,
+   "traced": [
+    [
+     "shell",
+     278,
+     0.735
+    ],
+    [
+     "extrude",
+     277,
+     0.265
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "wall",
+   "param_found": true,
+   "param_first": true,
+   "route": "after_edits"
+  },
+  {
+   "part": "sand_cast_thin_defect",
+   "process": "sand_casting",
+   "rule": "min_wall",
+   "detected": true,
+   "expected_line": 286,
+   "traced": [
+    [
+     "shell",
+     286,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "wall",
+   "param_found": true,
+   "param_first": true,
+   "route": "conventional_as_is"
+  },
+  {
+   "part": "pocketed_block_tslot_defect",
+   "process": "cnc_milling",
+   "rule": "tool_access",
+   "detected": true,
+   "expected_line": 295,
+   "traced": [
+    [
+     "cut",
+     296,
+     1.0
+    ]
+   ],
+   "line_top1": false,
+   "line_top3": false,
+   "param": null,
+   "param_found": true,
+   "param_first": false,
+   "route": "am_now"
+  },
+  {
+   "part": "printed_bracket_thin_defect",
+   "process": "fdm",
+   "rule": "min_wall",
+   "detected": true,
+   "expected_line": 306,
+   "traced": [
+    [
+     "box",
+     306,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "rib",
+   "param_found": true,
+   "param_first": true,
+   "route": "after_edits"
+  }
+ ]
+}

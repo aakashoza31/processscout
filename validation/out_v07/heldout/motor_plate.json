@@ -1,0 +1,633 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout.py",
+ "entry": "motor_plate",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "motorplate",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.062,
+     "tol_best": 0.022,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.16,
+     "tol_best": 0.76,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 24.06,
+     "unit": 25.56,
+     "material": 3.21,
+     "qty": 100,
+     "notes": [
+      "16.7 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1204.54,
+     "unit": 1204.54,
+     "material": 21.92,
+     "qty": 100,
+     "notes": [
+      "11.2 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1705.93,
+     "per_part": 24.48,
+     "unit": 41.54,
+     "material": 1.24,
+     "qty": 100,
+     "notes": [
+      "pattern for 103 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 21177.82,
+     "per_part": 3.26,
+     "unit": 215.04,
+     "material": 0.83,
+     "qty": 100,
+     "notes": [
+      "tool for 103 cm\u00b2 projected area, 38 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    }
+   },
+   "geometry": "be1173117e",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "cnc_milling",
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "sand_casting",
+     "die_casting"
+    ]
+   },
+   "measures": {
+    "name": "motorplate",
+    "n_tris": 1178,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     120.0,
+     90.0,
+     10.0
+    ],
+    "area": 27143.639415477708,
+    "volume": 92261.53516208428,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 6.0,
+    "t_med": 10.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "-X",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.3333333333333333,
+    "turn_LD": 0.06919385456574048,
+    "turn_D": 144.5215050203496,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 10.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.6798022457480436,
+    "freeform": 0.0,
+    "removal": 0.14572652627699734,
+    "lathe": 0.0,
+    "verb_share": {
+     "hole": 0.07,
+     "extrude": 0.814,
+     "pocket": 0.116
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.42
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 33% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 90.0,
+       "limit": 4.0,
+       "message": "98% of the surface sits on sections thicker than 4.0 mm (up to 90.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.672,
+         "verb": "extrude",
+         "line": 71,
+         "func": "motor_plate",
+         "code": "p = s3d.extrude(\"motorplate\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 90,
+          "t": 10
+         },
+         "literals": [
+          6,
+          6
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.231,
+         "verb": "pocket",
+         "line": 72,
+         "func": "motor_plate",
+         "code": "s3d.pocket(p, s3d.rect(60, 40, r=5), 4, on=p.face(\"top\").move(x=-15))",
+         "params": {
+          "t": 10,
+          "w": 120,
+          "d": 90
+         },
+         "literals": [
+          60,
+          40,
+          5,
+          4,
+          15,
+          60
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.054,
+         "verb": "hole",
+         "line": 73,
+         "func": "motor_plate",
+         "code": "s3d.hole(p, 22, on=s3d.Frame((35, 0, t)))",
+         "params": {
+          "t": 10,
+          "w": 120,
+          "d": 90
+         },
+         "literals": [
+          22,
+          35,
+          0,
+          35,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.24134276897634702,
+       "limit": 0.05,
+       "message": "24% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.625,
+         "verb": "extrude",
+         "line": 71,
+         "func": "motor_plate",
+         "code": "p = s3d.extrude(\"motorplate\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 90,
+          "t": 10
+         },
+         "literals": [
+          6,
+          6
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.153,
+         "verb": "hole",
+         "line": 74,
+         "func": "motor_plate",
+         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 16, d - 16), cbore=(10, 5.5))",
+         "params": {
+          "w": 120,
+          "d": 90,
+          "t": 10
+         },
+         "literals": [
+          5.5,
+          2,
+          2,
+          16,
+          16,
+          10
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.117,
+         "verb": "pocket",
+         "line": 72,
+         "func": "motor_plate",
+         "code": "s3d.pocket(p, s3d.rect(60, 40, r=5), 4, on=p.face(\"top\").move(x=-15))",
+         "params": {
+          "t": 10,
+          "w": 120,
+          "d": 90
+         },
+         "literals": [
+          60,
+          40,
+          5,
+          4,
+          15,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 90.0,
+       "limit": 6.0,
+       "message": "78% of the surface sits on sections thicker than 6.0 mm (up to 90.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.844,
+         "verb": "extrude",
+         "line": 71,
+         "func": "motor_plate",
+         "code": "p = s3d.extrude(\"motorplate\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 90,
+          "t": 10
+         },
+         "literals": [
+          6,
+          6
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.068,
+         "verb": "hole",
+         "line": 73,
+         "func": "motor_plate",
+         "code": "s3d.hole(p, 22, on=s3d.Frame((35, 0, t)))",
+         "params": {
+          "t": 10,
+          "w": 120,
+          "d": 90
+         },
+         "literals": [
+          22,
+          35,
+          0,
+          35,
+          0
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.057,
+         "verb": "pocket",
+         "line": 72,
+         "func": "motor_plate",
+         "code": "s3d.pocket(p, s3d.rect(60, 40, r=5), 4, on=p.face(\"top\").move(x=-15))",
+         "params": {
+          "t": 10,
+          "w": 120,
+          "d": 90
+         },
+         "literals": [
+          60,
+          40,
+          5,
+          4,
+          15,
+          60
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.24134276897634702,
+       "limit": 0.05,
+       "message": "24% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.625,
+         "verb": "extrude",
+         "line": 71,
+         "func": "motor_plate",
+         "code": "p = s3d.extrude(\"motorplate\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 90,
+          "t": 10
+         },
+         "literals": [
+          6,
+          6
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.153,
+         "verb": "hole",
+         "line": 74,
+         "func": "motor_plate",
+         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 16, d - 16), cbore=(10, 5.5))",
+         "params": {
+          "w": 120,
+          "d": 90,
+          "t": 10
+         },
+         "literals": [
+          5.5,
+          2,
+          2,
+          16,
+          16,
+          10
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.117,
+         "verb": "pocket",
+         "line": 72,
+         "func": "motor_plate",
+         "code": "s3d.pocket(p, s3d.rect(60, 40, r=5), 4, on=p.face(\"top\").move(x=-15))",
+         "params": {
+          "t": 10,
+          "w": 120,
+          "d": 90
+         },
+         "literals": [
+          60,
+          40,
+          5,
+          4,
+          15,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.24134276897634702,
+       "limit": 0.1,
+       "message": "24% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.625,
+         "verb": "extrude",
+         "line": 71,
+         "func": "motor_plate",
+         "code": "p = s3d.extrude(\"motorplate\", s3d.rect(w, d, r=6), t)",
+         "params": {
+          "w": 120,
+          "d": 90,
+          "t": 10
+         },
+         "literals": [
+          6,
+          6
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.153,
+         "verb": "hole",
+         "line": 74,
+         "func": "motor_plate",
+         "code": "s3d.hole(p, 5.5, on=s3d.grid(2, 2, w - 16, d - 16), cbore=(10, 5.5))",
+         "params": {
+          "w": 120,
+          "d": 90,
+          "t": 10
+         },
+         "literals": [
+          5.5,
+          2,
+          2,
+          16,
+          16,
+          10
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.117,
+         "verb": "pocket",
+         "line": 72,
+         "func": "motor_plate",
+         "code": "s3d.pocket(p, s3d.rect(60, 40, r=5), 4, on=p.face(\"top\").move(x=-15))",
+         "params": {
+          "t": 10,
+          "w": 120,
+          "d": 90
+         },
+         "literals": [
+          60,
+          40,
+          5,
+          4,
+          15,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.42
+  }
+ ],
+ "calls": 6,
+ "seconds": 1.29
+}

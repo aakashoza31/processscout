@@ -1,0 +1,502 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "molded_side_hole",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "housing",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "fdm": {
+     "tol_typical": 0.4431,
+     "tol_best": 0.2931,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.2216,
+     "tol_best": 0.1216,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "injection_molding": {
+     "tol_typical": 0.1716,
+     "tol_best": 0.1216,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.0572,
+     "tol_best": 0.0172,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 16.35,
+     "unit": 16.35,
+     "material": 0.6,
+     "qty": 100,
+     "notes": [
+      "1.3 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 43.48,
+     "unit": 43.48,
+     "material": 3.48,
+     "qty": 100,
+     "notes": [
+      "1.5 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "injection_molding": {
+     "fixed": 9959.01,
+     "per_part": 0.32,
+     "unit": 99.91,
+     "material": 0.07,
+     "qty": 100,
+     "notes": [
+      "tool for 38 cm\u00b2 projected area, side action, 18 s cycle"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 19.25,
+     "unit": 20.75,
+     "material": 0.42,
+     "qty": 100,
+     "notes": [
+      "15.1 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    }
+   },
+   "geometry": "04156411fb",
+   "route": "am_now",
+   "verdict": {
+    "route": "am_now",
+    "makeable_now_any": true,
+    "makeable_now_conventional": false,
+    "processes_now": [
+     "fdm",
+     "sla"
+    ],
+    "processes_after_edits": [
+     "injection_molding",
+     "cnc_milling"
+    ]
+   },
+   "measures": {
+    "name": "housing",
+    "n_tris": 316,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     71.57115173339844,
+     51.5711555480957,
+     30.0
+    ],
+    "area": 20634.69322700238,
+    "volume": 20149.725221950128,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.9999991738744536,
+    "t_med": 2.0,
+    "t_cv": 5.644721004281483e-07,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.30895306188652943,
+    "undercut_area": 6375.1516535716155,
+    "inaccessible": 0.30724064443569377,
+    "inaccessible_area": 6339.816444797058,
+    "setups": [
+     "-Z",
+     "+X"
+    ],
+    "support_frac": 7.343208738912905e-05,
+    "build_dir": "-Z",
+    "axisym": 0.23666666666666666,
+    "turn_LD": 0.3573576198786682,
+    "turn_D": 83.94951816106719,
+    "units_suspect": false,
+    "straight_frac": 0.9390703366975349,
+    "straight_t": 71.57115173339844,
+    "wire_through": false,
+    "wire_blocked_area": 2777.727110910708,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9764974453597581,
+    "freeform": 0.0,
+    "removal": 0.8180286551564917,
+    "lathe": 0.0,
+    "verb_share": {
+     "extrude": 0.541,
+     "cut": 0.002,
+     "shell": 0.457
+    }
+   },
+   "ranking": [
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.546
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.546,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.30724064443569377,
+       "limit": 0.02,
+       "message": "6340 mm\u00b2 (30.7%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 122,
+         "func": "molded_side_hole",
+         "code": "s3d.shell(e, wall, open=\"bottom\")",
+         "params": {
+          "wall": 2.0,
+          "h": 30,
+          "w": 70,
+          "d": 50
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 24% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.30895306188652943,
+       "limit": 0.01,
+       "message": "6375 mm\u00b2 (30.9%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.994,
+         "verb": "shell",
+         "line": 122,
+         "func": "molded_side_hole",
+         "code": "s3d.shell(e, wall, open=\"bottom\")",
+         "params": {
+          "wall": 2.0,
+          "h": 30,
+          "w": 70,
+          "d": 50
+         },
+         "literals": []
+        },
+        {
+         "call": 4,
+         "share": 0.006,
+         "verb": "cut",
+         "line": 124,
+         "func": "molded_side_hole",
+         "code": "s3d.cut(e, tool)  # DEFECT: undercut",
+         "params": {
+          "h": 30,
+          "w": 70,
+          "d": 50,
+          "hole_d": 6
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.30895306188652943,
+       "limit": 0.01,
+       "message": "6375 mm\u00b2 (30.9%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.994,
+         "verb": "shell",
+         "line": 122,
+         "func": "molded_side_hole",
+         "code": "s3d.shell(e, wall, open=\"bottom\")",
+         "params": {
+          "wall": 2.0,
+          "h": 30,
+          "w": 70,
+          "d": 50
+         },
+         "literals": []
+        },
+        {
+         "call": 4,
+         "share": 0.006,
+         "verb": "cut",
+         "line": 124,
+         "func": "molded_side_hole",
+         "code": "s3d.cut(e, tool)  # DEFECT: undercut",
+         "params": {
+          "h": 30,
+          "w": 70,
+          "d": 50,
+          "hole_d": 6
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.999998678681171,
+       "limit": 3.0,
+       "message": "wall 2.00 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.999,
+         "verb": "shell",
+         "line": 122,
+         "func": "molded_side_hole",
+         "code": "s3d.shell(e, wall, open=\"bottom\")",
+         "params": {
+          "wall": 2.0,
+          "h": 30,
+          "w": 70,
+          "d": 50
+         },
+         "literals": []
+        },
+        {
+         "call": 4,
+         "share": 0.001,
+         "verb": "cut",
+         "line": 124,
+         "func": "molded_side_hole",
+         "code": "s3d.cut(e, tool)  # DEFECT: undercut",
+         "params": {
+          "h": 30,
+          "w": 70,
+          "d": 50,
+          "hole_d": 6
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.30895306188652943,
+       "limit": 0.05,
+       "message": "6375 mm\u00b2 (30.9%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.994,
+         "verb": "shell",
+         "line": 122,
+         "func": "molded_side_hole",
+         "code": "s3d.shell(e, wall, open=\"bottom\")",
+         "params": {
+          "wall": 2.0,
+          "h": 30,
+          "w": 70,
+          "d": 50
+         },
+         "literals": []
+        },
+        {
+         "call": 4,
+         "share": 0.006,
+         "verb": "cut",
+         "line": 124,
+         "func": "molded_side_hole",
+         "code": "s3d.cut(e, tool)  # DEFECT: undercut",
+         "params": {
+          "h": 30,
+          "w": 70,
+          "d": 50,
+          "hole_d": 6
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "wire_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 2777.727110910708,
+       "limit": 25.0,
+       "message": "2778 mm\u00b2 enclosed or curved across the wire: no straight cut reaches it",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 122,
+         "func": "molded_side_hole",
+         "code": "s3d.shell(e, wall, open=\"bottom\")",
+         "params": {
+          "wall": 2.0,
+          "h": 30,
+          "w": 70,
+          "d": 50
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.18
+  }
+ ],
+ "calls": 6,
+ "seconds": 0.32
+}

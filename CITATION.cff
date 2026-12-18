@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use ProcessScout, please cite it as below."
-title: "ProcessScout: Manufacturability Screening for Programmatic CAD, with Findings Traced to Code"
+title: "ProcessScout: Manufacturability Screening for Programmatic CAD"
 type: software
 authors:
   - family-names: Oza
     given-names: Aakash Shailesh
     affiliation: "Department of Mechanical Engineering, Carnegie Mellon University"
     orcid: "https://orcid.org/0009-0000-6071-648X"
-version: "0.6.0"
-date-released: "2026-12-15"
+version: "0.7.0"
+date-released: "2026-12-18"
 license: MIT
 repository-code: "https://github.com/aakashoza31/processscout"
 url: "https://aakashoza31.github.io/processscout/"

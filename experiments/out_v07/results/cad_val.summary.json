@@ -1,0 +1,80 @@
+{
+ "programs": 1132,
+ "failed": 2,
+ "parts": 1142,
+ "routes": {
+  "conventional_as_is": 966,
+  "after_edits": 52,
+  "am_now": 105,
+  "check_units": 16,
+  "no_route": 3
+ },
+ "top_process": {
+  "cnc_milling": 375,
+  "sheet_metal": 287,
+  "laser_cutting": 176,
+  "turning": 134,
+  "fdm": 77,
+  "injection_molding": 25,
+  "lpbf": 23,
+  "sla": 15,
+  "wire_edm": 13,
+  "sand_casting": 8,
+  "none": 6,
+  "die_casting": 3
+ },
+ "blocking_on_top_process": [
+  {
+   "process": "cnc_milling",
+   "rule": "min_wall",
+   "parts": 16
+  },
+  {
+   "process": "cnc_milling",
+   "rule": "watertight",
+   "parts": 13
+  },
+  {
+   "process": "injection_molding",
+   "rule": "max_wall",
+   "parts": 12
+  },
+  {
+   "process": "injection_molding",
+   "rule": "draft",
+   "parts": 11
+  },
+  {
+   "process": "injection_molding",
+   "rule": "watertight",
+   "parts": 9
+  },
+  {
+   "process": "cnc_milling",
+   "rule": "corner_radius",
+   "parts": 7
+  },
+  {
+   "process": "sheet_metal",
+   "rule": "watertight",
+   "parts": 6
+  },
+  {
+   "process": "laser_cutting",
+   "rule": "watertight",
+   "parts": 6
+  },
+  {
+   "process": "cnc_milling",
+   "rule": "tool_access",
+   "parts": 5
+  },
+  {
+   "process": "injection_molding",
+   "rule": "min_wall",
+   "parts": 4
+  }
+ ],
+ "violations": 8881,
+ "traced": 7942
+}

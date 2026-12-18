@@ -1,0 +1,454 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout.py",
+ "entry": "heat_sink",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "heatsink",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.04,
+     "tol_best": 0.64,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 35.88,
+     "unit": 37.38,
+     "material": 4.4,
+     "qty": 100,
+     "notes": [
+      "25.2 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1327.75,
+     "unit": 1327.75,
+     "material": 12.71,
+     "qty": 100,
+     "notes": [
+      "12.6 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "die_casting": {
+     "fixed": 17880.0,
+     "per_part": 2.84,
+     "unit": 181.64,
+     "material": 0.48,
+     "qty": 100,
+     "notes": [
+      "tool for 48 cm\u00b2 projected area, 34 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "sand_casting": {
+     "fixed": 1596.0,
+     "per_part": 23.65,
+     "unit": 39.61,
+     "material": 0.72,
+     "qty": 100,
+     "notes": [
+      "pattern for 48 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    }
+   },
+   "geometry": "a62eee0cc0",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "cnc_milling",
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "die_casting",
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "heatsink",
+    "n_tris": 116,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     80.0,
+     60.0,
+     36.0
+    ],
+    "area": 36643.547330518035,
+    "volume": 53503.85307180245,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.5525925215524168,
+    "t_med": 2.1522205955716043,
+    "t_cv": 0.24456125906376755,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Y",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.24,
+    "turn_LD": 1.148857275635108,
+    "turn_D": 69.63441125075752,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 80.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 1.3568466349075468,
+    "freeform": 0.0,
+    "removal": 0.6903712206492914,
+    "lathe": 0.0,
+    "verb_share": {
+     "extrude": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.648
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.648,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 24% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 1.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 36.0,
+       "limit": 4.0,
+       "message": "27% of the surface sits on sections thicker than 4.0 mm (up to 36.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.919,
+         "verb": "extrude",
+         "line": 100,
+         "func": "heat_sink",
+         "code": "hs = s3d.extrude(\"heatsink\", s3d.rect(w, d), base)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "base": 6
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.081,
+         "verb": "extrude",
+         "line": 103,
+         "func": "heat_sink",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft), x=-w / 2 + fin_t / 2 + i * pitch,",
+         "params": {
+          "fin_h": 30,
+          "fin_t": 2.5,
+          "d": 60,
+          "draft": 1.0,
+          "w": 80,
+          "base": 6,
+          "n": 7
+         },
+         "literals": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 36.0,
+       "limit": 6.0,
+       "message": "8% of the surface sits on sections thicker than 6.0 mm (up to 36.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.711,
+         "verb": "extrude",
+         "line": 100,
+         "func": "heat_sink",
+         "code": "hs = s3d.extrude(\"heatsink\", s3d.rect(w, d), base)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "base": 6
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.289,
+         "verb": "extrude",
+         "line": 103,
+         "func": "heat_sink",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft), x=-w / 2 + fin_t / 2 + i * pitch,",
+         "params": {
+          "fin_h": 30,
+          "fin_t": 2.5,
+          "d": 60,
+          "draft": 1.0,
+          "w": 80,
+          "base": 6,
+          "n": 7
+         },
+         "literals": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.49029099187718,
+       "limit": 3.0,
+       "message": "wall 1.49 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 103,
+         "func": "heat_sink",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft), x=-w / 2 + fin_t / 2 + i * pitch,",
+         "params": {
+          "fin_h": 30,
+          "fin_t": 2.5,
+          "d": 60,
+          "draft": 1.0,
+          "w": 80,
+          "base": 6,
+          "n": 7
+         },
+         "literals": [
+          2,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.4581076924080906,
+       "limit": 0.1,
+       "message": "46% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.9,
+         "verb": "extrude",
+         "line": 103,
+         "func": "heat_sink",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d), fin_h, taper=draft), x=-w / 2 + fin_t / 2 + i * pitch,",
+         "params": {
+          "fin_h": 30,
+          "fin_t": 2.5,
+          "d": 60,
+          "draft": 1.0,
+          "w": 80,
+          "base": 6,
+          "n": 7
+         },
+         "literals": [
+          2,
+          2
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.1,
+         "verb": "extrude",
+         "line": 100,
+         "func": "heat_sink",
+         "code": "hs = s3d.extrude(\"heatsink\", s3d.rect(w, d), base)",
+         "params": {
+          "w": 80,
+          "d": 60,
+          "base": 6
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.25
+  }
+ ],
+ "calls": 23,
+ "seconds": 0.38
+}

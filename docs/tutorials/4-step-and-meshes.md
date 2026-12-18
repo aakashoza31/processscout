@@ -9,6 +9,8 @@ processscout check examples/thin_cup.step --material abs
 ```text
 Part thin_cup   material: ABS
   size 50.0 x 50.0 x 30.0 mm   mass 4 g   verdict: makeable after design edits
+  makeable now by: none   after edits: Injection molding, CNC milling, FDM
+  ...
   [Injection molding] hard: wall 0.40 mm below 0.8 mm
       -> CAD face #10 (plane, 15% of flagged area)
       -> CAD face #4 (plane, 15% of flagged area)

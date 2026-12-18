@@ -1,0 +1,468 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout.py",
+ "entry": "folded_tray",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "tray",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "sheet_metal": {
+     "tol_typical": 0.375,
+     "tol_best": 0.225,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.075,
+     "tol_best": 0.035,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.35,
+     "tol_best": 0.3,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.35,
+     "tol_best": 0.3,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.55,
+     "tol_best": 1.15,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "sheet_metal": {
+     "fixed": 120.0,
+     "per_part": 9.82,
+     "unit": 11.02,
+     "material": 2.89,
+     "qty": 100,
+     "notes": [
+      "2 bend(s)",
+      "1090 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 219.07,
+     "unit": 220.57,
+     "material": 38.0,
+     "qty": 100,
+     "notes": [
+      "144.9 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1890.37,
+     "unit": 1890.37,
+     "material": 26.23,
+     "qty": 100,
+     "notes": [
+      "18.0 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "die_casting": {
+     "fixed": 42000.0,
+     "per_part": 3.46,
+     "unit": 423.46,
+     "material": 0.99,
+     "qty": 100,
+     "notes": [
+      "tool for 450 cm\u00b2 projected area, 39 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "sand_casting": {
+     "fixed": 2400.0,
+     "per_part": 24.87,
+     "unit": 48.87,
+     "material": 1.48,
+     "qty": 100,
+     "notes": [
+      "pattern for 450 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    }
+   },
+   "geometry": "20edb01941",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "sheet_metal",
+     "cnc_milling",
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "die_casting",
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "tray",
+    "n_tris": 28,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     250.0,
+     180.0,
+     35.0
+    ],
+    "area": 148508.0,
+    "volume": 110413.5,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 1.5,
+    "t_med": 1.5,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.46,
+    "turn_LD": 0.11461226865299386,
+    "turn_D": 305.3774295836325,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 250.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9913135992673795,
+    "freeform": 0.0,
+    "removal": 0.9298961904761904,
+    "lathe": 0.0,
+    "verb_share": {
+     "box": 0.514,
+     "shell": 0.486
+    }
+   },
+   "ranking": [
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.456
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.456,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 46% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.39397204191020013,
+       "limit": 0.05,
+       "message": "39% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.514,
+         "verb": "box",
+         "line": 53,
+         "func": "folded_tray",
+         "code": "tr = s3d.box(\"tray\", w, d, h)",
+         "params": {
+          "w": 250,
+          "d": 180,
+          "h": 35
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.486,
+         "verb": "shell",
+         "line": 54,
+         "func": "folded_tray",
+         "code": "s3d.shell(tr, t, open=\"top\")",
+         "params": {
+          "t": 1.5,
+          "w": 250,
+          "d": 180,
+          "h": 35
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.39397204191020013,
+       "limit": 0.05,
+       "message": "39% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.514,
+         "verb": "box",
+         "line": 53,
+         "func": "folded_tray",
+         "code": "tr = s3d.box(\"tray\", w, d, h)",
+         "params": {
+          "w": 250,
+          "d": 180,
+          "h": 35
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.486,
+         "verb": "shell",
+         "line": 54,
+         "func": "folded_tray",
+         "code": "s3d.shell(tr, t, open=\"top\")",
+         "params": {
+          "t": 1.5,
+          "w": 250,
+          "d": 180,
+          "h": 35
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 1.4999999999999858,
+       "limit": 3.0,
+       "message": "wall 1.50 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 54,
+         "func": "folded_tray",
+         "code": "s3d.shell(tr, t, open=\"top\")",
+         "params": {
+          "t": 1.5,
+          "w": 250,
+          "d": 180,
+          "h": 35
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.39397204191020013,
+       "limit": 0.1,
+       "message": "39% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.514,
+         "verb": "box",
+         "line": 53,
+         "func": "folded_tray",
+         "code": "tr = s3d.box(\"tray\", w, d, h)",
+         "params": {
+          "w": 250,
+          "d": 180,
+          "h": 35
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.486,
+         "verb": "shell",
+         "line": 54,
+         "func": "folded_tray",
+         "code": "s3d.shell(tr, t, open=\"top\")",
+         "params": {
+          "t": 1.5,
+          "w": 250,
+          "d": 180,
+          "h": 35
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "envelope",
+       "severity": "hard",
+       "fixable": false,
+       "value": 250.0,
+       "limit": 200,
+       "message": "250 mm exceeds the build volume",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.09
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.17
+}

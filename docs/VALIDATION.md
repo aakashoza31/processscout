@@ -1,45 +1,58 @@
 # Validation
 
-What has been checked, how, and what has not. Each line says whether the rules could have been
-tuned on the cases they are scored on.
+What has been checked, how, and what has not. Every number here is from ProcessScout **v0.7.0**
+(rules frozen at git commit `5a422a33`) and is written by `experiments/paper_numbers.py` from the
+result files, so it matches the paper. (This file is generated from `docs/VALIDATION.template.md`.)
 
-- **Blind**: rules frozen (git commit) before the cases were scored.
+**Who wrote the test cases.** All validation parts, their labels and the planted defects were
+written by the AI assistant (Claude) that also wrote ProcessScout. A blind result below is blind to
+the code, not to its author. No manufacturing engineer has checked any of them yet.
+
 - **Calibrated**: the rules were developed on these cases, so a good score is expected.
-- **Partial**: some of the result is blind and some is not, or the check covers only part of the claim.
+- **Seen**: frozen for an earlier version, but seen before this one was frozen.
+- **Blind to code**: written after the v0.7.0 freeze, labels committed before the first run.
 - **Not validated**: no independent check yet.
 
-| What | Cases | Result | Status |
+| What | Cases | Result (v0.7.0) | Status |
 |---|---|---|---|
-| Process ranking, development suite | 22 hand-written Sand3D parts with an author label | 22/22 best process acceptable | Calibrated |
-| Process ranking, held-out suite | 14 parts written after the freeze (commit 53264db) | 12/14 at the freeze; 13/14 after one later fix (threaded stud). The remaining miss is an author labelling error (ribbed housing). | Partial |
-| Planted defects found, development | 8 parts with one known defect each | 8/8 found; the right code line ranked first 7/8 | Calibrated |
-| Planted defects found, held-out | 5 parts with one known defect each | 5/5 found; right line ranked first 5/5 | Blind |
-| Traced parameter order | Repair study, 13 defects, 2 hash seeds | Order of the listed parameters depended on the Python hash seed (found while re-running the repair study); fixed in 0.5.2, test added | Pass after fix |
-| Same answer every run | 4 suite parts under 3 Python hash seeds (automated test); a census re-run found and fixed 42/1,142 parts that changed before this | Identical results | Pass |
-| Runs on a real dataset | Sand3D CAD (24,495 programs) and AutoMate (3,169 programs) | 27,654 of 27,664 built (the 10 failures are inside Sand3D); 31,985 parts checked; 87% of CAD problems traced to a code line | Coverage only (says nothing about correctness) |
-| Runs on CAD meshes | 300 random ABC meshes | 300/300 checked on a 4 GB laptop | Coverage only |
-| STEP and mesh reading | Generated test files | Sizes, volumes and wall thickness match hand calculation | Unit tests only |
-| Agreement with a manufacturing engineer | 50 random Sand3D parts, blind sheet and frozen key ready (`experiments/validation/`) | Not done yet. One sheet was filled by a general-purpose AI model; it is kept as an AI rater only and is not counted as validation. | **Not validated (open)** |
-| Tolerance and surface finish values | Handbook-style ranges per process | Not compared with shop data | Not validated |
-| Cost estimates | Placeholder rates | Not compared with real quotes | Not validated |
+| Process ranking, development | 22 parts | first-ranked process acceptable 22/22 | Calibrated |
+| Process ranking, held-out | 14 parts | 14/14 (12/14 when first frozen for v0.6.0) | Seen |
+| Process ranking, held-out 2 | 4 parts | 4/4 | Blind to code |
+| Planted defects found | 8 / 5 / 9 (dev / held-out / held-out 2) | 8 / 5 / 8 | Calibrated / Seen / Blind to code |
+| Planted **line** ranked first | same | 7 / 5 / 6 (all: 18 of 22) | same |
+| Planted **parameter** listed / ranked first | defects planted through a parameter | 15 / 8 of 18 | same |
+| Mapping ablation | 22 defects | planted line first: tags only 19, call record only 13, hybrid 18 | Comparison |
+| Program vs. mesh | 500 random Sand3D programs, 501 parts | same verdict 484; the 17 differences: 17 from a sharp pocket corner only the program reveals | Comparison |
+| One-parameter violation removal (size-guarded) | 22 defects | removable for 6; rebuilds mapped-first 10.7 vs blind 14.4 | Calibrated / Seen / Blind to code |
+| Same answer every run | 3 Python hash seeds (automated test) | identical results and parameter order | Pass |
+| Dataset screen | Sand3D CAD and AutoMate (27,664 programs), 300 ABC meshes | runs at scale; outcomes in `experiments/out_v07/report.md` | Coverage only |
+| Agreement with a manufacturing engineer | 50 random Sand3D parts | protocol v2 preregistered (`experiments/validation/PREREGISTRATION_v2.md`, key SHA-256 starts `5ddf63879c017d75`); not done | **Not validated (open)** |
+| Tolerance, surface finish, cost | handbook ranges, placeholder rates | not compared with shop data or quotes | Not validated |
 
 ## What the numbers mean
 
-The development and held-out suites were written and labelled by the same author who wrote the
-rules. They show the rules do what they were designed to do and catch planted mistakes, not that
-their verdicts match an expert. The dataset runs show the tool works at scale and how the verdicts
-are spread; they are not an accuracy measure.
+- ProcessScout finds the **statement** that made a planted problem well, mostly thanks to Sand3D's
+  own face tags. It finds the **parameter** poorly: parameters are listed in source order, not ranked
+  by blame, and are not followed into helper functions.
+- "Makeable" means no blocking problem was found under the implemented rules (design-guide rules of
+  thumb, sources in `docs/RULE_SOURCES.md`). It is not a production sign-off.
+- The repair study removes rule violations; it does not check that the part still works.
+- The dataset runs show how outcomes are spread under default rules with no declared material
+  (optimistic). They are not an accuracy measure.
 
 ## Open item: independent check
 
-The main missing piece is a blind comparison with a practising manufacturing engineer. The
-50-part sheet and the frozen answer key (`blind_key_v011.json`, SHA-256 starts `0f9a270bd352de47`)
-are ready, with the plan written down beforehand in `PREREGISTRATION.md`. Until that is done, the
-verdicts should be read as a first screen.
+The main missing piece is a blind comparison with practising manufacturing engineers, following
+`PREREGISTRATION_v2.md` (interactive 3D view, stated material and quantity, false-feasible rate as
+the main metric). The first protocol (`PREREGISTRATION.md`, key `blind_key_v011.json`) is kept as
+it was. One copy of the first sheet was filled by a general-purpose AI model; it is not counted as
+validation.
 
-## ABC compared with Sand3D
+## Version history of results
 
-Same rules on both sets (Sand3D CAD: 24,797 parts; ABC: 300 meshes). ABC parts come out harder to make:
-makeable as-is 50% vs 86%, undercut 72% vs 25%, faces a tool cannot reach 63% vs 14%, best process
-3D printing 27% vs 9%. ABC units are unknown (read as mm) and the detail checks do not run on
-meshes. Full table: `experiments/out_abc300/compare.md`.
+Earlier releases (v0.6.0 and before) reported numbers from several versions; they are replaced by
+the single-version results above. The main changes in v0.7.0 (after an external review): a local
+thin-region check (a small thin fin is no longer hidden by the 5th percentile), sealed cavities block
+turning, molding, casting and sheet metal, a verdict that separates "printable now" from "after
+edits", violations ranked by area, and a size guard in the repair study. More parts now get a
+min-wall finding than in v0.6.0.

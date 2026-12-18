@@ -60,4 +60,4 @@ def main(out_dir):
     print(f"defects detected {sum(x['detected'] for x in dk)}/{len(dk)} line@1 {sum(x['line_top1'] for x in dk)} line@3 {sum(x['line_top3'] for x in dk)} param {sum(x['param_found'] for x in dk)}")
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"))
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out_v07", SUITE_NAME))

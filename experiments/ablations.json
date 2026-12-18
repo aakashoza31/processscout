@@ -1,19 +1,36 @@
 {
  "tracing": {
   "hybrid": {
-   "line_at_1": 12,
-   "n": 13
+   "line_at_1": 18,
+   "n": 22
   },
   "tags_only": {
-   "line_at_1": 12,
-   "n": 13
+   "line_at_1": 19,
+   "n": 22
   },
   "geometry_only": {
-   "line_at_1": 9,
-   "n": 13
+   "line_at_1": 13,
+   "n": 22
   }
  },
- "ranking_with_program": {
+ "ranking_full": {
+  "suite": {
+   "top1": 22,
+   "n": 22,
+   "misses": []
+  },
+  "heldout": {
+   "top1": 14,
+   "n": 14,
+   "misses": []
+  },
+  "heldout2": {
+   "top1": 4,
+   "n": 4,
+   "misses": []
+  }
+ },
+ "ranking_without_program_fit_features": {
   "suite": {
    "top1": 22,
    "n": 22,
@@ -24,116 +41,130 @@
    "n": 14,
    "misses": [
     [
-     "ribbed_housing",
-     "fdm"
+     "threaded_stud",
+     "cnc_milling"
     ]
    ]
+  },
+  "heldout2": {
+   "top1": 4,
+   "n": 4,
+   "misses": []
   }
  },
- "ranking_mesh_only": {
+ "ranking_geometry_only": {
   "suite": {
    "top1": 22,
    "n": 22,
    "misses": []
   },
   "heldout": {
-   "top1": 12,
+   "top1": 13,
    "n": 14,
    "misses": [
     [
      "threaded_stud",
      "cnc_milling"
-    ],
-    [
-     "ribbed_housing",
-     "fdm"
     ]
    ]
+  },
+  "heldout2": {
+   "top1": 4,
+   "n": 4,
+   "misses": []
   }
  },
  "edge": {
   "with_exclusion": {
-   "spurious_min_wall_on_intended_process": 0,
-   "n": 36,
+   "spurious_min_wall_on_intended_process": 1,
+   "n": 40,
    "t_min": {
-    "stepped_shaft": 19.91864535269473,
+    "stepped_shaft": 19.91721591658522,
     "bushing": 4.0,
-    "vgroove_pulley": 7.216408789925691,
-    "wood_handle": 26.33445255608196,
-    "gasket_plate": 3.0,
-    "birch_sign": 6.0,
-    "alu_mount_plate": 5.0,
-    "l_bracket": 2.0,
-    "u_channel": 1.4999999999999993,
-    "sheet_cover": 1.1999969482421875,
-    "pocketed_block": 4.816361540777055,
-    "pillow_block": 15.0,
-    "manifold_block": 6.73015122888203,
-    "stepped_cover": 4.368759308439444,
-    "molded_enclosure": 2.0,
-    "molded_cup": 1.599998660608239,
-    "molded_lid": 1.7999989209445972,
-    "diecast_housing": 2.999997955649133,
-    "sand_cast_body": 10.0,
-    "channel_bracket": 17.02019789119332,
-    "cooled_insert": 9.754012393287535,
-    "lattice_knot": 5.947475870277534,
-    "threaded_stud": 59.99999999999999,
-    "nozzle": 6.083396813882218,
-    "flat_washer": 2.0,
-    "nameplate": 4.0,
-    "z_bracket": 2.499999966058495,
-    "folded_tray": 1.5,
-    "clevis": 10.501866745466515,
-    "motor_plate": 6.0,
-    "bottle_cap": 1.399999500059004,
-    "ribbed_housing": 1.067662526905174,
-    "heat_sink": 1.5553691289130203,
-    "flywheel": 18.4286756441043,
-    "helical_nozzle": 3.7609053346416883,
-    "sealed_float": 1.9998616944867171
-   }
-  },
-  "without_exclusion": {
-   "spurious_min_wall_on_intended_process": 0,
-   "n": 36,
-   "t_min": {
-    "stepped_shaft": 19.918648491928394,
-    "bushing": 4.0,
-    "vgroove_pulley": 6.805073612493951,
-    "wood_handle": 26.269636584996334,
+    "vgroove_pulley": 7.262521253797572,
+    "wood_handle": 26.384840625397217,
     "gasket_plate": 3.0,
     "birch_sign": 6.0,
     "alu_mount_plate": 5.0,
     "l_bracket": 2.0,
     "u_channel": 1.4999999999999964,
     "sheet_cover": 1.1999969482421875,
-    "pocketed_block": 4.8453712913181155,
-    "pillow_block": 14.999999999999998,
-    "manifold_block": 7.687623809591586,
-    "stepped_cover": 4.0274475683349475,
+    "pocketed_block": 5.3946595170123475,
+    "pillow_block": 15.0,
+    "manifold_block": 8.0,
+    "stepped_cover": 4.250579379397692,
     "molded_enclosure": 2.0,
-    "molded_cup": 1.5999986585258148,
-    "molded_lid": 1.7999988750859923,
-    "diecast_housing": 2.9999979121686695,
+    "molded_cup": 1.5999986474519385,
+    "molded_lid": 1.7999989195509962,
+    "diecast_housing": 2.999997954889771,
     "sand_cast_body": 10.0,
-    "channel_bracket": 17.02686134696362,
-    "cooled_insert": 9.819347897421281,
-    "lattice_knot": 5.947475870277534,
-    "threaded_stud": 2.983491337305706,
-    "nozzle": 6.058431258950695,
+    "channel_bracket": 17.02356282634472,
+    "cooled_insert": 9.59458288331321,
+    "lattice_knot": 5.947452293983492,
+    "threaded_stud": 60.0,
+    "nozzle": 6.089934512959069,
     "flat_washer": 2.0,
     "nameplate": 4.0,
-    "z_bracket": 2.499999999999996,
+    "z_bracket": 2.499999943021245,
     "folded_tray": 1.5,
-    "clevis": 10.518678907815154,
-    "motor_plate": 5.96939043960568,
-    "bottle_cap": 1.39999946336426,
-    "ribbed_housing": 0.9717457224885342,
-    "heat_sink": 1.5418609877921494,
-    "flywheel": 18.3225176972966,
-    "helical_nozzle": 3.809559114439206,
-    "sealed_float": 1.9998616944867171
+    "clevis": 10.76068601248344,
+    "motor_plate": 6.0,
+    "bottle_cap": 1.3999994579281945,
+    "ribbed_housing": 0.9458150465561586,
+    "heat_sink": 1.5525925215524168,
+    "flywheel": 18.261036072257003,
+    "helical_nozzle": 3.7869842665879934,
+    "sealed_float": 1.999864201048839,
+    "turned_pin": 6.0,
+    "laser_gusset": 4.0,
+    "molded_tray": 1.9999981091575803,
+    "milled_spacer": 10.481578943297412
+   }
+  },
+  "without_exclusion": {
+   "spurious_min_wall_on_intended_process": 2,
+   "n": 40,
+   "t_min": {
+    "stepped_shaft": 19.917946471381487,
+    "bushing": 4.0,
+    "vgroove_pulley": 6.837724771487996,
+    "wood_handle": 26.326849915983225,
+    "gasket_plate": 3.0,
+    "birch_sign": 6.0,
+    "alu_mount_plate": 5.0,
+    "l_bracket": 2.0,
+    "u_channel": 1.4999999999999964,
+    "sheet_cover": 1.1999969482421875,
+    "pocketed_block": 5.593232481829536,
+    "pillow_block": 15.0,
+    "manifold_block": 8.0,
+    "stepped_cover": 4.05401748756172,
+    "molded_enclosure": 2.0,
+    "molded_cup": 1.5999986405819557,
+    "molded_lid": 1.7999988830333136,
+    "diecast_housing": 2.9999979306426297,
+    "sand_cast_body": 10.0,
+    "channel_bracket": 17.024877929174576,
+    "cooled_insert": 9.590031195526596,
+    "lattice_knot": 5.947452293983492,
+    "threaded_stud": 3.149640261717872,
+    "nozzle": 6.076064722894783,
+    "flat_washer": 2.0,
+    "nameplate": 4.0,
+    "z_bracket": 2.4999999595159323,
+    "folded_tray": 1.5,
+    "clevis": 10.710688104553174,
+    "motor_plate": 5.802853361424865,
+    "bottle_cap": 1.3999994514371865,
+    "ribbed_housing": 0.9044512916932195,
+    "heat_sink": 1.5322100594058243,
+    "flywheel": 18.14566531012058,
+    "helical_nozzle": 3.8306906748456484,
+    "sealed_float": 1.999864201048839,
+    "turned_pin": 6.0,
+    "laser_gusset": 4.0,
+    "molded_tray": 1.9999980576458114,
+    "milled_spacer": 10.779756612030985
    }
   }
  }

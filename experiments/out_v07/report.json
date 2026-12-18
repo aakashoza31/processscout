@@ -1,0 +1,379 @@
+{
+ "CAD (validation)": {
+  "programs": 1132,
+  "failed": 2,
+  "errors": {
+   "ValueError": 2
+  },
+  "parts": 1142,
+  "watertight": 96.7600700525394,
+  "routes": {
+   "conventional_as_is": 84.58844133099825,
+   "after_edits": 4.553415061295972,
+   "am_now": 9.194395796847635,
+   "check_units": 1.4010507880910683,
+   "no_route": 0.2626970227670753
+  },
+  "route_counts": {
+   "conventional_as_is": 966,
+   "after_edits": 52,
+   "am_now": 105,
+   "check_units": 16,
+   "no_route": 3
+  },
+  "makeable_now_any": 94.65849387040281,
+  "makeable_now_conventional": 85.46409807355516,
+  "top": {
+   "turning": 11.733800350262698,
+   "cnc_milling": 32.83712784588441,
+   "sheet_metal": 25.13134851138354,
+   "laser_cutting": 15.411558669001751,
+   "fdm": 6.742556917688266,
+   "lpbf": 2.0140105078809105,
+   "wire_edm": 1.138353765323993,
+   "die_casting": 0.2626970227670753,
+   "sla": 1.3134851138353765,
+   "sand_casting": 0.7005253940455342,
+   "injection_molding": 2.189141856392294,
+   "none": 0.5253940455341506
+  },
+  "violations": 8881,
+  "traced_n": 7942,
+  "traced": 89.42686634388019,
+  "detail": {
+   "corner_radius": 75,
+   "drill_size": 49,
+   "hole_depth": 57,
+   "thread_standard": 0,
+   "blind_pocket": 36
+  },
+  "undercut": 19.78984238178634,
+  "unreachable": 6.830122591943958,
+  "min_wall_any": 55.95446584938704,
+  "enclosed_void": 8,
+  "size_med": 80.0,
+  "seconds_mean": 0.7035777385159011
+ },
+ "CAD (train)": {
+  "programs": 23363,
+  "failed": 8,
+  "errors": {
+   "ValueError": 8
+  },
+  "parts": 23655,
+  "watertight": 96.51659268653562,
+  "routes": {
+   "conventional_as_is": 83.39463115620376,
+   "after_edits": 5.516804058338618,
+   "am_now": 9.02557598816318,
+   "check_units": 1.6317903191714225,
+   "no_route": 0.43119847812301837
+  },
+  "route_counts": {
+   "conventional_as_is": 19727,
+   "after_edits": 1305,
+   "am_now": 2135,
+   "check_units": 386,
+   "no_route": 102
+  },
+  "makeable_now_any": 93.38406256605369,
+  "makeable_now_conventional": 84.3584865778905,
+  "top": {
+   "fdm": 8.425280067638976,
+   "turning": 15.573874445149016,
+   "cnc_milling": 32.272246882265904,
+   "sheet_metal": 24.083703233988587,
+   "laser_cutting": 12.107376875924752,
+   "injection_molding": 2.1940393151553583,
+   "lpbf": 1.4035087719298245,
+   "sla": 0.9554005495666879,
+   "wire_edm": 0.7313464383851195,
+   "sand_casting": 1.3823715916296766,
+   "die_casting": 0.23673641936165715,
+   "none": 0.6341154090044389
+  },
+  "violations": 182259,
+  "traced_n": 160421,
+  "traced": 88.0181499953363,
+  "detail": {
+   "corner_radius": 1730,
+   "drill_size": 830,
+   "hole_depth": 1131,
+   "thread_standard": 0,
+   "blind_pocket": 498
+  },
+  "undercut": 20.448108222363135,
+  "unreachable": 10.124709363770872,
+  "min_wall_any": 52.06087507926443,
+  "enclosed_void": 161,
+  "size_med": 80.0,
+  "seconds_mean": 0.7882754783204211
+ },
+ "AutoMate parts": {
+  "programs": 2297,
+  "failed": 0,
+  "errors": {},
+  "parts": 2325,
+  "watertight": 95.6989247311828,
+  "routes": {
+   "conventional_as_is": 78.70967741935483,
+   "after_edits": 8.688172043010752,
+   "am_now": 8.559139784946236,
+   "check_units": 3.3118279569892475,
+   "no_route": 0.7311827956989247
+  },
+  "route_counts": {
+   "conventional_as_is": 1830,
+   "after_edits": 202,
+   "am_now": 199,
+   "check_units": 77,
+   "no_route": 17
+  },
+  "makeable_now_any": 89.20430107526882,
+  "makeable_now_conventional": 80.64516129032258,
+  "top": {
+   "laser_cutting": 20.301075268817204,
+   "turning": 12.43010752688172,
+   "sheet_metal": 15.78494623655914,
+   "sand_casting": 3.4838709677419355,
+   "cnc_milling": 29.50537634408602,
+   "injection_molding": 4.043010752688172,
+   "lpbf": 1.7204301075268817,
+   "sla": 1.6774193548387097,
+   "die_casting": 0.7311827956989247,
+   "none": 1.032258064516129,
+   "fdm": 8.559139784946236,
+   "wire_edm": 0.7311827956989247
+  },
+  "violations": 20459,
+  "traced_n": 16556,
+  "traced": 80.92282125226062,
+  "detail": {
+   "corner_radius": 74,
+   "drill_size": 388,
+   "hole_depth": 70,
+   "thread_standard": 8,
+   "blind_pocket": 16
+  },
+  "undercut": 26.322580645161292,
+  "unreachable": 7.268817204301075,
+  "min_wall_any": 56.81720430107527,
+  "enclosed_void": 43,
+  "size_med": 91.19000244140625,
+  "seconds_mean": 1.6386112320417936
+ },
+ "AutoMate assemblies": {
+  "programs": 872,
+  "failed": 0,
+  "errors": {},
+  "parts": 4863,
+  "watertight": 97.55295085338268,
+  "routes": {
+   "conventional_as_is": 81.88361093974913,
+   "check_units": 5.798889574336829,
+   "am_now": 5.058605798889574,
+   "after_edits": 6.909315237507712,
+   "no_route": 0.3495784495167592
+  },
+  "route_counts": {
+   "conventional_as_is": 3982,
+   "check_units": 282,
+   "am_now": 246,
+   "after_edits": 336,
+   "no_route": 17
+  },
+  "makeable_now_any": 91.4044828295291,
+  "makeable_now_conventional": 86.34587703063953,
+  "top": {
+   "turning": 25.375282747275346,
+   "laser_cutting": 24.408801151552538,
+   "sheet_metal": 9.561998766193707,
+   "sla": 0.9047912811022003,
+   "injection_molding": 4.153814517787374,
+   "cnc_milling": 21.858934813900884,
+   "sand_casting": 5.305367057371993,
+   "fdm": 6.066214271026116,
+   "wire_edm": 0.6169031462060457,
+   "none": 0.5963397079991775,
+   "lpbf": 0.7814106518609911,
+   "die_casting": 0.3701418877236274
+  },
+  "violations": 39651,
+  "traced_n": 28692,
+  "traced": 72.36135280320799,
+  "detail": {
+   "corner_radius": 97,
+   "drill_size": 552,
+   "hole_depth": 79,
+   "thread_standard": 13,
+   "blind_pocket": 15
+  },
+  "undercut": 17.643429981492904,
+  "unreachable": 6.785934608266502,
+  "min_wall_any": 41.33251079580506,
+  "enclosed_void": 65,
+  "size_med": 100.62798603648594,
+  "seconds_mean": 3.627362385321101
+ },
+ "ABC sample": {
+  "programs": 300,
+  "failed": 0,
+  "errors": {},
+  "parts": 300,
+  "watertight": 86.0,
+  "routes": {
+   "conventional_as_is": 48.333333333333336,
+   "after_edits": 18.666666666666668,
+   "am_now": 27.0,
+   "check_units": 4.0,
+   "no_route": 2.0
+  },
+  "route_counts": {
+   "conventional_as_is": 145,
+   "after_edits": 56,
+   "am_now": 81,
+   "check_units": 12,
+   "no_route": 6
+  },
+  "makeable_now_any": 77.33333333333333,
+  "makeable_now_conventional": 50.333333333333336,
+  "top": {
+   "sheet_metal": 18.333333333333332,
+   "sand_casting": 4.666666666666667,
+   "fdm": 23.666666666666668,
+   "cnc_milling": 18.333333333333332,
+   "injection_molding": 9.333333333333334,
+   "turning": 10.666666666666666,
+   "sla": 2.6666666666666665,
+   "laser_cutting": 6.333333333333333,
+   "lpbf": 2.3333333333333335,
+   "none": 2.3333333333333335,
+   "wire_edm": 1.0,
+   "die_casting": 0.3333333333333333
+  },
+  "violations": 3383,
+  "traced_n": 0,
+  "traced": 0.0,
+  "detail": {
+   "corner_radius": 0,
+   "drill_size": 0,
+   "hole_depth": 0,
+   "thread_standard": 0,
+   "blind_pocket": 0
+  },
+  "undercut": 63.0,
+  "unreachable": 49.333333333333336,
+  "min_wall_any": 58.666666666666664,
+  "enclosed_void": 2,
+  "size_med": 100.0,
+  "seconds_mean": 2.7071666666666667
+ },
+ "Sand3D CAD": {
+  "programs": 24495,
+  "failed": 10,
+  "errors": {
+   "ValueError": 10
+  },
+  "parts": 24797,
+  "watertight": 96.52780578295761,
+  "routes": {
+   "conventional_as_is": 83.44961084002097,
+   "after_edits": 5.472436181796185,
+   "am_now": 9.033350808565553,
+   "check_units": 1.6211638504657822,
+   "no_route": 0.42343831915151026
+  },
+  "route_counts": {
+   "conventional_as_is": 20693,
+   "after_edits": 1357,
+   "am_now": 2240,
+   "check_units": 402,
+   "no_route": 105
+  },
+  "makeable_now_any": 93.44275517199661,
+  "makeable_now_conventional": 84.40940436343107,
+  "top": {
+   "turning": 15.39702383352825,
+   "cnc_milling": 32.29826188651853,
+   "sheet_metal": 24.131951445739404,
+   "laser_cutting": 12.259547525910392,
+   "fdm": 8.347784006129773,
+   "lpbf": 1.4316247933217727,
+   "wire_edm": 0.7500907367826753,
+   "die_casting": 0.23793200790418195,
+   "sla": 0.9718917611001331,
+   "sand_casting": 1.3509698753881518,
+   "injection_molding": 2.193813767794491,
+   "none": 0.6291083598822438
+  },
+  "violations": 191140,
+  "traced_n": 168363,
+  "traced": 88.08360364131003,
+  "detail": {
+   "corner_radius": 1805,
+   "drill_size": 879,
+   "hole_depth": 1188,
+   "thread_standard": 0,
+   "blind_pocket": 534
+  },
+  "undercut": 20.417792474896157,
+  "unreachable": 9.972980602492237,
+  "min_wall_any": 52.24019034560632,
+  "enclosed_void": 169,
+  "size_med": 80.0,
+  "seconds_mean": 0.7843612982241274
+ },
+ "Sand3D AutoMate": {
+  "programs": 3169,
+  "failed": 0,
+  "errors": {},
+  "parts": 7188,
+  "watertight": 96.95325542570951,
+  "routes": {
+   "conventional_as_is": 80.8569838619922,
+   "after_edits": 7.484696716750139,
+   "am_now": 6.19087367835281,
+   "check_units": 4.994435169727323,
+   "no_route": 0.4730105731775181
+  },
+  "route_counts": {
+   "conventional_as_is": 5812,
+   "after_edits": 538,
+   "am_now": 445,
+   "check_units": 359,
+   "no_route": 34
+  },
+  "makeable_now_any": 90.69282136894824,
+  "makeable_now_conventional": 84.50194769059544,
+  "top": {
+   "laser_cutting": 23.080133555926544,
+   "turning": 21.18809126321647,
+   "sheet_metal": 11.5748469671675,
+   "sand_casting": 4.716193656093489,
+   "cnc_milling": 24.332220367278797,
+   "injection_molding": 4.117974401780746,
+   "lpbf": 1.0851419031719534,
+   "sla": 1.1547022815804118,
+   "die_casting": 0.4869226488592098,
+   "none": 0.7373400111296605,
+   "fdm": 6.872565386755704,
+   "wire_edm": 0.6538675570395103
+  },
+  "violations": 60110,
+  "traced_n": 45248,
+  "traced": 75.27532856429879,
+  "detail": {
+   "corner_radius": 171,
+   "drill_size": 940,
+   "hole_depth": 149,
+   "thread_standard": 21,
+   "blind_pocket": 31
+  },
+  "undercut": 20.45075125208681,
+  "unreachable": 6.942125765164162,
+  "min_wall_any": 46.34112409571508,
+  "enclosed_void": 108,
+  "size_med": 100.0,
+  "seconds_mean": 2.185847270432313
+ }
+}

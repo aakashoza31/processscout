@@ -1,0 +1,340 @@
+{
+ "program": "/home/claude/ps_clone/validation/suite.py",
+ "entry": "diecast_housing",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "housing",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "die_casting": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sheet_metal": {
+     "tol_typical": 0.31,
+     "tol_best": 0.16,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.062,
+     "tol_best": 0.022,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.16,
+     "tol_best": 0.76,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "die_casting": {
+     "fixed": 20726.26,
+     "per_part": 3.01,
+     "unit": 210.27,
+     "material": 0.62,
+     "qty": 100,
+     "notes": [
+      "tool for 95 cm\u00b2 projected area, 36 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "sheet_metal": {
+     "fixed": 165.0,
+     "per_part": 9.56,
+     "unit": 11.21,
+     "material": 1.83,
+     "qty": 100,
+     "notes": [
+      "3 bend(s)",
+      "614 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 59.93,
+     "unit": 61.43,
+     "material": 9.48,
+     "qty": 100,
+     "notes": [
+      "40.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1566.04,
+     "unit": 1566.04,
+     "material": 16.39,
+     "qty": 100,
+     "notes": [
+      "14.9 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1690.88,
+     "per_part": 23.98,
+     "unit": 40.89,
+     "material": 0.92,
+     "qty": 100,
+     "notes": [
+      "pattern for 95 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    }
+   },
+   "geometry": "6a852a4a5c",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "die_casting",
+     "sheet_metal",
+     "cnc_milling",
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "housing",
+    "n_tris": 284,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     120.0,
+     80.0,
+     40.0
+    ],
+    "area": 47135.03735134189,
+    "volume": 68965.21604999447,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 2.999997954889771,
+    "t_med": 2.9999991814158076,
+    "t_cv": 4.045444182835571e-07,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "-Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "-Z",
+    "axisym": 0.22666666666666666,
+    "turn_LD": 0.2906835727044963,
+    "turn_D": 137.60667528558034,
+    "units_suspect": false,
+    "straight_frac": 0.9367881291531986,
+    "straight_t": 120.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.9754277460859514,
+    "freeform": 0.0,
+    "removal": 0.8204030832031394,
+    "lathe": 0.0,
+    "verb_share": {
+     "shell": 0.457,
+     "extrude": 0.543
+    }
+   },
+   "ranking": [
+    {
+     "process": "die_casting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "sheet_metal",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.544
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.6
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.544,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 23% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 1.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 2.999997554072545,
+       "limit": 3.0,
+       "message": "wall 3.00 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "shell",
+         "line": 183,
+         "func": "diecast_housing",
+         "code": "s3d.shell(hsg, wall, open=\"bottom\")",
+         "params": {
+          "wall": 3.0,
+          "h": 40,
+          "w": 120,
+          "d": 80,
+          "draft": 1.5
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.17
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.3
+}

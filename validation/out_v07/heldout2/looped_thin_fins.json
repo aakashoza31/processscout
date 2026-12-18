@@ -1,0 +1,984 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "looped_thin_fins",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "sink",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "die_casting": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.058,
+     "tol_best": 0.018,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.04,
+     "tol_best": 0.64,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.18,
+     "tol_best": 0.13,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "die_casting": {
+     "fixed": 21327.27,
+     "per_part": 2.53,
+     "unit": 215.8,
+     "material": 0.22,
+     "qty": 100,
+     "notes": [
+      "tool for 5 cm\u00b2 projected area, side action, 32 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 26.39,
+     "unit": 27.89,
+     "material": 3.23,
+     "qty": 100,
+     "notes": [
+      "18.5 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1510.91,
+     "per_part": 23.04,
+     "unit": 38.15,
+     "material": 0.34,
+     "qty": 100,
+     "notes": [
+      "pattern for 5 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 937.25,
+     "unit": 937.25,
+     "material": 5.97,
+     "qty": 100,
+     "notes": [
+      "8.7 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    }
+   },
+   "geometry": "23da03705d",
+   "route": "after_edits",
+   "verdict": {
+    "route": "after_edits",
+    "makeable_now_any": false,
+    "makeable_now_conventional": false,
+    "processes_now": [],
+    "processes_after_edits": [
+     "die_casting",
+     "cnc_milling",
+     "sand_casting",
+     "lpbf"
+    ]
+   },
+   "measures": {
+    "name": "sink",
+    "n_tris": 108,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     80.0,
+     50.0,
+     31.0
+    ],
+    "area": 23270.353662631656,
+    "volume": 25127.81091460124,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 0.07318109295374955,
+    "t_med": 6.0,
+    "t_cv": 1.392578722905682,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.003173629776207503,
+    "undercut_area": 73.85148728660715,
+    "inaccessible": 0.0031736297762074983,
+    "inaccessible_area": 73.85148728660715,
+    "setups": [
+     "+Y",
+     "-Y"
+    ],
+    "support_frac": 0.002813294639674511,
+    "build_dir": "+Y",
+    "axisym": 0.23,
+    "turn_LD": 1.360857430397756,
+    "turn_D": 58.78646668859156,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 80.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.35994025243303956,
+    "freeform": 0.0,
+    "removal": 0.7973563635919255,
+    "lathe": 0.0,
+    "verb_share": {
+     "extrude": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.7
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.562
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.306
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.562,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.013965684808141449,
+       "limit": 0.8,
+       "message": "wall 0.01 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "tool_access",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.0031736297762074983,
+       "limit": 0.02,
+       "message": "74 mm\u00b2 (0.3%) unreachable along any axis",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 23% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.013965684808141449,
+       "limit": 0.8,
+       "message": "wall 0.01 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.013965684808141449,
+       "limit": 0.8,
+       "message": "wall 0.01 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 50.0,
+       "limit": 4.0,
+       "message": "56% of the surface sits on sections thicker than 4.0 mm (up to 50.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.704,
+         "verb": "extrude",
+         "line": 76,
+         "func": "looped_thin_fins",
+         "code": "hs = s3d.extrude(\"sink\", s3d.rect(w, d), base)",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "base": 6
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.296,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "wall_uniformity",
+       "severity": "soft",
+       "fixable": true,
+       "value": 1.392578722905682,
+       "limit": 0.5,
+       "message": "wall varies (CV 1.39)",
+       "trace": []
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.9531192031603423,
+       "limit": 0.05,
+       "message": "95% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.62,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.38,
+         "verb": "extrude",
+         "line": 76,
+         "func": "looped_thin_fins",
+         "code": "hs = s3d.extrude(\"sink\", s3d.rect(w, d), base)",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "base": 6
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.003173629776207503,
+       "limit": 0.01,
+       "message": "74 mm\u00b2 (0.3%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.013965684808141449,
+       "limit": 1.0,
+       "message": "wall 0.01 mm below 1.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 50.0,
+       "limit": 6.0,
+       "message": "24% of the surface sits on sections thicker than 6.0 mm (up to 50.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.701,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.299,
+         "verb": "extrude",
+         "line": 76,
+         "func": "looped_thin_fins",
+         "code": "hs = s3d.extrude(\"sink\", s3d.rect(w, d), base)",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "base": 6
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.9531192031603423,
+       "limit": 0.05,
+       "message": "95% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.62,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.38,
+         "verb": "extrude",
+         "line": 76,
+         "func": "looped_thin_fins",
+         "code": "hs = s3d.extrude(\"sink\", s3d.rect(w, d), base)",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "base": 6
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.003173629776207503,
+       "limit": 0.01,
+       "message": "74 mm\u00b2 (0.3%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.013965684808141449,
+       "limit": 3.0,
+       "message": "wall 0.01 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.9531192031603423,
+       "limit": 0.1,
+       "message": "95% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 1,
+         "share": 0.62,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.38,
+         "verb": "extrude",
+         "line": 76,
+         "func": "looped_thin_fins",
+         "code": "hs = s3d.extrude(\"sink\", s3d.rect(w, d), base)",
+         "params": {
+          "w": 80,
+          "d": 50,
+          "base": 6
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.003173629776207503,
+       "limit": 0.05,
+       "message": "74 mm\u00b2 (0.3%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.013965684808141449,
+       "limit": 0.2,
+       "message": "wall 0.01 mm below 0.2 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.306,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.013965684808141449,
+       "limit": 0.8,
+       "message": "wall 0.01 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.306,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.013965684808141449,
+       "limit": 0.6,
+       "message": "wall 0.01 mm below 0.6 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.306,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.013965684808141449,
+       "limit": 0.4,
+       "message": "wall 0.01 mm below 0.4 mm",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "extrude",
+         "line": 79,
+         "func": "looped_thin_fins",
+         "code": "f = s3d.at(s3d.extrude(\"fin\", s3d.rect(fin_t, d - 4), fin_h, taper=1.0), x=-w / 2 + 5 + i * pitch, z=base)  # DEFECT: min_wall",
+         "params": {
+          "fin_h": 25,
+          "fin_t": 0.6,
+          "d": 50,
+          "w": 80,
+          "base": 6,
+          "n": 6
+         },
+         "literals": [
+          1.0,
+          4,
+          5,
+          2,
+          4,
+          1.0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "seconds": 0.16
+  }
+ ],
+ "calls": 20,
+ "seconds": 0.26
+}

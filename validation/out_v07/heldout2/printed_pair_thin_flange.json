@@ -1,0 +1,1133 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "printed_pair_thin_flange",
+ "error": null,
+ "n_parts": 2,
+ "notes": null,
+ "n_unique": 2,
+ "parts": [
+  {
+   "name": "base",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "laser_cutting": {
+     "tol_typical": 0.108,
+     "tol_best": 0.058,
+     "ra": [
+      3.2,
+      12.5
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.054,
+     "tol_best": 0.014,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.38,
+     "tol_best": 0.23,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.19,
+     "tol_best": 0.09,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "injection_molding": {
+     "tol_typical": 0.14,
+     "tol_best": 0.09,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "laser_cutting": {
+     "fixed": 30.0,
+     "per_part": 2.79,
+     "unit": 3.09,
+     "material": 0.1,
+     "qty": 100,
+     "notes": [
+      "140 mm cut, 1 pierce(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 6.81,
+     "unit": 8.31,
+     "material": 0.1,
+     "qty": 100,
+     "notes": [
+      "5.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 18.52,
+     "unit": 18.52,
+     "material": 0.72,
+     "qty": 100,
+     "notes": [
+      "1.6 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 34.14,
+     "unit": 34.14,
+     "material": 4.14,
+     "qty": 100,
+     "notes": [
+      "1.0 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    },
+    "injection_molding": {
+     "fixed": 5300.0,
+     "per_part": 25.22,
+     "unit": 78.22,
+     "material": 0.08,
+     "qty": 100,
+     "notes": [
+      "tool for 12 cm\u00b2 projected area, 1810 s cycle"
+     ],
+     "priced_as": "ABS"
+    }
+   },
+   "geometry": "bc2d9ad5e5",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "laser_cutting",
+     "cnc_milling",
+     "fdm",
+     "sla"
+    ],
+    "processes_after_edits": [
+     "injection_molding"
+    ]
+   },
+   "measures": {
+    "name": "base",
+    "n_tris": 12,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     40.0,
+     30.0,
+     20.0
+    ],
+    "area": 5200.0,
+    "volume": 24000.0,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 20.0,
+    "t_med": 30.0,
+    "t_cv": 0.4942,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Y"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+X",
+    "axisym": 0.2833333333333333,
+    "turn_LD": 0.4006654075699278,
+    "turn_D": 49.916962188729556,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 40.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
+    "prism": true,
+    "prism_t": 20.0,
+    "sheet_ratio": 0.3076923076923077,
+    "freeform": 0.0,
+    "removal": 0.0,
+    "lathe": 0.0,
+    "verb_share": {
+     "box": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "laser_cutting",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.9
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "fdm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.51
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 28% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 40.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 40.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 139,
+         "func": "printed_pair_thin_flange",
+         "code": "base = s3d.box(\"base\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5384615384615384,
+       "limit": 0.05,
+       "message": "54% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 139,
+         "func": "printed_pair_thin_flange",
+         "code": "base = s3d.box(\"base\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 40.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 40.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 139,
+         "func": "printed_pair_thin_flange",
+         "code": "base = s3d.box(\"base\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5384615384615384,
+       "limit": 0.05,
+       "message": "54% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 139,
+         "func": "printed_pair_thin_flange",
+         "code": "base = s3d.box(\"base\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5384615384615384,
+       "limit": 0.1,
+       "message": "54% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "box",
+         "line": 139,
+         "func": "printed_pair_thin_flange",
+         "code": "base = s3d.box(\"base\", w, d, h)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.9,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.06
+  },
+  {
+   "name": "cap",
+   "material": "plastic",
+   "family": "polymer",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "plastic",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "injection_molding": {
+     "tol_typical": 0.15,
+     "tol_best": 0.1,
+     "ra": [
+      0.2,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.055,
+     "tol_best": 0.015,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "fdm": {
+     "tol_typical": 0.4,
+     "tol_best": 0.25,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "sla": {
+     "tol_typical": 0.2,
+     "tol_best": 0.1,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "injection_molding": {
+     "fixed": 5500.0,
+     "per_part": 0.6,
+     "unit": 55.6,
+     "material": 0.02,
+     "qty": 100,
+     "notes": [
+      "tool for 20 cm\u00b2 projected area, 42 s cycle"
+     ],
+     "priced_as": "ABS"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 6.54,
+     "unit": 8.04,
+     "material": 0.05,
+     "qty": 100,
+     "notes": [
+      "5.2 min/part, 2 setup(s)"
+     ],
+     "priced_as": "ABS"
+    },
+    "fdm": {
+     "fixed": 0.0,
+     "per_part": 7.93,
+     "unit": 7.93,
+     "material": 0.16,
+     "qty": 100,
+     "notes": [
+      "0.3 h of machine time"
+     ],
+     "priced_as": "ABS"
+    },
+    "sla": {
+     "fixed": 0.0,
+     "per_part": 14.9,
+     "unit": 14.9,
+     "material": 0.9,
+     "qty": 100,
+     "notes": [
+      "0.2 h of machine time"
+     ],
+     "priced_as": "Photopolymer resin (SLA)"
+    }
+   },
+   "geometry": "198ff37b4e",
+   "route": "after_edits",
+   "verdict": {
+    "route": "after_edits",
+    "makeable_now_any": false,
+    "makeable_now_conventional": false,
+    "processes_now": [],
+    "processes_after_edits": [
+     "injection_molding",
+     "cnc_milling",
+     "fdm",
+     "sla"
+    ]
+   },
+   "measures": {
+    "name": "cap",
+    "n_tris": 40,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     50.0,
+     40.0,
+     4.0
+    ],
+    "area": 4580.0,
+    "volume": 5200.0,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 0.5,
+    "t_med": 4.0,
+    "t_cv": 0.0,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Y"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.5,
+    "turn_LD": 0.06586420621322567,
+    "turn_D": 60.731013550069974,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 50.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.5676855895196506,
+    "freeform": 0.0,
+    "removal": 0.35,
+    "lathe": 0.0,
+    "verb_share": {
+     "box": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "injection_molding",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.85
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "fdm",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sla",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.3
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 1.5,
+       "message": "wall 0.50 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 50% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 1.5,
+       "message": "wall 0.50 mm below 1.5 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 0.8,
+       "message": "wall 0.50 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 30.0,
+       "limit": 4.0,
+       "message": "10% of the surface sits on sections thicker than 4.0 mm (up to 30.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "box",
+         "line": 141,
+         "func": "printed_pair_thin_flange",
+         "code": "cap = s3d.at(s3d.box(\"cap\", w, d, 4), z=h + 10)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          4,
+          10,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.12663755458515283,
+       "limit": 0.05,
+       "message": "13% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.845,
+         "verb": "box",
+         "line": 141,
+         "func": "printed_pair_thin_flange",
+         "code": "cap = s3d.at(s3d.box(\"cap\", w, d, 4), z=h + 10)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          4,
+          10,
+          4
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.155,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Die casting",
+     "fit": 0.7,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 1.0,
+       "message": "wall 0.50 mm below 1.0 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 30.0,
+       "limit": 6.0,
+       "message": "6% of the surface sits on sections thicker than 6.0 mm (up to 30.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 2,
+         "share": 1.0,
+         "verb": "box",
+         "line": 141,
+         "func": "printed_pair_thin_flange",
+         "code": "cap = s3d.at(s3d.box(\"cap\", w, d, 4), z=h + 10)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          4,
+          10,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.12663755458515283,
+       "limit": 0.05,
+       "message": "13% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.845,
+         "verb": "box",
+         "line": 141,
+         "func": "printed_pair_thin_flange",
+         "code": "cap = s3d.at(s3d.box(\"cap\", w, d, 4), z=h + 10)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          4,
+          10,
+          4
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.155,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sand casting",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 3.0,
+       "message": "wall 0.50 mm below 3.0 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.12663755458515283,
+       "limit": 0.1,
+       "message": "13% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 2,
+         "share": 0.845,
+         "verb": "box",
+         "line": 141,
+         "func": "printed_pair_thin_flange",
+         "code": "cap = s3d.at(s3d.box(\"cap\", w, d, 4), z=h + 10)",
+         "params": {
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          4,
+          10,
+          4
+         ]
+        },
+        {
+         "call": 4,
+         "share": 0.155,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Sheet metal",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "material family polymer not processed by Wire EDM",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 0.8,
+       "message": "wall 0.50 mm below 0.8 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sla": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "min_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.49999999999999645,
+       "limit": 0.6,
+       "message": "wall 0.50 mm below 0.6 mm",
+       "trace": [
+        {
+         "call": 4,
+         "share": 1.0,
+         "verb": "box",
+         "line": 142,
+         "func": "printed_pair_thin_flange",
+         "code": "flange = s3d.at(s3d.box(\"flange\", w + 10, d + 10, flange_t), z=h + 10)  # DEFECT: min_wall",
+         "params": {
+          "flange_t": 0.5,
+          "w": 40,
+          "d": 30,
+          "h": 20
+         },
+         "literals": [
+          10,
+          10,
+          10,
+          10,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": false,
+     "reason": "material family polymer not processed by LPBF",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    }
+   },
+   "seconds": 0.08
+  }
+ ],
+ "calls": 9,
+ "seconds": 0.19
+}

@@ -9,6 +9,7 @@
     python docs/build_docs.py
 """
 import glob
+import json
 import os
 import re
 import shutil
@@ -68,6 +69,9 @@ def main(report=True):
     shutil.copy(os.path.join(HERE, "site", "site.css"), os.path.join(HERE, "site.css"))
     tpl = open(os.path.join(HERE, "site", "index.template.html"), encoding="utf-8").read()
     tpl = tpl.replace("{{VERSION}}", __version__).replace("{{TESTS}}", str(n_tests())).replace("{{REPO}}", REPO)
+    # every result number comes from paper/numbers.json (written by experiments/paper_numbers.py)
+    nums = json.load(open(os.path.join(ROOT, "paper", "numbers.json")))
+    tpl = re.sub(r"\{\{N:([\w.]+)\}\}", lambda m: str(nums[m.group(1)]).replace("{,}", ","), tpl)
     open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(tpl)
 
     readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()

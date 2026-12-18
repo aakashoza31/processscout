@@ -1,0 +1,562 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "milled_spacer",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "spacer",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.055,
+     "tol_best": 0.015,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.15,
+     "tol_best": 0.1,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "wire_edm": {
+     "tol_typical": 0.011,
+     "tol_best": 0.004,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 0.95,
+     "tol_best": 0.55,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.15,
+     "tol_best": 0.1,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 8.71,
+     "unit": 10.21,
+     "material": 0.87,
+     "qty": 100,
+     "notes": [
+      "6.3 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 749.6,
+     "unit": 749.6,
+     "material": 6.72,
+     "qty": 100,
+     "notes": [
+      "6.8 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 51.71,
+     "unit": 52.41,
+     "material": 0.87,
+     "qty": 100,
+     "notes": [
+      "43.6 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1528.29,
+     "per_part": 23.11,
+     "unit": 38.39,
+     "material": 0.38,
+     "qty": 100,
+     "notes": [
+      "pattern for 14 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 15848.64,
+     "per_part": 2.56,
+     "unit": 161.05,
+     "material": 0.25,
+     "qty": 100,
+     "notes": [
+      "tool for 14 cm\u00b2 projected area, 32 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    },
+    "laser_cutting": {
+     "fixed": 30.0,
+     "per_part": 3.82,
+     "unit": 4.12,
+     "material": 0.83,
+     "qty": 100,
+     "notes": [
+      "193 mm cut, 2 pierce(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    }
+   },
+   "geometry": "3955b45529",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "cnc_milling",
+     "lpbf",
+     "wire_edm"
+    ],
+    "processes_after_edits": [
+     "sand_casting",
+     "die_casting"
+    ]
+   },
+   "measures": {
+    "name": "spacer",
+    "n_tris": 112,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     50.0,
+     30.0,
+     20.0
+    ],
+    "area": 6686.6432099604235,
+    "volume": 28287.912022002067,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 10.481578943297412,
+    "t_med": 20.0,
+    "t_cv": 0.10449467329482545,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Z"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 0.35333333333333333,
+    "turn_LD": 0.3431132904804195,
+    "turn_D": 58.28978519601049,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 20.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
+    "prism": true,
+    "prism_t": 20.0,
+    "sheet_ratio": 0.42305101579017096,
+    "freeform": 0.0,
+    "removal": 0.057069599266597826,
+    "lathe": 0.0,
+    "verb_share": {
+     "hole": 0.098,
+     "box": 0.902
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.8
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "wire_edm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.42
+    },
+    {
+     "process": "laser_cutting",
+     "feasible": false,
+     "after_edits": false,
+     "fit": 0.0
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.8,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 35% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 50.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 50.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.777,
+         "verb": "box",
+         "line": 45,
+         "func": "milled_spacer",
+         "code": "b = s3d.box(\"spacer\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.223,
+         "verb": "hole",
+         "line": 46,
+         "func": "milled_spacer",
+         "code": "s3d.hole(b, bore, on=s3d.Frame((0, 0, h)))",
+         "params": {
+          "bore": 10.5,
+          "h": 20,
+          "w": 50,
+          "d": 30
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.576948984209829,
+       "limit": 0.05,
+       "message": "58% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.829,
+         "verb": "box",
+         "line": 45,
+         "func": "milled_spacer",
+         "code": "b = s3d.box(\"spacer\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.171,
+         "verb": "hole",
+         "line": 46,
+         "func": "milled_spacer",
+         "code": "s3d.hole(b, bore, on=s3d.Frame((0, 0, h)))",
+         "params": {
+          "bore": 10.5,
+          "h": 20,
+          "w": 50,
+          "d": 30
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 50.0,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 50.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.777,
+         "verb": "box",
+         "line": 45,
+         "func": "milled_spacer",
+         "code": "b = s3d.box(\"spacer\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.223,
+         "verb": "hole",
+         "line": 46,
+         "func": "milled_spacer",
+         "code": "s3d.hole(b, bore, on=s3d.Frame((0, 0, h)))",
+         "params": {
+          "bore": 10.5,
+          "h": 20,
+          "w": 50,
+          "d": 30
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.576948984209829,
+       "limit": 0.05,
+       "message": "58% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.829,
+         "verb": "box",
+         "line": 45,
+         "func": "milled_spacer",
+         "code": "b = s3d.box(\"spacer\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.171,
+         "verb": "hole",
+         "line": 46,
+         "func": "milled_spacer",
+         "code": "s3d.hole(b, bore, on=s3d.Frame((0, 0, h)))",
+         "params": {
+          "bore": 10.5,
+          "h": 20,
+          "w": 50,
+          "d": 30
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.576948984209829,
+       "limit": 0.1,
+       "message": "58% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.829,
+         "verb": "box",
+         "line": 45,
+         "func": "milled_spacer",
+         "code": "b = s3d.box(\"spacer\", w, d, h)",
+         "params": {
+          "w": 50,
+          "d": 30,
+          "h": 20
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.171,
+         "verb": "hole",
+         "line": 46,
+         "func": "milled_spacer",
+         "code": "s3d.hole(b, bore, on=s3d.Frame((0, 0, h)))",
+         "params": {
+          "bore": 10.5,
+          "h": 20,
+          "w": 50,
+          "d": 30
+         },
+         "literals": [
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "thickness",
+       "severity": "hard",
+       "fixable": false,
+       "value": 20.0,
+       "limit": 12,
+       "message": "20.0 mm plate is too thick to cut",
+       "trace": []
+      }
+     ]
+    },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.13
+  }
+ ],
+ "calls": 3,
+ "seconds": 0.21
+}

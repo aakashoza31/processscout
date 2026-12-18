@@ -1,4 +1,4 @@
-\begin{thebibliography}{15}
+\begin{thebibliography}{22}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -33,20 +33,20 @@ Kamel Alrashedy, Pradyumna Tambwekar, Zulfiqar Zaidi, Megan Langwasser, Wei Xu,
 \newblock Generating {CAD} code with vision-language models for {3D} designs.
 \newblock \emph{arXiv preprint arXiv:2410.05340}, 2024.
 
-\bibitem[Rukhovich et~al.(2024)Rukhovich, Dupont, Mallis, Cherenkova, Kacem,
+\bibitem[Rukhovich et~al.(2025)Rukhovich, Dupont, Mallis, Cherenkova, Kacem,
   and Aouada]{rukhovich2024cadrecode}
 Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, Anis
   Kacem, and Djamila Aouada.
 \newblock {CAD-Recode}: Reverse engineering {CAD} code from point clouds.
-\newblock \emph{arXiv preprint arXiv:2412.14042}, 2024.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, 2025.
 
-\bibitem[{Sandflow}(2026)]{sand3d}
-{Sandflow}.
-\newblock sand3d: 3d modeling in python, built for llms.
-\newblock \url{https://github.com/Sandflow-ai/sand3d}, version 1.6.3,
-  Apache-2.0; datasets at
-  \url{https://huggingface.co/collections/Sandflow/sand3d}, CC BY 4.0, 2026.
-\newblock Accessed November 2026.
+\bibitem[Neveu and Loy(2026)]{sand3d}
+Thibault Neveu and Andr{\'e}a Loy.
+\newblock sand3d.
+\newblock \url{https://github.com/Sandflow-ai/sand3d}, 2026.
+\newblock Sandflow. Software version 1.6.3 used here (Apache-2.0); datasets
+  \url{https://huggingface.co/Sandflow} (CC BY 4.0).
 
 \bibitem[Gupta et~al.(1997)Gupta, Regli, Das, and Nau]{gupta1997survey}
 Satyandra~K. Gupta, William~C. Regli, Diganta Das, and Dana~S. Nau.
@@ -60,8 +60,15 @@ Geoffrey Boothroyd, Peter Dewhurst, and Winston~A. Knight.
 \newblock \emph{Product Design for Manufacture and Assembly}.
 \newblock CRC Press, 3rd edition, 2010.
 
+\bibitem[{Dassault Syst\`emes}()]{dfmxpress}
+{Dassault Syst\`emes}.
+\newblock {SOLIDWORKS DFMXpress}: Rule descriptions.
+\newblock
+  \url{https://help.solidworks.com/2021/english/SolidWorks/dfmxpress/c_rules.htm}.
+\newblock Accessed December 2026.
+
 \bibitem[Chandrasekhar and Barati~Farimani(2026)]{openwaam}
-Aditya Chandrasekhar and Amir Barati~Farimani.
+Achuth Chandrasekhar and Amir Barati~Farimani.
 \newblock {OpenWAAM}: an open-source framework linking melt-pool physics,
   part-scale thermal history and robot motion for {WAAM}, 2026.
 
@@ -72,6 +79,29 @@ Sebastian Koch, Albert Matveev, Zhongshi Jiang, Francis Williams, Alexey
 \newblock {ABC}: A big {CAD} model dataset for geometric deep learning.
 \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
   and Pattern Recognition (CVPR)}, 2019.
+
+\bibitem[Dong et~al.(2026)Dong, Li, and Wu]{muse2026}
+Xiaoyu Dong, Zhi Li, and Xiao-Ming Wu.
+\newblock {MUSE}: Benchmarking manufacturable, functional, and assemblable
+  text-to-{CAD} generation, 2026.
+
+\bibitem[Welbeck et~al.(2026)Welbeck, Shi, Sadeghi, Zhu, and
+  Guo]{welbeck2026dfmredesign}
+Kojo Welbeck, Xiangyu Shi, Zahra Sadeghi, Qi~Zhu, and Ping Guo.
+\newblock {LLM}-aided design for manufacturing: A multi-agent system for
+  intent-preserving redesign of {CAD} for improved manufacturability, 2026.
+
+\bibitem[George et~al.(2026)George, Keefe, Pak, and
+  Barati~Farimani]{george2026agentscad}
+Emmanuel George, Christopher Keefe, Peter Pak, and Amir Barati~Farimani.
+\newblock {AgentsCAD}: Automated design for manufacturing of {FDM} parts via
+  multi-agent {LLM} reasoning and geometric feature recognition, 2026.
+
+\bibitem[Barkley et~al.(2026)Barkley, Loghmani, and
+  Barati~Farimani]{barkley2026cadsmith}
+Jesse Barkley, Rumi Loghmani, and Amir Barati~Farimani.
+\newblock {CADSmith}: Multi-agent {CAD} generation with programmatic geometric
+  validation, 2026.
 
 \bibitem[{Open Cascade}()]{occt}
 {Open Cascade}.
@@ -100,5 +130,19 @@ Lior Shapira, Ariel Shamir, and Daniel Cohen-Or.
 Michael Garland and Paul~S. Heckbert.
 \newblock Surface simplification using quadric error metrics.
 \newblock In \emph{Proceedings of SIGGRAPH}, pages 209--216, 1997.
+
+\bibitem[{Hubs}()]{hubscnc}
+{Hubs}.
+\newblock How to design parts for {CNC} machining.
+\newblock
+  \url{https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/}.
+\newblock Accessed December 2026.
+
+\bibitem[{Protolabs}()]{protolabsim}
+{Protolabs}.
+\newblock Design guidelines: Plastic injection molding.
+\newblock
+  \url{https://protolabs.com/services/injection-molding/plastic-injection-molding/design-guidelines}.
+\newblock Accessed December 2026.
 
 \end{thebibliography}

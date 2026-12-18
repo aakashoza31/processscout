@@ -12,7 +12,7 @@ This is rule-violation removal, not engineering repair: no check of function or 
 Reported per defect: whether any guarded fix exists, which parameters give one, whether one of
 them is the planted parameter (an on-target fix), the rank of the planted parameter in the traced
 list, and rebuilds to the first fix when the traced parameters are tried first vs the expected
-cost over all orders ("blind"). Development and held-out defects are reported separately.
+cost over all orders ("blind"). Development, held-out and held-out-2 defects are reported separately.
 """
 import importlib
 import inspect
@@ -31,20 +31,24 @@ GUARD_BOX = 0.10
 GUARD_VOL = (0.5, 2.0)
 
 
-def shape(r):
-    p = r["parts"][0]["measures"]
+def pick(r, want):
+    return next((q for q in r["parts"] if want and q["name"] == want), r["parts"][0])
+
+
+def shape(r, want=None):
+    p = pick(r, want)["measures"]
     return p["bbox"], p["volume"]
 
 
-def check(path, name, kwargs, proc, rule, ref):
+def check(path, name, kwargs, proc, rule, ref, want=None):
     r = scout(path, name, kwargs)
     if r["error"] or not r["parts"]:
         return dict(ok=False, why="build error")
-    a = r["parts"][0]["assessments"][proc]
+    a = pick(r, want)["assessments"][proc]
     gone = not any(v["rule"] == rule for v in a["violations"])
     if not (gone and a["feasible"]):
         return dict(ok=False, why="still violated")
-    (b0, v0), (b1, v1) = ref, shape(r)
+    (b0, v0), (b1, v1) = ref, shape(r, want)
     box_ok = all(abs(x1 - x0) <= GUARD_BOX * x0 for x0, x1 in zip(b0, b1))
     vol_ok = GUARD_VOL[0] * v0 <= v1 <= GUARD_VOL[1] * v0
     if not (box_ok and vol_ok):
@@ -54,16 +58,25 @@ def check(path, name, kwargs, proc, rule, ref):
 
 def run():
     rows = []
-    for sname in ("suite", "heldout"):
+    names = {"suite": "development", "heldout": "held-out", "heldout2": "held-out 2"}
+    for sname in names:
         mod = importlib.import_module(sname)
         path = os.path.join(ROOT, "validation", sname + ".py")
         for name, (proc, rule, planted) in mod.DEFECTS.items():
             fn = getattr(mod, name)
             params = {k: p.default for k, p in inspect.signature(fn).parameters.items()
                       if isinstance(p.default, (int, float)) and not isinstance(p.default, bool) and p.default != 0}
+            want = getattr(mod, "DEFECT_PART", {}).get(name)
             base = scout(path, name)
-            ref = shape(base)
-            v = [x for x in base["parts"][0]["assessments"][proc]["violations"] if x["rule"] == rule]
+            ref = shape(base, want)
+            v = [x for x in pick(base, want)["assessments"][proc]["violations"] if x["rule"] == rule]
+            if not v:   # the planted defect is not detected: there is nothing to remove
+                rows.append(dict(suite=names[sname], defect=name, process=proc, rule=rule, detected=False,
+                                 planted_param=planted if planted in params else None, params=list(params),
+                                 traced_params=[], planted_rank_in_trace=None, guarded_fixes={},
+                                 rejected_by_size_guard={}, on_target_fix=False, traced_cost=None, blind_cost=None))
+                print(rows[-1], flush=True)
+                continue
             traced = []
             for t in (v[0]["trace"] if v else []):
                 for k in (t.get("params") or {}):
@@ -74,7 +87,7 @@ def run():
                 n = 0
                 for f in FACTORS:
                     n += 1
-                    res = check(path, name, {k: d * f}, proc, rule, ref)
+                    res = check(path, name, {k: d * f}, proc, rule, ref, want)
                     if res["ok"]:
                         fixes[k] = round(d * f, 4)
                         break
@@ -94,7 +107,7 @@ def run():
             perms = list(itertools.permutations(params)) if len(params) <= 7 else []
             blind = [b for b in (cost(list(p)) for p in perms) if b is not None]
             rows.append(dict(
-                suite="development" if sname == "suite" else "held-out", defect=name, process=proc, rule=rule,
+                suite=names[sname], defect=name, process=proc, rule=rule, detected=True,
                 planted_param=planted if planted in params else None, params=list(params), traced_params=traced,
                 planted_rank_in_trace=(traced.index(planted) + 1) if planted in traced else None,
                 guarded_fixes=fixes, rejected_by_size_guard=unguarded,
@@ -108,7 +121,7 @@ def run():
 def summary(path=os.path.join(ROOT, "experiments", "repair_search_v2.json")):
     d = json.load(open(path))
     out = {}
-    for s in ("development", "held-out", "all"):
+    for s in ("development", "held-out", "held-out 2", "all"):
         rr = [r for r in d["rows"] if s == "all" or r["suite"] == s]
         fx = [r for r in rr if r["traced_cost"] is not None]
         el = [r for r in rr if r["planted_param"]]

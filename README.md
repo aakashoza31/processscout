@@ -2,11 +2,15 @@
 
 Manufacturability screening for CAD written as code. ProcessScout builds a
 [Sand3D](https://github.com/Sandflow-ai/sand3d) program, measures each part, checks it against
-eleven manufacturing processes, ranks them, and traces every problem it finds to the line of code
-and the parameters that caused it. It also reads STEP and mesh files (problems are then traced to
-CAD faces). For each part it gives a verdict, the processes that fit, achievable tolerance and finish,
-a rough cost, and an HTML report with a 3D view of each problem. It runs locally, in plain Python,
-with no AI model or network service. Research code, version 0.6.0.
+eleven manufacturing processes, ranks them, and maps each problem it finds to **candidate** lines of
+code and the parameters those lines read (where to look first; the parameter list is not ranked by
+blame). It also reads STEP and mesh files (problems then point to CAD faces). For each part it says
+which processes can make it now and which after design edits, with tolerance and finish ranges, a
+placeholder cost, and an HTML report with a 3D view of each problem. It runs locally, in plain
+Python, with no AI model or network service. Research code, version 0.7.0.
+
+"Makeable" means no blocking problem was found under the implemented rules (design-guide rules of
+thumb; sources in `docs/RULE_SOURCES.md`). It is a screen, not a production sign-off.
 
 Website and tutorials: https://aakashoza31.github.io/processscout/
 
@@ -17,7 +21,7 @@ Website and tutorials: https://aakashoza31.github.io/processscout/
     pip install ".[data]"       # + reading Sand3D parquet datasets
     pip install -e ".[dev]"     # development: editable install and tests
     pip install ".[step]"       # + STEP files (OpenCascade)
-    pytest -q                   # 79 tests, about a minute
+    pytest -q                   # 86 tests, a few minutes
 
 Sand3D brings Blender's `bpy` as a dependency and needs Python 3.11 or newer; ProcessScout is
 tested on Python 3.13 with Blender 5.2.4. To check only STEP
@@ -41,9 +45,10 @@ Worked examples are in `examples/`, with five short tutorials in `docs/tutorials
     processscout materials                         # list the material grades
     processscout rules --out my_shop.yaml          # copy the default limits, edit, then --config my_shop.yaml
 
-`check` prints, for each part: size, verdict (makeable as-is, after edits, 3D printing only, no
-route, check units), the best processes, and each problem with the line of code, the call and the
-parameters it reads. For a STEP file there is no code, so each problem points to the CAD faces it
+`check` prints, for each part: size; the processes that can make it now and after edits; a
+one-line verdict (conventional as-is; printable now, conventional after edits; after edits; 3D
+printing only; check units; no route); the best processes; and each problem with its candidate
+lines of code, calls and the parameters they read. For a STEP file there is no code, so each problem points to the CAD faces it
 covers (face number in the file, surface type, and radius for cylinders). For a mesh (STL/OBJ) there
 are no faces to name, so only the verdict, processes and problems are given. Meshes over 250,000
 triangles are simplified before measuring (noted in the report) so they fit on a 4 GB machine. The exact-detail checks
@@ -79,12 +84,13 @@ placeholders in `processscout/data/cost.yaml` and `materials.yaml`: the estimate
 processes and finding crossovers, not for quoting, until it is calibrated against real quotes.
 
 Limits are common design-guide rules of thumb, kept in `processscout/data/default_rules.yaml` and
-`processscout/data/standards.yaml`.
+`processscout/data/standards.yaml`. `docs/RULE_SOURCES.md` gives the source of each one, or says
+where it is our own judgement.
 
 ## Can be used for
 
-- A first screen of many CAD programs or files: which process fits, what blocks the others, and
-  which line of code or CAD face to change.
+- A first screen of many CAD programs or files: which processes pass the implemented rules, what
+  blocks the others, and which line of code or CAD face to look at first.
 - Comparing datasets or generators by how makeable their parts are.
 - Ranking processes and seeing roughly where tooled processes become cheaper with volume.
 
@@ -112,7 +118,8 @@ validated.
 
 ## AI use
 
-The code, tests and documentation were written with the help of Claude (Anthropic). The package
-itself uses no AI model.
+The code, tests, documentation, validation parts, their labels and the planted defects were written
+by Claude (Anthropic), an AI assistant, at the author's direction. The package itself uses no AI
+model. No manufacturing engineer has yet checked the validation labels (see `docs/VALIDATION.md`).
 
 MIT licence (see `LICENSE`). To cite ProcessScout, see `CITATION.cff`.

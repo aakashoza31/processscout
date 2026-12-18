@@ -1,0 +1,711 @@
+{
+ "program": "/home/claude/ps_clone/validation/suite.py",
+ "entry": "pillow_block",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "base",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.062,
+     "tol_best": 0.022,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.22,
+     "tol_best": 0.17,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "wire_edm": {
+     "tol_typical": 0.0124,
+     "tol_best": 0.0054,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 1.16,
+     "tol_best": 0.76,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 78.7,
+     "unit": 80.2,
+     "material": 6.91,
+     "qty": 100,
+     "notes": [
+      "57.4 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 2760.48,
+     "unit": 2760.48,
+     "material": 95.2,
+     "qty": 100,
+     "notes": [
+      "26.1 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "wire_edm": {
+     "fixed": 70.0,
+     "per_part": 225.18,
+     "unit": 225.88,
+     "material": 6.91,
+     "qty": 100,
+     "notes": [
+      "187.1 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "sand_casting": {
+     "fixed": 1598.27,
+     "per_part": 31.5,
+     "unit": 47.48,
+     "material": 4.74,
+     "qty": 100,
+     "notes": [
+      "pattern for 49 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
+   "geometry": "f3c6a218dd",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "cnc_milling",
+     "lpbf",
+     "wire_edm"
+    ],
+    "processes_after_edits": [
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "base",
+    "n_tris": 646,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     120.0,
+     79.98776245117188,
+     40.0
+    ],
+    "area": 28409.7890402057,
+    "volume": 180527.6954009904,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 15.0,
+    "t_med": 21.900943671106685,
+    "t_cv": 0.9840639727602974,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.03638771738021999,
+    "undercut_area": 1033.7673744266763,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Y",
+     "+Z"
+    ],
+    "support_frac": 0.00909693057383428,
+    "build_dir": "+Y",
+    "axisym": 0.14666666666666667,
+    "turn_LD": 0.2775850009018409,
+    "turn_D": 144.10000493558636,
+    "units_suspect": false,
+    "straight_frac": 0.96361228261978,
+    "straight_t": 40.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.5802872075913914,
+    "freeform": 0.0,
+    "removal": 0.5298038676249783,
+    "lathe": 0.0,
+    "verb_share": {
+     "cylinder": 0.272,
+     "box": 0.581,
+     "hole": 0.147
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.776
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.373
+    },
+    {
+     "process": "wire_edm",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.5
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.776,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 15% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 74.92516393668643,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 74.9 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 5,
+         "share": 0.342,
+         "verb": "hole",
+         "line": 124,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
+         "params": {
+          "shaft_d": 25,
+          "h": 50,
+          "base_d": 40,
+          "base_w": 120,
+          "base_t": 15
+         },
+         "literals": [
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.304,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_d": 40,
+          "base_t": 15
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.164,
+         "verb": "box",
+         "line": 122,
+         "func": "pillow_block",
+         "code": "web = s3d.box(\"web\", 50, base_d, h)",
+         "params": {
+          "base_d": 40,
+          "h": 50
+         },
+         "literals": [
+          50
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "wall_uniformity",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.9840639727602974,
+       "limit": 0.5,
+       "message": "wall varies (CV 0.98)",
+       "trace": []
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.640930839663407,
+       "limit": 0.05,
+       "message": "64% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.463,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_d": 40,
+          "base_t": 15
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.284,
+         "verb": "cylinder",
+         "line": 121,
+         "func": "pillow_block",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
+         "params": {
+          "base_d": 40,
+          "h": 50
+         },
+         "literals": [
+          60,
+          90,
+          2,
+          60
+         ]
+        },
+        {
+         "call": 5,
+         "share": 0.172,
+         "verb": "hole",
+         "line": 124,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
+         "params": {
+          "shaft_d": 25,
+          "h": 50,
+          "base_d": 40,
+          "base_w": 120,
+          "base_t": 15
+         },
+         "literals": [
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.03638771738021999,
+       "limit": 0.01,
+       "message": "1034 mm\u00b2 (3.6%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 7,
+         "share": 1.0,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_d": 40,
+          "base_t": 15
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 74.92516393668643,
+       "limit": 6.0,
+       "message": "100% of the surface sits on sections thicker than 6.0 mm (up to 74.9 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 5,
+         "share": 0.342,
+         "verb": "hole",
+         "line": 124,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
+         "params": {
+          "shaft_d": 25,
+          "h": 50,
+          "base_d": 40,
+          "base_w": 120,
+          "base_t": 15
+         },
+         "literals": [
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+         ]
+        },
+        {
+         "call": 0,
+         "share": 0.304,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_d": 40,
+          "base_t": 15
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.164,
+         "verb": "box",
+         "line": 122,
+         "func": "pillow_block",
+         "code": "web = s3d.box(\"web\", 50, base_d, h)",
+         "params": {
+          "base_d": 40,
+          "h": 50
+         },
+         "literals": [
+          50
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.640930839663407,
+       "limit": 0.05,
+       "message": "64% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.463,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_d": 40,
+          "base_t": 15
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.284,
+         "verb": "cylinder",
+         "line": 121,
+         "func": "pillow_block",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
+         "params": {
+          "base_d": 40,
+          "h": 50
+         },
+         "literals": [
+          60,
+          90,
+          2,
+          60
+         ]
+        },
+        {
+         "call": 5,
+         "share": 0.172,
+         "verb": "hole",
+         "line": 124,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
+         "params": {
+          "shaft_d": 25,
+          "h": 50,
+          "base_d": 40,
+          "base_w": 120,
+          "base_t": 15
+         },
+         "literals": [
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.03638771738021999,
+       "limit": 0.01,
+       "message": "1034 mm\u00b2 (3.6%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 7,
+         "share": 1.0,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_d": 40,
+          "base_t": 15
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.640930839663407,
+       "limit": 0.1,
+       "message": "64% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.463,
+         "verb": "box",
+         "line": 120,
+         "func": "pillow_block",
+         "code": "base = s3d.box(\"base\", base_w, base_d, base_t)",
+         "params": {
+          "base_w": 120,
+          "base_d": 40,
+          "base_t": 15
+         },
+         "literals": []
+        },
+        {
+         "call": 1,
+         "share": 0.284,
+         "verb": "cylinder",
+         "line": 121,
+         "func": "pillow_block",
+         "code": "boss = s3d.at(s3d.cylinder(\"boss\", 60, base_d), rx=90, y=base_d / 2, z=h)",
+         "params": {
+          "base_d": 40,
+          "h": 50
+         },
+         "literals": [
+          60,
+          90,
+          2,
+          60
+         ]
+        },
+        {
+         "call": 5,
+         "share": 0.172,
+         "verb": "hole",
+         "line": 124,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, shaft_d, on=s3d.Frame((0, base_d / 2, h), normal=(0, 1, 0)))",
+         "params": {
+          "shaft_d": 25,
+          "h": 50,
+          "base_d": 40,
+          "base_w": 120,
+          "base_t": 15
+         },
+         "literals": [
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.03638771738021999,
+       "limit": 0.05,
+       "message": "1034 mm\u00b2 (3.6%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 7,
+         "share": 1.0,
+         "verb": "hole",
+         "line": 125,
+         "func": "pillow_block",
+         "code": "s3d.hole(base, 11, on=s3d.grid(2, 1, base_w - 24, 0, on=base.face(\"bottom\")))",
+         "params": {
+          "base_w": 120,
+          "base_d": 40,
+          "base_t": 15
+         },
+         "literals": [
+          11,
+          2,
+          1,
+          0,
+          24,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.5,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.373,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.373,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.373,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.33
+  }
+ ],
+ "calls": 9,
+ "seconds": 1.02
+}

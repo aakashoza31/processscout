@@ -1,0 +1,625 @@
+{
+ "factors": [
+  0.5,
+  0.75,
+  1.25,
+  1.5,
+  2.0
+ ],
+ "guard_box": 0.1,
+ "guard_vol": [
+  0.5,
+  2.0
+ ],
+ "rows": [
+  {
+   "suite": "development",
+   "defect": "molded_enclosure_nodraft_defect",
+   "process": "injection_molding",
+   "rule": "draft",
+   "detected": true,
+   "planted_param": null,
+   "params": [
+    "w",
+    "d",
+    "h",
+    "wall"
+   ],
+   "traced_params": [
+    "w",
+    "d",
+    "h",
+    "wall"
+   ],
+   "planted_rank_in_trace": null,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "development",
+   "defect": "molded_enclosure_window_defect",
+   "process": "injection_molding",
+   "rule": "undercut",
+   "detected": true,
+   "planted_param": "win",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "wall",
+    "draft",
+    "win"
+   ],
+   "traced_params": [
+    "win",
+    "wall",
+    "h",
+    "w",
+    "d",
+    "draft"
+   ],
+   "planted_rank_in_trace": 1,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "development",
+   "defect": "molded_enclosure_thin_defect",
+   "process": "injection_molding",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "wall",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "wall",
+    "draft"
+   ],
+   "traced_params": [
+    "wall",
+    "h",
+    "w",
+    "d",
+    "draft"
+   ],
+   "planted_rank_in_trace": 1,
+   "guarded_fixes": {
+    "wall": 1.0
+   },
+   "rejected_by_size_guard": {},
+   "on_target_fix": true,
+   "traced_cost": 5,
+   "blind_cost": 15.0
+  },
+  {
+   "suite": "development",
+   "defect": "molded_lid_boss_defect",
+   "process": "injection_molding",
+   "rule": "max_wall",
+   "detected": true,
+   "planted_param": "boss_d",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "wall",
+    "draft",
+    "boss_d"
+   ],
+   "traced_params": [
+    "boss_d",
+    "h",
+    "wall",
+    "w",
+    "d",
+    "draft"
+   ],
+   "planted_rank_in_trace": 1,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "development",
+   "defect": "diecast_housing_thick_defect",
+   "process": "die_casting",
+   "rule": "max_wall",
+   "detected": true,
+   "planted_param": "wall",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "wall",
+    "draft"
+   ],
+   "traced_params": [
+    "wall",
+    "h",
+    "w",
+    "d",
+    "draft"
+   ],
+   "planted_rank_in_trace": 1,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "development",
+   "defect": "sand_cast_thin_defect",
+   "process": "sand_casting",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "wall",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "wall",
+    "draft"
+   ],
+   "traced_params": [
+    "wall",
+    "h",
+    "w",
+    "d",
+    "draft"
+   ],
+   "planted_rank_in_trace": 1,
+   "guarded_fixes": {
+    "wall": 4.0
+   },
+   "rejected_by_size_guard": {},
+   "on_target_fix": true,
+   "traced_cost": 5,
+   "blind_cost": 15.0
+  },
+  {
+   "suite": "development",
+   "defect": "pocketed_block_tslot_defect",
+   "process": "cnc_milling",
+   "rule": "tool_access",
+   "detected": true,
+   "planted_param": null,
+   "params": [
+    "w",
+    "d",
+    "h"
+   ],
+   "traced_params": [
+    "w",
+    "d",
+    "h"
+   ],
+   "planted_rank_in_trace": null,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {
+    "w": 40.0
+   },
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "development",
+   "defect": "printed_bracket_thin_defect",
+   "process": "fdm",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "rib",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "ch",
+    "rib"
+   ],
+   "traced_params": [
+    "rib",
+    "d",
+    "w",
+    "h"
+   ],
+   "planted_rank_in_trace": 1,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out",
+   "defect": "bottle_cap_nodraft_defect",
+   "process": "injection_molding",
+   "rule": "draft",
+   "detected": true,
+   "planted_param": null,
+   "params": [
+    "d",
+    "h",
+    "wall"
+   ],
+   "traced_params": [
+    "d",
+    "h",
+    "wall"
+   ],
+   "planted_rank_in_trace": null,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out",
+   "defect": "ribbed_housing_thick_rib_defect",
+   "process": "injection_molding",
+   "rule": "max_wall",
+   "detected": true,
+   "planted_param": "rib",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "wall",
+    "draft",
+    "rib"
+   ],
+   "traced_params": [
+    "h",
+    "wall",
+    "rib",
+    "d",
+    "w",
+    "draft"
+   ],
+   "planted_rank_in_trace": 3,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out",
+   "defect": "heat_sink_thin_fin_defect",
+   "process": "die_casting",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "fin_t",
+   "params": [
+    "w",
+    "d",
+    "base",
+    "fin_h",
+    "fin_t",
+    "n",
+    "draft"
+   ],
+   "traced_params": [
+    "fin_h",
+    "fin_t",
+    "d",
+    "draft",
+    "w",
+    "base",
+    "n"
+   ],
+   "planted_rank_in_trace": 2,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out",
+   "defect": "clevis_hidden_groove_defect",
+   "process": "cnc_milling",
+   "rule": "tool_access",
+   "detected": true,
+   "planted_param": "pin",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "gap",
+    "pin"
+   ],
+   "traced_params": [
+    "w",
+    "d",
+    "h",
+    "pin"
+   ],
+   "planted_rank_in_trace": 4,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out",
+   "defect": "flywheel_thin_web_defect",
+   "process": "sand_casting",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "web_t",
+   "params": [
+    "d",
+    "hub_d",
+    "bore",
+    "rim_w",
+    "web_t",
+    "h"
+   ],
+   "traced_params": [
+    "h",
+    "bore",
+    "web_t"
+   ],
+   "planted_rank_in_trace": 3,
+   "guarded_fixes": {
+    "web_t": 4.0
+   },
+   "rejected_by_size_guard": {},
+   "on_target_fix": true,
+   "traced_cost": 15,
+   "blind_cost": 17.5
+  },
+  {
+   "suite": "held-out 2",
+   "defect": "nested_helper_thin_wall",
+   "process": "injection_molding",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "wall",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "wall"
+   ],
+   "traced_params": [
+    "h",
+    "w",
+    "d"
+   ],
+   "planted_rank_in_trace": null,
+   "guarded_fixes": {
+    "wall": 1.0
+   },
+   "rejected_by_size_guard": {},
+   "on_target_fix": true,
+   "traced_cost": 20,
+   "blind_cost": 12.5
+  },
+  {
+   "suite": "held-out 2",
+   "defect": "looped_thin_fins",
+   "process": "die_casting",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "fin_t",
+   "params": [
+    "w",
+    "d",
+    "base",
+    "fin_h",
+    "fin_t",
+    "n"
+   ],
+   "traced_params": [
+    "fin_h",
+    "fin_t",
+    "d",
+    "w",
+    "base",
+    "n"
+   ],
+   "planted_rank_in_trace": 2,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out 2",
+   "defect": "shared_param_thin_web",
+   "process": "injection_molding",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "slot",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "slot"
+   ],
+   "traced_params": [
+    "slot",
+    "w",
+    "h",
+    "d"
+   ],
+   "planted_rank_in_trace": 1,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out 2",
+   "defect": "two_pockets_thin_wall",
+   "process": "cnc_milling",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "gap",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "pocket",
+    "gap"
+   ],
+   "traced_params": [
+    "pocket",
+    "d",
+    "gap",
+    "w",
+    "h"
+   ],
+   "planted_rank_in_trace": 3,
+   "guarded_fixes": {
+    "gap": 0.9
+   },
+   "rejected_by_size_guard": {},
+   "on_target_fix": true,
+   "traced_cost": 14,
+   "blind_cost": 14.0
+  },
+  {
+   "suite": "held-out 2",
+   "defect": "deep_small_hole",
+   "process": "cnc_milling",
+   "rule": "hole_depth",
+   "detected": true,
+   "planted_param": "depth",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "hole",
+    "depth"
+   ],
+   "traced_params": [
+    "hole",
+    "h",
+    "depth",
+    "w",
+    "d"
+   ],
+   "planted_rank_in_trace": 3,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out 2",
+   "defect": "boxcut_sharp_pocket",
+   "process": "cnc_milling",
+   "rule": "corner_radius",
+   "detected": false,
+   "planted_param": null,
+   "params": [
+    "w",
+    "d",
+    "h",
+    "pw",
+    "pd",
+    "depth"
+   ],
+   "traced_params": [],
+   "planted_rank_in_trace": null,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out 2",
+   "defect": "molded_side_hole",
+   "process": "injection_molding",
+   "rule": "undercut",
+   "detected": true,
+   "planted_param": null,
+   "params": [
+    "w",
+    "d",
+    "h",
+    "wall",
+    "hole_d"
+   ],
+   "traced_params": [
+    "wall",
+    "h",
+    "w",
+    "d",
+    "hole_d"
+   ],
+   "planted_rank_in_trace": null,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out 2",
+   "defect": "sealed_turned_float",
+   "process": "turning",
+   "rule": "enclosed_void",
+   "detected": true,
+   "planted_param": null,
+   "params": [
+    "d",
+    "l",
+    "wall"
+   ],
+   "traced_params": [],
+   "planted_rank_in_trace": null,
+   "guarded_fixes": {},
+   "rejected_by_size_guard": {},
+   "on_target_fix": false,
+   "traced_cost": null,
+   "blind_cost": null
+  },
+  {
+   "suite": "held-out 2",
+   "defect": "printed_pair_thin_flange",
+   "process": "fdm",
+   "rule": "min_wall",
+   "detected": true,
+   "planted_param": "flange_t",
+   "params": [
+    "w",
+    "d",
+    "h",
+    "flange_t"
+   ],
+   "traced_params": [
+    "flange_t",
+    "w",
+    "d",
+    "h"
+   ],
+   "planted_rank_in_trace": 1,
+   "guarded_fixes": {
+    "flange_t": 1.0
+   },
+   "rejected_by_size_guard": {},
+   "on_target_fix": true,
+   "traced_cost": 5,
+   "blind_cost": 12.5
+  }
+ ]
+}

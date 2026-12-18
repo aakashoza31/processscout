@@ -15,4 +15,4 @@ covers turn red; drag to turn the part, scroll to zoom.
 ![HTML report](../img/html_report.png)
 
 Add `--json report.json` to keep every number (measurements, all processes, every problem and its
-trace) for your own scripts.
+candidate lines) for your own scripts.

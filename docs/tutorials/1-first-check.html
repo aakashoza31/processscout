@@ -6,7 +6,9 @@ in on purpose: a 14.2 mm hole (not a stock drill size) and a pocket with sharp i
 </code></pre>
 <p>The first argument is the program, the second the function that builds the part. Part of the output:</p>
 <pre><code class="language-text">Part block   material: aluminium
-  size 80.0 x 60.0 x 30.0 mm   verdict: makeable after design edits
+  size 80.0 x 60.0 x 30.0 mm   verdict: printable now; conventional processes need design edits
+  makeable now by: LPBF   after edits: CNC milling, Wire EDM, Sand casting, Die casting
+  (makeable = no blocking problem found under the implemented rules; not a production sign-off)
   Processes:
     1. LPBF               feasible      fit 0.30   holds ±0.18 mm (best ±0.13), Ra 6.3–12.5 µm
     2. CNC milling        after edits   fit 0.80   holds ±0.058 mm (best ±0.018), Ra 0.8–3.2 µm
@@ -16,12 +18,15 @@ in on purpose: a 14.2 mm hole (not a stock drill size) and a pocket with sharp i
 </code></pre>
 <p>How to read it:</p>
 <ul>
-<li><strong>Verdict.</strong> <em>Makeable after design edits</em>: a conventional process (here CNC milling, the best fit)
-  works once its fixable problems are removed. Until then only metal 3D printing (LPBF) can make it,
-  so it is ranked first, at a much higher cost.</li>
-<li><strong>Each problem</strong> says how serious it is (<em>hard</em>: the process cannot make it as it is; <em>soft</em>:
-  extra cost or risk), then the line of code that made the faces and the parameters that line reads.
-  The first parameter listed is the one the call reads directly: <code>pocket_r</code>.</li>
+<li><strong>Verdict.</strong> <em>Printable now; conventional processes need design edits</em>: as drawn, only metal 3D
+  printing (LPBF) passes every implemented rule, so it is ranked first, at a much higher cost. A
+  conventional process (here CNC milling, the best fit) passes once its fixable problems are removed.
+  "Makeable" means no blocking problem was found under these design-guide rules; it is not a
+  production sign-off.</li>
+<li><strong>Each problem</strong> says how serious it is (<em>hard</em>: the process cannot make it as drawn; <em>soft</em>:
+  extra cost or risk), then the candidate lines of code that made the flagged faces (ranked by
+  flagged area) and the parameters each line reads, in source order. Use them as where to look
+  first: here the call reads <code>pocket_r</code> directly, but the list is not ranked by blame.</li>
 </ul>
 <h2 id="fix-it">Fix it</h2>
 <p>Change the two numbers and check again. From Python:</p>
@@ -30,4 +35,4 @@ r = scout(&quot;examples/bracket.py&quot;, &quot;mounting_block&quot;, dict(bore
 print(r[&quot;parts&quot;][0][&quot;route&quot;])       # conventional_as_is
 </code></pre>
 <p>With a 14 mm hole and 3 mm corners the block is <em>makeable as-is</em> by CNC milling. One soft note
-remains: a 3 mm corner radius at 20 mm depth needs a long-reach cutter (3.3 mm would avoid it).</p></main></div><footer>ProcessScout 0.6.0 · MIT licence · <a href="https://github.com/aakashoza31/processscout">GitHub</a></footer></body></html>
+remains: a 3 mm corner radius at 20 mm depth needs a long-reach cutter (3.3 mm would avoid it).</p></main></div><footer>ProcessScout 0.7.0 · MIT licence · <a href="https://github.com/aakashoza31/processscout">GitHub</a></footer></body></html>

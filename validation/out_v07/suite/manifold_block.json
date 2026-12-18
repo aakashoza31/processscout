@@ -1,0 +1,936 @@
+{
+ "program": "/home/claude/ps_clone/validation/suite.py",
+ "entry": "manifold_block",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "manifold",
+   "material": "aluminium",
+   "family": "nonferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "aluminium",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "cnc_milling": {
+     "tol_typical": 0.056,
+     "tol_best": 0.016,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.16,
+     "tol_best": 0.11,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 0.98,
+     "tol_best": 0.58,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    },
+    "die_casting": {
+     "tol_typical": 0.16,
+     "tol_best": 0.11,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "cnc_milling": {
+     "fixed": 225.0,
+     "per_part": 15.58,
+     "unit": 17.83,
+     "material": 2.52,
+     "qty": 100,
+     "notes": [
+      "10.5 min/part, 3 setup(s)"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 1791.02,
+     "unit": 1791.02,
+     "material": 21.61,
+     "qty": 100,
+     "notes": [
+      "17.1 h of machine time"
+     ],
+     "priced_as": "Aluminium 6061-T6"
+    },
+    "sand_casting": {
+     "fixed": 1558.05,
+     "per_part": 24.45,
+     "unit": 40.03,
+     "material": 1.22,
+     "qty": 100,
+     "notes": [
+      "pattern for 29 cm\u00b2 projected area"
+     ],
+     "priced_as": "Aluminium A356 (sand-cast alloy)"
+    },
+    "die_casting": {
+     "fixed": 22741.38,
+     "per_part": 3.25,
+     "unit": 230.66,
+     "material": 0.81,
+     "qty": 100,
+     "notes": [
+      "tool for 29 cm\u00b2 projected area, side action, 37 s cycle"
+     ],
+     "priced_as": "Aluminium A380 (die-cast alloy)"
+    }
+   },
+   "geometry": "7ea32c2174",
+   "route": "after_edits",
+   "verdict": {
+    "route": "after_edits",
+    "makeable_now_any": false,
+    "makeable_now_conventional": false,
+    "processes_now": [],
+    "processes_after_edits": [
+     "cnc_milling",
+     "lpbf",
+     "sand_casting",
+     "die_casting"
+    ]
+   },
+   "measures": {
+    "name": "manifold",
+    "n_tris": 897,
+    "watertight": false,
+    "winding": true,
+    "bbox": [
+     60.0,
+     40.0,
+     40.0
+    ],
+    "area": 15433.220126613447,
+    "volume": 90941.24070185683,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 8.0,
+    "t_med": 40.0,
+    "t_cv": 0.4144404959480278,
+    "pull_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "undercut": 0.10680667039438614,
+    "undercut_area": 1648.3708551872087,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+X",
+     "+Z",
+     "-Y"
+    ],
+    "support_frac": 0.025943230574983513,
+    "build_dir": "+Z",
+    "axisym": 0.2,
+    "turn_LD": 0.5578242121727875,
+    "turn_D": 71.70717786557802,
+    "units_suspect": false,
+    "straight_frac": 0.899633107255664,
+    "straight_t": 40.0,
+    "wire_through": true,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.2946282109494291,
+    "freeform": 0.0,
+    "removal": 0.052695409355657974,
+    "lathe": 0.0,
+    "verb_share": {
+     "box": 0.815,
+     "hole": 0.185
+    }
+   },
+   "ranking": [
+    {
+     "process": "cnc_milling",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.6
+    },
+    {
+     "process": "lpbf",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.514
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    },
+    {
+     "process": "die_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.42
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.6,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "hole_depth",
+       "severity": "soft",
+       "fixable": true,
+       "value": 5.625,
+       "limit": 5,
+       "message": "blind hole \u00d88 x 45 mm deep (L/D 5.6) needs peck drilling",
+       "trace": [
+        {
+         "call": 1,
+         "share": 1.0,
+         "verb": "hole",
+         "line": 133,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"+X\").move(y=h / 2), depth=w * 0.75)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          2,
+          0.75,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "turning": {
+     "applicable": false,
+     "reason": "not turned: 20% axisymmetric",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 4.0,
+       "message": "98% of the surface sits on sections thicker than 4.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.631,
+         "verb": "box",
+         "line": 132,
+         "func": "manifold_block",
+         "code": "b = s3d.box(\"manifold\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.193,
+         "verb": "hole",
+         "line": 135,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "d": 40,
+          "w": 60
+         },
+         "literals": [
+          10,
+          2,
+          0.8,
+          2,
+          10
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.126,
+         "verb": "hole",
+         "line": 134,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          0.6
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5886157071043954,
+       "limit": 0.05,
+       "message": "59% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.87,
+         "verb": "box",
+         "line": 132,
+         "func": "manifold_block",
+         "code": "b = s3d.box(\"manifold\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 5,
+         "share": 0.069,
+         "verb": "hole",
+         "line": 136,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, 5, on=s3d.grid(2, 2, w - 12, d - 12, on=b.face(\"top\")), depth=10)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 40
+         },
+         "literals": [
+          5,
+          2,
+          2,
+          12,
+          12,
+          10
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.05,
+         "verb": "hole",
+         "line": 134,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          0.6
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.10680667039438614,
+       "limit": 0.01,
+       "message": "1648 mm\u00b2 (10.7%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 3,
+         "share": 0.78,
+         "verb": "hole",
+         "line": 135,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "d": 40,
+          "w": 60
+         },
+         "literals": [
+          10,
+          2,
+          0.8,
+          2,
+          10
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.19,
+         "verb": "hole",
+         "line": 134,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          0.6
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.03,
+         "verb": "hole",
+         "line": 133,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"+X\").move(y=h / 2), depth=w * 0.75)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          2,
+          0.75,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 6.0,
+       "message": "96% of the surface sits on sections thicker than 6.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.644,
+         "verb": "box",
+         "line": 132,
+         "func": "manifold_block",
+         "code": "b = s3d.box(\"manifold\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 3,
+         "share": 0.197,
+         "verb": "hole",
+         "line": 135,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "d": 40,
+          "w": 60
+         },
+         "literals": [
+          10,
+          2,
+          0.8,
+          2,
+          10
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.129,
+         "verb": "hole",
+         "line": 134,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          0.6
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5886157071043954,
+       "limit": 0.05,
+       "message": "59% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.87,
+         "verb": "box",
+         "line": 132,
+         "func": "manifold_block",
+         "code": "b = s3d.box(\"manifold\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 5,
+         "share": 0.069,
+         "verb": "hole",
+         "line": 136,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, 5, on=s3d.grid(2, 2, w - 12, d - 12, on=b.face(\"top\")), depth=10)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 40
+         },
+         "literals": [
+          5,
+          2,
+          2,
+          12,
+          12,
+          10
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.05,
+         "verb": "hole",
+         "line": 134,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          0.6
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.10680667039438614,
+       "limit": 0.01,
+       "message": "1648 mm\u00b2 (10.7%) of the surface locks the tool (undercut): side action or redesign",
+       "trace": [
+        {
+         "call": 3,
+         "share": 0.78,
+         "verb": "hole",
+         "line": 135,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "d": 40,
+          "w": 60
+         },
+         "literals": [
+          10,
+          2,
+          0.8,
+          2,
+          10
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.19,
+         "verb": "hole",
+         "line": 134,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          0.6
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.03,
+         "verb": "hole",
+         "line": 133,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"+X\").move(y=h / 2), depth=w * 0.75)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          2,
+          0.75,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.5886157071043954,
+       "limit": 0.1,
+       "message": "59% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 0.87,
+         "verb": "box",
+         "line": 132,
+         "func": "manifold_block",
+         "code": "b = s3d.box(\"manifold\", w, d, h)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 40
+         },
+         "literals": []
+        },
+        {
+         "call": 5,
+         "share": 0.069,
+         "verb": "hole",
+         "line": 136,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, 5, on=s3d.grid(2, 2, w - 12, d - 12, on=b.face(\"top\")), depth=10)",
+         "params": {
+          "w": 60,
+          "d": 40,
+          "h": 40
+         },
+         "literals": [
+          5,
+          2,
+          2,
+          12,
+          12,
+          10
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.05,
+         "verb": "hole",
+         "line": 134,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          0.6
+         ]
+        }
+       ]
+      },
+      {
+       "rule": "undercut",
+       "severity": "soft",
+       "fixable": true,
+       "value": 0.10680667039438614,
+       "limit": 0.05,
+       "message": "1648 mm\u00b2 (10.7%) of the surface locks the tool (undercut): needs cores",
+       "trace": [
+        {
+         "call": 3,
+         "share": 0.78,
+         "verb": "hole",
+         "line": 135,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"-Y\").move(y=h / 2, x=10), depth=d * 0.8)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "d": 40,
+          "w": 60
+         },
+         "literals": [
+          10,
+          2,
+          0.8,
+          2,
+          10
+         ]
+        },
+        {
+         "call": 2,
+         "share": 0.19,
+         "verb": "hole",
+         "line": 134,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"top\"), depth=h * 0.6)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          0.6
+         ]
+        },
+        {
+         "call": 1,
+         "share": 0.03,
+         "verb": "hole",
+         "line": 133,
+         "func": "manifold_block",
+         "code": "s3d.hole(b, port, on=b.face(\"+X\").move(y=h / 2), depth=w * 0.75)",
+         "params": {
+          "port": 8,
+          "h": 40,
+          "w": 60,
+          "d": 40
+         },
+         "literals": [
+          2,
+          0.75,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by FDM",
+     "fit": 0.514,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family nonferrous not processed by SLA",
+     "fit": 0.514,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.514,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "watertight",
+       "severity": "hard",
+       "fixable": true,
+       "value": null,
+       "limit": null,
+       "message": "surface is not closed: no solid to make",
+       "trace": []
+      }
+     ]
+    }
+   },
+   "seconds": 0.34
+  }
+ ],
+ "calls": 7,
+ "seconds": 1.03
+}

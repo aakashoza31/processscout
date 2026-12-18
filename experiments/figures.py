@@ -74,7 +74,7 @@ def fig_diagnostics():
          (22, -35), "Undercut (molding)"),
         (os.path.join(V, "suite.py"), "pocketed_block_tslot_defect", "block", "cnc_milling", "tool_access",
          (35, -60), "Unreachable (milling)"),
-        ("sand3d/programs/washing_machine.py", "washer", "ring", "injection_molding", "undercut",
+        (os.path.join(os.environ.get("SAND3D_REPO", "sand3d"), "programs", "washing_machine.py"), "washer", "ring", "injection_molding", "undercut",
          (38, 115), "Undercut (washer door ring)"),
         (os.path.join(V, "heldout.py"), "heat_sink_thin_fin_defect", "heatsink", "die_casting", "min_wall",
          (25, -60), "Thin wall (die casting)"),
@@ -131,7 +131,7 @@ def fig_census():
 
 
 def fig_repair():
-    rows = json.load(open(os.path.join(ROOT, "experiments", "repair_search.json")))
+    rows = json.load(open(os.path.join(ROOT, "experiments", "repair_search_v2.json")))["rows"]
     fixable = [r for r in rows if r["traced_cost"] is not None]
     labels = [r["defect"].replace("_defect", "").replace("_", " ") for r in fixable]
     x = np.arange(len(fixable))
@@ -153,24 +153,16 @@ LABEL = {"cnc_milling": "CNC milling", "sheet_metal": "Sheet metal", "laser_cutt
 
 
 def fig_datasets():
-    """Sand3D-CAD validation split vs a random ABC sample: verdicts and best process."""
-    def load(path):
-        if not os.path.exists(path):   # the repository keeps the full run compressed
-            import gzip
-            name = path.split("/")[-2]
-            path = os.path.join(ROOT, "experiments/out_full/results", f"{name}.parts.jsonl.gz")
-            return [p for l in gzip.open(path, "rt") for p in json.loads(l).get("parts", [])]
-        return [p for l in open(path) for p in json.loads(l).get("parts", [])]
-    cad = load(os.path.join(ROOT, "experiments/out_dataset/v030/parts.jsonl")) + \
-        load(os.path.join(ROOT, "experiments/out_full/cad_train/parts.jsonl"))
-    am = load(os.path.join(ROOT, "experiments/out_full/automate_parts/parts.jsonl")) + \
-        load(os.path.join(ROOT, "experiments/out_full/automate/parts.jsonl"))
-    abc = load(os.path.join(ROOT, "experiments/out_abc300/parts.jsonl"))
-    sets = [(f"Sand3D CAD ({len(cad):,} parts)", cad), (f"Sand3D AutoMate ({len(am):,})", am),
-            (f"ABC sample ({len(abc)} meshes)", abc)]
-    routes = [("conventional_as_is", "as-is"), ("after_edits", "after edits"), ("check_units", "check units"),
-              ("no_route", "no route")]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.5), gridspec_kw=dict(width_ratios=[1, 1.9]))
+    """Sand3D CAD, Sand3D AutoMate and a random ABC sample (all ProcessScout v0.7.0): verdicts and best process."""
+    sys.path.insert(0, os.path.join(ROOT, "experiments"))
+    import full_report as fr
+    sets = []
+    for g, names in fr.GROUPS.items():
+        parts = [p for n in names for p in fr.load(n)[1]]
+        sets.append((f"{g} ({len(parts):,} parts)", parts))
+    routes = [("conventional_as_is", "as-is"), ("am_now", "printable now"), ("after_edits", "after edits"),
+              ("check_units", "check units"), ("no_route", "no route")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw=dict(width_ratios=[1.1, 1.9]))
     col = [OK, "#8fb8d0", BAD]
     wd = 0.27
     x = np.arange(len(routes))
@@ -197,6 +189,6 @@ def fig_datasets():
 
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["diagnostics", "repair", "datasets"]
+    which = sys.argv[1:] or ["diagnostics", "datasets"]
     for w in which:
         globals()["fig_" + w]()

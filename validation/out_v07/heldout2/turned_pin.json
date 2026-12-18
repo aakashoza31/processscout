@@ -1,0 +1,413 @@
+{
+ "program": "/home/claude/ps_clone/validation/heldout2.py",
+ "entry": "turned_pin",
+ "error": null,
+ "n_parts": 1,
+ "notes": null,
+ "n_unique": 1,
+ "parts": [
+  {
+   "name": "pin",
+   "material": "steel",
+   "family": "ferrous",
+   "inferred_material": false,
+   "grade": null,
+   "grade_label": "steel",
+   "mass_kg": null,
+   "by_material": null,
+   "capability": {
+    "turning": {
+     "tol_typical": 0.031,
+     "tol_best": 0.011,
+     "ra": [
+      0.4,
+      1.6
+     ]
+    },
+    "cnc_milling": {
+     "tol_typical": 0.056,
+     "tol_best": 0.016,
+     "ra": [
+      0.8,
+      3.2
+     ]
+    },
+    "lpbf": {
+     "tol_typical": 0.16,
+     "tol_best": 0.11,
+     "ra": [
+      6.3,
+      12.5
+     ]
+    },
+    "sand_casting": {
+     "tol_typical": 0.98,
+     "tol_best": 0.58,
+     "ra": [
+      6.3,
+      25.0
+     ]
+    }
+   },
+   "requirements": null,
+   "cost": {
+    "turning": {
+     "fixed": 45.0,
+     "per_part": 4.25,
+     "unit": 4.7,
+     "material": 0.34,
+     "qty": 100,
+     "notes": [
+      "3.9 min/part, 1 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "cnc_milling": {
+     "fixed": 150.0,
+     "per_part": 9.81,
+     "unit": 11.31,
+     "material": 0.44,
+     "qty": 100,
+     "notes": [
+      "7.5 min/part, 2 setup(s)"
+     ],
+     "priced_as": "Mild steel 1018"
+    },
+    "lpbf": {
+     "fixed": 0.0,
+     "per_part": 497.81,
+     "unit": 497.81,
+     "material": 4.0,
+     "qty": 100,
+     "notes": [
+      "4.3 h of machine time"
+     ],
+     "priced_as": "Stainless steel 316L"
+    },
+    "sand_casting": {
+     "fixed": 1515.12,
+     "per_part": 22.88,
+     "unit": 38.03,
+     "material": 0.2,
+     "qty": 100,
+     "notes": [
+      "pattern for 8 cm\u00b2 projected area"
+     ],
+     "priced_as": "Mild steel 1018"
+    }
+   },
+   "geometry": "10f9aec30a",
+   "route": "conventional_as_is",
+   "verdict": {
+    "route": "conventional_as_is",
+    "makeable_now_any": true,
+    "makeable_now_conventional": true,
+    "processes_now": [
+     "turning",
+     "cnc_milling",
+     "lpbf"
+    ],
+    "processes_after_edits": [
+     "sand_casting"
+    ]
+   },
+   "measures": {
+    "name": "pin",
+    "n_tris": 240,
+    "watertight": true,
+    "winding": true,
+    "bbox": [
+     60.0,
+     18.0,
+     17.90139389038086
+    ],
+    "area": 2875.9309294024865,
+    "volume": 7578.380997937202,
+    "voids": 0,
+    "bodies": 1,
+    "t_min": 6.0,
+    "t_med": 11.934262657149834,
+    "t_cv": 3.5220769892140017e-08,
+    "pull_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "undercut": 0.0,
+    "undercut_area": 0.0,
+    "inaccessible": 0.0,
+    "inaccessible_area": 0.0,
+    "setups": [
+     "+Z",
+     "+X"
+    ],
+    "support_frac": 0.0,
+    "build_dir": "+Z",
+    "axisym": 1.0,
+    "turn_LD": 3.3347115838173638,
+    "turn_D": 17.992560523424896,
+    "units_suspect": false,
+    "straight_frac": 1.0,
+    "straight_t": 60.0,
+    "wire_through": false,
+    "wire_blocked_area": 0.0,
+    "prism": false,
+    "prism_t": null,
+    "sheet_ratio": 0.4416033788647655,
+    "freeform": 0.0,
+    "removal": 0.6080182646388796,
+    "lathe": 0.0,
+    "verb_share": {
+     "revolve": 1.0
+    }
+   },
+   "ranking": [
+    {
+     "process": "turning",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 1.0
+    },
+    {
+     "process": "cnc_milling",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.414
+    },
+    {
+     "process": "lpbf",
+     "feasible": true,
+     "after_edits": true,
+     "fit": 0.3
+    },
+    {
+     "process": "sand_casting",
+     "feasible": false,
+     "after_edits": true,
+     "fit": 0.45
+    }
+   ],
+   "assessments": {
+    "cnc_milling": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.414,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "turning": {
+     "applicable": true,
+     "reason": "",
+     "fit": 1.0,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    },
+    "injection_molding": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Injection molding",
+     "fit": 0.51,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 4.0,
+       "message": "100% of the surface sits on sections thicker than 4.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 21,
+         "func": "turned_pin",
+         "code": "p = s3d.revolve(\"pin\", prof)",
+         "params": {
+          "head_l": 6,
+          "l": 60,
+          "head_d": 18,
+          "d": 12
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.17567369184787238,
+       "limit": 0.05,
+       "message": "18% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 21,
+         "func": "turned_pin",
+         "code": "p = s3d.revolve(\"pin\", prof)",
+         "params": {
+          "head_l": 6,
+          "l": 60,
+          "head_d": 18,
+          "d": 12
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "die_casting": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by Die casting",
+     "fit": 0.42,
+     "feasible": false,
+     "after_edits": false,
+     "violations": [
+      {
+       "rule": "max_wall",
+       "severity": "hard",
+       "fixable": true,
+       "value": 60.0,
+       "limit": 6.0,
+       "message": "94% of the surface sits on sections thicker than 6.0 mm (up to 60.0 mm): sinks and long cycles; core it out",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 21,
+         "func": "turned_pin",
+         "code": "p = s3d.revolve(\"pin\", prof)",
+         "params": {
+          "head_l": 6,
+          "l": 60,
+          "head_d": 18,
+          "d": 12
+         },
+         "literals": []
+        }
+       ]
+      },
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.17567369184787238,
+       "limit": 0.05,
+       "message": "18% of the surface has < 0.5\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 21,
+         "func": "turned_pin",
+         "code": "p = s3d.revolve(\"pin\", prof)",
+         "params": {
+          "head_l": 6,
+          "l": 60,
+          "head_d": 18,
+          "d": 12
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sand_casting": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.45,
+     "feasible": false,
+     "after_edits": true,
+     "violations": [
+      {
+       "rule": "draft",
+       "severity": "hard",
+       "fixable": true,
+       "value": 0.17567369184787238,
+       "limit": 0.1,
+       "message": "18% of the surface has < 1.0\u00b0 draft",
+       "trace": [
+        {
+         "call": 0,
+         "share": 1.0,
+         "verb": "revolve",
+         "line": 21,
+         "func": "turned_pin",
+         "code": "p = s3d.revolve(\"pin\", prof)",
+         "params": {
+          "head_l": 6,
+          "l": 60,
+          "head_d": 18,
+          "d": 12
+         },
+         "literals": []
+        }
+       ]
+      }
+     ]
+    },
+    "sheet_metal": {
+     "applicable": false,
+     "reason": "not a constant-thickness sheet",
+     "fit": 0.85,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "laser_cutting": {
+     "applicable": false,
+     "reason": "not a through-profile plate",
+     "fit": 0.0,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "wire_edm": {
+     "applicable": false,
+     "reason": "not a through profile a straight wire can cut",
+     "fit": 0.5,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "fdm": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by FDM",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "sla": {
+     "applicable": false,
+     "reason": "material family ferrous not processed by SLA",
+     "fit": 0.3,
+     "feasible": false,
+     "after_edits": false,
+     "violations": []
+    },
+    "lpbf": {
+     "applicable": true,
+     "reason": "",
+     "fit": 0.3,
+     "feasible": true,
+     "after_edits": true,
+     "violations": []
+    }
+   },
+   "seconds": 0.24
+  }
+ ],
+ "calls": 2,
+ "seconds": 0.3
+}

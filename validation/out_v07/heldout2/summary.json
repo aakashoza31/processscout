@@ -1,0 +1,235 @@
+{
+ "ranking": [
+  {
+   "part": "turned_pin",
+   "label": "turning",
+   "top1": "turning",
+   "top3": [
+    "turning",
+    "cnc_milling",
+    "lpbf"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.3
+  },
+  {
+   "part": "laser_gusset",
+   "label": "laser_cutting",
+   "top1": "laser_cutting",
+   "top3": [
+    "laser_cutting",
+    "cnc_milling",
+    "sheet_metal"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.37
+  },
+  {
+   "part": "molded_tray",
+   "label": "injection_molding",
+   "top1": "injection_molding",
+   "top3": [
+    "injection_molding",
+    "cnc_milling",
+    "fdm"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.35
+  },
+  {
+   "part": "milled_spacer",
+   "label": "cnc_milling",
+   "top1": "cnc_milling",
+   "top3": [
+    "cnc_milling",
+    "lpbf",
+    "wire_edm"
+   ],
+   "hit1": true,
+   "hit3": true,
+   "route": "conventional_as_is",
+   "seconds": 0.21
+  }
+ ],
+ "defects": [
+  {
+   "part": "nested_helper_thin_wall",
+   "process": "injection_molding",
+   "rule": "min_wall",
+   "detected": true,
+   "expected_line": 63,
+   "traced": [
+    [
+     "shell",
+     63,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "wall",
+   "param_found": false,
+   "param_first": false,
+   "route": "after_edits"
+  },
+  {
+   "part": "looped_thin_fins",
+   "process": "die_casting",
+   "rule": "min_wall",
+   "detected": true,
+   "expected_line": 79,
+   "traced": [
+    [
+     "extrude",
+     79,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "fin_t",
+   "param_found": true,
+   "param_first": false,
+   "route": "after_edits"
+  },
+  {
+   "part": "shared_param_thin_web",
+   "process": "injection_molding",
+   "rule": "min_wall",
+   "detected": true,
+   "expected_line": 88,
+   "traced": [
+    [
+     "pocket",
+     88,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "slot",
+   "param_found": true,
+   "param_first": true,
+   "route": "after_edits"
+  },
+  {
+   "part": "two_pockets_thin_wall",
+   "process": "cnc_milling",
+   "rule": "min_wall",
+   "detected": true,
+   "expected_line": 97,
+   "traced": [
+    [
+     "pocket",
+     97,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "gap",
+   "param_found": true,
+   "param_first": false,
+   "route": "am_now"
+  },
+  {
+   "part": "deep_small_hole",
+   "process": "cnc_milling",
+   "rule": "hole_depth",
+   "detected": true,
+   "expected_line": 105,
+   "traced": [
+    [
+     "hole",
+     105,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "depth",
+   "param_found": true,
+   "param_first": false,
+   "route": "conventional_as_is"
+  },
+  {
+   "part": "boxcut_sharp_pocket",
+   "process": "cnc_milling",
+   "rule": "corner_radius",
+   "detected": false,
+   "expected_line": 113,
+   "traced": [],
+   "line_top1": false,
+   "line_top3": false,
+   "param": null,
+   "param_found": true,
+   "param_first": false,
+   "route": "conventional_as_is"
+  },
+  {
+   "part": "molded_side_hole",
+   "process": "injection_molding",
+   "rule": "undercut",
+   "detected": true,
+   "expected_line": 124,
+   "traced": [
+    [
+     "shell",
+     122,
+     0.994
+    ],
+    [
+     "cut",
+     124,
+     0.006
+    ]
+   ],
+   "line_top1": false,
+   "line_top3": true,
+   "param": null,
+   "param_found": true,
+   "param_first": false,
+   "route": "am_now"
+  },
+  {
+   "part": "sealed_turned_float",
+   "process": "turning",
+   "rule": "enclosed_void",
+   "detected": true,
+   "expected_line": 132,
+   "traced": [],
+   "line_top1": false,
+   "line_top3": false,
+   "param": null,
+   "param_found": true,
+   "param_first": false,
+   "route": "am_now"
+  },
+  {
+   "part": "printed_pair_thin_flange",
+   "process": "fdm",
+   "rule": "min_wall",
+   "detected": true,
+   "expected_line": 142,
+   "traced": [
+    [
+     "box",
+     142,
+     1.0
+    ]
+   ],
+   "line_top1": true,
+   "line_top3": true,
+   "param": "flange_t",
+   "param_found": true,
+   "param_first": true,
+   "route": "after_edits"
+  }
+ ]
+}
