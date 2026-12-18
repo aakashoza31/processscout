@@ -43,7 +43,27 @@ for key, s in SUITES:
     put(f"{key}.pdefects", len(withp))
     put(f"{key}.plisted", sum(x["param_found"] for x in withp))
     put(f"{key}.pfirst", sum(bool(x.get("param_first")) for x in withp))
-for k in ["defects", "detected", "line1", "line3", "pdefects", "plisted", "pfirst", "parts", "top1"]:
+# defects whose planted parameter really is an editable numeric parameter of the entry function
+import importlib  # noqa: E402
+import inspect  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "validation"))
+for key, s in SUITES:
+    mod = importlib.import_module(s)
+    d = J("validation", "out_v07", s, "summary.json")
+    ed = []
+    for x in d["defects"]:
+        if x.get("param") is None or "detected" not in x:
+            continue
+        sig = inspect.signature(getattr(mod, x["part"])).parameters
+        if x["param"] in sig and isinstance(sig[x["param"]].default, (int, float)):
+            ed.append(x)
+    put(f"{key}.pedit", len(ed))
+    put(f"{key}.peditlisted", sum(x["param_found"] for x in ed))
+    put(f"{key}.peditfirst", sum(bool(x.get("param_first")) for x in ed))
+    put(f"{key}.pmissing", ", ".join(sorted(x["param"] for x in d["defects"]
+                                            if x.get("param") is not None and "detected" in x and x not in ed)) or "none")
+for k in ["defects", "detected", "line1", "line3", "pdefects", "plisted", "pfirst", "parts", "top1",
+          "pedit", "peditlisted", "peditfirst"]:
     put(f"all.{k}", sum(V[f"{s}.{k}"] for s, _ in SUITES))
 
 # per-part held-out table
@@ -113,6 +133,9 @@ _pairs = [q for l in open(os.path.join(ROOT, "experiments", "out_program_vs_mesh
 put("pvm.diffcorner", sum(q["program"]["route"] != q["mesh"]["route"]
                           and ["cnc_milling", "corner_radius"] in q["program"]["rules"]
                           and ["cnc_milling", "corner_radius"] not in q["mesh"]["rules"] for q in _pairs))
+put("pvm.diffedm", sum(q["program"]["route"] != q["mesh"]["route"]
+                       and ["wire_edm", "blind_pocket"] in q["program"]["rules"]
+                       and ["wire_edm", "blind_pocket"] not in q["mesh"]["rules"] for q in _pairs))
 put("pvm.amnowtoasis", dict((tuple(k), n) for k, n in p["verdict_changes"]).get(("am_now", "conventional_as_is"), 0))
 
 # ---------- dataset runs ----------
@@ -150,7 +173,7 @@ if "Sand3D CAD" in rep and "Sand3D AutoMate" in rep:
 
 # ---------- expert check key ----------
 import hashlib  # noqa: E402
-key = open(os.path.join(ROOT, "experiments", "validation", "blind_key_v070.json"), "rb").read()
+key = open(os.path.join(ROOT, "experiments", "validation", "blind_key_v070b.json"), "rb").read()
 put("key.sha", hashlib.sha256(key).hexdigest()[:16])
 
 # ---------- tests ----------
@@ -158,6 +181,8 @@ import re  # noqa: E402
 import glob  # noqa: E402
 import subprocess  # noqa: E402
 _c = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True)
+# 2000 area-weighted thickness samples: expected samples on a 4 mm^2 feature for a 10,000 mm^2 part
+put("thin.exp10k", f"{2000 * 4 / 10000:.1f}")
 put("tests", int(re.search(r"(\d+) tests? collected", _c.stdout).group(1)))
 
 out = ["% written by experiments/paper_numbers.py -- do not edit by hand"]

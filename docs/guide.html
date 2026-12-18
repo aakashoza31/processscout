@@ -156,8 +156,8 @@ the code, not to its author. No manufacturing engineer has checked any of them y
 </tr>
 <tr>
 <td>Planted <strong>parameter</strong> listed / ranked first</td>
-<td>defects planted through a parameter</td>
-<td>15 / 8 of 18</td>
+<td>defects labelled with a parameter</td>
+<td>15 / 8 of 18; counting only the 16 whose parameter is editable in the entry function: 15 / 8</td>
 <td>same</td>
 </tr>
 <tr>
@@ -169,7 +169,7 @@ the code, not to its author. No manufacturing engineer has checked any of them y
 <tr>
 <td>Program vs. mesh</td>
 <td>500 random Sand3D programs, 501 parts</td>
-<td>same verdict 484; the 17 differences: 17 from a sharp pocket corner only the program reveals</td>
+<td>same verdict 484; all 17 differences involve a pocket-corner finding only the program-specific checks give (7 also a wire-EDM blind pocket)</td>
 <td>Comparison</td>
 </tr>
 <tr>
@@ -193,7 +193,7 @@ the code, not to its author. No manufacturing engineer has checked any of them y
 <tr>
 <td>Agreement with a manufacturing engineer</td>
 <td>50 random Sand3D parts</td>
-<td>protocol v2 preregistered (<code>experiments/validation/PREREGISTRATION_v2.md</code>, key SHA-256 starts <code>5ddf63879c017d75</code>); not done</td>
+<td>protocol v2 preregistered (<code>experiments/validation/PREREGISTRATION_v2.md</code>, with Amendment 1: aluminium 6061, 100 parts, per-process yes/no; key <code>blind_key_v070b.json</code>, SHA-256 starts <code>45564172e7d62161</code>); not done</td>
 <td><strong>Not validated (open)</strong></td>
 </tr>
 <tr>
@@ -209,8 +209,10 @@ the code, not to its author. No manufacturing engineer has checked any of them y
 <li>ProcessScout finds the <strong>statement</strong> that made a planted problem well, mostly thanks to Sand3D's
   own face tags. It finds the <strong>parameter</strong> poorly: parameters are listed in source order, not ranked
   by blame, and are not followed into helper functions.</li>
-<li>"Makeable" means no blocking problem was found under the implemented rules (design-guide rules of
-  thumb, sources in <code>docs/RULE_SOURCES.md</code>). It is not a production sign-off.</li>
+<li>"Makeable" means no blocking (hard) violation under the implemented rules (design-guide rules of
+  thumb, sources in <code>docs/RULE_SOURCES.md</code>); soft violations may remain. It is not a production sign-off.</li>
+<li>The thin-wall check adds a sampled thin-area test to the 5th percentile. It is not spatially
+  connected, and small features on large parts can get no samples.</li>
 <li>The repair study removes rule violations; it does not check that the part still works.</li>
 <li>The dataset runs show how outcomes are spread under default rules with no declared material
   (optimistic). They are not an accuracy measure.</li>
@@ -223,7 +225,7 @@ it was. One copy of the first sheet was filled by a general-purpose AI model; it
 validation.</p>
 <h3 id="version-history-of-results">Version history of results</h3>
 <p>Earlier releases (v0.6.0 and before) reported numbers from several versions; they are replaced by
-the single-version results above. The main changes in v0.7.0 (after an external review): a local
+the single-version results above. The main changes in v0.7.0 (following an AI-assisted technical audit, not an independent human review): a local
 thin-region check (a small thin fin is no longer hidden by the 5th percentile), sealed cavities block
 turning, molding, casting and sheet metal, a verdict that separates "printable now" from "after
 edits", violations ranked by area, and a size guard in the repair study. More parts now get a

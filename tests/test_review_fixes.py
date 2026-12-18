@@ -1,4 +1,4 @@
-"""Fixes from the external review: local thin regions, sealed cavities, verdict fields,
+"""Fixes from an AI-assisted technical audit: local thin regions, sealed cavities, verdict fields,
 area-weighted tracing, and the per-material table using the full pipeline."""
 import os
 

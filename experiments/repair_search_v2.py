@@ -1,4 +1,4 @@
-"""One-parameter violation removal, with a size guard (v2, after external review).
+"""One-parameter violation removal, with a size guard (v2, after an AI-assisted technical audit).
 
 For each planted defect: change one numeric parameter of the entry function by a factor in
 FACTORS and rebuild. A change counts as a fix only when

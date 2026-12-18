@@ -68,3 +68,37 @@ The external review pointed out problems with the first protocol:
 
 No success threshold is fixed. Rates are reported as measured. Any change to `processscout/` after
 labels are seen is reported as calibrated, beside the blind rates, never in place of them.
+
+---
+
+## Amendment 1 (2026-12-18, before any human label was collected)
+
+**Why.** A second AI-assisted technical audit (not an independent human review; "external review"
+above refers to an AI-assisted audit too) found that `blind_key_v070.json` was made with no material,
+so every material family was allowed (37 of its 50 entries list both FDM and LPBF as feasible, which
+no single material allows), while raters would be told a material. Step 1 of the procedure also said
+the material would be recorded in the key; it was not.
+
+**Change.** Every part is checked, and shown to raters, with the same stated material and quantity:
+**aluminium 6061, 100 parts.** None of the 50 programs declares a material, so no per-part choice is
+made. `make_key_v070b.py` (same frozen code, commit `5a422a33`) writes:
+
+- `blind_manifest_v070b.json`: id, part, material, quantity (SHA-256 `5696b3c0badd1554`…)
+- `blind_key_v070b.json`: the answers to compare (SHA-256 `45564172e7d62161`…)
+
+`blind_key_v070.json` is kept unchanged for the record and will not be used for the comparison.
+Step 1 of the procedure now reads "material: aluminium 6061; quantity: 100" for every part.
+
+**Process-specific judgements and the false-feasible denominator.** A process missing from a
+rater's preferred list does not mean the rater thinks it cannot make the part. So, in addition to
+step 2, for every process that the key lists as feasible or after-edits for a part, and for every
+process the rater names, the rater answers: *can this process make the part as drawn, in aluminium
+6061, at 100 parts?* (Yes / No / Unsure).
+
+- **False feasible rate** = (part, process) pairs the key calls feasible and the rater answers No,
+  divided by all (part, process) pairs the key calls feasible that the rater answered Yes or No.
+- **False rejection rate** = pairs the key does not call feasible and the rater answers Yes,
+  divided by all such pairs the rater answered Yes or No.
+- "Unsure" answers are reported separately and left out of both denominators.
+
+Everything else in this protocol is unchanged.

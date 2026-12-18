@@ -27,7 +27,7 @@ Part block   material: aluminium
 How to read it:
 
 - **Verdict.** *Printable now; conventional processes need design edits*: as drawn, only metal 3D
-  printing (LPBF) passes every implemented rule, so it is ranked first, at a much higher cost. A
+  printing (LPBF) has no blocking violation, so it is ranked first, at a much higher cost. A
   conventional process (here CNC milling, the best fit) passes once its fixable problems are removed.
   "Makeable" means no blocking problem was found under these design-guide rules; it is not a
   production sign-off.

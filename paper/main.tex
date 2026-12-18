@@ -41,8 +41,8 @@ statements far better than parameters. Sand3D's own face tags carry most of this
 rank the line first for \V{abl.tags_only} of \V{abl.n}, against \V{abl.hybrid} for our hybrid of
 tags and a call record. Changing one parameter, with the part's size held, removes the planted
 violation for only \V{rep.all.fixable} of \V{rep.all.n} defects. Over the whole Sand3D CAD dataset
-(\V{cad.parts} parts) \V{cad.nowconv}\% of parts pass every implemented rule for some conventional
-process; this is a screening outcome under default rules, not a production sign-off. All validation
+(\V{cad.parts} parts) at least one conventional process has no blocking violation for \V{cad.nowconv}\% of parts, under
+default rules and with every material allowed. This is a screening outcome, not a production sign-off. All validation
 parts, labels and planted defects were written by the AI assistant that also wrote the code; an
 independent check by a manufacturing engineer is preregistered but not done, and is the main open item.
 \end{abstract}
@@ -121,7 +121,7 @@ and preregistration. We follow the same model and reporting style.
 \label{sec:overview}
 
 ProcessScout is a Python package (about 2{,}700 lines, plus \V{tests} automated tests) with five data
-files in YAML that hold every limit, material, standard size, capability and rate, so that a shop can
+files in YAML that hold almost every limit (all but the two settings of the thin-area test), material, standard size, capability and rate, so that a shop can
 replace them without touching code. Figure~\ref{fig:pipeline} shows the pipeline and
 Table~\ref{tab:modules} the modules.
 
@@ -212,8 +212,12 @@ Measurements use trimesh \citep{trimesh} with Embree ray casting \citep{wald2014
 \item \textbf{Wall thickness}: an inward ray from each of 2{,}000 area-weighted samples (one-ray shape
   diameter \citep{shapira2008sdf}), dropping grazing hits and samples within $\min(1\,\text{mm},
   0.02\,s)$ of a sharp edge. A minimum-wall rule fails if the 5th percentile is below the limit
-  \emph{or} if at least 3 samples covering at least 4\,mm$^2$ are below it, so that a small thin fin
-  is not hidden by a thick body.
+  \emph{or} if a sampled thin-area criterion holds: at least 3 samples below the limit, whose share
+  of the samples times the surface area is at least 4\,mm$^2$. This keeps a thin fin from being hidden
+  by a thick body, but it is not a spatial test: the samples need not lie on one connected region, and
+  a feature's chance of being sampled falls with its share of the surface (with 2{,}000 samples, a
+  4\,mm$^2$ feature on a 10{,}000\,mm$^2$ part gets \V{thin.exp10k} samples on average). The 3 and
+  4\,mm$^2$ are our own choice and are set in code, not YAML.
 \item \textbf{Draft and undercut} for a two-part tool opening along each principal axis; the axis
   with the least undercut area is kept.
 \item \textbf{Tool access} along the six axis directions (line of sight; tool size ignored) and the
@@ -239,12 +243,14 @@ all can be overridden in YAML.
 
 \subsection{Verdicts}
 \label{sec:verdict}
-For each part ProcessScout reports the processes that pass every implemented rule as drawn
-(\emph{makeable now}), and those that would pass once their fixable violations are removed
-(\emph{after edits}), with two flags: makeable now by any process, and by a conventional
+For each part ProcessScout reports the processes with no blocking (hard) violation as drawn
+(\emph{makeable now}; soft violations, which add cost or risk, are allowed), and those that would have
+none once their fixable violations are removed (\emph{after edits}), with two flags: makeable now by any process, and by a conventional
 (non-additive) process. The one-line verdict is: \emph{conventional as-is}; \emph{printable now,
 conventional after edits}; \emph{after edits}; \emph{3D printing only}; \emph{check units}; or
-\emph{no route}. ``Makeable'' always means \emph{no blocking problem was found under the implemented
+\emph{no route}. A size that looks like inches gives \emph{check units} even when a process is makeable
+now, so the share of parts with the verdict \emph{conventional as-is} is slightly lower than the share
+makeable now by a conventional process. ``Makeable'' always means \emph{no blocking problem was found under the implemented
 rules}; it is not a production sign-off. Processes are ranked by feasibility, then by a fit prior that
 encodes when a process is the natural choice rather than merely possible.
 
@@ -346,7 +352,8 @@ All & \V{all.defects} & \V{all.detected} & \V{all.line1} & \V{all.line3} & \V{al
 \bottomrule
 \end{tabular}
 \caption{Localization of planted defects. Lines are ranked by flagged area; the parameter columns count
-only defects planted through a parameter of the entry function. A miss in detection is also a miss
+only defects labelled with a planted parameter (two of them, \cmd{taper}, are not editable
+parameters of their entry functions; see text). A miss in detection is also a miss
 in localization.}
 \label{tab:loc}
 \end{table}
@@ -361,8 +368,12 @@ threaded stud), as does a geometry-only ranking.
 
 \paragraph{Lines versus parameters.} The planted line is found well, the planted parameter poorly.
 Parameters of a call are listed in source order, not ranked by blame, so the planted one is often
-listed but rarely first (\V{all.pfirst} of \V{all.pdefects}); when the parameter is passed into a
-helper function, as in held-out 2, it is not listed at all. The main line misses are: a hidden slot
+listed but rarely first (\V{all.pfirst} of \V{all.pdefects}). Two of these \V{all.pdefects} are missing
+drafts labelled with \cmd{taper}, which their entry functions do not expose as a parameter. Counting
+only the \V{all.pedit} defects whose planted parameter is an editable number of the entry function, the
+parameter is in the candidate list for \V{all.peditlisted} and first for \V{all.peditfirst}: the mapping
+narrows the parameters well but does not order them well. The one editable parameter not listed is
+passed into a helper function (held-out 2), which the lookup does not follow. The main line misses are: a hidden slot
 attributed to the \cmd{cut} on the line after the tool is defined (development); a side hole in a
 molded part whose undercut faces are attributed to the \cmd{shell} on the line before the \cmd{cut}
 (held-out 2); and a sealed cavity, which is detected but has no outer faces to map. A pocket made by a
@@ -380,10 +391,15 @@ number \V{edge.with} of \V{edge.n} with the exclusion and \V{edge.without} witho
 against the author's own view of what is makeable, and here the author is an AI model. A first
 protocol (50 random single-part programs from the Sand3D-CAD validation split, images with sizes, a
 frozen key for v0.1.1) was prepared but not run; one sheet was filled by a general-purpose AI model,
-which we do not count as validation. After an external review we preregistered a second protocol for
-v0.7.0 (\cmd{PREREGISTRATION\_v2.md}; key SHA-256 starting \cmd{\V{key.sha}}): an interactive 3D view,
-a stated material and quantity, separate questions for ``makeable by any process'' and ``by a
-conventional process'', and the false-feasible rate as the main metric. It has not been run. Until it
+which we do not count as validation. After an AI-assisted technical audit (not an independent human
+review) we preregistered a second protocol for v0.7.0 (\cmd{PREREGISTRATION\_v2.md}): an interactive 3D
+view, separate questions for ``makeable by any process'' and ``by a conventional process'', and the
+false-feasible rate as the main metric. A second audit found that its first key had been made with every
+material allowed while raters would be told a material; before any label was collected, an amendment
+fixed the material and quantity for every part (aluminium 6061, 100 parts), re-keyed the same 50 parts
+with the frozen code (key SHA-256 starting \cmd{\V{key.sha}}), and added a yes/no judgement per part and
+process, which defines the denominators of the false-feasible and false-rejection rates. It has not been
+run. Until it
 is, ProcessScout's verdicts should be read as a first screen.
 
 \section{Studies}
@@ -397,10 +413,13 @@ from the exported STL alone. \V{pvm.errors} programs failed to build. The geomet
 \V{pvm.samegeo} of \V{pvm.parts} parts, as they should, since both read the same triangles. The
 program added exact-detail findings for \V{pvm.detailprog} parts (none on meshes), lathe features, and
 a mapping to a code line for \V{pvm.traced} violations. The verdict differed for
-\V{pvm.diffverdict} parts and the top process for \V{pvm.difftop}. For \V{pvm.diffcorner} of the
-\V{pvm.diffverdict}, the reason is a sharp inside pocket corner that only the program reveals (the
-corner check reads the pocket's numbers), which blocks milling; \V{pvm.amnowtoasis} of these move from
+\V{pvm.diffverdict} parts and the top process for \V{pvm.difftop}. All \V{pvm.diffverdict} verdict changes involve a CNC pocket-corner finding available only through
+the program-specific checks (\V{pvm.diffedm} of them also a wire-EDM blind-pocket finding); the corner
+rule covers both sharp corners and corners that need a long cutter. \V{pvm.amnowtoasis} move from
 ``conventional as-is'' on the mesh to ``printable now, conventional after edits'' from the program.
+This shows what our two pipelines reveal; a mesh-based feature recogniser could find some of these
+corners too. Where the verdict does not change, the program still adds actionable detail: exact-detail
+findings and the statements and parameters to edit.
 
 \subsection{One-parameter violation removal}
 For each planted defect we changed one numeric parameter of the entry function by a factor in
@@ -457,8 +476,9 @@ random ABC sample. No materials are declared, so every material family is allowe
 \end{figure}
 
 Figure~\ref{fig:datasets} and \cmd{experiments/out\_v07/report.md} give the outcomes. For Sand3D CAD,
-\V{cad.nowconv}\% of parts pass every implemented rule for some conventional process as drawn and
-\V{cad.nowany}\% for some process including 3D printing; the most common best processes are milling
+at least one conventional process has no blocking violation as drawn for \V{cad.nowconv}\% of parts
+(the verdict \emph{conventional as-is}, which also needs plausible units, holds for \V{cad.asis}\%),
+and some process including 3D printing for \V{cad.nowany}\%; the most common best processes are milling
 (\V{cad.top.cnc_milling}\%), sheet metal (\V{cad.top.sheet_metal}\%), laser cutting
 (\V{cad.top.laser_cutting}\%) and turning (\V{cad.top.turning}\%). AutoMate parts are similar
 (\V{am.nowconv}\% conventional now). The ABC sample is harder: \V{abc.nowconv}\% conventional now;
@@ -492,7 +512,8 @@ trusted as expert-level before the open check is done.
   for override.
 \item \textbf{Geometry.} Tool access is line of sight and ignores tool size; helical features defeat
   the axisymmetry test without program features; pockets made by \cmd{cut} with a box tool have no
-  corner check; the thickness measure is sampled and can miss features smaller than a few mm$^2$.
+  corner check; the thin-area test is sampled and not spatially connected, so small features on large parts can be
+  missed.
 \item \textbf{Mapping.} Parameters are listed, not ranked by blame, and are not followed through helper
   functions; most of the line localization comes from Sand3D's tags.
 \item \textbf{Materials and cost.} Without declared materials, verdicts are optimistic; costs use
@@ -506,7 +527,10 @@ ProcessScout makes manufacturability screening of programmatic CAD a local, repe
 violations mapped to the statements and parameters that may have caused them. On \V{all.defects}
 planted defects it finds \V{all.detected} and ranks the planted line first for \V{all.line1}, but it
 puts the planted parameter first for only \V{all.pfirst}, and one parameter change removes few
-defects. The next steps are the preregistered expert check, defects planted by engineers rather than
+defects. The broader lesson is that programmatic CAD connects manufacturing analysis to editable
+design statements: existing face provenance already supports localizing the statement, while
+identifying the most relevant design parameter remains much harder. The next steps are the
+preregistered expert check, defects planted by engineers rather than
 by us, ranking parameters by their effect (for example by trying them), following parameters through
 helper functions, and calibrating cost against real quotes.
 

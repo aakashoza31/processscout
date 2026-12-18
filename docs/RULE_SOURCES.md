@@ -1,7 +1,9 @@
 # Where each rule limit comes from
 
-Every limit lives in `processscout/data/default_rules.yaml` and `standards.yaml` and can be replaced
-with a shop's own values. This table says where each default comes from. **Public design guide**
+Almost every limit lives in `processscout/data/default_rules.yaml` and `standards.yaml` and can be
+replaced with a shop's own values. The exceptions are the two settings of the sampled thin-area test
+(at least 3 samples and 4 mm²), which are set in `processscout/rules.py` (`THIN_REGION`) and are the
+author's choice. This table says where each default comes from. **Public design guide**
 means a manufacturer's published guideline (pages opened December 2026). **Author's choice** means
 no single public source was found: the value is a judgement and should be reviewed by a
 manufacturing engineer. These are design-guide rules of thumb, not a supplier's capability.
