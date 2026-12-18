@@ -239,7 +239,7 @@ through-profile, sheet metal a sheet) and rules with limits (Appendix~\ref{app:t
 molding, casting and sheet metal. \cmd{docs/RULE\_SOURCES.md} gives the source of every default:
 most come from public design guides \citep{hubscnc,protolabsim,dfmxpress}; the rest (seven rows of
 that table, and the hard cut-offs of some others) are our own judgement and are marked so. They are rules of thumb for screening, not a supplier's capability, and
-all can be overridden in YAML.
+all but the two thin-area settings can be overridden in YAML.
 
 \subsection{Verdicts}
 \label{sec:verdict}
@@ -291,7 +291,7 @@ in the door ring of Sand3D's washing-machine example; die-cast fins tapered to a
 \label{sec:verif}
 Verification checks that the code computes what it is meant to; it says nothing about whether the
 rules are right. The \V{tests} automated tests include: thickness, volume and draft of primitives
-with known answers; a thin fin on a thick block, caught by the local thin-region check; a sealed
+with known answers; a thin fin on a thick block, caught by the thin-area test; a sealed
 cavity blocking turning and molding; STEP and STL files with known size, volume and wall; each
 exact-detail check on parts built to pass and fail it; capability levels and cost falling with
 quantity; configuration loading; the census on folders and on parquet files (including one with an
@@ -508,7 +508,7 @@ trusted as expert-level before the open check is done.
 \setlength\itemsep{0pt}
 \item \textbf{Labels.} All validation parts, labels and defects were written by an AI model, the same
   one that wrote the code; the independent expert check is open.
-\item \textbf{Limits} are design-guide rules of thumb, several of them our own judgement; all are in YAML
+\item \textbf{Limits} are design-guide rules of thumb, several of them our own judgement; all but two are in YAML
   for override.
 \item \textbf{Geometry.} Tool access is line of sight and ignores tool size; helical features defeat
   the axisymmetry test without program features; pockets made by \cmd{cut} with a box tool have no
