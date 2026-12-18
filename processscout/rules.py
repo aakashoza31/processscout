@@ -124,6 +124,34 @@ def _thin_faces(m, limit):
     return np.stack([th["faces"][sel], th["hit"][sel]], axis=1)       # (face, opposite face) pairs
 
 
+THIN_REGION = dict(min_samples=3, min_area=4.0)   # a thin region counts when >= 3 samples and >= 4 mm²
+
+
+def _min_wall(m, limit):
+    """(value, message, faces) when a wall is thinner than `limit`, else None.
+
+    Two tests, either one flags: the 5th-percentile thickness of the whole part (robust to a stray
+    ray) is below the limit, OR a local thin region is: at least THIN_REGION['min_samples'] samples
+    below the limit covering an estimated THIN_REGION['min_area'] mm² or more. The second test stops a
+    small thin feature (a rib on a large block) from hiding below the 5th percentile."""
+    th = m["_thick"]
+    t = th["t"]
+    if not len(t):
+        return None
+    thin = t < limit
+    n_thin = int(thin.sum())
+    area_thin = float(n_thin / len(t) * m["area"])          # samples are area-weighted
+    global_low = m["t_min"] is not None and m["t_min"] < limit
+    local_low = n_thin >= THIN_REGION["min_samples"] and area_thin >= THIN_REGION["min_area"]
+    if not (global_low or local_low):
+        return None
+    tt = np.sort(t[thin])
+    val = float(tt[min(2, len(tt) - 1)]) if len(tt) else float(m["t_min"])   # 3rd thinnest: not one stray ray
+    where = (f" over about {area_thin:.0f} mm² ({100 * n_thin / len(t):.1f}% of the surface)"
+             if not global_low else "")
+    return val, f"wall {val:.2f} mm below {limit} mm{where}", _thin_faces(m, limit)
+
+
 def _thick_faces(m, limit):
     th = m["_thick"]
     if not len(th["t"]):
@@ -166,9 +194,9 @@ def assess(m, process, family, th=None, grade=None):
     if process in AM:
         if size > th["envelope"]:
             add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds the build volume")
-        if t_min is not None and t_min < th["min_wall"]:
-            add("min_wall", "hard", True, t_min, th["min_wall"], f"wall {t_min:.2f} mm below {th['min_wall']} mm",
-                _thin_faces(m, th["min_wall"]))
+        mw = _min_wall(m, th["min_wall"])
+        if mw:
+            add("min_wall", "hard", True, mw[0], th["min_wall"], mw[1], mw[2])
         if m["support_frac"] > th["support_frac"]:
             add("supports", "soft", True, m["support_frac"], th["support_frac"],
                 f"{100 * m['support_frac']:.0f}% of the surface needs support", m["_overhang"]["overhang_faces"])
@@ -179,8 +207,9 @@ def assess(m, process, family, th=None, grade=None):
         wl = _val(th["min_wall"], fam)
         if size > th["envelope"]:
             add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a typical mill")
-        if t_min is not None and t_min < wl:
-            add("min_wall", "hard", True, t_min, wl, f"wall {t_min:.2f} mm below {wl} mm", _thin_faces(m, wl))
+        mw = _min_wall(m, wl)
+        if mw:
+            add("min_wall", "hard", True, mw[0], wl, mw[1], mw[2])
         if _locks(m["inaccessible"], m["inaccessible_area"], th["inaccessible"]):
             add("tool_access", "hard", True, m["inaccessible"], th["inaccessible"],
                 f"{m['inaccessible_area']:.0f} mm² ({100 * m['inaccessible']:.1f}%) unreachable along any axis",
@@ -200,8 +229,9 @@ def assess(m, process, family, th=None, grade=None):
         wl = _val(th["min_wall"], fam)
         if m["turn_D"] > th["max_D"] or m["bbox"][0] > th["max_L"]:
             add("envelope", "hard", False, m["turn_D"], th["max_D"], f"Ø{m['turn_D']:.0f} mm too large for a lathe")
-        if t_min is not None and t_min < wl:
-            add("min_wall", "hard", True, t_min, wl, f"wall {t_min:.2f} mm below {wl} mm", _thin_faces(m, wl))
+        mw = _min_wall(m, wl)
+        if mw:
+            add("min_wall", "hard", True, mw[0], wl, mw[1], mw[2])
         if m["turn_LD"] and m["turn_LD"] > th["slender_LD"]:
             add("slender", "soft", True, m["turn_LD"], th["slender_LD"], f"L/D {m['turn_LD']:.1f}: needs a steady rest")
         fit = float(np.clip((max(m["axisym"], m.get("lathe", 0)) - 0.6) / 0.35, 0, 1))
@@ -210,9 +240,9 @@ def assess(m, process, family, th=None, grade=None):
     elif process in ("injection_molding", "die_casting", "sand_casting"):
         if size > th["envelope"]:
             add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a typical tool")
-        if t_min is not None and t_min < th["min_wall"]:
-            add("min_wall", "hard", True, t_min, th["min_wall"], f"wall {t_min:.2f} mm below {th['min_wall']} mm",
-                _thin_faces(m, th["min_wall"]))
+        mw = _min_wall(m, th["min_wall"])
+        if mw:
+            add("min_wall", "hard", True, mw[0], th["min_wall"], mw[1], mw[2])
         if "max_wall" in th and len(m["_thick"]["t"]):
             tt = m["_thick"]["t"]
             thick = float(np.mean(tt > th["max_wall"]))
@@ -262,9 +292,9 @@ def assess(m, process, family, th=None, grade=None):
                 m["_wire_blocked_faces"])
         if m["voids"] > 0:
             add("enclosed_void", "hard", True, m["voids"], 0, "an enclosed void no wire can reach")
-        if t_min is not None and t_min < th["min_wall"]:
-            add("min_wall", "hard", True, t_min, th["min_wall"], f"wall {t_min:.2f} mm below {th['min_wall']} mm",
-                _thin_faces(m, th["min_wall"]))
+        mw = _min_wall(m, th["min_wall"])
+        if mw:
+            add("min_wall", "hard", True, mw[0], th["min_wall"], mw[1], mw[2])
         fit = 0.5            # slower and dearer than milling: chosen when milling cannot reach
     elif process == "laser_cutting":
         tl = _val(th["max_t"], fam, unknown=max)
@@ -275,6 +305,9 @@ def assess(m, process, family, th=None, grade=None):
         if size > th["envelope"]:
             add("envelope", "hard", False, size, th["envelope"], f"{size:.0f} mm exceeds a cutting bed")
         fit = 0.9 if m["prism"] and (m["prism_t"] or 99) <= tl else 0.0
+    if process in CONVENTIONAL and process not in ("cnc_milling", "wire_edm") and m["voids"] > 0:
+        # a sealed internal cavity: no turning tool, mold core, casting core or sheet can form it
+        add("enclosed_void", "hard", True, m["voids"], 0, "a sealed internal cavity this process cannot form")
     if grade is not None and not grade.allows(process):
         applicable, reason = False, f"{grade.label} is not normally processed by {LABEL[process]}"
     if not fam_ok:
@@ -283,7 +316,16 @@ def assess(m, process, family, th=None, grade=None):
 
 
 def route(assessments, family, m=None):
-    """The part's manufacturing route class."""
+    """The part's verdict. Anything makeable now comes first, so a part that can already be
+    printed is never reported as needing edits:
+
+    conventional_as_is  a conventional process has no blocking violation as drawn
+    am_now              only additive processes have none as drawn; a conventional one would after edits
+    am_only             only additive processes have none, and no conventional one does even after edits
+    after_edits         nothing as drawn; some process after fixable edits
+    no_route / check_units / out_of_scope
+
+    "No blocking violation" means none under the implemented rules, not a guarantee."""
     if m is not None and m.get("units_suspect"):
         return "check_units"
     if family in OUT_OF_SCOPE:
@@ -291,13 +333,21 @@ def route(assessments, family, m=None):
     conv = [a for a in assessments if a.process in CONVENTIONAL]
     if any(a.feasible for a in conv):
         return "conventional_as_is"
-    if any(a.feasible_after_edits for a in conv):
-        return "after_edits"
     if any(a.feasible for a in assessments if a.process in AM):
-        return "am_only"
+        return "am_now" if any(a.feasible_after_edits for a in conv) else "am_only"
     if any(a.feasible_after_edits for a in assessments):
         return "after_edits"
     return "no_route"
+
+
+def verdict(assessments, family, m=None):
+    """The verdict split into the questions a user actually asks."""
+    conv = [a for a in assessments if a.process in CONVENTIONAL]
+    return dict(route=route(assessments, family, m),
+                makeable_now_any=any(a.feasible for a in assessments),
+                makeable_now_conventional=any(a.feasible for a in conv),
+                processes_now=[a.process for a in rank(assessments) if a.feasible],
+                processes_after_edits=[a.process for a in rank(assessments) if not a.feasible and a.feasible_after_edits])
 
 
 def rank(assessments):

@@ -11,9 +11,9 @@ import numpy as np
 from . import __version__
 
 ROUTE = {"conventional_as_is": "Makeable as-is", "after_edits": "Makeable after design edits",
-         "am_only": "3D printing only", "no_route": "No route found", "check_units": "Check units",
+         "am_only": "3D printing only", "am_now": "Printable now; conventional needs edits", "no_route": "No route found", "check_units": "Check units",
          "out_of_scope": "Out of scope"}
-TONE = {"conventional_as_is": "ok", "after_edits": "warn", "am_only": "warn", "no_route": "bad",
+TONE = {"conventional_as_is": "ok", "after_edits": "warn", "am_only": "warn", "am_now": "warn", "no_route": "bad",
         "check_units": "warn", "out_of_scope": "bad"}
 
 
@@ -181,6 +181,6 @@ def render(report: dict, viz: dict | None, top: int = 3) -> str:
 <html lang="en"><head><meta charset="utf-8"><title>{_esc(title)}</title><style>{CSS}</style></head>
 <body><header><h1>ProcessScout report</h1><p>{_esc(report['program'])} · {report['n_parts']} part(s) · ProcessScout {__version__}</p></header>
 <main>{''.join(body)}</main>
-<footer>Rule-of-thumb checks, not a quote and not a substitute for a manufacturing engineer's review.
+<footer>A verdict means no blocking problem was found under the implemented rules (design-guide rules of thumb). It is not a quote and not a substitute for a manufacturing engineer's review.
 Costs are indicative. See the README for what is and is not validated.</footer>
 <script>const DATA={json.dumps(data)};{JS}</script></body></html>"""

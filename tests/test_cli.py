@@ -66,3 +66,16 @@ def test_census_parquet_with_entry_column(tmp_path):
     assert cli_main(["census", str(tmp_path / "d.parquet"), "--out", str(tmp_path / "o"), "--batch", "2"]) == 0
     r = json.loads(open(tmp_path / "o" / "parts.jsonl").readline())
     assert r["error"] is None and r["n_parts"] == 1
+
+
+def test_census_parquet_with_empty_entry(tmp_path):
+    """CAD datasets have an entry column that is empty (NaN once read by pandas): build at module level."""
+    import json
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from processscout.cli import main as cli_main
+    prog = "import sand3d as s3d\nb = s3d.box('blk', 40, 30, 10)\n"
+    pq.write_table(pa.table({"id": ["p1", "p2"], "program": [prog, prog], "entry": [None, ""]}), str(tmp_path / "d.parquet"))
+    assert cli_main(["census", str(tmp_path / "d.parquet"), "--out", str(tmp_path / "o"), "--batch", "2"]) == 0
+    rows = [json.loads(l) for l in open(tmp_path / "o" / "parts.jsonl")]
+    assert all(r["error"] is None and r["n_parts"] == 1 for r in rows)

@@ -24,27 +24,36 @@ def geometry_key(m):
     return hashlib.md5(json.dumps(v).encode()).hexdigest()[:10]
 
 
-def trace_violation(v, part, tracer, b, top=3):
+def trace_violation(v, part, tracer, b, top=3, area=None):
+    """The calls behind a violation, ranked by their share of the flagged surface area.
+
+    Face-list rules (undercut, draft, access...) weight each flagged triangle by its area. Thickness
+    rules flag (sample, opposite-hit) pairs from area-weighted samples, so each pair counts once; a
+    wall is attributed to the later of the two calls that made its sides."""
     if v.faces is None or len(v.faces) == 0:
         return []
     faces = np.asarray(v.faces)
     tf = lambda f: tracer.face(part.face_tags[f], int(part.face_call[f]))
     if faces.ndim == 2:
-        # a wall's thickness is set by the later of the two operations that made its sides
         cids = [max(tf(a), tf(c)) if c >= 0 else tf(a) for a, c in faces]
+        w = [1.0] * len(cids)
     else:
         cids = [tf(f) for f in faces]
+        w = [float(area[f]) if area is not None and f < len(area) else 1.0 for f in faces]
     if not b.calls:
         return trace_faces(faces, part, top)
-    cnt = Counter(cids)
+    share = Counter()
+    for cid, wi in zip(cids, w):
+        share[cid] += wi
+    total = sum(share.values()) or 1.0
     out = []
-    for cid, n in cnt.most_common(top):
+    for cid, a in sorted(share.items(), key=lambda kv: (-kv[1], kv[0]))[:top]:
         if cid < 0:
-            out.append(dict(call=-1, share=n / len(cids)))
+            out.append(dict(call=-1, share=round(a / total, 3)))
             continue
         c = b.calls[cid]
         params, literals = call_parameters(b.source, c.line, c.func)
-        out.append(dict(call=cid, share=round(n / len(cids), 3), verb=c.verb, line=c.line, func=c.func,
+        out.append(dict(call=cid, share=round(a / total, 3), verb=c.verb, line=c.line, func=c.func,
                         code=source_line(b.source, c.line), params=params, literals=literals[:6]))
     return out
 
@@ -102,6 +111,29 @@ USE_PROGRAM_FEATURES = True
 USE_FEATURES = True          # exact-detail checks from the program's numbers (v0.2)
 
 
+def assess_all(m, fam, grade, th, b, part, tracer, cids, area, req, trace=True):
+    """Every process assessed the same way: geometric rules, exact details read from the program,
+    and any tolerance or roughness requirement."""
+    assess = [rules.assess(m, p, fam, th[p], grade) for p in rules.PROCESSES]
+    if trace:
+        for a in assess:
+            for v in a.violations:
+                v.trace = trace_violation(v, part, tracer, b, area=area)
+    if USE_FEATURES:
+        by_proc = {a.process: a for a in assess}
+        for proc, v in features.checks(b, part.name, m, m["_mesh"], cids):
+            if v.faces is None and v.trace and v.trace[0].get("call", -1) >= 0:
+                v.faces = np.nonzero(cids == v.trace[0]["call"])[0]   # the faces that call made
+            if by_proc[proc].applicable:
+                by_proc[proc].violations.append(v)
+    if req.get("tolerance") is not None or req.get("roughness") is not None:
+        for a in assess:
+            if a.applicable:
+                a.violations.extend(capability.check(a.process, m["bbox"][0], req.get("tolerance"),
+                                                     req.get("roughness")))
+    return assess
+
+
 def scout_build(b, thresholds=None, material_override=None, requirements=None, qty=100, viz=None):
     th = thresholds or rules.THRESHOLDS
     tracer = Tracer(b.calls)
@@ -114,24 +146,10 @@ def scout_build(b, thresholds=None, material_override=None, requirements=None, q
         grade = materials.resolve(mat)
         fam = grade.family if grade else None
         g = grade if (grade and grade.key) else None
-        assess = [rules.assess(m, p, fam, th[p], g) for p in rules.PROCESSES]
-        for a in assess:
-            for v in a.violations:
-                v.trace = trace_violation(v, part, tracer, b)
-        if USE_FEATURES:
-            by_proc = {a.process: a for a in assess}
-            cids = np.array([tracer.face(part.face_tags[i], int(part.face_call[i])) for i in range(len(part.faces))])
-            for proc, v in features.checks(b, part.name, m, m["_mesh"], cids):
-                if v.faces is None and v.trace and v.trace[0].get("call", -1) >= 0:
-                    v.faces = np.nonzero(cids == v.trace[0]["call"])[0]   # the faces that call made
-                if by_proc[proc].applicable:
-                    by_proc[proc].violations.append(v)
         req = requirements or {}
-        if req.get("tolerance") is not None or req.get("roughness") is not None:
-            for a in assess:
-                if a.applicable:
-                    a.violations.extend(capability.check(a.process, m["bbox"][0], req.get("tolerance"),
-                                                         req.get("roughness")))
+        cids = np.array([tracer.face(part.face_tags[i], int(part.face_call[i])) for i in range(len(part.faces))])
+        area = m["_mesh"].area_faces
+        assess = assess_all(m, fam, g, th, b, part, tracer, cids, area, req)
         ranked = rules.rank(assess)
         if viz is not None:
             from .html_report import viz_data
@@ -151,7 +169,8 @@ def scout_build(b, thresholds=None, material_override=None, requirements=None, q
             # no material declared: the same geometry judged for a few common grades
             by_material = {}
             for rep in materials.representative():
-                ra = [rules.assess(m, p, rep.family, th[p], rep) for p in rules.PROCESSES]
+                # the same full pipeline (geometry, exact details, requirements) for each grade
+                ra = assess_all(m, rep.family, rep, th, b, part, tracer, cids, area, req, trace=False)
                 rr = rules.rank(ra)
                 feas = [a.process for a in rr if a.feasible]
                 edit = [a.process for a in rr if not a.feasible and a.feasible_after_edits]
@@ -164,7 +183,7 @@ def scout_build(b, thresholds=None, material_override=None, requirements=None, q
             grade=grade.key if grade else None, grade_label=grade.label if grade else None,
             mass_kg=round(m["volume"] * 1e-9 * grade.density, 4) if (grade and grade.density) else None,
             by_material=by_material, capability=caps, requirements=req or None, cost=costs,
-            geometry=geometry_key(m), route=rules.route(assess, fam, m),
+            geometry=geometry_key(m), route=rules.route(assess, fam, m), verdict=rules.verdict(assess, fam, m),
             measures={k: v for k, v in m.items() if not k.startswith("_")},
             ranking=[dict(process=a.process, feasible=a.feasible, after_edits=a.feasible_after_edits,
                           fit=round(a.fit, 3)) for a in ranked],

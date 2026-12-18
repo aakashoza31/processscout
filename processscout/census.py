@@ -23,10 +23,13 @@ def one(file, th, entry=None):
       for proc, a in p["assessments"].items():
           if a["applicable"]:
               viol[proc] = [dict(rule=v["rule"], severity=v["severity"], fixable=v["fixable"],
-                                 top=(v["trace"][0].get("verb"), v["trace"][0].get("line")) if v["trace"] else None,
+                                 top=((v["trace"][0].get("verb"), v["trace"][0].get("line"))
+                                      if v["trace"] and v["trace"][0].get("line") is not None else None),
                                  params=sorted((v["trace"][0].get("params") or {}).keys()) if v["trace"] else [])
                             for v in a["violations"]]
       out["parts"].append(dict(name=p["name"], material=p["material"], route=p["route"], feasible=feas,
+                               makeable_now_any=p["verdict"]["makeable_now_any"],
+                               makeable_now_conventional=p["verdict"]["makeable_now_conventional"],
                                after_edits=edits, top=feas[0] if feas else (edits[0] if edits else None),
                                watertight=m["watertight"], bbox=m["bbox"], volume=m["volume"], t_min=m["t_min"],
                                t_med=m["t_med"], axisym=m["axisym"], prism=m["prism"], undercut=m["undercut"],
@@ -120,7 +123,7 @@ def summarise(rows):
                 routes=dict(Counter(p["route"] for p in parts)),
                 top_process=dict(Counter(p["top"] or "none" for p in parts).most_common()),
                 blocking_on_top_process=[dict(process=k[0], rule=k[1], parts=n) for k, n in hard.most_common(10)],
-                violations=len(viol), traced=sum(bool(v["top"]) for v in viol))
+                violations=len(viol), traced=sum(bool(v["top"]) and v["top"][1] is not None for v in viol))
 
 
 def run(items, out, workers=2, timeout=90, config_path=None, batch=1):

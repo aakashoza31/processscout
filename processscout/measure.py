@@ -55,7 +55,7 @@ def _sharp_edge_distance(mesh, pts, angle=30.0):
     return out
 
 
-def thickness(mesh, n=800, seed=0):
+def thickness(mesh, n=2000, seed=0):
     """Wall thickness by inward rays (the shape diameter, one ray per sample).
 
     A sample's ray leaves the surface inward along the face normal; its first hit is the

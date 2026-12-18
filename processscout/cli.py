@@ -16,6 +16,7 @@ from . import __version__, config, geometry_input, rules
 from .scout import dump, scout
 
 ROUTE = {"conventional_as_is": "makeable as-is (conventional process)",
+         "am_now": "printable now; conventional processes need design edits",
          "after_edits": "makeable after design edits",
          "am_only": "3D printing only",
          "no_route": "no manufacturing route found",
@@ -43,6 +44,12 @@ def report_text(r: dict, top: int = 3) -> str:
         b = p["measures"]["bbox"]
         mass = f"   mass {p['mass_kg'] * 1000:.0f} g" if p.get("mass_kg") else ""
         out.append(f"  size {b[0]:.1f} x {b[1]:.1f} x {b[2]:.1f} mm{mass}   verdict: {ROUTE.get(p['route'], p['route'])}")
+        vd = p.get("verdict") or {}
+        if vd:
+            now = ", ".join(_label(x) for x in vd["processes_now"]) or "none"
+            later = ", ".join(_label(x) for x in vd["processes_after_edits"]) or "none"
+            out.append(f"  makeable now by: {now}   after edits: {later}")
+            out.append("  (no blocking problem found under the implemented rules; not a production sign-off)")
         if p.get("by_material"):
             out.append("  If made in:")
             for k, x in p["by_material"].items():
@@ -131,7 +138,8 @@ def _programs(src, tmp):
         path = os.path.join(tmp, safe + ".py")
         with open(path, "w") as fh:
             fh.write(row.program)
-        yield row.id, path, (getattr(row, "entry", None) or None)
+        entry = getattr(row, "entry", None)
+        yield row.id, path, (entry if isinstance(entry, str) and entry.strip() else None)   # empty or NaN: module-level
 
 
 def cmd_census(a):
