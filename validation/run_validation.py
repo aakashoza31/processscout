@@ -16,8 +16,8 @@ def defect_lines():
     for i, line in enumerate(open(SUITE).read().splitlines(), 1):
         m = re.match(r"def (\w+)\(", line)
         if m: func = m.group(1)
-        m = re.search(r"# DEFECT: (\w+)", line)
-        if m: out[func] = (i, m.group(1))
+        m = re.search(r"# DEFECT: (\w+)(?: for=(\w+))?", line)
+        if m: out[m.group(2) or func] = (i, m.group(1))
     return out
 
 def main(out_dir):
@@ -38,7 +38,8 @@ def main(out_dir):
     for name, (proc, rule, param) in suite.DEFECTS.items():
         r = scout(SUITE, name); dump(r, f"{out_dir}/{name}.json")
         if r["error"]: drows.append(dict(part=name, error=r["error"])); continue
-        p = r["parts"][0]
+        want = getattr(suite, "DEFECT_PART", {}).get(name)
+        p = next((q for q in r["parts"] if want and q["name"] == want), r["parts"][0])
         a = p["assessments"][proc]
         v = [x for x in a["violations"] if x["rule"] == rule]
         exp_line = lines[name][0]
@@ -48,6 +49,7 @@ def main(out_dir):
                           line_top1=bool(tr) and tr[0].get("line") == exp_line,
                           line_top3=any(t.get("line") == exp_line for t in tr),
                           param=param, param_found=(param is None) or any(param in (t.get("params") or {}) for t in tr),
+                          param_first=(param is not None and bool(tr) and list((tr[0].get("params") or {}).keys())[:1] == [param]),
                           route=p["route"]))
     json.dump(dict(ranking=rows, defects=drows), open(f"{out_dir}/summary.json", "w"), indent=1)
     for x in rows: print(x)
