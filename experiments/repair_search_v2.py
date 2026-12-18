@@ -3,9 +3,10 @@
 For each planted defect: change one numeric parameter of the entry function by a factor in
 FACTORS and rebuild. A change counts as a fix only when
   1. the planted rule is gone for the intended process and that process has no hard violation, and
-  2. the part keeps its size: every bounding-box dimension within +/-GUARD_BOX and the volume
-     within +/-GUARD_VOL of the original (so "fixes" that shrink the whole part or swallow the
-     feature are rejected).
+  2. the part keeps its size: every bounding-box dimension within +/-GUARD_BOX of the original and
+     the volume between GUARD_VOL[0] and GUARD_VOL[1] times the original (so "fixes" that shrink
+     the whole part or fill it in are rejected, while thickening a thin wall, which can double a
+     shell's volume, is allowed). The guard limits are a judgement, not a standard.
 This is rule-violation removal, not engineering repair: no check of function or strength is made.
 
 Reported per defect: whether any guarded fix exists, which parameters give one, whether one of
@@ -27,7 +28,7 @@ from processscout.scout import scout  # noqa: E402
 
 FACTORS = [0.5, 0.75, 1.25, 1.5, 2.0]
 GUARD_BOX = 0.10
-GUARD_VOL = 0.30
+GUARD_VOL = (0.5, 2.0)
 
 
 def shape(r):
@@ -45,7 +46,7 @@ def check(path, name, kwargs, proc, rule, ref):
         return dict(ok=False, why="still violated")
     (b0, v0), (b1, v1) = ref, shape(r)
     box_ok = all(abs(x1 - x0) <= GUARD_BOX * x0 for x0, x1 in zip(b0, b1))
-    vol_ok = abs(v1 - v0) <= GUARD_VOL * max(v0, 1e-9)
+    vol_ok = GUARD_VOL[0] * v0 <= v1 <= GUARD_VOL[1] * v0
     if not (box_ok and vol_ok):
         return dict(ok=False, why="size changed", unguarded=True)
     return dict(ok=True)

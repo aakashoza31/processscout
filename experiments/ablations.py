@@ -12,7 +12,7 @@ import numpy as np  # noqa: E402
 
 from processscout import measure as M, scout as S, trace as T  # noqa: E402
 
-SUITES = ["suite", "heldout"]
+SUITES = ["suite", "heldout", "heldout2"]
 
 
 def defect_lines(path):
@@ -21,8 +21,9 @@ def defect_lines(path):
         m = re.match(r"def (\w+)\(", line)
         if m:
             func = m.group(1)
-        if "# DEFECT:" in line:
-            out[func] = i
+        m = re.search(r"# DEFECT: \w+(?: for=(\w+))?", line)
+        if m:
+            out[m.group(1) or func] = i
     return out
 
 
@@ -45,17 +46,23 @@ def tracing_ablation():
             lines = defect_lines(path)
             for name, (proc, rule, _) in mod.DEFECTS.items():
                 r = S.scout(path, name)
-                v = [x for x in r["parts"][0]["assessments"][proc]["violations"] if x["rule"] == rule]
+                want = getattr(mod, "DEFECT_PART", {}).get(name)
+                part = next((q for q in r["parts"] if want and q["name"] == want), r["parts"][0])
+                v = [x for x in part["assessments"][proc]["violations"] if x["rule"] == rule]
                 tot += 1
                 if v and v[0]["trace"] and v[0]["trace"][0].get("line") == lines[name]:
                     hits += 1
-        res[mode] = dict(line_at_1=hits, n=tot)
+        res[mode] = dict(line_at_1=hits, n=tot)    # all suites together; per suite in tracing_by_suite
     T.Tracer.face = orig_face
     return res
 
 
-def ranking(program_features=True):
+def ranking(program_features=True, detail_checks=True):
+    """program_features: fit features read from the code (lathe, free-form share).
+    detail_checks: exact-detail checks read from the code (drills, threads, corners).
+    Both off = geometry only, as for a plain mesh."""
     S.USE_PROGRAM_FEATURES = program_features
+    S.USE_FEATURES = detail_checks
     out = {}
     for sname in SUITES:
         mod = importlib.import_module(sname)
@@ -73,6 +80,7 @@ def ranking(program_features=True):
                 misses.append((name, top))
         out[sname] = dict(top1=hit, n=len(mod.ACCEPT), misses=misses)
     S.USE_PROGRAM_FEATURES = True
+    S.USE_FEATURES = True
     return out
 
 
@@ -102,8 +110,9 @@ def edge_exclusion():
 
 
 if __name__ == "__main__":
-    out = dict(tracing=tracing_ablation(), ranking_with_program=ranking(True),
-               ranking_mesh_only=ranking(False), edge=edge_exclusion())
+    out = dict(tracing=tracing_ablation(), ranking_full=ranking(True, True),
+               ranking_without_program_fit_features=ranking(False, True),
+               ranking_geometry_only=ranking(False, False), edge=edge_exclusion())
     json.dump(out, open(os.path.join(ROOT, "experiments", "ablations.json"), "w"), indent=1, default=str)
     print(json.dumps({k: (v if k != "edge" else {m: {kk: vv for kk, vv in d.items() if kk != "t_min"}
                                                  for m, d in v.items()}) for k, v in out.items()}, indent=1))
